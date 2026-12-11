@@ -22,6 +22,7 @@ import {
     useDebouncedSearch,
 } from '@/pages/Admin/Academy/_shared';
 import { SAMPLE_STUDENTS } from '@/pages/Admin/Academy/_sample';
+import { useTranslation } from '@/lib/i18n';
 
 type AdminStudent = {
     id: number;
@@ -51,6 +52,7 @@ export default function Index({
     filters?: { tab?: string; q?: string };
     proCount?: number;
 }) {
+    const { t: tp } = useTranslation();
     // SAMPLE DATA fallback (prototype): used until Admin/Academy/StudentController is wired.
     const list: AdminStudent[] = students?.data ?? SAMPLE_STUDENTS.map((s, i) => ({ id: i + 1, ...s }));
     const [query, setQuery] = useState(filters?.q ?? '');
@@ -75,7 +77,7 @@ export default function Index({
             />
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
-                <StatCard label="ကျောင်းသား စုစုပေါင်း" value={formatNumber(total ?? 4280)} sub="ဒီလ အသစ် 386 ဦး တိုးလာ" icon={Users} tone="blue" />
+                <StatCard label={tp('page.total_students')} value={formatNumber(total ?? 4280)} sub="ဒီလ အသစ် 386 ဦး တိုးလာ" icon={Users} tone="blue" />
                 <StatCard label="Pro Plan အသုံးပြုသူ" value={formatNumber(1140)} sub="စုစုပေါင်းရဲ့ 27%" icon={Award} tone="purple" />
                 <StatCard label="ယနေ့ Active" value="312" sub="လွန်ခဲ့သော 24 နာရီအတွင်း ဝင်ရောက်သူ" icon={Users} tone="teal" />
                 <StatCard label="လက်မှတ် ထုတ်ပေးပြီး" value={formatNumber(1862)} sub="ဒီလ အသစ် 96 စောင်" icon={Award} tone="amber" />
@@ -95,7 +97,7 @@ export default function Index({
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Chip active={tab === 'all'} onClick={() => setTab('all')}>
-                        အားလုံး
+                        {tp('page.all')}
                     </Chip>
                     <Chip active={tab === 'pro'} onClick={() => setTab('pro')}>
                         Pro Plan

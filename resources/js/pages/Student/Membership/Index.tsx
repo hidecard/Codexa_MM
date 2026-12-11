@@ -80,7 +80,7 @@ export default function Index({ currentPlan = 'Pro', cycle = 'yearly', renewDate
                         ) : (
                             <button
                                 onClick={() => setCancelled(false)}
-                                className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
                                 ဖျက်သိမ်းမှု ပြန်ရုပ်သိမ်းရန်
                             </button>
@@ -133,7 +133,7 @@ export default function Index({ currentPlan = 'Pro', cycle = 'yearly', renewDate
                             <ul className="mt-5 flex-1 space-y-2.5">
                                 {p.features.map((f) => (
                                     <li key={f} className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-200">
-                                        <Check className="mt-0.5 size-4 shrink-0 text-teal-600" /> {f}
+                                        <Check className="mt-0.5 size-4 shrink-0 text-teal-600 dark:text-teal-300" /> {f}
                                     </li>
                                 ))}
                             </ul>
@@ -154,7 +154,10 @@ export default function Index({ currentPlan = 'Pro', cycle = 'yearly', renewDate
 
             <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
                 ငွေပေးချေမှု မှတ်တမ်းကို{' '}
-                <Link href="/student/payments" className="font-bold text-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                <Link
+                    href="/student/payments"
+                    className="font-bold text-teal-600 dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                >
                     ငွေပေးချေမှု စာမျက်နှာ
                 </Link>{' '}
                 တွင် ကြည့်နိုင်ပါသည်။

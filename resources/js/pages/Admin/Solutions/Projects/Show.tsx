@@ -253,6 +253,9 @@ export default function Show({ project, users, statuses }: Props) {
                         <p className={`text-sm ${mutedCls}`}>No quotations yet.</p>
                     ) : (
                         <table className="w-full border-collapse">
+                            <caption className="sr-only">Support tickets</caption>
+                            <caption className="sr-only">Invoices</caption>
+                            <caption className="sr-only">Quotations</caption>
                             <tbody className="divide-y divide-slate-100 dark:divide-[#1e2c52]/60">
                                 {(project.quotations ?? []).map((q) => (
                                     <tr key={q.id}>

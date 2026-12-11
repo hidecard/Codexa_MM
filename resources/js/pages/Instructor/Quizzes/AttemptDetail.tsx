@@ -4,6 +4,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { formatDate } from '@/lib/format';
 import { Avatar, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/lib/i18n';
 
 type Option = { id: number; text: string; is_correct: boolean };
 type Answer = {
@@ -45,6 +46,7 @@ function optionBorder(isSelected: boolean, isCorrect: boolean, showCorrect: bool
 }
 
 export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: Attempt }) {
+    const { t: tp } = useTranslation();
     const passed = attempt.status === 'passed';
     const correctCount = attempt.answers.filter((a) => a.is_correct).length;
     const totalPoints = attempt.answers.reduce((sum, a) => sum + a.points, 0);
@@ -121,7 +123,7 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
                                                             ) : null}
                                                         </span>
                                                         <span className={inkCls}>{option.text}</span>
-                                                        {quiz.show_correct_answers && isCorrect && <Pill tone="teal">အဖြေမှန်</Pill>}
+                                                        {quiz.show_correct_answers && isCorrect && <Pill tone="teal">{tp('page.correct_answer')}</Pill>}
                                                     </div>
                                                 );
                                             })
@@ -155,7 +157,7 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
                                                             ) : null}
                                                         </span>
                                                         <span className={inkCls}>{option.text}</span>
-                                                        {quiz.show_correct_answers && isCorrect && <Pill tone="teal">အဖြေမှန်</Pill>}
+                                                        {quiz.show_correct_answers && isCorrect && <Pill tone="teal">{tp('page.correct_answer')}</Pill>}
                                                     </div>
                                                 );
                                             })
@@ -218,11 +220,11 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
                         </div>
                         <div className="mt-4 space-y-2 text-sm">
                             <div className="flex justify-between">
-                                <span className={mutedCls}>အခြေအနေ</span>
+                                <span className={mutedCls}>{tp('page.status')}</span>
                                 <span className={cn('font-medium', passed ? 'text-green-600' : 'text-rose-600')}>{passed ? 'အောင်မြင်' : 'ကျရှုံး'}</span>
                             </div>
                             <div className="flex justify-between">
-                                <span className={mutedCls}>အဖြေမှန်</span>
+                                <span className={mutedCls}>{tp('page.correct_answer')}</span>
                                 <span className={cn('font-medium', inkCls)}>
                                     {correctCount} / {attempt.answers.length}
                                 </span>

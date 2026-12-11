@@ -64,13 +64,13 @@ export default function Index() {
             <Head title="Security" />
             <Link
                 href="/student/profile"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
                 <ChevronLeft className="size-4" /> Profile သို့ ပြန်သွားရန်
             </Link>
             <div className="mt-3">
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <ShieldCheck className="size-7 text-teal-600" /> လုံခြုံရေး (Security)
+                    <ShieldCheck className="size-7 text-teal-600 dark:text-teal-300" /> လုံခြုံရေး (Security)
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Two-factor authentication, ဝင်ရောက်ထားသော device များနဲ့ login မှတ်တမ်းကို စီမံပါ</p>
             </div>
@@ -150,7 +150,7 @@ export default function Index() {
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                     <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
-                        <MonitorSmartphone className="size-5 text-teal-600" /> ဝင်ရောက်ထားသော Device များ
+                        <MonitorSmartphone className="size-5 text-teal-600 dark:text-teal-300" /> ဝင်ရောက်ထားသော Device များ
                     </h2>
                     <ul className="mt-4 space-y-3">
                         {sessions.map((s) => (
@@ -180,7 +180,7 @@ export default function Index() {
 
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                     <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
-                        <History className="size-5 text-teal-600" /> Login မှတ်တမ်း
+                        <History className="size-5 text-teal-600 dark:text-teal-300" /> Login မှတ်တမ်း
                     </h2>
                     <ul className="mt-4 space-y-3">
                         {SAMPLE_HISTORY.map((h, i) => (

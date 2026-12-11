@@ -53,7 +53,7 @@ export default function Index({ mentors, mySessions }: Props) {
             <Head title="Mentorship" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <GraduationCap className="size-7 text-teal-600" /> Mentorship
+                    <GraduationCap className="size-7 text-teal-600 dark:text-teal-300" /> Mentorship
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">လုပ်ငန်းခွင် အတွေ့အကြုံရှိ mentor များနဲ့ 1-on-1 session မှာယူပြီး လမ်းညွှန်မှု ရယူပါ</p>
             </div>
@@ -76,7 +76,7 @@ export default function Index({ mentors, mySessions }: Props) {
                                 <div className="min-w-0 flex-1">
                                     <p className="font-extrabold text-slate-900 dark:text-white">{m.name}</p>
                                     <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{m.role}</p>
-                                    <p className="mt-1 text-xs font-semibold text-teal-600">{m.tags}</p>
+                                    <p className="mt-1 text-xs font-semibold text-teal-600 dark:text-teal-300">{m.tags}</p>
                                     <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
                                         <Star className="size-3.5 fill-amber-400 text-amber-400" /> {m.rating} · session {m.sessions} ကြိမ် ပြုလုပ်ပြီး
                                     </p>

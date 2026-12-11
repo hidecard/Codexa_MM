@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Chip, LmsCard, PageIntro, Pill, btnAccentCls, btnDangerCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/lib/i18n';
 
 type Category = { id: number; name: string };
 type Lesson = { id: number; title: string; content?: string | null; duration: number; position: number; type: string; is_free: boolean };
@@ -28,6 +29,7 @@ type Course = {
 };
 
 function LessonRow({ courseId, moduleId, lesson }: { courseId: number; moduleId: number; lesson: Lesson }) {
+    const { t: tp } = useTranslation();
     const uid = useId();
     const [editing, setEditing] = useState(false);
     const form = useForm({
@@ -52,7 +54,7 @@ function LessonRow({ courseId, moduleId, lesson }: { courseId: number; moduleId:
                 <div className="flex flex-wrap items-center gap-2">
                     <span className={`font-semibold ${inkCls}`}>{lesson.title}</span>
                     <Pill tone="slate">{lesson.type}</Pill>
-                    {lesson.is_free && <Pill tone="teal">အခမဲ့ ကြည့်ရန်</Pill>}
+                    {lesson.is_free && <Pill tone="teal">{tp('page.free_preview')}</Pill>}
                     <span className={mutedCls}>{lesson.duration} မိနစ်</span>
                 </div>
                 <div className="flex gap-2">
@@ -61,14 +63,14 @@ function LessonRow({ courseId, moduleId, lesson }: { courseId: number; moduleId:
                         className="font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         onClick={() => setEditing(true)}
                     >
-                        ပြင်ရန်
+                        {tp('page.edit')}
                     </button>
                     <button
                         type="button"
                         className="font-semibold text-rose-600 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         onClick={del}
                     >
-                        ဖျက်ရန်
+                        {tp('page.delete')}
                     </button>
                 </div>
             </li>
@@ -80,7 +82,7 @@ function LessonRow({ courseId, moduleId, lesson }: { courseId: number; moduleId:
                 <Input label="သင်ခန်းစာ ခေါင်းစဉ်" value={form.data.title} onChange={(e) => form.setData('title', e.target.value)} />
                 <div>
                     <label htmlFor={`${uid}-field-1`} className={labelCls}>
-                        အမျိုးအစား
+                        {tp('page.category')}
                     </label>
                     <select id={`${uid}-field-1`} className={inputCls} value={form.data.type} onChange={(e) => form.setData('type', e.target.value)}>
                         <option value="video">Video</option>
@@ -90,7 +92,7 @@ function LessonRow({ courseId, moduleId, lesson }: { courseId: number; moduleId:
                     </select>
                 </div>
                 <Input
-                    label="ကြာချိန် (မိနစ်)"
+                    label={tp('page.duration_minutes')}
                     type="number"
                     min={0}
                     value={form.data.duration}
@@ -108,7 +110,7 @@ function LessonRow({ courseId, moduleId, lesson }: { courseId: number; moduleId:
                 </label>
                 <div className="flex gap-2 sm:col-span-2">
                     <button type="submit" className={btnAccentCls} disabled={form.processing}>
-                        သိမ်းရန်
+                        {tp('common.save')}
                     </button>
                     <button type="button" className={btnGhostCls} onClick={() => setEditing(false)}>
                         မလုပ်တော့ပါ
@@ -120,6 +122,7 @@ function LessonRow({ courseId, moduleId, lesson }: { courseId: number; moduleId:
 }
 
 function ModuleBlock({ courseId, module }: { courseId: number; module: Module }) {
+    const { t: tp } = useTranslation();
     const uid = useId();
     const [open, setOpen] = useState(true);
     const modForm = useForm({ title: module.title, description: module.description ?? '', position: module.position });
@@ -154,7 +157,7 @@ function ModuleBlock({ courseId, module }: { courseId: number; module: Module })
                     </span>
                 </button>
                 <button type="button" className={btnDangerCls} onClick={delModule}>
-                    <Trash2 className="size-4" /> ဖျက်ရန်
+                    <Trash2 className="size-4" /> {tp('page.delete')}
                 </button>
             </div>
             {open && (
@@ -175,7 +178,7 @@ function ModuleBlock({ courseId, module }: { courseId: number; module: Module })
                         />
                         <div className="sm:col-span-2">
                             <label htmlFor={`${uid}-field-3`} className={labelCls}>
-                                ဖော်ပြချက်
+                                {tp('page.description')}
                             </label>
                             <Textarea
                                 id={`${uid}-field-3`}
@@ -205,7 +208,7 @@ function ModuleBlock({ courseId, module }: { courseId: number; module: Module })
                         <form onSubmit={addLesson} className="mt-4 grid gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-2 dark:bg-[#12234a]">
                             <p className={`text-sm font-bold sm:col-span-2 ${inkCls}`}>သင်ခန်းစာ အသစ် ထည့်ရန်</p>
                             <Input
-                                label="ခေါင်းစဉ်"
+                                label={tp('page.title')}
                                 value={lessonForm.data.title}
                                 onChange={(e) => lessonForm.setData('title', e.target.value)}
                                 error={lessonForm.errors.title}
@@ -213,7 +216,7 @@ function ModuleBlock({ courseId, module }: { courseId: number; module: Module })
                             />
                             <div>
                                 <label htmlFor={`${uid}-field-4`} className={labelCls}>
-                                    အမျိုးအစား
+                                    {tp('page.category')}
                                 </label>
                                 <select
                                     id={`${uid}-field-4`}
@@ -228,7 +231,7 @@ function ModuleBlock({ courseId, module }: { courseId: number; module: Module })
                                 </select>
                             </div>
                             <Input
-                                label="ကြာချိန် (မိနစ်)"
+                                label={tp('page.duration_minutes')}
                                 type="number"
                                 min={0}
                                 value={lessonForm.data.duration}
@@ -270,6 +273,7 @@ function ModuleBlock({ courseId, module }: { courseId: number; module: Module })
 }
 
 export default function Edit({ course, categories = [] }: { course: Course; categories: Category[] }) {
+    const { t: tp } = useTranslation();
     const [tab, setTab] = useState<'details' | 'curriculum'>('details');
     const { data, setData, put, processing, errors } = useForm({
         category_id: course.category_id,
@@ -315,7 +319,7 @@ export default function Edit({ course, categories = [] }: { course: Course; cate
                             <Eye className="size-4" /> ကြည့်ရန်
                         </Link>
                         <Link href="/instructor/courses" className={btnGhostCls}>
-                            <ChevronLeft className="size-4" /> သင်တန်းများ
+                            <ChevronLeft className="size-4" /> {tp('page.courses')}
                         </Link>
                     </>
                 }
@@ -323,7 +327,7 @@ export default function Edit({ course, categories = [] }: { course: Course; cate
 
             <div className="mt-6 flex flex-wrap gap-2">
                 <Chip active={tab === 'details'} onClick={() => setTab('details')}>
-                    အခြေခံ အချက်အလက်
+                    {tp('page.basic_info')}
                 </Chip>
                 <Chip active={tab === 'curriculum'} onClick={() => setTab('curriculum')}>
                     သင်ရိုး (Curriculum) · {(course.modules ?? []).length} အခန်း
@@ -388,7 +392,7 @@ export default function Edit({ course, categories = [] }: { course: Course; cate
                                 </select>
                             </div>
                             <Input
-                                label="ဈေးနှုန်း (ကျပ်)"
+                                label={tp('page.price_kyat')}
                                 type="number"
                                 min={0}
                                 value={data.price}
@@ -397,7 +401,7 @@ export default function Edit({ course, categories = [] }: { course: Course; cate
                             />
                             <div>
                                 <label htmlFor="instructor-courses-edit-9" className={labelCls}>
-                                    အခြေအနေ
+                                    {tp('page.status')}
                                 </label>
                                 <select
                                     id="instructor-courses-edit-9"
@@ -414,7 +418,7 @@ export default function Edit({ course, categories = [] }: { course: Course; cate
                         <div className="grid gap-5 sm:grid-cols-3">
                             <div>
                                 <label htmlFor="instructor-courses-edit-10" className={labelCls}>
-                                    အဆင့်
+                                    {tp('page.level')}
                                 </label>
                                 <select
                                     id="instructor-courses-edit-10"
@@ -458,7 +462,7 @@ export default function Edit({ course, categories = [] }: { course: Course; cate
                         <p className={`text-sm font-bold ${inkCls}`}>အခန်း (Module) အသစ် ထည့်ရန်</p>
                         <form onSubmit={addModule} className="mt-3 grid gap-3 sm:grid-cols-2">
                             <Input
-                                label="ခေါင်းစဉ်"
+                                label={tp('page.title')}
                                 value={moduleForm.data.title}
                                 onChange={(e) => moduleForm.setData('title', e.target.value)}
                                 error={moduleForm.errors.title}
@@ -473,7 +477,7 @@ export default function Edit({ course, categories = [] }: { course: Course; cate
                             />
                             <div className="sm:col-span-2">
                                 <label htmlFor="instructor-courses-edit-11" className={labelCls}>
-                                    ဖော်ပြချက်
+                                    {tp('page.description')}
                                 </label>
                                 <Textarea
                                     id="instructor-courses-edit-11"

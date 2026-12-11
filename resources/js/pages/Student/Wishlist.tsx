@@ -4,6 +4,7 @@ import { CourseCard } from '@/components/lms/course-card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Heart, ShoppingCart } from 'lucide-react';
 import { Pager, type Paged } from '@/components/shared/pager';
+import { useTranslation } from '@/lib/i18n';
 
 type WishlistCourse = {
     id: number;
@@ -22,6 +23,7 @@ type WishlistCourse = {
 type Props = { courses: Paged<WishlistCourse | null> };
 
 export default function Wishlist({ courses }: Props) {
+    const { t: tp } = useTranslation();
     const saved = courses.data.filter((c): c is WishlistCourse => c !== null);
 
     const remove = (id: number) => router.delete(`/student/wishlist/${id}`, { preserveScroll: true });
@@ -54,7 +56,7 @@ export default function Wishlist({ courses }: Props) {
                             href="/courses"
                             className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            သင်တန်းများ ရှာဖွေရန်
+                            {tp('page.search_courses')}
                         </Link>
                     }
                 />

@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ClipboardList, Clock3 } from 'lucide-react';
 import { Pager, applyFilters, type Paged } from '@/components/shared/pager';
+import { useTranslation } from '@/lib/i18n';
 
 type Assignment = {
     id: number;
@@ -38,6 +39,7 @@ export default function Index({
     filters?: { filter?: string };
     pendingCount?: number;
 }) {
+    const { t: tp } = useTranslation();
     const filter = (filters?.filter ?? 'all') as Filter;
     const setFilter = (f: Filter) => applyFilters('/student/assignments', { filter: f });
     const filtered = assignments?.data ?? []; // filter applies server-side
@@ -76,7 +78,7 @@ export default function Index({
                             href="/student/my-courses"
                             className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            သင်တန်းများ ကြည့်ရန်
+                            {tp('page.view_courses')}
                         </Link>
                     }
                 />

@@ -4,10 +4,12 @@ import { FolderOpen, Pencil, Plus, Trash2 } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatNumber } from '@/lib/format';
 import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, mutedCls, Pager, type Paged } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type CategoryRow = { id: number; name: string; slug: string; description: string | null; is_active: boolean; courses: number; students: number };
 
 export default function Index({ categories }: { categories?: Paged<CategoryRow> }) {
+    const { t: tp } = useTranslation();
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
     const [editingId, setEditingId] = useState<number | null>(null);
@@ -83,7 +85,7 @@ export default function Index({ categories }: { categories?: Paged<CategoryRow> 
                     </button>
                     {editingId && (
                         <button type="button" className={btnGhostCls} onClick={resetForm}>
-                            ပယ်ဖျက်ရန်
+                            {tp('common.cancel')}
                         </button>
                     )}
                 </form>
@@ -104,7 +106,7 @@ export default function Index({ categories }: { categories?: Paged<CategoryRow> 
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`truncate text-[.95rem] font-extrabold ${inkCls}`}>{c.name}</p>
-                                    {c.is_active ? <Pill tone="teal">Active</Pill> : <Pill tone="slate">ပိတ်ထား</Pill>}
+                                    {c.is_active ? <Pill tone="teal">Active</Pill> : <Pill tone="slate">{tp('page.closed')}</Pill>}
                                 </div>
                                 <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
                                     သင်တန်း {c.courses} ခု · ကျောင်းသား {formatNumber(c.students)} ဦး
@@ -128,11 +130,11 @@ export default function Index({ categories }: { categories?: Paged<CategoryRow> 
                                         {c.is_active ? 'ပိတ်ရန်' : 'ဖွင့်ရန်'}
                                     </button>
                                     <button type="button" className={btnGhostCls} onClick={() => startEdit(c)}>
-                                        <Pencil className="size-4" /> ပြင်ရန်
+                                        <Pencil className="size-4" /> {tp('page.edit')}
                                     </button>
                                     {c.courses === 0 && (
                                         <button type="button" className={btnGhostCls} onClick={() => remove(c.id)}>
-                                            <Trash2 className="size-4" /> ဖျက်ရန်
+                                            <Trash2 className="size-4" /> {tp('page.delete')}
                                         </button>
                                     )}
                                 </div>

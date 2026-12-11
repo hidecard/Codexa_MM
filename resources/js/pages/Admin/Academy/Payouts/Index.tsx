@@ -21,6 +21,7 @@ import {
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
 import { type SamplePayout } from '@/pages/Admin/Academy/_sample';
+import { useTranslation } from '@/lib/i18n';
 
 type PayoutRow = Omit<SamplePayout, 'status'> & { pid: number; status: 'pending' | 'paid' | 'hold' | 'rejected' };
 type InstructorOption = { id: number; name: string };
@@ -36,6 +37,7 @@ export default function Index({
     filters?: { tab?: string };
     stats?: { pending: number; pendingTotal: number; paidTotal: number; total: number };
 }) {
+    const { t: tp } = useTranslation();
     const tab = (filters?.tab ?? 'all') as 'all' | 'pending' | 'paid' | 'hold';
     const setTab = (t: typeof tab) => applyFilters('/admin/academy/payouts', { tab: t });
     const [notice, setNotice] = useState('');
@@ -114,7 +116,7 @@ export default function Index({
                 <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-4">
                     <div>
                         <label htmlFor="admin-academy-payouts-1" className={labelCls}>
-                            ဆရာ
+                            {tp('page.instructor')}
                         </label>
                         <select
                             id="admin-academy-payouts-1"
@@ -194,10 +196,10 @@ export default function Index({
 
             <div className="mt-6 flex flex-wrap gap-2">
                 <Chip active={tab === 'all'} onClick={() => setTab('all')}>
-                    အားလုံး
+                    {tp('page.all')}
                 </Chip>
                 <Chip active={tab === 'pending'} onClick={() => setTab('pending')}>
-                    စောင့်ဆိုင်းဆဲ
+                    {tp('page.pending')}
                 </Chip>
                 <Chip active={tab === 'paid'} onClick={() => setTab('paid')}>
                     ပေးပြီး
@@ -223,9 +225,9 @@ export default function Index({
                                     ) : p.status === 'hold' ? (
                                         <Pill tone="rose">ဆိုင်းငံ့ထား</Pill>
                                     ) : p.status === 'rejected' ? (
-                                        <Pill tone="rose">ပယ်ချပြီး</Pill>
+                                        <Pill tone="rose">{tp('page.rejected')}</Pill>
                                     ) : (
-                                        <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill>
+                                        <Pill tone="amber">{tp('page.pending')}</Pill>
                                     )}
                                 </div>
                                 <p className={`mt-1 text-[.8rem] ${mutedCls}`}>

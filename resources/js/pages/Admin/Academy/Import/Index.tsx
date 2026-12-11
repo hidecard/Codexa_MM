@@ -4,6 +4,7 @@ import { Download, FileUp, Upload } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { SectionCard } from '@/components/lms/section-card';
 import { LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type PreviewRow = { line: number; title: string; category: string; price: number; level: string };
 
@@ -43,6 +44,7 @@ const SAMPLE_CSV =
     'title,category,price,level\nReact Hooks Masterclass,Web Development,95000,intermediate\nPython Data Analysis,Programming,110000,beginner\nFigma for Beginners,Design,40000,beginner\n';
 
 export default function Index({ preview = null, result = null, history = [] }: Props) {
+    const { t: tp } = useTranslation();
     const [notice, setNotice] = useState('');
     const [error, setError] = useState('');
     const [dismissedPreview, setDismissedPreview] = useState(false);
@@ -156,10 +158,11 @@ export default function Index({ preview = null, result = null, history = [] }: P
                             {preview.sample.length > 0 && (
                                 <div className="mt-3 overflow-x-auto">
                                     <table className="w-full text-left text-[.8rem]">
+                                        <caption className="sr-only">အစမ်းကြည့်မှု နမူနာ ကြောင်းများ</caption>
                                         <thead>
                                             <tr className={mutedCls}>
                                                 <th scope="col" className="py-1 pr-3 font-bold">
-                                                    ခေါင်းစဉ်
+                                                    {tp('page.title')}
                                                 </th>
                                                 <th scope="col" className="py-1 pr-3 font-bold">
                                                     Category
@@ -199,7 +202,7 @@ export default function Index({ preview = null, result = null, history = [] }: P
                                     <Upload className="size-4" /> {preview.valid_rows} သင်တန်း သွင်းရန် အတည်ပြုမည်
                                 </button>
                                 <button type="button" className={btnGhostCls} onClick={() => setDismissedPreview(true)}>
-                                    ပယ်ဖျက်ရန်
+                                    {tp('common.cancel')}
                                 </button>
                             </div>
                         </div>
@@ -210,7 +213,7 @@ export default function Index({ preview = null, result = null, history = [] }: P
                     {result ? (
                         <div className="rounded-xl border border-slate-100 p-4 dark:border-[#18264a]">
                             <div className="flex flex-wrap items-center gap-2">
-                                <p className={`text-[.92rem] font-extrabold ${inkCls}`}>သင်တန်းများ</p>
+                                <p className={`text-[.92rem] font-extrabold ${inkCls}`}>{tp('page.courses')}</p>
                                 <Pill tone="teal">{result.created} အောင်မြင်</Pill>
                                 {result.skipped > 0 && <Pill tone="amber">{result.skipped} ကျော်သွား</Pill>}
                                 {(result.failed ?? 0) > 0 && <Pill tone="rose">{result.failed} မအောင်မြင်</Pill>}

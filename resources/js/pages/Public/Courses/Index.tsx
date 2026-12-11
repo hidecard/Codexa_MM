@@ -4,6 +4,7 @@ import { type FormEvent, useState } from 'react';
 import { PublicLayout } from '@/components/shared/public-layout';
 import { CourseCard } from '@/components/lms/course-card';
 import { SAMPLE_COURSES, formatCount, mapApiCourse, type ApiCourse } from '../sample-data';
+import { useTranslation } from '@/lib/i18n';
 
 type Category = { id: number; name: string; slug: string };
 type Page<T> = {
@@ -29,6 +30,7 @@ const sorts = [
 ];
 
 export default function Index({ courses, categories = [], filters = {} }: Props) {
+    const { t: tp } = useTranslation();
     const [q, setQ] = useState(filters.q ?? '');
     const [category, setCategory] = useState(filters.category?.toString() ?? '');
     const [level, setLevel] = useState(filters.level ?? 'All');
@@ -82,11 +84,11 @@ export default function Index({ courses, categories = [], filters = {} }: Props)
 
     return (
         <PublicLayout>
-            <Head title="သင်တန်းများ" />
+            <Head title={tp('page.courses')} />
             <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                     <div>
-                        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">သင်တန်းများ ရှာဖွေရန်</h1>
+                        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{tp('page.search_courses')}</h1>
                         <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">
                             Programming, Web, Mobile နဲ့ Design သင်တန်း <b className="text-[#0d1730] dark:text-white">{formatCount(total)}</b> ခု ရှိပါတယ်
                         </p>
@@ -106,7 +108,7 @@ export default function Index({ courses, categories = [], filters = {} }: Props)
                                 : 'bg-white text-[#5a6a8a] ring-1 ring-[#dce3f0] hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:text-[#97a6c6] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]'
                         }`}
                     >
-                        အားလုံး
+                        {tp('page.all')}
                     </button>
                     {categories.map((c) => (
                         <button
@@ -126,7 +128,7 @@ export default function Index({ courses, categories = [], filters = {} }: Props)
 
                 <form onSubmit={submit} className="mt-4 flex flex-wrap gap-3">
                     <label htmlFor="course-search" className="relative min-w-[210px] flex-1">
-                        <span className="sr-only">သင်တန်း ရှာရန်</span>
+                        <span className="sr-only">{tp('page.search_course_short')}</span>
                         <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#5a6a8a] dark:text-[#8494b3]" />
                         <input
                             id="course-search"

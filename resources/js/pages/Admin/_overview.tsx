@@ -41,11 +41,13 @@ export function OverviewTable<T extends { id: number }>({
     head,
     row,
     paginator,
+    caption,
 }: {
     items: T[];
     emptyTitle: string;
     emptyDescription: string;
     head: string[];
+    caption: string;
     row: (item: T) => ReactNode;
     paginator?: Paginator<T>;
 }) {
@@ -55,6 +57,7 @@ export function OverviewTable<T extends { id: number }>({
     return (
         <LmsCard className="overflow-x-auto p-0">
             <table className="w-full min-w-[640px] text-left text-sm">
+                <caption className="sr-only">{caption}</caption>
                 <thead>
                     <tr className="border-b border-slate-200 dark:border-[#1e2c52]">
                         {head.map((h) => (

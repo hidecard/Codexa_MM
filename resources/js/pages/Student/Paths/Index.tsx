@@ -27,7 +27,7 @@ export default function Index({ paths }: Props) {
             <Head title="Learning Paths" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <Route className="size-7 text-teal-600" /> သင်ယူမှု လမ်းကြောင်းများ
+                    <Route className="size-7 text-teal-600 dark:text-teal-300" /> သင်ယူမှု လမ်းကြောင်းများ
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ရည်မှန်းချက်အလိုက် အဆင့်ဆင့် စီစဉ်ထားသော သင်တန်း အစုအဖွဲ့များ</p>
             </div>
@@ -88,7 +88,7 @@ export default function Index({ paths }: Props) {
                                         <div className="mt-5 flex flex-wrap gap-2.5">
                                             <Link
                                                 href={`/student/paths/${p.id}`}
-                                                className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                                className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             >
                                                 <Map className="size-4" /> လမ်းကြောင်း ကြည့်ရန်
                                             </Link>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useForm } from '@inertiajs/react';
+import { useTranslation } from '@/lib/i18n';
 import {
     BackLink,
     DeleteButton,
@@ -54,6 +55,7 @@ type Invoice = {
 type Props = { invoice: Invoice; statuses: string[] };
 
 export default function Show({ invoice, statuses }: Props) {
+    const { t: tp } = useTranslation();
     const [editingItems, setEditingItems] = useState(false);
     const balance = num(invoice.total) - num(invoice.paid_amount);
 
@@ -96,7 +98,7 @@ export default function Show({ invoice, statuses }: Props) {
                         rel="noreferrer"
                         className="text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                     >
-                        Print / PDF
+                        Print / PDF <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
                     </a>
                     <DeleteButton href={`/admin/finance/invoices/${invoice.id}`} confirmText={`Delete invoice ${invoice.invoice_number}?`} />
                 </>
@@ -194,6 +196,7 @@ export default function Show({ invoice, statuses }: Props) {
                     <p className={`text-sm ${mutedCls}`}>No payments recorded yet.</p>
                 ) : (
                     <table className="w-full border-collapse">
+                        <caption className="sr-only">Payments</caption>
                         <tbody className="divide-y divide-slate-100 dark:divide-[#1e2c52]/60">
                             {(invoice.payments ?? []).map((p) => (
                                 <tr key={p.id}>

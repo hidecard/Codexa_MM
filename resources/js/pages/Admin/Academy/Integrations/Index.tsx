@@ -6,6 +6,7 @@ import { SectionCard } from '@/components/lms/section-card';
 import { Input } from '@/components/ui/input';
 import { LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { Pager, type Paged } from '@/components/shared/pager';
+import { useTranslation } from '@/lib/i18n';
 
 const SERVICES = [
     { key: 'kbzpay', name: 'KBZPay', desc: 'ငွေပေးချေမှု gateway · QR / App', connected: true },
@@ -27,6 +28,7 @@ type Props = {
 };
 
 export default function Index({ keys: keysPage, providers = ['general'], integrations, newKey = null, newKeyName = null }: Props) {
+    const { t: tp } = useTranslation();
     const keys = keysPage?.data ?? [];
     const [connected, setConnected] = useState<Record<string, boolean>>(
         Object.fromEntries(SERVICES.map((s) => [s.key, integrations?.services?.[s.key] ?? s.connected])),
@@ -234,10 +236,10 @@ export default function Index({ keys: keysPage, providers = ['general'], integra
                                                     ))}
                                                 </select>
                                                 <button type="button" className={btnAccentCls} onClick={() => saveEdit(k)}>
-                                                    သိမ်းရန်
+                                                    {tp('common.save')}
                                                 </button>
                                                 <button type="button" className={btnGhostCls} onClick={() => setEditingId(null)}>
-                                                    ပယ်ဖျက်ရန်
+                                                    {tp('common.cancel')}
                                                 </button>
                                             </div>
                                         ) : (
@@ -266,8 +268,8 @@ export default function Index({ keys: keysPage, providers = ['general'], integra
                                                         type="button"
                                                         className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
                                                         onClick={() => startEdit(k)}
-                                                        title="ပြင်ရန်"
-                                                        aria-label="ပြင်ရန်"
+                                                        title={tp('page.edit')}
+                                                        aria-label={tp('page.edit')}
                                                     >
                                                         <Pencil className="size-4" />
                                                     </button>
@@ -278,8 +280,8 @@ export default function Index({ keys: keysPage, providers = ['general'], integra
                                                         type="button"
                                                         className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40"
                                                         onClick={() => remove(k)}
-                                                        title="ဖျက်ရန်"
-                                                        aria-label="ဖျက်ရန်"
+                                                        title={tp('page.delete')}
+                                                        aria-label={tp('page.delete')}
                                                     >
                                                         <Trash2 className="size-4" />
                                                     </button>

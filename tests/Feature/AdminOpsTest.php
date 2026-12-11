@@ -224,8 +224,9 @@ test('student live index lists scheduled and live sessions and ended recordings'
         ->assertInertia(fn (Assert $page) => $page
             ->component('Student/LiveClasses/Index')
             ->has('upcoming', 1)
-            ->has('recorded', 1)
-            ->where('recorded.0.title', 'Ended Session'));
+            ->has('recorded.data', 1)
+            ->where('recorded.total', 1)
+            ->where('recorded.data.0.title', 'Ended Session'));
 });
 
 // ---- API keys ----

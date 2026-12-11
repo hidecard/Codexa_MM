@@ -80,7 +80,7 @@ export default function Index({ entries }: Props) {
             <Head title="What's New" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <Sparkles className="size-7 text-teal-600" /> အသစ်ထွက်ရှိမှုများ
+                    <Sparkles className="size-7 text-teal-600 dark:text-teal-300" /> အသစ်ထွက်ရှိမှုများ
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Codexa MM platform ၏ နောက်ဆုံးရ အပြောင်းအလဲများနှင့် လုပ်ဆောင်ချက် အသစ်များ</p>
             </div>
@@ -121,7 +121,7 @@ export default function Index({ entries }: Props) {
                             <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{w.body}</p>
                             <Link
                                 href={w.go}
-                                className="mt-3 inline-block text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                className="mt-3 inline-block text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
                                 {w.goLabel} →
                             </Link>

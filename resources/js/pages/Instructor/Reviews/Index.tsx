@@ -6,6 +6,7 @@ import { StatCard } from '@/components/lms/stat-card';
 import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Stars, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { formatDate } from '@/lib/format';
 import { Pager, applyFilters, type Paged } from '@/components/shared/pager';
+import { useTranslation } from '@/lib/i18n';
 
 type Review = {
     id: number;
@@ -38,6 +39,7 @@ function initials(name: string) {
 }
 
 export default function Index({ reviews, filters, stats }: Props) {
+    const { t: tp } = useTranslation();
     const { flash } = usePage<Props>().props;
     const filter: number | 'all' = filters?.stars ?? 'all';
     const setFilter = (f: number | 'all') => applyFilters('/instructor/reviews', { stars: f === 'all' ? undefined : f });
@@ -88,7 +90,7 @@ export default function Index({ reviews, filters, stats }: Props) {
             )}
 
             <div className="mt-6 grid gap-3.5 sm:grid-cols-3">
-                <StatCard label="ပျမ်းမျှ Rating" value={avg.toFixed(1)} sub={`Review ${totalReviews} ခု`} icon={Star} tone="amber" />
+                <StatCard label={tp('page.average_rating')} value={avg.toFixed(1)} sub={`Review ${totalReviews} ခု`} icon={Star} tone="amber" />
                 <StatCard label="5 ကြယ် Review" value={String(stats?.fiveStar ?? 0)} sub="အကောင်းဆုံး အဆင့်သတ်မှတ်ချက်" icon={Star} tone="teal" />
                 <StatCard label="4 ကြယ်အောက် Review" value={String(underFour)} sub="ပြန်ကြားဖို့ စဉ်းစားပါ" icon={Star} tone="rose" />
             </div>
@@ -113,7 +115,7 @@ export default function Index({ reviews, filters, stats }: Props) {
 
             <div className="mt-6 flex flex-wrap gap-2">
                 <Chip active={filter === 'all'} onClick={() => setFilter('all')}>
-                    အားလုံး
+                    {tp('page.all')}
                 </Chip>
                 {[5, 4, 3, 2, 1].map((s) => (
                     <Chip key={s} active={filter === s} onClick={() => setFilter(s)}>
@@ -124,7 +126,7 @@ export default function Index({ reviews, filters, stats }: Props) {
 
             {shown.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ဒီ အမျိုးအစားမှာ review မရှိပါ" description="တခြား filter ဖြင့် ပြန်ကြည့်ပါ" />
+                    <EmptyBox title="ဒီ အမျိုးအစားမှာ review မရှိပါ" description={tp('page.try_different_filter')} />
                 </div>
             ) : (
                 <div className="mt-4 space-y-3.5">

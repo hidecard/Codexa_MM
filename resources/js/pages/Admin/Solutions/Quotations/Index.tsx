@@ -73,7 +73,7 @@ export default function Index({ quotations, clients, filters, statuses }: Props)
                     <EmptyBox title="No quotations found" description="No quotation matches the current filters, or none has been created yet." />
                 </div>
             ) : (
-                <TableCard headers={['Number', 'Client', 'Status', 'Valid until', 'Total']}>
+                <TableCard caption="Quotations" headers={['Number', 'Client', 'Status', 'Valid until', 'Total']}>
                     {quotations.data.map((quotation) => (
                         <tr key={quotation.id}>
                             <td className={tdCls}>

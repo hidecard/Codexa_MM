@@ -4,6 +4,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { EmptyState } from '@/components/ui/empty-state';
 import { formatKyat } from '@/lib/format';
 import { BadgeCheck, Building2, CheckCircle2, CreditCard, Landmark, ShieldCheck, ShoppingCart, Smartphone, Tag } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type CartCourse = { id: number; slug: string; title: string; price: number; oldPrice?: number | null };
 type Props = { courses?: CartCourse[]; gateways?: Record<Method, boolean> };
@@ -24,6 +25,7 @@ async function validateCouponCode(code: string): Promise<CouponResult> {
 }
 
 export default function Index({ courses = [], gateways }: Props) {
+    const { t: tp } = useTranslation();
     // Only gateways the admin has enabled are shown (all enabled by default).
     const enabledMethods = METHODS.filter((m) => gateways?.[m.key] !== false);
     const [method, setMethod] = useState<Method>(enabledMethods[0]?.key ?? 'kbzpay');
@@ -107,7 +109,7 @@ export default function Index({ courses = [], gateways }: Props) {
 
     if (done) {
         return (
-            <LmsShell title="ငွေပေးချေမှု" nav="student">
+            <LmsShell title={tp('page.payment')} nav="student">
                 <Head title="Checkout" />
                 <div className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900">
                     <CheckCircle2 className="mx-auto size-16 text-emerald-500" />
@@ -141,7 +143,7 @@ export default function Index({ courses = [], gateways }: Props) {
 
     if (courses.length === 0) {
         return (
-            <LmsShell title="ငွေပေးချေရန်" nav="student">
+            <LmsShell title={tp('page.pay')} nav="student">
                 <Head title="Checkout" />
                 <EmptyState
                     headingLevel={1}
@@ -154,7 +156,7 @@ export default function Index({ courses = [], gateways }: Props) {
                             href="/courses"
                             className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            သင်တန်းများ ရှာဖွေရန်
+                            {tp('page.search_courses')}
                         </Link>
                     }
                 />
@@ -163,10 +165,10 @@ export default function Index({ courses = [], gateways }: Props) {
     }
 
     return (
-        <LmsShell title="ငွေပေးချေရန်" nav="student">
+        <LmsShell title={tp('page.pay')} nav="student">
             <Head title="Checkout" />
             <div>
-                <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">ငွေပေးချေရန်</h1>
+                <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{tp('page.pay')}</h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ပေးချေမှု အတည်ပြုပြီးတာနဲ့ သင်တန်းကို ချက်ချင်း စတင်သင်ယူနိုင်ပါမယ်</p>
             </div>
 
@@ -213,7 +215,7 @@ export default function Index({ courses = [], gateways }: Props) {
                                         <span className="block font-extrabold text-slate-900 dark:text-white">{m.label}</span>
                                         <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{m.desc}</span>
                                     </span>
-                                    {method === m.key && <BadgeCheck className="ml-auto size-5 shrink-0 text-teal-600" />}
+                                    {method === m.key && <BadgeCheck className="ml-auto size-5 shrink-0 text-teal-600 dark:text-teal-300" />}
                                 </button>
                             ))}
                         </div>
@@ -256,7 +258,7 @@ export default function Index({ courses = [], gateways }: Props) {
                 </div>
 
                 <div className="h-fit rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-24 lg:col-span-2">
-                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">အနှစ်ချုပ်</h2>
+                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.overview')}</h2>
                     <div className="mt-4 space-y-2 text-sm">
                         <div className="flex justify-between">
                             <span className="text-slate-500 dark:text-slate-400">သင်တန်း {courses.length} ခု</span>

@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Facebook, Linkedin, Mail, MapPin, Menu, Phone, X, Youtube } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { SeoHead } from '@/components/shared/seo-head';
@@ -66,6 +66,21 @@ const footerColumns: { headingKey: TranslationKey; links: { labelKey: Translatio
 export function PublicLayout({ children }: { children: ReactNode }) {
     const { url = '', auth } = usePage<SharedProps>().props;
     const [open, setOpen] = useState(false);
+    const toggleRef = useRef<HTMLButtonElement>(null);
+
+    // Inline disclosure, not a modal: no focus trap, but Escape closes
+    // the menu and returns focus to its toggle button.
+    useEffect(() => {
+        if (!open) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setOpen(false);
+                toggleRef.current?.focus();
+            }
+        };
+        document.addEventListener('keydown', onKey);
+        return () => document.removeEventListener('keydown', onKey);
+    }, [open]);
     const user = auth?.user ?? null;
     const { t } = useTranslation();
 
@@ -129,6 +144,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                 </div>
                             )}
                             <button
+                                ref={toggleRef}
                                 type="button"
                                 className="inline-flex items-center justify-center rounded-lg p-2 text-[#5a6a8a] hover:bg-[#eef3fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-[#97a6c6] dark:hover:bg-[#12234a] lg:hidden"
                                 aria-expanded={open}
@@ -226,7 +242,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                         href="https://www.facebook.com"
                                         target="_blank"
                                         rel="noreferrer"
-                                        aria-label="Facebook"
+                                        aria-label={`Facebook ${t('common.opens_in_new_tab')}`}
                                         className="inline-flex size-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:border-slate-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
                                         <Facebook className="size-4" aria-hidden="true" />
@@ -235,7 +251,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                         href="https://www.linkedin.com"
                                         target="_blank"
                                         rel="noreferrer"
-                                        aria-label="LinkedIn"
+                                        aria-label={`LinkedIn ${t('common.opens_in_new_tab')}`}
                                         className="inline-flex size-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:border-slate-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
                                         <Linkedin className="size-4" aria-hidden="true" />
@@ -244,7 +260,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                         href="https://www.youtube.com"
                                         target="_blank"
                                         rel="noreferrer"
-                                        aria-label="YouTube"
+                                        aria-label={`YouTube ${t('common.opens_in_new_tab')}`}
                                         className="inline-flex size-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:border-slate-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
                                         <Youtube className="size-4" aria-hidden="true" />

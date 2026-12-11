@@ -75,7 +75,7 @@ export default function Index({ projects, clients, filters, statuses }: Props) {
                     <EmptyBox title="No projects found" description="No project matches the current filters, or none has been created yet." />
                 </div>
             ) : (
-                <TableCard headers={['Project', 'Client', 'Status', 'Team', 'Due', 'Budget']}>
+                <TableCard caption="Projects" headers={['Project', 'Client', 'Status', 'Team', 'Due', 'Budget']}>
                     {projects.data.map((project) => (
                         <tr key={project.id}>
                             <td className={tdCls}>

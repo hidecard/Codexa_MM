@@ -15,6 +15,7 @@ export default function Index({ transactions }: { transactions: Paginator<Transa
     return (
         <OverviewPage title="Payment transactions" eyebrow="Finance" description="Provider transaction records linked to invoice payments.">
             <OverviewTable
+                caption="Payment transactions"
                 items={transactions.data}
                 paginator={transactions}
                 emptyTitle="No transactions yet"

@@ -3,6 +3,7 @@ import { Search } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { PublicLayout } from '@/components/shared/public-layout';
 import { BLOG_CATS, SAMPLE_POSTS, categoryMeta, formatCount } from '../sample-data';
+import { useTranslation } from '@/lib/i18n';
 
 type Post = {
     id: number;
@@ -25,6 +26,7 @@ function formatDate(iso: string | null | undefined): string {
 }
 
 export default function Index({ posts, categories = [], filters = {} }: Props) {
+    const { t: tp } = useTranslation();
     const [q, setQ] = useState(filters.q ?? '');
     const [sampleCat, setSampleCat] = useState('All');
     const usingSample = !posts || (posts.data.length === 0 && !filters.q && !filters.category);
@@ -111,7 +113,7 @@ export default function Index({ posts, categories = [], filters = {} }: Props) {
                                           : 'bg-white text-[#5a6a8a] ring-1 ring-[#dce3f0] hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:text-[#97a6c6] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]'
                                   }`}
                               >
-                                  အားလုံး
+                                  {tp('page.all')}
                               </button>,
                               ...categories.map((c) => (
                                   <button

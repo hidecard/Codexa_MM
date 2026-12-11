@@ -18,6 +18,7 @@ import { useState } from 'react';
 import { PublicLayout } from '@/components/shared/public-layout';
 import { formatKyat } from '@/lib/format';
 import { categoryMeta, formatCount, initials, instructorInfo } from '../sample-data';
+import { useTranslation } from '@/lib/i18n';
 
 type Module = {
     id: number;
@@ -60,6 +61,7 @@ type Props = {
 type SharedProps = { auth?: { user?: { id: number; name: string } | null } };
 
 export default function Show({ course, enrollment = null, canEnroll = false, canReview = false, myReview = null }: Props) {
+    const { t: tp } = useTranslation();
     const { auth } = usePage<SharedProps>().props;
     const isGuest = !auth?.user;
     const [openModule, setOpenModule] = useState<number | null>(course.modules[0]?.id ?? null);
@@ -124,7 +126,7 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
             <section className="text-white" style={{ background: 'linear-gradient(150deg,#0b2a4a,#07332e)' }}>
                 <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
                     <Link href="/courses" className="inline-flex items-center gap-2 text-sm font-bold text-teal-200 hover:text-white">
-                        <ArrowLeft className="size-4" /> သင်တန်း အားလုံး
+                        <ArrowLeft className="size-4" /> {tp('page.all_courses')}
                     </Link>
                     <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_300px]">
                         <div className="max-w-3xl">
@@ -238,7 +240,7 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                                         <span className="flex-none text-xs font-semibold text-[#5a6a8a] dark:text-[#8494b3]">
                                                             {lesson.is_free ? (
                                                                 <span className="rounded-full bg-teal-500/10 px-2 py-0.5 font-bold text-teal-700 dark:text-teal-300">
-                                                                    အခမဲ့ ကြည့်ရန်
+                                                                    {tp('page.free_preview')}
                                                                 </span>
                                                             ) : (
                                                                 `${lesson.duration} မိနစ်`

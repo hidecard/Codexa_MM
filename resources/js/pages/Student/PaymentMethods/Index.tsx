@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { CreditCard, Landmark, Plus, Smartphone, Star, Trash2 } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type SavedMethod = { id: number; methodId: string; detail: string; isDefault: boolean };
 type Props = { methods?: SavedMethod[] };
@@ -21,6 +22,7 @@ const SAMPLE_METHODS: SavedMethod[] = [
 ];
 
 export default function Index({ methods }: Props) {
+    const { t: tp } = useTranslation();
     const [list, setList] = useState<SavedMethod[]>(methods && methods.length > 0 ? methods : SAMPLE_METHODS);
     const [showForm, setShowForm] = useState(false);
     const [methodId, setMethodId] = useState('kbz');
@@ -81,7 +83,7 @@ export default function Index({ methods }: Props) {
                             disabled={!detail.trim()}
                             className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            သိမ်းရန်
+                            {tp('common.save')}
                         </button>
                     </div>
                     <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">မှတ်ချက် — ငွေပေးချေမှု အချက်အလက်များကို ဤ browser တွင်သာ နမူနာ အနေဖြင့် သိမ်းထားသည်။</p>
@@ -125,7 +127,7 @@ export default function Index({ methods }: Props) {
                                     onClick={() => setList((l) => l.filter((x) => x.id !== m.id))}
                                     className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:border-slate-700 dark:hover:bg-rose-900/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    <Trash2 className="size-3.5" /> ဖျက်ရန်
+                                    <Trash2 className="size-3.5" /> {tp('page.delete')}
                                 </button>
                             </div>
                         </article>
@@ -143,7 +145,7 @@ export default function Index({ methods }: Props) {
                     href="/student/payments"
                     className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 >
-                    ငွေပေးချေမှု မှတ်တမ်း
+                    {tp('page.payment_history')}
                 </Link>
                 <Link
                     href="/student/orders"

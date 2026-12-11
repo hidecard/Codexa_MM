@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { Bell, CalendarDays, ChevronLeft, Clock3, Eye, Hand, PlayCircle, Radio, Send, User, Users } from 'lucide-react';
 import { getJson, jsonHeaders, postJson } from '@/lib/csrf';
+import { useTranslation } from '@/lib/i18n';
 
 type LiveClass = {
     id: number;
@@ -39,6 +40,7 @@ const AGENDA = [
 ];
 
 export default function Show({ live, recordings = [] }: { live?: LiveClass | null; recordings?: Recording[] }) {
+    const { t: tp } = useTranslation();
     const [reminded, setReminded] = useState(false);
     const [joined, setJoined] = useState(false);
     const [room, setRoom] = useState<RoomState | null>(null);
@@ -162,7 +164,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                 <Head title="Live Class" />
                 <Link
                     href="/student/live-classes"
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 >
                     <ChevronLeft className="size-4" /> Live Classes အားလုံး
                 </Link>
@@ -180,7 +182,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
             <Head title={item.title} />
             <Link
                 href="/student/live-classes"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
                 <ChevronLeft className="size-4" /> Live Classes အားလုံး
             </Link>
@@ -231,7 +233,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                         <button
                             aria-pressed={reminded}
                             onClick={() => setReminded((r) => !r)}
-                            className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
                             <Bell className="size-4" /> {reminded ? 'သတိပေးချက် ထားပြီးပါပြီ ✓' : 'သတိပေးချက် ထားရန်'}
                         </button>
@@ -285,7 +287,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                             />
                             <button
                                 type="button"
-                                className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 onClick={sendChat}
                             >
                                 <Send className="size-4" /> ပို့ရန်
@@ -332,7 +334,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                     <ul className="mt-4 space-y-3">
                         {AGENDA.map((a) => (
                             <li key={a.time} className="flex gap-4 text-sm">
-                                <span className="w-12 shrink-0 font-extrabold text-teal-600">{a.time}</span>
+                                <span className="w-12 shrink-0 font-extrabold text-teal-600 dark:text-teal-300">{a.time}</span>
                                 <span className="text-slate-700 dark:text-slate-200">{a.item}</span>
                             </li>
                         ))}
@@ -352,13 +354,13 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
             {recordings.length > 0 && (
                 <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                     <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
-                        <PlayCircle className="size-5 text-teal-600" /> အတန်း မှတ်တမ်းများ
+                        <PlayCircle className="size-5 text-teal-600 dark:text-teal-300" /> အတန်း မှတ်တမ်းများ
                     </h2>
                     <div className="mt-4 grid gap-4 md:grid-cols-2">
                         {recordings.map((r) => (
                             <div key={r.id} className="rounded-xl border border-slate-100 p-4 dark:border-slate-800">
                                 <a
-                                    aria-label={`${r.title} — မှတ်တမ်း ကြည့်ရန်`}
+                                    aria-label={`${r.title} — ${tp('page.watch_recording')} ${tp('common.opens_in_new_tab')}`}
                                     href={r.video_url}
                                     target="_blank"
                                     rel="noreferrer"
@@ -382,9 +384,9 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                                     target="_blank"
                                     rel="noreferrer"
                                     onClick={() => trackView(r)}
-                                    className="mt-2 inline-block text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                    className="mt-2 inline-block text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    မှတ်တမ်း ကြည့်ရန် →
+                                    {tp('page.watch_recording')} → <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
                                 </a>
                             </div>
                         ))}

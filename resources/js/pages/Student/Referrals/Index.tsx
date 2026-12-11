@@ -68,7 +68,7 @@ export default function Index({ referrals, refCode = 'KAUNGHTET10' }: Props) {
             <Head title="Referrals" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <Users className="size-7 text-teal-600" /> သူငယ်ချင်း ဖိတ်ခေါ်ရန်
+                    <Users className="size-7 text-teal-600 dark:text-teal-300" /> သူငယ်ချင်း ဖိတ်ခေါ်ရန်
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သူငယ်ချင်း တစ်ဦး သင်တန်း ဝယ်ယူတိုင်း သင်ရော သူငယ်ချင်းပါ 10,000 ကျပ် credit ရရှိပါမည်</p>
             </div>
@@ -90,7 +90,7 @@ export default function Index({ referrals, refCode = 'KAUNGHTET10' }: Props) {
                     />
                     <button
                         onClick={copyLink}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                     >
                         <Copy className="size-4" /> {copied ? 'ကူးယူပြီးပါပြီ ✓' : 'Link ကူးယူရန်'}
                     </button>
@@ -162,7 +162,7 @@ export default function Index({ referrals, refCode = 'KAUNGHTET10' }: Props) {
                     {claimed > 0 && <p className="mt-3 text-sm font-bold text-emerald-600">Credit {formatKyat(claimed)} ကို သင့် အကောင့်တွင် ထည့်သွင်းပြီးပါပြီ။</p>}
                     <Link
                         href="/student/cart"
-                        className="mt-3 block text-center text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        className="mt-3 block text-center text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                     >
                         ခြင်းတောင်း သို့ သွားရန် →
                     </Link>

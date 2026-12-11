@@ -5,12 +5,14 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Clock3, Mail, MapPin, Phone } from 'lucide-react';
 import type { FormEvent } from 'react';
+import { useTranslation } from '@/lib/i18n';
 
 type Flash = { flash?: { success?: string } };
 
 const topics = ['သင်တန်း အကြောင်း မေးမြန်းရန်', 'ငွေပေးချေမှု ပြဿနာ', 'နည်းပညာ ပြဿနာ', 'အဖွဲ့လိုက် / ကုမ္ပဏီ သင်တန်း', 'အကြံပြုချက်', 'အခြား'];
 
 export default function Contact() {
+    const { t: tp } = useTranslation();
     const { props } = usePage<Flash>();
     const form = useForm({ name: '', email: '', phone: '', subject: '', message: '', website: '' });
     const submit = (e: FormEvent) => {
@@ -20,9 +22,9 @@ export default function Contact() {
 
     return (
         <PublicLayout>
-            <Head title="ဆက်သွယ်ရန်" />
+            <Head title={tp('page.contact')} />
             <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-                <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">ဆက်သွယ်ရန်</h1>
+                <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{tp('page.contact')}</h1>
                 <p className="mt-1 max-w-2xl text-sm text-[#5a6a8a] dark:text-[#97a6c6]">မေးခွန်း၊ အကြံပြုချက်၊ သင်တန်း အဖွဲ့လိုက် ဝယ်ယူမှု — ဘာပဲ ဖြစ်ဖြစ် ကျွန်ုပ်တို့ ထံ ဆက်သွယ်နိုင်ပါတယ်</p>
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -95,7 +97,7 @@ export default function Contact() {
                                 />
                                 <div className="grid gap-5 sm:grid-cols-2">
                                     <Input
-                                        label="အမည်"
+                                        label={tp('page.name')}
                                         name="name"
                                         autoComplete="name"
                                         required
@@ -132,7 +134,7 @@ export default function Contact() {
                                         onChange={(e) => form.setData('subject', e.target.value)}
                                         className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-slate-700 dark:bg-slate-900"
                                     >
-                                        <option value="">ရွေးချယ်ပါ</option>
+                                        <option value="">{tp('page.choose')}</option>
                                         {topics.map((t) => (
                                             <option key={t} value={t}>
                                                 {t}
@@ -141,7 +143,7 @@ export default function Contact() {
                                     </select>
                                 </div>
                                 <Input
-                                    label="ခေါင်းစဉ်"
+                                    label={tp('page.title')}
                                     name="subject"
                                     required
                                     value={form.data.subject}
@@ -191,7 +193,7 @@ export default function Contact() {
                         </Card>
                         <Card>
                             <CardContent className="p-6">
-                                <h2 className="font-extrabold">သင်တန်းများ ကြည့်ရန်</h2>
+                                <h2 className="font-extrabold">{tp('page.view_courses')}</h2>
                                 <p className="mt-2 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">စာရင်းသွင်းဖို့ အဆင်သင့်ဖြစ်ပြီလား?</p>
                                 <div className="mt-4 flex flex-wrap gap-3">
                                     <Link href="/courses" className="text-sm font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-300">

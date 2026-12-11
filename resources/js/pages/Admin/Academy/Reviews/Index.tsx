@@ -19,6 +19,7 @@ import {
     applyFilters,
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type ReviewRow = {
     id: number;
@@ -42,11 +43,11 @@ type ReportRow = {
     review: { author: string; course: string; stars: number; text: string } | null;
 };
 
-function statusPill(status: string) {
-    if (status === 'pending') return <Pill tone="amber">စစ်ဆေးရန်</Pill>;
-    if (status === 'hidden') return <Pill tone="slate">ဖျောက်ထား</Pill>;
+function statusPill(status: string, tp: (key: TranslationKey) => string) {
+    if (status === 'pending') return <Pill tone="amber">{tp('page.check')}</Pill>;
+    if (status === 'hidden') return <Pill tone="slate">{tp('page.hidden')}</Pill>;
     if (status === 'reported') return <Pill tone="rose">Report လုပ်ထား</Pill>;
-    return <Pill tone="teal">အတည်ပြုပြီး</Pill>;
+    return <Pill tone="teal">{tp('page.approved')}</Pill>;
 }
 
 export default function Index({
@@ -60,6 +61,7 @@ export default function Index({
     stats?: { average: number; total: number; pending?: number; approved?: number; hidden?: number; reports?: number };
     filters?: { tab?: string };
 }) {
+    const { t: tp } = useTranslation();
     const tab = (filters?.tab ?? 'all') as 'all' | 'pending' | 'reported' | 'approved';
     const setTab = (t: typeof tab) => applyFilters('/admin/academy/reviews', { tab: t });
     const [reply, setReply] = useState<Record<number, string>>({});
@@ -117,7 +119,7 @@ export default function Index({
             )}
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
-                <StatCard label="ပျမ်းမျှ Rating" value={`${stats.average.toFixed(1)} / 5`} icon={Star} tone="amber" />
+                <StatCard label={tp('page.average_rating')} value={`${stats.average.toFixed(1)} / 5`} icon={Star} tone="amber" />
                 <StatCard label="Review စုစုပေါင်း" value={formatNumber(stats.total)} icon={Star} tone="blue" />
                 <StatCard label="စစ်ဆေးရန် ကျန်ရှိ" value={String(pendingCount)} icon={Flag} tone="rose" />
                 <StatCard label="ဖျောက်ထားသော" value={String(stats?.hidden ?? 0)} icon={EyeOff} tone="purple" />
@@ -125,16 +127,16 @@ export default function Index({
 
             <div className="mt-6 flex flex-wrap gap-2">
                 <Chip active={tab === 'all'} onClick={() => setTab('all')}>
-                    အားလုံး
+                    {tp('page.all')}
                 </Chip>
                 <Chip active={tab === 'pending'} onClick={() => setTab('pending')}>
-                    စစ်ဆေးရန်
+                    {tp('page.check')}
                 </Chip>
                 <Chip active={tab === 'reported'} onClick={() => setTab('reported')}>
                     Report လုပ်ထား ({stats?.reports ?? reportRows.length})
                 </Chip>
                 <Chip active={tab === 'approved'} onClick={() => setTab('approved')}>
-                    အတည်ပြုပြီး
+                    {tp('page.approved')}
                 </Chip>
             </div>
 
@@ -181,7 +183,7 @@ export default function Index({
                 )
             ) : list.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ဒီ filter မှာ review မရှိပါ" description="တခြား filter ဖြင့် ပြန်ကြည့်ပါ" />
+                    <EmptyBox title="ဒီ filter မှာ review မရှိပါ" description={tp('page.try_different_filter')} />
                 </div>
             ) : (
                 <div className="mt-4 space-y-3.5">
@@ -193,7 +195,7 @@ export default function Index({
                                     <div className="flex flex-wrap items-center gap-2">
                                         <p className={`text-[.93rem] font-extrabold ${inkCls}`}>{r.name}</p>
                                         <Stars value={r.stars} />
-                                        {statusPill(r.status)}
+                                        {statusPill(r.status, tp)}
                                     </div>
                                     <p className={`mt-0.5 text-[.78rem] ${mutedCls}`}>
                                         {r.course} · {r.date}
@@ -204,7 +206,7 @@ export default function Index({
                                     )}
                                     <div className="mt-3 flex flex-wrap gap-2">
                                         <input
-                                            aria-label="အကြောင်းပြန်ရန်"
+                                            aria-label={tp('page.reply')}
                                             className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             placeholder="အကြောင်းပြန်ရန်…"
                                             value={reply[r.id] ?? ''}
@@ -218,7 +220,7 @@ export default function Index({
                                 <div className="flex flex-none flex-wrap gap-2">
                                     {r.status !== 'approved' && (
                                         <button type="button" className={btnGhostCls} onClick={() => act(r.id, 'approve', 'Review ကို အတည်ပြုပြီးပါပြီ')}>
-                                            <Check className="size-4" /> အတည်ပြုရန်
+                                            <Check className="size-4" /> {tp('page.approve')}
                                         </button>
                                     )}
                                     {r.status !== 'hidden' ? (
@@ -231,7 +233,7 @@ export default function Index({
                                         </button>
                                     )}
                                     <button type="button" className={btnGhostCls} onClick={() => remove(r.id)}>
-                                        <Trash2 className="size-4" /> ဖျက်ရန်
+                                        <Trash2 className="size-4" /> {tp('page.delete')}
                                     </button>
                                 </div>
                             </div>

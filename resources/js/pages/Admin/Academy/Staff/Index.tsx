@@ -19,6 +19,7 @@ import {
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/lib/i18n';
 
 type StaffRole = 'Super Admin' | 'Admin' | 'Support' | 'Finance' | 'Instructor';
 type StaffRow = { id: number; name: string; init: string; col: string; email: string; role: StaffRole; status: 'active' | 'inactive' };
@@ -46,6 +47,7 @@ function rolePill(role: string) {
 }
 
 export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
+    const { t: tp } = useTranslation();
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [role, setRole] = useState<(typeof ROLES)[number]>('Support');
@@ -131,7 +133,7 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
                     <MailPlus className="size-5" /> အဖွဲ့ဝင် အသစ် ဖိတ်ခေါ်ရန်
                 </h2>
                 <form onSubmit={invite} className="mt-4 grid gap-3 sm:grid-cols-4">
-                    <Input label="အမည်" value={name} onChange={(e) => setName(e.target.value)} required />
+                    <Input label={tp('page.name')} value={name} onChange={(e) => setName(e.target.value)} required />
                     <Input label="အီးမေးလ်" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
                     <div>
                         <label htmlFor="admin-academy-staff-1" className={labelCls}>
@@ -166,7 +168,7 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.92rem] font-extrabold ${inkCls}`}>{s.name}</p>
                                     {rolePill(s.role)}
-                                    {s.status === 'active' ? <Pill tone="teal">ဖွင့်ထား</Pill> : <Pill tone="slate">ပိတ်ထား</Pill>}
+                                    {s.status === 'active' ? <Pill tone="teal">ဖွင့်ထား</Pill> : <Pill tone="slate">{tp('page.closed')}</Pill>}
                                 </div>
                                 <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>{s.email}</p>
                             </div>
@@ -192,6 +194,7 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
             <SectionCard title="ခွင့်ပြုချက် ဇယား (Role အလိုက်)">
                 <div className="overflow-x-auto">
                     <table className="w-full text-sm">
+                        <caption className="sr-only">ခွင့်ပြုချက် ဇယား (Role အလိုက်)</caption>
                         <thead>
                             <tr className={`border-b border-slate-200 text-left dark:border-[#1e2c52] ${mutedCls}`}>
                                 <th scope="col" className="py-2 pr-3 font-semibold">

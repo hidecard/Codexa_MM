@@ -15,6 +15,7 @@ export default function Index({ projects }: { projects: Paginator<Project> }) {
     return (
         <OverviewPage title="Portfolio" eyebrow="Content" description="Portfolio projects in display order.">
             <OverviewTable
+                caption="Portfolio projects"
                 items={projects.data}
                 paginator={projects}
                 emptyTitle="No portfolio projects yet"

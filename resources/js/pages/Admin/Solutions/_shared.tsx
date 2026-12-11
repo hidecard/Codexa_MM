@@ -313,10 +313,11 @@ export function DeleteButton({ href, label = 'Delete', confirmText }: { href: st
 export const thCls = 'px-4 py-3 text-left text-[.72rem] font-extrabold uppercase tracking-wide text-slate-500 dark:text-[#97a6c6]';
 export const tdCls = 'px-4 py-3.5 align-middle text-sm';
 
-export function TableCard({ headers, children }: { headers: string[]; children: ReactNode }) {
+export function TableCard({ headers, caption, children }: { headers: string[]; caption: string; children: ReactNode }) {
     return (
         <LmsCard className="mt-6 overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse">
+                <caption className="sr-only">{caption}</caption>
                 <thead>
                     <tr className="border-b border-slate-200 dark:border-[#1e2c52]">
                         {headers.map((h) => (
@@ -458,6 +459,7 @@ export function LineItemsTable({ items }: { items: LineItem[] }) {
     return (
         <div className="overflow-x-auto">
             <table className="w-full min-w-[520px] border-collapse">
+                <caption className="sr-only">Line items</caption>
                 <thead>
                     <tr className="border-b border-slate-200 dark:border-[#1e2c52]">
                         <th scope="col" className={thCls}>

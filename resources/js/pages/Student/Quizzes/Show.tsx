@@ -96,13 +96,13 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
             <Head title={quiz.title} />
             <Link
                 href="/student/quizzes"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
                 <ChevronLeft className="size-4" /> Quiz အားလုံး
             </Link>
             <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    {quiz.course && <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-600">{quiz.course.title}</p>}
+                    {quiz.course && <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-300">{quiz.course.title}</p>}
                     <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{quiz.title}</h1>
                     {quiz.description && <p className="mt-1 max-w-2xl text-sm text-slate-500 dark:text-slate-400">{quiz.description}</p>}
                 </div>
@@ -189,7 +189,7 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                                                             value={option.id}
                                                             checked={!!isSelected}
                                                             onChange={() => handleOptionChange(question.id, option.id, question.type)}
-                                                            className="size-4 text-teal-600 focus:ring-teal-500"
+                                                            className="size-4 text-teal-600 dark:text-teal-300 focus:ring-teal-500"
                                                         />
                                                         <span className="text-slate-700 dark:text-slate-200">{option.text}</span>
                                                     </label>
@@ -214,7 +214,7 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                                                             value={option.id}
                                                             checked={isSelected}
                                                             onChange={() => handleOptionChange(question.id, option.id, question.type)}
-                                                            className="size-4 rounded text-teal-600 focus:ring-teal-500"
+                                                            className="size-4 rounded text-teal-600 dark:text-teal-300 focus:ring-teal-500"
                                                         />
                                                         <span className="text-slate-700 dark:text-slate-200">{option.text}</span>
                                                     </label>

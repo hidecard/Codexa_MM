@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { Bookmark, ChevronLeft, Heart, MessageCircle, Pencil, Trash2 } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type Post = {
     id: number;
@@ -22,6 +23,7 @@ type Post = {
 type Comment = { id: number; name: string; init: string; col: string; time: string; body: string; mine: boolean };
 
 export default function Show({ post, comments = [], categories = [] }: { post: Post; comments?: Comment[]; categories?: string[] }) {
+    const { t: tp } = useTranslation();
     const [editing, setEditing] = useState(false);
     const [title, setTitle] = useState(post.title);
     const [body, setBody] = useState(post.body);
@@ -96,7 +98,7 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
             <Head title={post.title} />
             <Link
                 href="/student/community"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
                 <ChevronLeft className="size-4" /> Community သို့ ပြန်သွားရန်
             </Link>
@@ -131,7 +133,7 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                                 aria-label="ပို့စ် ပြင်ရန်"
                                 onClick={() => setEditing((v) => !v)}
                                 title="ပို့စ် ပြင်ရန်"
-                                className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 hover:text-teal-700 dark:border-slate-700 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 hover:text-teal-700 dark:hover:text-teal-200 dark:border-slate-700 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
                                 <Pencil className="size-4" />
                             </button>
@@ -150,14 +152,14 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                     <div className="mt-4 grid gap-3">
                         <div className="grid gap-3 sm:grid-cols-[1fr_160px]">
                             <input
-                                aria-label="အမျိုးအစား"
+                                aria-label={tp('page.category')}
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}
                                 placeholder="ခေါင်းစဉ် ရေးရန်…"
                                 className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                             />
                             <select
-                                aria-label="အမျိုးအစား"
+                                aria-label={tp('page.category')}
                                 value={cat}
                                 onChange={(e) => setCat(e.target.value)}
                                 className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
@@ -183,7 +185,7 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                                 disabled={!title.trim()}
                                 className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                သိမ်းရန်
+                                {tp('common.save')}
                             </button>
                             <button
                                 onClick={() => {
@@ -217,14 +219,14 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                         onClick={() => setSaved((v) => !v)}
                         className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold ${saved ? 'border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-800 dark:bg-teal-900/20' : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
-                        <Bookmark className={`size-4 ${saved ? 'fill-teal-600 text-teal-600' : ''}`} /> {saved ? 'သိမ်းထားပြီး' : 'သိမ်းရန်'}
+                        <Bookmark className={`size-4 ${saved ? 'fill-teal-600 text-teal-600 dark:text-teal-300' : ''}`} /> {saved ? 'သိမ်းထားပြီး' : 'သိမ်းရန်'}
                     </button>
                 </div>
             </article>
 
             <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                 <h2 className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white">
-                    <MessageCircle className="size-5 text-teal-600" /> မှတ်ချက်များ ({comments.length})
+                    <MessageCircle className="size-5 text-teal-600 dark:text-teal-300" /> မှတ်ချက်များ ({comments.length})
                 </h2>
 
                 <div className="mt-4 flex flex-col gap-4">
@@ -249,7 +251,7 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                                                     setEditingCommentBody(c.body);
                                                 }}
                                                 title="မှတ်ချက် ပြင်ရန်"
-                                                className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-50 hover:text-teal-700 dark:border-slate-700 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                                className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-50 hover:text-teal-700 dark:hover:text-teal-200 dark:border-slate-700 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             >
                                                 <Pencil className="size-3.5" />
                                             </button>
@@ -279,7 +281,7 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                                                 disabled={!editingCommentBody.trim()}
                                                 className="rounded-lg bg-teal-600 px-4 py-2 text-xs font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             >
-                                                သိမ်းရန်
+                                                {tp('common.save')}
                                             </button>
                                             <button
                                                 onClick={() => setEditingCommentId(null)}

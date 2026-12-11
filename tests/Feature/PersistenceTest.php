@@ -493,12 +493,12 @@ test('ended sessions without a recording still appear in the recorded list', fun
     $this->actingAs($student)->get('/student/live-classes')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->has('recorded', 2)
-            ->where('recorded.0.title', 'With Recording — Video')
-            ->where('recorded.0.views', 3)
-            ->where('recorded.1.title', 'Without Recording')
-            ->where('recorded.1.video_url', null)
-            ->where('recorded.1.views', 0));
+            ->has('recorded.data', 2)
+            ->where('recorded.data.0.title', 'With Recording — Video')
+            ->where('recorded.data.0.views', 3)
+            ->where('recorded.data.1.title', 'Without Recording')
+            ->where('recorded.data.1.video_url', null)
+            ->where('recorded.data.1.views', 0));
 
     expect($withoutRecording->fresh()->status)->toBe('ended');
 });
@@ -518,10 +518,10 @@ test('student live list and detail show real recordings with view counts', funct
     $this->actingAs($student)->get('/student/live-classes')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->has('recorded', 1)
-            ->where('recorded.0.title', 'React Hooks — Recording')
-            ->where('recorded.0.views', 7)
-            ->where('recorded.0.video_url', 'https://www.youtube.com/watch?v=abc123'));
+            ->has('recorded.data', 1)
+            ->where('recorded.data.0.title', 'React Hooks — Recording')
+            ->where('recorded.data.0.views', 7)
+            ->where('recorded.data.0.video_url', 'https://www.youtube.com/watch?v=abc123'));
 
     $this->actingAs($student)->get("/student/live-classes/{$session->id}")
         ->assertOk()

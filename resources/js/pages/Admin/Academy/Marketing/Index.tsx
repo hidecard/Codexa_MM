@@ -19,6 +19,7 @@ import {
     Pager,
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type Campaign = {
     id: number;
@@ -44,6 +45,7 @@ type Props = {
 };
 
 export default function Index({ campaigns, audiences = {}, mailConfigured = false, stats }: Props) {
+    const { t: tp } = useTranslation();
     const [notice, setNotice] = useState('');
     const [error, setError] = useState('');
     const [editingId, setEditingId] = useState<number | null>(null);
@@ -242,7 +244,7 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
                                             အချိန်သတ်မှတ်ရန်
                                         </button>
                                         <button type="button" className={btnGhostCls} onClick={() => setScheduleFor(null)}>
-                                            ပယ်ဖျက်ရန်
+                                            {tp('common.cancel')}
                                         </button>
                                     </div>
                                 )}
@@ -270,15 +272,15 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
                                 )}
                                 {c.status !== 'sent' && (
                                     <button type="button" className={btnGhostCls} onClick={() => startEdit(c)}>
-                                        <Pencil className="size-4" /> ပြင်ရန်
+                                        <Pencil className="size-4" /> {tp('page.edit')}
                                     </button>
                                 )}
                                 <button
-                                    aria-label="ဖျက်ရန်"
+                                    aria-label={tp('page.delete')}
                                     type="button"
                                     className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     onClick={() => remove(c)}
-                                    title="ဖျက်ရန်"
+                                    title={tp('page.delete')}
                                 >
                                     <Trash2 className="size-4" />
                                 </button>

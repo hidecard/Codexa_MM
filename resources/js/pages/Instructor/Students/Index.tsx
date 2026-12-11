@@ -5,6 +5,7 @@ import { ProgressBar } from '@/components/lms/progress-bar';
 import { formatNumber } from '@/lib/format';
 import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { Pager, applyFilters, type Paged } from '@/components/shared/pager';
+import { useTranslation } from '@/lib/i18n';
 
 type StudentRow = {
     id: number;
@@ -31,6 +32,7 @@ export default function Index({
     filters?: { course_id?: number | null };
     avgProgress?: number;
 }) {
+    const { t: tp } = useTranslation();
     const filter: number | 'all' = filters?.course_id ?? 'all';
     const setFilter = (f: number | 'all') => applyFilters('/instructor/students', { course_id: f === 'all' ? undefined : f });
     const courseOptions: CourseOption[] = courses;
@@ -54,7 +56,7 @@ export default function Index({
 
             <div className="mt-6 flex flex-wrap items-center gap-2">
                 <Chip active={filter === 'all'} onClick={() => setFilter('all')}>
-                    သင်တန်း အားလုံး
+                    {tp('page.all_courses')}
                 </Chip>
                 {courseOptions.map((c) => (
                     <Chip key={c.id} active={filter === c.id} onClick={() => setFilter(c.id)}>

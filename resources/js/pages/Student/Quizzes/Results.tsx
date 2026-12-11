@@ -3,6 +3,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { Badge } from '@/components/ui/badge';
 import { formatDate } from '@/lib/format';
 import { ArrowLeft, CheckCircle2, Clock, Trophy, XCircle } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type Option = { id: number; text: string; is_correct: boolean };
 type Answer = {
@@ -29,6 +30,7 @@ function optionRowClass(isSelected: boolean, isCorrect: boolean, showAnswers: bo
 }
 
 export default function Results({ quiz, attempt }: Props) {
+    const { t: tp } = useTranslation();
     const passed = attempt.status === 'passed';
     const correctCount = attempt.answers.filter((a) => a.is_correct).length;
     const totalPoints = attempt.answers.reduce((sum, a) => sum + a.points, 0);
@@ -39,7 +41,7 @@ export default function Results({ quiz, attempt }: Props) {
             <Head title={`Quiz ရလဒ် · ${quiz.title}`} />
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-600">Quiz ရလဒ်</p>
+                    <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-300">Quiz ရလဒ်</p>
                     <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{quiz.title}</h1>
                 </div>
                 <Badge variant={passed ? 'success' : 'danger'} className="gap-2 px-4 py-2 text-base">
@@ -160,7 +162,7 @@ export default function Results({ quiz, attempt }: Props) {
 
                 <div className="space-y-4">
                     <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-                        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">အနှစ်ချုပ်</h2>
+                        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.overview')}</h2>
                         <div className="mt-4 text-center">
                             <div className={`text-4xl font-extrabold ${passed ? 'text-emerald-600' : 'text-rose-600'}`}>{attempt.score}%</div>
                             <div className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -169,7 +171,7 @@ export default function Results({ quiz, attempt }: Props) {
                         </div>
                         <div className="mt-5 space-y-2 text-sm">
                             <div className="flex justify-between">
-                                <span className="text-slate-500 dark:text-slate-400">အခြေအနေ</span>
+                                <span className="text-slate-500 dark:text-slate-400">{tp('page.status')}</span>
                                 <span className={`font-bold ${passed ? 'text-emerald-600' : 'text-rose-600'}`}>{passed ? 'အောင်မြင်ပါသည်' : 'မအောင်ပါ'}</span>
                             </div>
                             <div className="flex justify-between">

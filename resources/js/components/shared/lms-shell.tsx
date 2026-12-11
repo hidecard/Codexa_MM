@@ -6,6 +6,7 @@ import { LocaleSwitcher } from '@/components/shared/locale-switcher';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
 import { adminBottomNav, adminNav, instructorBottomNav, instructorNav, studentBottomNav, studentNav, type LmsNavItem, type LmsNavSection } from '@/lib/lms-nav';
 import { useTranslation, type TranslationKey } from '@/lib/i18n';
+import { useFocusTrap } from '@/lib/use-focus-trap';
 import { cn } from '@/lib/utils';
 
 export type LmsRole = 'student' | 'instructor' | 'admin';
@@ -131,7 +132,7 @@ function BrandMark({ homeHref }: { homeHref: string }) {
             </span>
             <span className="min-w-0">
                 <span className="block text-[1.05rem] font-extrabold leading-tight tracking-tight text-lms-ink">
-                    Codexa <span className="text-teal-500">MM</span>
+                    Codexa <span className="text-teal-600 dark:text-teal-400">MM</span>
                 </span>
                 <span className="block text-[0.72rem] font-semibold tracking-wide text-lms-faint">LEARN · CODE · GROW</span>
             </span>
@@ -147,6 +148,9 @@ export function LmsShell({ title, nav, actions, hideBottomNav = false, children 
 
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [moreOpen, setMoreOpen] = useState(false);
+    // Modal drawer/sheet: trap Tab, Escape closes, focus returns to trigger.
+    const drawerRef = useFocusTrap<HTMLDivElement>(drawerOpen, () => setDrawerOpen(false));
+    const moreRef = useFocusTrap<HTMLDivElement>(moreOpen, () => setMoreOpen(false));
     const [notifOpen, setNotifOpen] = useState(false);
     const [avatarOpen, setAvatarOpen] = useState(false);
 
@@ -374,13 +378,15 @@ export function LmsShell({ title, nav, actions, hideBottomNav = false, children 
 
             {/* ===== Mobile drawer ===== */}
             {drawerOpen ? (
-                <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t('common.navigation')}>
-                    <button
-                        type="button"
-                        aria-label={t('common.close_navigation')}
-                        className="absolute inset-0 bg-black/45"
-                        onClick={() => setDrawerOpen(false)}
-                    />
+                <div
+                    ref={drawerRef}
+                    tabIndex={-1}
+                    className="fixed inset-0 z-50 outline-none lg:hidden"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={t('common.navigation')}
+                >
+                    <button type="button" tabIndex={-1} aria-hidden="true" className="absolute inset-0 bg-black/45" onClick={() => setDrawerOpen(false)} />
                     <div className="lms-animate-slide-in-left absolute inset-y-0 left-0 flex w-[280px] max-w-[85vw] flex-col border-r border-lms-line bg-lms-surface">
                         <div className="flex items-center justify-between gap-2 px-5 pb-5 pt-6">
                             <BrandMark homeHref={config.homeHref} />
@@ -452,8 +458,15 @@ export function LmsShell({ title, nav, actions, hideBottomNav = false, children 
 
             {/* ===== More sheet (all pages) ===== */}
             {moreOpen ? (
-                <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t('common.all_pages')}>
-                    <button type="button" aria-label={t('common.close_menu')} className="absolute inset-0 bg-black/45" onClick={() => setMoreOpen(false)} />
+                <div
+                    ref={moreRef}
+                    tabIndex={-1}
+                    className="fixed inset-0 z-50 outline-none lg:hidden"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={t('common.all_pages')}
+                >
+                    <button type="button" tabIndex={-1} aria-hidden="true" className="absolute inset-0 bg-black/45" onClick={() => setMoreOpen(false)} />
                     <div className="lms-animate-slide-up absolute inset-x-0 bottom-0 max-h-[78vh] overflow-y-auto rounded-t-[22px] border-t border-lms-line bg-lms-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-12px_34px_rgba(5,12,30,0.25)]">
                         <div className="mb-3.5 flex items-center justify-between gap-3 px-1">
                             <p className="text-base font-extrabold text-lms-ink">{t('common.all_pages')}</p>

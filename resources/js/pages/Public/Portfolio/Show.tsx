@@ -1,6 +1,7 @@
 ﻿import { Head, Link } from '@inertiajs/react';
 import { PublicLayout } from '@/components/shared/public-layout';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type Project = {
     title: string;
@@ -13,6 +14,7 @@ type Project = {
 };
 
 export default function Show({ project }: { project: Project }) {
+    const { t: tp } = useTranslation();
     return (
         <PublicLayout>
             <Head title={project.title} />
@@ -42,7 +44,8 @@ export default function Show({ project }: { project: Project }) {
                             rel="noreferrer"
                             className="inline-flex items-center gap-2 font-semibold text-blue-600 hover:text-blue-700"
                         >
-                            Visit project <ExternalLink className="size-4" />
+                            Visit project <ExternalLink className="size-4" aria-hidden="true" />{' '}
+                            <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
                         </a>
                     </p>
                 )}

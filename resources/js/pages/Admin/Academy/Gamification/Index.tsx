@@ -18,6 +18,7 @@ import {
     selectCls,
 } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/lib/i18n';
 
 type Badge = { id: number; name: string; description: string; icon: string; rule_type: string; threshold: number; is_active: boolean };
 type XpRule = { key: string; label: string; xp: number };
@@ -64,6 +65,7 @@ export default function Index({
     ruleTypes?: RuleType[];
     icons?: string[];
 }) {
+    const { t: tp } = useTranslation();
     const [rules, setRules] = useState<XpRule[]>(xpRules);
     const [editingId, setEditingId] = useState<number | null>(null);
     const [form, setForm] = useState<BadgeForm>(EMPTY_FORM);
@@ -188,7 +190,7 @@ export default function Index({
                                     <div className="min-w-0 flex-1">
                                         <div className="flex flex-wrap items-center gap-2">
                                             <p className={`text-[.92rem] font-extrabold ${inkCls}`}>{b.name}</p>
-                                            {b.is_active ? <Pill tone="teal">ဖွင့်ထား</Pill> : <Pill tone="slate">ပိတ်ထား</Pill>}
+                                            {b.is_active ? <Pill tone="teal">ဖွင့်ထား</Pill> : <Pill tone="slate">{tp('page.closed')}</Pill>}
                                         </div>
                                         <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
                                             {b.description} · {ruleLabel(b.rule_type)} {b.threshold.toLocaleString()} {ruleUnit(b.rule_type)}
@@ -198,10 +200,10 @@ export default function Index({
                                         <button type="button" className={btnGhostCls} onClick={() => toggle(b)}>
                                             {b.is_active ? 'ပိတ်ရန်' : 'ဖွင့်ရန်'}
                                         </button>
-                                        <button type="button" className={btnGhostCls} onClick={() => startEdit(b)} aria-label="ပြင်ရန်">
+                                        <button type="button" className={btnGhostCls} onClick={() => startEdit(b)} aria-label={tp('page.edit')}>
                                             <Pencil className="size-4" />
                                         </button>
-                                        <button type="button" className={btnDangerCls} onClick={() => remove(b)} aria-label="ဖျက်ရန်">
+                                        <button type="button" className={btnDangerCls} onClick={() => remove(b)} aria-label={tp('page.delete')}>
                                             <Trash2 className="size-4" />
                                         </button>
                                     </div>
@@ -214,7 +216,7 @@ export default function Index({
                         <p className={`text-sm font-bold ${inkCls}`}>{editingId !== null ? 'Badge ပြင်ဆင်ရန်' : 'Badge အသစ် ထည့်ရန်'}</p>
                         <div>
                             <label className={labelCls} htmlFor="badge-name">
-                                အမည်
+                                {tp('page.name')}
                             </label>
                             <input
                                 id="badge-name"
@@ -227,7 +229,7 @@ export default function Index({
                         </div>
                         <div>
                             <label className={labelCls} htmlFor="badge-desc">
-                                ဖော်ပြချက်
+                                {tp('page.description')}
                             </label>
                             <input
                                 id="badge-desc"
@@ -288,7 +290,7 @@ export default function Index({
                             </button>
                             {editingId !== null && (
                                 <button type="button" className={btnGhostCls} onClick={cancelEdit}>
-                                    <X className="size-4" /> ပယ်ဖျက်ရန်
+                                    <X className="size-4" /> {tp('common.cancel')}
                                 </button>
                             )}
                         </div>

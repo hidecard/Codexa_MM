@@ -16,6 +16,7 @@ import {
     applyFilters,
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 // Moderation covers course reviews (hidden or awaiting approval) and
 // community posts (hide/unhide/delete).
@@ -43,9 +44,9 @@ type PostRow = {
     status: 'published' | 'hidden';
 };
 
-function statusPill(status: string) {
-    if (status === 'pending') return <Pill tone="amber">စစ်ဆေးရန်</Pill>;
-    if (status === 'hidden') return <Pill tone="slate">ဖျောက်ထား</Pill>;
+function statusPill(status: string, tp: (key: TranslationKey) => string) {
+    if (status === 'pending') return <Pill tone="amber">{tp('page.check')}</Pill>;
+    if (status === 'hidden') return <Pill tone="slate">{tp('page.hidden')}</Pill>;
     if (status === 'kept') return <Pill tone="teal">ထားရှိပြီး</Pill>;
     return <Pill tone="rose">ဖျက်ပြီး</Pill>;
 }
@@ -61,6 +62,7 @@ export default function Index({
     filters?: { tab?: string };
     stats?: { pending: number; reportsTotal: number; hiddenPosts: number; postsTotal: number };
 }) {
+    const { t: tp } = useTranslation();
     const [section, setSection] = useState<'reviews' | 'posts'>('reviews');
     const tab = (filters?.tab ?? 'all') as 'all' | 'pending' | 'hidden' | 'kept';
     const setTab = (t: typeof tab) => applyFilters('/admin/academy/moderation', { tab: t });
@@ -135,7 +137,7 @@ export default function Index({
                                     <div className="min-w-0 flex-1">
                                         <div className="flex flex-wrap items-center gap-2">
                                             <p className={`text-[.93rem] font-extrabold ${inkCls}`}>{p.author}</p>
-                                            {p.status === 'hidden' ? <Pill tone="slate">ဖျောက်ထား</Pill> : <Pill tone="teal">ပြသနေသည်</Pill>}
+                                            {p.status === 'hidden' ? <Pill tone="slate">{tp('page.hidden')}</Pill> : <Pill tone="teal">ပြသနေသည်</Pill>}
                                             <span className={`text-[.74rem] font-semibold ${mutedCls}`}>
                                                 {p.cat} · {p.date}
                                             </span>
@@ -154,7 +156,7 @@ export default function Index({
                                             </button>
                                         )}
                                         <button type="button" className={btnGhostCls} onClick={() => removePost(p.id)}>
-                                            <Trash2 className="size-4" /> ဖျက်ရန်
+                                            <Trash2 className="size-4" /> {tp('page.delete')}
                                         </button>
                                     </div>
                                 </div>
@@ -166,13 +168,13 @@ export default function Index({
                 <>
                     <div className="mt-6 flex flex-wrap gap-2">
                         <Chip active={tab === 'all'} onClick={() => setTab('all')}>
-                            အားလုံး
+                            {tp('page.all')}
                         </Chip>
                         <Chip active={tab === 'pending'} onClick={() => setTab('pending')}>
-                            စစ်ဆေးရန်
+                            {tp('page.check')}
                         </Chip>
                         <Chip active={tab === 'hidden'} onClick={() => setTab('hidden')}>
-                            ဖျောက်ထား
+                            {tp('page.hidden')}
                         </Chip>
                         <Chip active={tab === 'kept'} onClick={() => setTab('kept')}>
                             ထားရှိပြီး
@@ -192,7 +194,7 @@ export default function Index({
                                         <div className="min-w-0 flex-1">
                                             <div className="flex flex-wrap items-center gap-2">
                                                 <p className={`text-[.93rem] font-extrabold ${inkCls}`}>{r.author}</p>
-                                                {statusPill(r.status)}
+                                                {statusPill(r.status, tp)}
                                                 <span className={`flex items-center gap-1 text-[.74rem] font-semibold ${mutedCls}`}>
                                                     <Flag className="size-3" /> {r.course} · {r.date}
                                                 </span>
@@ -220,7 +222,7 @@ export default function Index({
                                             )}
                                             {r.status !== 'removed' && (
                                                 <button type="button" className={btnGhostCls} onClick={() => remove(r.id)}>
-                                                    <Trash2 className="size-4" /> ဖျက်ရန်
+                                                    <Trash2 className="size-4" /> {tp('page.delete')}
                                                 </button>
                                             )}
                                         </div>

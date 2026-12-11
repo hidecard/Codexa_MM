@@ -5,6 +5,7 @@ import { StatCard } from '@/components/lms/stat-card';
 import { SectionCard } from '@/components/lms/section-card';
 import { formatKyat, formatNumber } from '@/lib/format';
 import { BarChart, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type TopCourse = { id: number; title: string; instructor: string; students: number; rating: number; price: number; revenue: number };
 type RecentPayment = { id: string; n: string; item: string; method: string; amount: number; date: string; status: string };
@@ -56,6 +57,7 @@ const QUICK_LINKS = [
 const MYANMAR_MONTHS = ['ဇန်နဝါရီ', 'ဖေဖော်ဝါရီ', 'မတ်', 'ဧပြီ', 'မေ', 'ဇွန်', 'ဇူလိုင်', 'ဩဂုတ်', 'စက်တင်ဘာ', 'အောက်တိုဘာ', 'နိုဝင်ဘာ', 'ဒီဇင်ဘာ'];
 
 export default function Dashboard({ stats, monthlyRevenue, monthlyRevenueTotal, topCourses, recentPayments, paymentMix, tasks, liveToday }: Props) {
+    const { t: tp } = useTranslation();
     const now = new Date();
     const monthLabel = `${MYANMAR_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
     const chartMax = Math.max(1, ...monthlyRevenue.map((m) => m.value));
@@ -122,7 +124,7 @@ export default function Dashboard({ stats, monthlyRevenue, monthlyRevenueTotal, 
                         }
                     >
                         {topCourses.length === 0 ? (
-                            <p className={`text-sm ${mutedCls}`}>သင်တန်း မရှိသေးပါ။</p>
+                            <p className={`text-sm ${mutedCls}`}>{tp('page.no_courses_yet')}</p>
                         ) : (
                             <div>
                                 {topCourses.map((c, i) => (
@@ -169,13 +171,13 @@ export default function Dashboard({ stats, monthlyRevenue, monthlyRevenueTotal, 
                                         </div>
                                         <span className={`text-[.9rem] font-extrabold ${inkCls}`}>{formatKyat(t.amount)}</span>
                                         {t.status === 'success' ? (
-                                            <Pill tone="teal">ပေးချေပြီး</Pill>
+                                            <Pill tone="teal">{tp('page.paid')}</Pill>
                                         ) : t.status === 'pending' ? (
-                                            <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill>
+                                            <Pill tone="amber">{tp('page.pending')}</Pill>
                                         ) : t.status === 'refunded' ? (
-                                            <Pill tone="rose">ငွေပြန်အမ်းပြီး</Pill>
+                                            <Pill tone="rose">{tp('page.refunded')}</Pill>
                                         ) : (
-                                            <Pill tone="rose">ပယ်ချပြီး</Pill>
+                                            <Pill tone="rose">{tp('page.rejected')}</Pill>
                                         )}
                                     </div>
                                 ))}

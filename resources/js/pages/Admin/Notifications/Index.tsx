@@ -16,6 +16,7 @@ export default function Index({ notifications, unread_count }: { notifications: 
     return (
         <OverviewPage title="Notifications" eyebrow="Admin" description={`In-app notifications sent to users. ${unread_count} unread.`}>
             <OverviewTable
+                caption="Notifications"
                 items={notifications.data}
                 paginator={notifications}
                 emptyTitle="No notifications yet"

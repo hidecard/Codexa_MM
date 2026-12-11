@@ -8,6 +8,7 @@ import { formatDate } from '@/lib/format';
 import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
 import { Pager, type Paged } from '@/components/shared/pager';
+import { useTranslation } from '@/lib/i18n';
 
 type Assignment = {
     id: number;
@@ -20,6 +21,7 @@ type Assignment = {
 type Course = { id: number; title: string };
 
 export default function Index({ assignments, courses = [] }: { assignments: Paged<Assignment>; courses: Course[] }) {
+    const { t: tp } = useTranslation();
     const rows = assignments.data;
     const { data, setData, post, processing, errors, reset } = useForm({
         course_id: courses[0]?.id ?? '',
@@ -77,7 +79,7 @@ export default function Index({ assignments, courses = [] }: { assignments: Page
                     <form onSubmit={submit} className="mt-4 space-y-3">
                         <div>
                             <label htmlFor="instructor-assignments-1" className={labelCls}>
-                                သင်တန်း
+                                {tp('page.course')}
                             </label>
                             <select
                                 id="instructor-assignments-1"
@@ -97,10 +99,10 @@ export default function Index({ assignments, courses = [] }: { assignments: Page
                                 </p>
                             )}
                         </div>
-                        <Input label="ခေါင်းစဉ်" value={data.title} onChange={(e) => setData('title', e.target.value)} error={errors.title} required />
+                        <Input label={tp('page.title')} value={data.title} onChange={(e) => setData('title', e.target.value)} error={errors.title} required />
                         <div>
                             <label htmlFor="instructor-assignments-2" className={labelCls}>
-                                ညွှန်ကြားချက်
+                                {tp('page.instructions')}
                             </label>
                             <Textarea
                                 id="instructor-assignments-2"

@@ -6,12 +6,14 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { LmsCard, PageIntro, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/lib/i18n';
 
 type Category = { id: number; name: string };
 
 const STEPS = ['အခြေခံ အချက်အလက်', 'ဖော်ပြချက်', 'ဈေးနှုန်းနဲ့ အခြေအနေ', 'အတည်ပြုရန်'];
 
 export default function Create({ categories = [] }: { categories: Category[] }) {
+    const { t: tp } = useTranslation();
     const [step, setStep] = useState(0);
     const { data, setData, post, processing, errors } = useForm({
         category_id: categories[0]?.id ?? '',
@@ -118,7 +120,7 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                             <div className="grid gap-5 sm:grid-cols-2">
                                 <div>
                                     <label htmlFor="instructor-courses-create-2" className={labelCls}>
-                                        အဆင့်
+                                        {tp('page.level')}
                                     </label>
                                     <select
                                         id="instructor-courses-create-2"
@@ -182,7 +184,7 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                                     </select>
                                 </div>
                                 <Input
-                                    label="ဈေးနှုန်း (ကျပ်)"
+                                    label={tp('page.price_kyat')}
                                     type="number"
                                     min={0}
                                     value={data.price}
@@ -201,7 +203,7 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                             <div className="grid gap-5 sm:grid-cols-3">
                                 <div>
                                     <label htmlFor="instructor-courses-create-5" className={labelCls}>
-                                        အခြေအနေ
+                                        {tp('page.status')}
                                     </label>
                                     <select
                                         id="instructor-courses-create-5"
@@ -231,10 +233,10 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
 
                     {step === 3 && (
                         <div className="space-y-3">
-                            <h2 className={`text-lg font-extrabold ${inkCls}`}>အတည်ပြုရန်</h2>
+                            <h2 className={`text-lg font-extrabold ${inkCls}`}>{tp('page.approve')}</h2>
                             <dl className={`grid gap-2 text-sm sm:grid-cols-2 ${mutedCls}`}>
                                 <div>
-                                    <dt className="font-semibold">ခေါင်းစဉ်</dt>
+                                    <dt className="font-semibold">{tp('page.title')}</dt>
                                     <dd className={inkCls}>{data.title || '—'}</dd>
                                 </div>
                                 <div>
@@ -242,7 +244,7 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                                     <dd className={inkCls}>{categories.find((c) => c.id === Number(data.category_id))?.name ?? '—'}</dd>
                                 </div>
                                 <div>
-                                    <dt className="font-semibold">အဆင့်</dt>
+                                    <dt className="font-semibold">{tp('page.level')}</dt>
                                     <dd className={inkCls}>{levelLabel}</dd>
                                 </div>
                                 <div>
@@ -250,7 +252,7 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                                     <dd className={inkCls}>{data.pricing_type === 'free' ? 'အခမဲ့' : `${Number(data.price).toLocaleString()} ကျပ်`}</dd>
                                 </div>
                                 <div>
-                                    <dt className="font-semibold">အခြေအနေ</dt>
+                                    <dt className="font-semibold">{tp('page.status')}</dt>
                                     <dd className={inkCls}>{data.status === 'draft' ? 'Draft' : data.status === 'published' ? 'Published' : 'Archived'}</dd>
                                 </div>
                                 <div>

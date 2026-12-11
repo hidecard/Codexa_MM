@@ -18,6 +18,7 @@ import {
     applyFilters,
     useDebouncedSearch,
 } from '@/pages/Admin/Academy/_shared';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 // SAMPLE DATA fallback (prototype style): used until Admin/Academy/EnrollmentController is wired.
 const SAMPLE_ENROLLMENTS = [
@@ -113,13 +114,14 @@ const SAMPLE_ENROLLMENTS = [
 
 type EnrollmentRow = (typeof SAMPLE_ENROLLMENTS)[number];
 
-function statusPill(status: string) {
-    if (status === 'completed') return <Pill tone="teal">ပြီးဆုံး</Pill>;
+function statusPill(status: string, tp: (key: TranslationKey) => string) {
+    if (status === 'completed') return <Pill tone="teal">{tp('page.completed')}</Pill>;
     if (status === 'cancelled') return <Pill tone="rose">ဖျက်သိမ်းထား</Pill>;
     return <Pill tone="blue">တက်ရောက်နေဆဲ</Pill>;
 }
 
 export default function Index({ enrollments, filters }: { enrollments?: Paged<EnrollmentRow>; filters?: { tab?: string; q?: string } }) {
+    const { t: tp } = useTranslation();
     const list = enrollments?.data ?? SAMPLE_ENROLLMENTS;
     const [query, setQuery] = useState(filters?.q ?? '');
     const tab = (filters?.tab ?? 'all') as 'all' | 'active' | 'completed' | 'cancelled';
@@ -147,13 +149,13 @@ export default function Index({ enrollments, filters }: { enrollments?: Paged<En
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Chip active={tab === 'all'} onClick={() => setTab('all')}>
-                        အားလုံး
+                        {tp('page.all')}
                     </Chip>
                     <Chip active={tab === 'active'} onClick={() => setTab('active')}>
                         တက်ရောက်နေဆဲ
                     </Chip>
                     <Chip active={tab === 'completed'} onClick={() => setTab('completed')}>
-                        ပြီးဆုံး
+                        {tp('page.completed')}
                     </Chip>
                     <Chip active={tab === 'cancelled'} onClick={() => setTab('cancelled')}>
                         ဖျက်သိမ်းထား
@@ -164,7 +166,7 @@ export default function Index({ enrollments, filters }: { enrollments?: Paged<En
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ကိုက်ညီတဲ့ စာရင်းသွင်းမှု မတွေ့ပါ" description="Filter သို့မဟုတ် ရှာဖွေမှု ပြောင်းပြီး ပြန်ကြည့်ပါ" />
+                    <EmptyBox title="ကိုက်ညီတဲ့ စာရင်းသွင်းမှု မတွေ့ပါ" description={tp('page.filter_hint')} />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
@@ -174,7 +176,7 @@ export default function Index({ enrollments, filters }: { enrollments?: Paged<En
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold ${inkCls}`}>{e.student}</p>
-                                    {statusPill(e.status)}
+                                    {statusPill(e.status, tp)}
                                 </div>
                                 <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
                                     {e.course} · စာရင်းသွင်းရက် {formatDate(e.enrolled_at)}

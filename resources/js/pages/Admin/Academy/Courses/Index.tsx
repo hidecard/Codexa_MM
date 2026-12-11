@@ -20,6 +20,7 @@ import {
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
 import { SAMPLE_COURSES } from '@/pages/Admin/Academy/_sample';
+import { useTranslation } from '@/lib/i18n';
 
 type AdminCourse = {
     id: number;
@@ -45,6 +46,7 @@ function statusPill(status: string) {
 }
 
 export default function Index({ courses, filters }: { courses?: Paged<AdminCourse>; filters?: { tab?: string; q?: string } }) {
+    const { t: tp } = useTranslation();
     // SAMPLE DATA fallback (prototype): used until Admin/Academy/CourseController is wired.
     const list: AdminCourse[] =
         courses?.data ??
@@ -100,8 +102,8 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                     <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>သင်တန်း အသစ် ထည့်ရန်</h2>
                     <p className={`mt-1 text-sm ${mutedCls}`}>အခြေခံ အချက်အလက်တွေ ဖြည့်ပြီး စာရင်းထဲ ထည့်နိုင်ပါတယ် — အသေးစိတ် သင်ရိုးကို နောက်မှ ဆက်ဖြည့်နိုင်ပါတယ်</p>
                     <div className="mt-4 grid gap-3 sm:grid-cols-4">
-                        <input aria-label="သင်ကြားသူ" className={inputCls} placeholder="သင်တန်း အမည်" />
-                        <select aria-label="သင်ကြားသူ" className={inputCls}>
+                        <input aria-label={tp('page.teacher')} className={inputCls} placeholder="သင်တန်း အမည်" />
+                        <select aria-label={tp('page.teacher')} className={inputCls}>
                             <option>Thura Aung</option>
                             <option>May Thazin</option>
                             <option>Kaung Htet Oo</option>
@@ -109,7 +111,7 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                             <option>Su Myat Noe</option>
                             <option>Nilar Win</option>
                         </select>
-                        <select aria-label="အမျိုးအစား" className={inputCls}>
+                        <select aria-label={tp('page.category')} className={inputCls}>
                             <option>Web Development</option>
                             <option>Programming</option>
                             <option>Backend</option>
@@ -117,7 +119,7 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                             <option>Design</option>
                             <option>Tools</option>
                         </select>
-                        <input aria-label="ဈေးနှုန်း (ကျပ်)" className={inputCls} type="number" placeholder="ဈေးနှုန်း (ကျပ်)" />
+                        <input aria-label={tp('page.price_kyat')} className={inputCls} type="number" placeholder={tp('page.price_kyat')} />
                     </div>
                     <button
                         type="button"
@@ -133,7 +135,7 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
                     <input
-                        aria-label="သင်တန်း ရှာရန်"
+                        aria-label={tp('page.search_course_short')}
                         type="search"
                         className={`${inputCls} pl-9`}
                         placeholder="သင်တန်း ရှာရန်…"
@@ -143,7 +145,7 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Chip active={tab === 'all'} onClick={() => setTab('all')}>
-                        အားလုံး
+                        {tp('page.all')}
                     </Chip>
                     <Chip active={tab === 'published'} onClick={() => setTab('published')}>
                         Published
@@ -160,7 +162,7 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ကိုက်ညီတဲ့ သင်တန်း မတွေ့ပါ" description="Filter သို့မဟုတ် ရှာဖွေမှု ပြောင်းပြီး ပြန်ကြည့်ပါ" />
+                    <EmptyBox title="ကိုက်ညီတဲ့ သင်တန်း မတွေ့ပါ" description={tp('page.filter_hint')} />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">

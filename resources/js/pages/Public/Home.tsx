@@ -19,6 +19,7 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { PublicLayout } from '@/components/shared/public-layout';
 import { CourseCard } from '@/components/lms/course-card';
+import { useTranslation } from '@/lib/i18n';
 import {
     SAMPLE_CATEGORIES,
     SAMPLE_COURSES,
@@ -158,6 +159,7 @@ function slugify(name: string): string {
 }
 
 export default function Home({ courses: apiCourses, categories: apiCategories, instructors: apiInstructors, stats, landing }: Props) {
+    const { t: tp } = useTranslation();
     const usingSampleCourses = !apiCourses || apiCourses.length === 0;
     const courses: LmsCourse[] = useMemo(() => (usingSampleCourses ? SAMPLE_COURSES : apiCourses.map(mapApiCourse)), [apiCourses, usingSampleCourses]);
     const usingSampleInstructors = !apiInstructors || apiInstructors.length === 0;
@@ -236,7 +238,7 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                         )}
                     </p>
                     <Link href="/courses" className="flex-none rounded-lg bg-white px-3.5 py-2 text-xs font-bold text-teal-900 transition hover:bg-teal-50">
-                        သင်တန်းများ ကြည့်ရန်
+                        {tp('page.view_courses')}
                     </Link>
                 </div>
 
@@ -265,7 +267,7 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                 href="/courses"
                                 className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-teal-700"
                             >
-                                သင်တန်းများ ကြည့်ရန် <ArrowRight className="size-4" />
+                                {tp('page.view_courses')} <ArrowRight className="size-4" />
                             </Link>
                             <Link
                                 href="/register"
@@ -292,8 +294,8 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                 ))}
                             </div>
                             <p className="text-sm font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">
-                                ကျောင်းသား <b className="text-[#0d1730] dark:text-white">{formatCount(displayStats.students)}+</b> ယောက် သင်ယူနေပြီး ပျမ်းမျှ rating{' '}
-                                <b className="text-[#0d1730] dark:text-white">{displayStats.rating.toFixed(1)} / 5</b>
+                                {tp('page.student')} <b className="text-[#0d1730] dark:text-white">{formatCount(displayStats.students)}+</b> ယောက် သင်ယူနေပြီး
+                                ပျမ်းမျှ rating <b className="text-[#0d1730] dark:text-white">{displayStats.rating.toFixed(1)} / 5</b>
                             </p>
                         </div>
                         <div className="mt-7 grid max-w-[480px] grid-cols-2 gap-3">
@@ -881,7 +883,7 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                             href="/courses"
                             className="rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/15"
                         >
-                            သင်တန်းများ ကြည့်ရန်
+                            {tp('page.view_courses')}
                         </Link>
                     </div>
                     <p className="relative mt-6 flex items-center justify-center gap-2 text-xs text-teal-100/70">

@@ -4,6 +4,7 @@ import { Search, ShieldCheck, Users } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatDate, formatNumber } from '@/lib/format';
 import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type UserRow = {
     id: number;
@@ -54,6 +55,7 @@ const ROLE_TONE: Record<string, 'teal' | 'blue' | 'violet' | 'amber' | 'rose' | 
 };
 
 function RoleEditor({ user, allRoles }: { user: UserRow; allRoles: string[] }) {
+    const { t: tp } = useTranslation();
     const [open, setOpen] = useState(false);
     const { data, setData, post, processing, errors, reset } = useForm<{ roles: string[] }>({ roles: user.roles });
 
@@ -105,7 +107,7 @@ function RoleEditor({ user, allRoles }: { user: UserRow; allRoles: string[] }) {
                         setOpen(false);
                     }}
                 >
-                    ပိတ်ရန်
+                    {tp('common.close')}
                 </button>
             </div>
         </div>
@@ -113,6 +115,7 @@ function RoleEditor({ user, allRoles }: { user: UserRow; allRoles: string[] }) {
 }
 
 export default function Index({ users, roles, filters }: Props) {
+    const { t: tp } = useTranslation();
     const { flash } = usePage<Props>().props;
     const [query, setQuery] = useState(filters.search);
 
@@ -146,7 +149,7 @@ export default function Index({ users, roles, filters }: Props) {
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="flex flex-wrap gap-2">
                     <Chip active={filters.role === 'all'} onClick={() => applyFilters(query, 'all')}>
-                        အားလုံး
+                        {tp('page.all')}
                     </Chip>
                     {roles.map((role) => (
                         <Chip key={role} active={filters.role === role} onClick={() => applyFilters(query, role)}>

@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { LmsCard, PageIntro, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/lib/i18n';
 
 type TemplateKey = 'welcome' | 'payment' | 'certificate' | 'refund';
 type EmailTemplate = { subject: string; body: string };
@@ -66,6 +67,7 @@ const DEFAULT_TEMPLATES: Record<TemplateKey, EmailTemplate> = {
 };
 
 export default function Index({ settings, emailTemplates }: SettingsProps) {
+    const { t: tp } = useTranslation();
     const s = settings ?? DEFAULT_SETTINGS;
     const initialTemplates = emailTemplates ?? DEFAULT_TEMPLATES;
     const [notice, setNotice] = useState('');
@@ -202,7 +204,7 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
                             </div>
                             <div>
                                 <button type="submit" className={btnAccentCls}>
-                                    <Save className="size-4" /> သိမ်းရန်
+                                    <Save className="size-4" /> {tp('common.save')}
                                 </button>
                             </div>
                         </div>
@@ -258,7 +260,7 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
                             <Input label="ခေါင်းစဉ် (Subject)" value={subject} onChange={(e) => setSubject(e.target.value)} />
                             <div>
                                 <label htmlFor="admin-settings-2" className={labelCls}>
-                                    အကြောင်းအရာ
+                                    {tp('page.subject')}
                                 </label>
                                 <Textarea id="admin-settings-2" rows={6} value={body} onChange={(e) => setBody(e.target.value)} />
                                 <p className={`mt-1.5 text-[.78rem] ${mutedCls}`}>{'{{name}}, {{course}}, {{amount}}'} စတဲ့ placeholder တွေ သုံးနိုင်ပါတယ်</p>

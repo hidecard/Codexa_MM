@@ -2,11 +2,13 @@ import { Head, Link } from '@inertiajs/react';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { PublicLayout } from '@/components/shared/public-layout';
 import { SAMPLE_CATEGORIES, SAMPLE_COURSES, categoryMeta, formatCount } from '../sample-data';
+import { useTranslation } from '@/lib/i18n';
 
 type Category = { id: number; name: string; slug: string; description?: string | null; courses_count?: number };
 type Props = { categories?: Category[] };
 
 export default function Categories({ categories: apiCategories }: Props) {
+    const { t: tp } = useTranslation();
     const usingSample = !apiCategories || apiCategories.length === 0;
     const categories: { key: string; name: string; slug: string; description?: string | null; count: number; students: number }[] = usingSample
         ? SAMPLE_CATEGORIES.map((c) => {
@@ -54,7 +56,7 @@ export default function Categories({ categories: apiCategories }: Props) {
                                         </p>
                                     )}
                                     <p className="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-teal-700 group-hover:gap-2.5 dark:text-teal-300">
-                                        သင်တန်းများ ကြည့်ရန် <ArrowRight className="size-4" />
+                                        {tp('page.view_courses')} <ArrowRight className="size-4" />
                                     </p>
                                 </div>
                             </Link>

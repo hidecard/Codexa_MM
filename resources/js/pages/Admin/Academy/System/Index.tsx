@@ -4,6 +4,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { SectionCard } from '@/components/lms/section-card';
 import { StatCard } from '@/components/lms/stat-card';
 import { LmsCard, PageIntro, Pill, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type SystemInfo = {
     php_version: string;
@@ -22,6 +23,7 @@ type SystemInfo = {
 type Props = { system?: SystemInfo };
 
 export default function Index({ system }: Props) {
+    const { t: tp } = useTranslation();
     if (!system) {
         return (
             <LmsShell title="စနစ် အခြေအနေ" nav="admin">
@@ -86,7 +88,7 @@ export default function Index({ system }: Props) {
                                         </Pill>
                                     ) : (
                                         <Pill tone="rose">
-                                            <XCircle className="mr-1 size-3" /> စစ်ဆေးရန်
+                                            <XCircle className="mr-1 size-3" /> {tp('page.check')}
                                         </Pill>
                                     )}
                                 </div>

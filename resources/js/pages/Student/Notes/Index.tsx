@@ -5,6 +5,7 @@ import { StatCard } from '@/components/lms/stat-card';
 import { formatDate } from '@/lib/format';
 import { Download, NotebookPen, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { Pager, applyFilters, useDebouncedSearch, type Paged } from '@/components/shared/pager';
+import { useTranslation } from '@/lib/i18n';
 
 type Note = { id: number; courseId: number | null; course?: string | null; lesson: string; body: string; date?: string | null };
 type Course = { id: number; title: string };
@@ -18,6 +19,7 @@ type Props = {
 };
 
 export default function Index({ notes, courses = [], filters, courseCount = 0, lastDate }: Props) {
+    const { t: tp } = useTranslation();
     const noteRows = notes?.data ?? [];
     const { flash } = usePage<Props>().props;
     const [query, setQuery] = useState(filters?.q ?? '');
@@ -78,7 +80,7 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                        <NotebookPen className="size-7 text-teal-600" /> မှတ်စုများ
+                        <NotebookPen className="size-7 text-teal-600 dark:text-teal-300" /> မှတ်စုများ
                     </h1>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သင်ခန်းစာများမှ ကိုယ်ပိုင် မှတ်စုများ</p>
                 </div>
@@ -114,14 +116,14 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
                     <h2 className="font-extrabold text-slate-900 dark:text-white">{editingId ? 'မှတ်စု ပြင်ဆင်ရန်' : 'မှတ်စု အသစ်'}</h2>
                     <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_220px]">
                         <input
-                            aria-label="သင်တန်း"
+                            aria-label={tp('page.course')}
                             value={lesson}
                             onChange={(e) => setLesson(e.target.value)}
                             placeholder="သင်ခန်းစာ / ခေါင်းစဉ်"
                             className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                         />
                         <select
-                            aria-label="သင်တန်း"
+                            aria-label={tp('page.course')}
                             value={courseId}
                             onChange={(e) => setCourseId(e.target.value ? Number(e.target.value) : '')}
                             className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
@@ -148,13 +150,13 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
                             disabled={!lesson.trim() || !body.trim() || processing}
                             className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            သိမ်းရန်
+                            {tp('common.save')}
                         </button>
                         <button
                             onClick={() => setShowForm(false)}
                             className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            ပယ်ဖျက်ရန်
+                            {tp('common.cancel')}
                         </button>
                     </div>
                 </div>
@@ -177,7 +179,7 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
                     onChange={(e) => setCourseFilter(e.target.value)}
                     className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                 >
-                    <option value="all">သင်တန်း အားလုံး</option>
+                    <option value="all">{tp('page.all_courses')}</option>
                     {courses.map((c) => (
                         <option key={c.id} value={c.id}>
                             {c.title}
@@ -199,7 +201,7 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
                                     onClick={() => startEdit(n)}
                                     className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    <Pencil className="size-3.5" /> ပြင်ရန်
+                                    <Pencil className="size-3.5" /> {tp('page.edit')}
                                 </button>
                                 <button
                                     onClick={() => downloadNote(n)}
@@ -211,7 +213,7 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
                                     onClick={() => remove(n.id)}
                                     className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:border-slate-700 dark:hover:bg-rose-900/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    <Trash2 className="size-3.5" /> ဖျက်ရန်
+                                    <Trash2 className="size-3.5" /> {tp('page.delete')}
                                 </button>
                             </span>
                         </div>
@@ -220,7 +222,7 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
                         {n.courseId && (
                             <Link
                                 href={`/student/courses/${n.courseId}/learn`}
-                                className="mt-3 inline-block text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                className="mt-3 inline-block text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
                                 ဒီသင်ခန်းစာကို ပြန်ကြည့်ရန် →
                             </Link>

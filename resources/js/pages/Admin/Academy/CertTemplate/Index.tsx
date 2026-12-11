@@ -5,6 +5,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { Input } from '@/components/ui/input';
 import { LmsCard, PageIntro, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/lib/i18n';
 
 type DesignConfig = { title: string; subtitle: string; signer: string; signer_role: string; color: string; accent: string };
 type CertTemplate = { id: number; name: string; is_default: boolean; design_config: DesignConfig };
@@ -19,6 +20,7 @@ const DEFAULT_DESIGN: DesignConfig = {
 };
 
 export default function Index({ templates = [] }: { templates?: CertTemplate[] }) {
+    const { t: tp } = useTranslation();
     const defaultTpl = templates.find((t) => t.is_default) ?? templates[0];
     const [activeId, setActiveId] = useState(defaultTpl?.id);
     const [title, setTitle] = useState(defaultTpl?.design_config.title ?? DEFAULT_DESIGN.title);
@@ -165,10 +167,10 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
                             </button>
                             {!t.is_default && (
                                 <button
-                                    aria-label="ဖျက်ရန်"
+                                    aria-label={tp('page.delete')}
                                     type="button"
                                     onClick={() => remove(t)}
-                                    title="ဖျက်ရန်"
+                                    title={tp('page.delete')}
                                     className="absolute -right-2 -top-2 grid size-6 place-items-center rounded-full bg-white text-rose-600 shadow ring-1 ring-slate-200 hover:bg-rose-50 dark:bg-[#16224a] dark:ring-[#1e2c52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
                                     <Trash2 className="size-3.5" />

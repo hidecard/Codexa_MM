@@ -18,6 +18,7 @@ import {
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/lib/i18n';
 
 type TicketRow = {
     id: number;
@@ -54,6 +55,7 @@ export default function Index({
     selectedTicket?: SelectedTicket | null;
     filters?: { tab?: string };
 }) {
+    const { t: tp } = useTranslation();
     const tab = (filters?.tab ?? 'all') as 'all' | 'open' | 'in_progress' | 'resolved';
     const setTab = (t: typeof tab) => applyFilters(selectedTicket ? `/admin/academy/tickets/${selectedTicket.id}` : '/admin/academy/tickets', { tab: t });
     const [reply, setReply] = useState<Record<number, string>>({});
@@ -112,7 +114,7 @@ export default function Index({
                             </p>
                         </div>
                         <button type="button" className={btnGhostCls} onClick={() => router.get('/admin/academy/tickets')}>
-                            <X className="size-4" /> ပိတ်ရန်
+                            <X className="size-4" /> {tp('common.close')}
                         </button>
                     </div>
                     <div className="mt-4 space-y-2.5 border-t border-slate-200 pt-4 dark:border-[#1e2c52]">
@@ -135,7 +137,7 @@ export default function Index({
                     </div>
                     <div className="mt-3 flex flex-wrap gap-2">
                         <input
-                            aria-label="အကြောင်းပြန်ရန်"
+                            aria-label={tp('page.reply')}
                             className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             placeholder="အကြောင်းပြန်ရန်…"
                             value={reply[selectedTicket.id] ?? ''}
@@ -163,7 +165,7 @@ export default function Index({
 
             <div className="mt-6 flex flex-wrap gap-2">
                 <Chip active={tab === 'all'} onClick={() => setTab('all')}>
-                    အားလုံး
+                    {tp('page.all')}
                 </Chip>
                 <Chip active={tab === 'open'} onClick={() => setTab('open')}>
                     Open
@@ -208,7 +210,7 @@ export default function Index({
                                         {t.status !== 'resolved' && (
                                             <>
                                                 <input
-                                                    aria-label="အကြောင်းပြန်ရန်"
+                                                    aria-label={tp('page.reply')}
                                                     className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                                     placeholder="အကြောင်းပြန်ရန်…"
                                                     value={reply[t.id] ?? ''}

@@ -103,7 +103,7 @@ export default function Index({ events }: Props) {
             <Head title="Events" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <CalendarDays className="size-7 text-teal-600" /> ပွဲများ
+                    <CalendarDays className="size-7 text-teal-600 dark:text-teal-300" /> ပွဲများ
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                     ပွဲ {list.length} ခု · စာရင်းသွင်းပြီး {joinedCount} ခု

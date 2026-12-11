@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { CalendarDays, Clock3, Radio } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type WeekDay = { short: string; name: string; day: number; month: string; date: string; today: boolean; event: boolean };
 type AgendaItem = { time: string; title: string; sub: string; col: string; href: string; btn: string };
@@ -16,6 +17,7 @@ type Props = {
 };
 
 export default function Index({ weekDays, agendaByDate, deadlines, liveThisWeek }: Props) {
+    const { t: tp } = useTranslation();
     const todayIndex = Math.max(
         0,
         weekDays.findIndex((d) => d.today),
@@ -29,7 +31,7 @@ export default function Index({ weekDays, agendaByDate, deadlines, liveThisWeek 
             <Head title="Schedule" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <CalendarDays className="size-7 text-teal-600" /> အချိန်ဇယား
+                    <CalendarDays className="size-7 text-teal-600 dark:text-teal-300" /> အချိန်ဇယား
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ဒီအပတ် လေ့လာမှု အစီအစဉ်၊ Live class နှင့် Assignment နောက်ဆုံးရက်များ</p>
             </div>
@@ -117,7 +119,7 @@ export default function Index({ weekDays, agendaByDate, deadlines, liveThisWeek 
                                         href={`/student/assignments/${d.id}`}
                                         className="shrink-0 rounded-lg border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
-                                        အသေးစိတ်
+                                        {tp('page.details')}
                                     </Link>
                                 </div>
                             ))}
@@ -140,7 +142,9 @@ export default function Index({ weekDays, agendaByDate, deadlines, liveThisWeek 
                                         href={`/student/live-classes/${s.id}`}
                                         className="block py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
-                                        <p className="text-sm font-bold leading-snug text-slate-900 hover:text-teal-700 dark:text-white">{s.title}</p>
+                                        <p className="text-sm font-bold leading-snug text-slate-900 hover:text-teal-700 dark:hover:text-teal-200 dark:text-white">
+                                            {s.title}
+                                        </p>
                                         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{s.when}</p>
                                     </Link>
                                 ))}
@@ -148,7 +152,7 @@ export default function Index({ weekDays, agendaByDate, deadlines, liveThisWeek 
                         )}
                         <Link
                             href="/student/live-classes"
-                            className="mt-3 inline-block text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            className="mt-3 inline-block text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
                             Live Classes အားလုံး →
                         </Link>

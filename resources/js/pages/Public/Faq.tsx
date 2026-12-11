@@ -3,6 +3,7 @@ import { ChevronDown, Mail, MessageSquare, Search } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { PublicLayout } from '@/components/shared/public-layout';
 import { SAMPLE_FAQS } from './sample-data';
+import { useTranslation } from '@/lib/i18n';
 
 type FaqItem = { id: number; question: string; answer: string; category?: string | null };
 type Page<T> = { data: T[]; links: { url: string | null; label: string; active: boolean }[] };
@@ -11,6 +12,7 @@ type Props = { faqs?: Page<FaqItem>; categories?: string[]; filters?: { q?: stri
 const fallback: FaqItem[] = SAMPLE_FAQS.map((f, i) => ({ id: i + 1, question: f.q, answer: f.a }));
 
 export default function Faq({ faqs, categories = [], filters = {} }: Props) {
+    const { t: tp } = useTranslation();
     const [q, setQ] = useState(filters.q ?? '');
     const [category, setCategory] = useState(filters.category ?? '');
     const [openId, setOpenId] = useState<number | null>(null);
@@ -57,7 +59,7 @@ export default function Faq({ faqs, categories = [], filters = {} }: Props) {
                     </label>
                     {categories.length > 0 && (
                         <label htmlFor="faq-category" className="sm:w-44">
-                            <span className="sr-only">အမျိုးအစား</span>
+                            <span className="sr-only">{tp('page.category')}</span>
                             <select
                                 id="faq-category"
                                 value={category}
@@ -141,7 +143,7 @@ export default function Faq({ faqs, categories = [], filters = {} }: Props) {
                             href="/contact"
                             className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700"
                         >
-                            <Mail className="size-4" /> ဆက်သွယ်ရန်
+                            <Mail className="size-4" /> {tp('page.contact')}
                         </Link>
                         <Link
                             href="/student/messages"

@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { LmsCard, PageIntro, btnAccentCls, btnGhostCls, inkCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/lib/i18n';
 
 type CmsContent = { promo: string; heroTitle: string; heroIntro: string };
 
@@ -17,6 +18,7 @@ const DEFAULTS: CmsContent = {
 };
 
 export default function Index({ content }: { content?: CmsContent }) {
+    const { t: tp } = useTranslation();
     const c = content ?? DEFAULTS;
     const [promo, setPromo] = useState(c.promo);
     const [heroTitle, setHeroTitle] = useState(c.heroTitle);
@@ -110,7 +112,7 @@ export default function Index({ content }: { content?: CmsContent }) {
                         <h3 className={`text-2xl font-extrabold leading-snug ${inkCls}`}>{heroTitle}</h3>
                         <p className={`mt-3 leading-relaxed ${mutedCls}`}>{heroIntro}</p>
                         <div className="mt-5 flex flex-wrap gap-2.5">
-                            <span className={btnAccentCls}>သင်တန်းများ ကြည့်ရန်</span>
+                            <span className={btnAccentCls}>{tp('page.view_courses')}</span>
                             <span className={btnGhostCls}>အခမဲ့ စတင်ရန်</span>
                         </div>
                     </div>

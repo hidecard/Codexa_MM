@@ -3,6 +3,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { Bookmark, Heart, MessageCircle, PenLine, Trash2, Users } from 'lucide-react';
 import { Pager, applyFilters, type Paged } from '@/components/shared/pager';
+import { useTranslation } from '@/lib/i18n';
 
 type Post = {
     id: number;
@@ -24,6 +25,7 @@ type Post = {
 type Props = { posts?: Paged<Post>; categories?: string[]; activeCategory?: string };
 
 export default function Index({ posts: postsPage, categories = [], activeCategory = 'All' }: Props) {
+    const { t: tp } = useTranslation();
     const posts = postsPage?.data ?? [];
     const cats = ['All', ...categories.filter((c) => c !== 'General')];
     // Category filter is server-side so it covers every page, not just
@@ -79,7 +81,7 @@ export default function Index({ posts: postsPage, categories = [], activeCategor
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                        <Users className="size-7 text-teal-600" /> Community
+                        <Users className="size-7 text-teal-600 dark:text-teal-300" /> Community
                     </h1>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">မေးခွန်းများ မေးမြန်းခြင်း၊ အတွေ့အကြုံများ မျှဝေခြင်းနှင့် အချင်းချင်း ကူညီခြင်း</p>
                 </div>
@@ -106,14 +108,14 @@ export default function Index({ posts: postsPage, categories = [], activeCategor
                     <h2 className="font-extrabold text-slate-900 dark:text-white">ဆွေးနွေးချက် အသစ်</h2>
                     <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_160px]">
                         <input
-                            aria-label="အမျိုးအစား"
+                            aria-label={tp('page.category')}
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
                             placeholder="ခေါင်းစဉ် ရေးရန်…"
                             className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                         />
                         <select
-                            aria-label="အမျိုးအစား"
+                            aria-label={tp('page.category')}
                             value={newCat}
                             onChange={(e) => setNewCat(e.target.value)}
                             className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
@@ -191,7 +193,9 @@ export default function Index({ posts: postsPage, categories = [], activeCategor
                                 href={`/student/community/${p.id}`}
                                 className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                <h3 className="mt-3.5 font-extrabold leading-snug text-slate-900 hover:text-teal-700 dark:text-white">{p.title}</h3>
+                                <h3 className="mt-3.5 font-extrabold leading-snug text-slate-900 hover:text-teal-700 dark:hover:text-teal-200 dark:text-white">
+                                    {p.title}
+                                </h3>
                             </Link>
                             {p.body && <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{p.body}</p>}
                             <div className="mt-4 flex flex-wrap gap-2.5">
@@ -213,7 +217,8 @@ export default function Index({ posts: postsPage, categories = [], activeCategor
                                     onClick={() => toggleSave(p.id)}
                                     className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold ${saved ? 'border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-800 dark:bg-teal-900/20' : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                                 >
-                                    <Bookmark className={`size-4 ${saved ? 'fill-teal-600 text-teal-600' : ''}`} /> {saved ? 'သိမ်းထားပြီး' : 'သိမ်းရန်'}
+                                    <Bookmark className={`size-4 ${saved ? 'fill-teal-600 text-teal-600 dark:text-teal-300' : ''}`} />{' '}
+                                    {saved ? 'သိမ်းထားပြီး' : 'သိမ်းရန်'}
                                 </button>
                             </div>
                         </article>

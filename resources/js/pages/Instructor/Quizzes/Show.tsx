@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Chip, LmsCard, PageIntro, Pill, btnAccentCls, btnDangerCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/lib/i18n';
 
 type Option = { id: number; text: string; is_correct: boolean; position: number };
 type Question = { id: number; question: string; type: string; points: number; position: number; explanation: string | null; options: Option[] };
@@ -39,6 +40,7 @@ type FormQuestion = {
 };
 
 export default function Show({ quiz }: { quiz: Quiz }) {
+    const { t: tp } = useTranslation();
     const [tab, setTab] = useState<'details' | 'questions' | 'settings'>('details');
     const questions = [...(quiz.questions ?? [])].sort((a, b) => a.position - b.position);
 
@@ -156,7 +158,7 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                             <Eye className="size-4" /> ရလဒ် ကြည့်ရန်
                         </Link>
                         <button type="button" className={btnAccentCls} disabled={processing} onClick={handleSubmit}>
-                            <Save className="size-4" /> သိမ်းရန်
+                            <Save className="size-4" /> {tp('common.save')}
                         </button>
                     </>
                 }
@@ -177,12 +179,12 @@ export default function Show({ quiz }: { quiz: Quiz }) {
 
                 {tab === 'details' && (
                     <LmsCard className="p-5 sm:p-6">
-                        <h2 className={`text-lg font-extrabold ${inkCls}`}>အခြေခံ အချက်အလက်</h2>
+                        <h2 className={`text-lg font-extrabold ${inkCls}`}>{tp('page.basic_info')}</h2>
                         <div className="mt-4 space-y-4">
                             <Input label="Quiz ခေါင်းစဉ် *" value={data.title} onChange={(e) => setData('title', e.target.value)} required />
                             <div>
                                 <label htmlFor="instructor-quizzes-show-1" className={labelCls}>
-                                    ဖော်ပြချက်
+                                    {tp('page.description')}
                                 </label>
                                 <Textarea
                                     id="instructor-quizzes-show-1"
@@ -262,7 +264,7 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                             <div className="grid gap-4 sm:grid-cols-3">
                                                 <div>
                                                     <label htmlFor={`quiz-question-${qIndex}-field-3`} className={labelCls}>
-                                                        အမျိုးအစား
+                                                        {tp('page.category')}
                                                     </label>
                                                     <select
                                                         id={`quiz-question-${qIndex}-field-3`}
@@ -278,7 +280,7 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                                     </select>
                                                 </div>
                                                 <Input
-                                                    label="အမှတ်"
+                                                    label={tp('page.score')}
                                                     type="number"
                                                     min={1}
                                                     max={100}
@@ -320,7 +322,7 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                                                         onChange={() => markSingleCorrect(qIndex, oIndex)}
                                                                         className="size-4 accent-teal-700"
                                                                     />
-                                                                    အဖြေမှန်
+                                                                    {tp('page.correct_answer')}
                                                                 </label>
                                                             ) : (
                                                                 <label className={cn('flex cursor-pointer items-center gap-2 text-sm', mutedCls)}>
@@ -331,7 +333,7 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                                                         onChange={(e) => updateOption(qIndex, oIndex, 'is_correct', e.target.checked)}
                                                                         className="size-4 accent-teal-700"
                                                                     />
-                                                                    အဖြေမှန်
+                                                                    {tp('page.correct_answer')}
                                                                 </label>
                                                             )}
                                                             <button

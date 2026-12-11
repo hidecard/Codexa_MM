@@ -74,7 +74,7 @@ export default function Index(): JSX.Element {
             <Head title="Search" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <SearchIcon className="size-7 text-teal-600" /> ရှာဖွေရန်
+                    <SearchIcon className="size-7 text-teal-600 dark:text-teal-300" /> ရှာဖွေရန်
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သင်တန်း၊ ဆရာ၊ ဆောင်းပါးနှင့် လမ်းကြောင်းများကို ရှာဖွေပါ</p>
             </div>
@@ -149,7 +149,7 @@ export default function Index(): JSX.Element {
                                 </span>
                                 <span>
                                     <span className="block font-extrabold text-slate-900 dark:text-white">{i.name}</span>
-                                    <span className="mt-0.5 block text-xs text-teal-600">{i.role}</span>
+                                    <span className="mt-0.5 block text-xs text-teal-600 dark:text-teal-300">{i.role}</span>
                                     <span className="mt-0.5 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
                                         <Star className="size-3.5 fill-amber-400 text-amber-400" /> {i.rating} · ကျောင်းသား {i.students.toLocaleString()} ယောက်
                                     </span>

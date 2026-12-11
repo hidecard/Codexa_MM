@@ -71,6 +71,9 @@ export default function Show({ client }: { client: Client }) {
                     <p className={`text-sm ${mutedCls}`}>No projects yet.</p>
                 ) : (
                     <table className="w-full border-collapse">
+                        <caption className="sr-only">Recent invoices</caption>
+                        <caption className="sr-only">Recent quotations</caption>
+                        <caption className="sr-only">Recent projects</caption>
                         <tbody className="divide-y divide-slate-100 dark:divide-[#1e2c52]/60">
                             {(client.projects ?? []).map((p) => (
                                 <tr key={p.id}>

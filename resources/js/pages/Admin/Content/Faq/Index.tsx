@@ -13,6 +13,7 @@ export default function Index({ faqs }: { faqs: Paginator<Faq> }) {
     return (
         <OverviewPage title="FAQ" eyebrow="Content" description="Frequently asked questions in display order.">
             <OverviewTable
+                caption="FAQ entries"
                 items={faqs.data}
                 paginator={faqs}
                 emptyTitle="No FAQ entries yet"

@@ -17,6 +17,7 @@ import {
     useDebouncedSearch,
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type LessonRow = { id: number; title: string; course: string; module: string; type: string; duration: number; is_free: boolean };
 
@@ -34,6 +35,7 @@ export default function Index({
     filters?: { type?: string; q?: string };
     totalMinutes?: number;
 }) {
+    const { t: tp } = useTranslation();
     const list = lessons?.data ?? [];
     const [query, setQuery] = useState(filters?.q ?? '');
     const type = (filters?.type ?? 'all') as 'all' | 'video' | 'text' | 'quiz' | 'assignment';
@@ -61,7 +63,7 @@ export default function Index({
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Chip active={type === 'all'} onClick={() => setType('all')}>
-                        အားလုံး
+                        {tp('page.all')}
                     </Chip>
                     <Chip active={type === 'video'} onClick={() => setType('video')}>
                         Video
@@ -81,7 +83,7 @@ export default function Index({
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ကိုက်ညီတဲ့ သင်ခန်းစာ မတွေ့ပါ" description="Filter သို့မဟုတ် ရှာဖွေမှု ပြောင်းပြီး ပြန်ကြည့်ပါ" />
+                    <EmptyBox title="ကိုက်ညီတဲ့ သင်ခန်းစာ မတွေ့ပါ" description={tp('page.filter_hint')} />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
@@ -94,7 +96,7 @@ export default function Index({
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold ${inkCls}`}>{l.title}</p>
                                     <Pill tone="slate">{l.type}</Pill>
-                                    {l.is_free && <Pill tone="teal">အခမဲ့ ကြည့်ရန်</Pill>}
+                                    {l.is_free && <Pill tone="teal">{tp('page.free_preview')}</Pill>}
                                 </div>
                                 <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
                                     {l.course} · {l.module} · {l.duration} မိနစ်

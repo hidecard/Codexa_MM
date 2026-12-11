@@ -84,7 +84,7 @@ export default function Index({ submissions }: { submissions?: Paged<Submission>
                                                 {s.assignment?.course && (
                                                     <Link
                                                         href={`/courses/${s.assignment.course.slug}`}
-                                                        className="font-semibold text-teal-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                                        className="font-semibold text-teal-600 dark:text-teal-300 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                                     >
                                                         {s.assignment.course.title}
                                                     </Link>
@@ -114,7 +114,7 @@ export default function Index({ submissions }: { submissions?: Paged<Submission>
                                     <ul className="mt-3 space-y-1">
                                         {s.files.map((f) => (
                                             <li key={f.id} className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-                                                <FileText className="size-4 shrink-0 text-teal-600" /> {f.name}
+                                                <FileText className="size-4 shrink-0 text-teal-600 dark:text-teal-300" /> {f.name}
                                             </li>
                                         ))}
                                     </ul>

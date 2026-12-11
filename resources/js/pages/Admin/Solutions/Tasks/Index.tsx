@@ -54,7 +54,7 @@ export default function Index({ tasks, filters, statuses }: Props) {
                 </div>
             ) : (
                 <>
-                    <TableCard headers={['Task', 'Project / Milestone', 'Assignee', 'Status', 'Priority', 'Due', '']}>
+                    <TableCard caption="Tasks" headers={['Task', 'Project / Milestone', 'Assignee', 'Status', 'Priority', 'Due', '']}>
                         {tasks.data.map((task) => (
                             <tr key={task.id}>
                                 <td className={`${tdCls} font-semibold`}>

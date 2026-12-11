@@ -5,6 +5,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { formatDate } from '@/lib/format';
 import { MessageSquareText, Star } from 'lucide-react';
 import { Pager, type Paged } from '@/components/shared/pager';
+import { useTranslation } from '@/lib/i18n';
 
 type Review = {
     id: number;
@@ -40,6 +41,7 @@ function Stars({ n }: { n: number }) {
 }
 
 export default function Index({ reviews, enrolledCourses = [], stats }: Props) {
+    const { t: tp } = useTranslation();
     const reviewRows = reviews?.data ?? [];
     const { flash } = usePage<Props>().props;
     const [showForm, setShowForm] = useState(false);
@@ -106,7 +108,7 @@ export default function Index({ reviews, enrolledCourses = [], stats }: Props) {
                     <h2 className="font-extrabold text-slate-900 dark:text-white">သုံးသပ်ချက် ရေးရန်</h2>
                     <div className="mt-4 grid gap-3 sm:grid-cols-2">
                         <label className="block">
-                            <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">သင်တန်း</span>
+                            <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">{tp('page.course')}</span>
                             <select
                                 value={data.course_id}
                                 onChange={(e) => setData('course_id', Number(e.target.value))}
@@ -182,7 +184,7 @@ export default function Index({ reviews, enrolledCourses = [], stats }: Props) {
                             onClick={() => setShowForm(false)}
                             className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            ပယ်ဖျက်ရန်
+                            {tp('common.cancel')}
                         </button>
                     </div>
                 </form>
@@ -199,7 +201,7 @@ export default function Index({ reviews, enrolledCourses = [], stats }: Props) {
                             href="/student/my-courses"
                             className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            သင်တန်းများ ကြည့်ရန်
+                            {tp('page.view_courses')}
                         </Link>
                     }
                 />
@@ -229,7 +231,7 @@ export default function Index({ reviews, enrolledCourses = [], stats }: Props) {
                                 {slug && (
                                     <Link
                                         href={`/courses/${slug}`}
-                                        className="mt-3 inline-block text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                        className="mt-3 inline-block text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
                                         သင်တန်း ကြည့်ရန် →
                                     </Link>

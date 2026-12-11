@@ -17,6 +17,7 @@ import {
     mutedCls,
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 // SAMPLE DATA fallback (prototype): used until Admin/Academy/QuizController is wired.
 const SAMPLE_QUESTIONS = [
@@ -54,6 +55,7 @@ export default function Index({
     courses?: { id: number; title: string }[];
     filters?: { course_id?: number | null };
 }) {
+    const { t: tp } = useTranslation();
     const [tab, setTab] = useState<'quiz' | 'assignments'>('quiz');
     // Locally added questions (no backend endpoint yet) stay on top of the
     // server page; the course filter itself is server-side.
@@ -118,10 +120,10 @@ export default function Index({
                         <form onSubmit={submit} className="mt-4 grid gap-3">
                             <div>
                                 <label htmlFor="admin-academy-quizzes-1" className={labelCls}>
-                                    သင်တန်း
+                                    {tp('page.course')}
                                 </label>
                                 <select id="admin-academy-quizzes-1" className={inputCls} value={courseId} onChange={(e) => setCourse(e.target.value)}>
-                                    <option value="all">သင်တန်း အားလုံး</option>
+                                    <option value="all">{tp('page.all_courses')}</option>
                                     {courses.map((c) => (
                                         <option key={c.id} value={c.id}>
                                             {c.title}
@@ -162,7 +164,7 @@ export default function Index({
                                                 onChange={() => setCorrect(i)}
                                                 className="size-4 accent-teal-700"
                                             />
-                                            အဖြေမှန်
+                                            {tp('page.correct_answer')}
                                         </label>
                                     </div>
                                 ))}
@@ -197,7 +199,7 @@ export default function Index({
                                                     {String.fromCharCode(65 + i)}
                                                 </span>
                                                 <span className={inkCls}>{o}</span>
-                                                {i === x.correct && <Pill tone="teal">အဖြေမှန်</Pill>}
+                                                {i === x.correct && <Pill tone="teal">{tp('page.correct_answer')}</Pill>}
                                             </li>
                                         ))}
                                     </ul>

@@ -3,12 +3,14 @@ import { Search, Star } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { PublicLayout } from '@/components/shared/public-layout';
 import { SAMPLE_COURSES, SAMPLE_INSTRUCTORS, formatCount, initials, instructorInfo } from '../sample-data';
+import { useTranslation } from '@/lib/i18n';
 
 type Instructor = { id: number; name: string; courses_count: number; profile?: { bio?: string | null } | null };
 type Page<T> = { data: T[]; links: { url: string | null; label: string; active: boolean }[] };
 type Props = { instructors?: Page<Instructor>; filters?: { q?: string } };
 
 export default function Index({ instructors, filters = {} }: Props) {
+    const { t: tp } = useTranslation();
     const [q, setQ] = useState(filters.q ?? '');
     const usingSample = !instructors || (instructors.data.length === 0 && !filters.q);
     const sampleFiltered = SAMPLE_INSTRUCTORS.filter((ins) => !q.trim() || ins.name.toLowerCase().includes(q.trim().toLowerCase()));
@@ -85,7 +87,7 @@ export default function Index({ instructors, filters = {} }: Props) {
                                             href={`/courses?q=${encodeURIComponent(ins.name)}`}
                                             className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                                         >
-                                            သင်တန်းများ
+                                            {tp('page.courses')}
                                         </Link>
                                     </div>
                                 </article>
@@ -126,7 +128,7 @@ export default function Index({ instructors, filters = {} }: Props) {
                                                     href={`/courses?q=${encodeURIComponent(ins.name)}`}
                                                     className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                                                 >
-                                                    သင်တန်းများ
+                                                    {tp('page.courses')}
                                                 </Link>
                                                 <Link
                                                     href={`/instructors/${ins.id}`}

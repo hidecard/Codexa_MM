@@ -75,7 +75,7 @@ export default function Index({ invoices, clients, filters, statuses }: Props) {
                     <EmptyBox title="No invoices found" description="No invoice matches the current filters, or none has been created yet." />
                 </div>
             ) : (
-                <TableCard headers={['Number', 'Client', 'Status', 'Due', 'Total', 'Balance']}>
+                <TableCard caption="Invoices" headers={['Number', 'Client', 'Status', 'Due', 'Total', 'Balance']}>
                     {invoices.data.map((invoice) => (
                         <tr key={invoice.id}>
                             <td className={tdCls}>

@@ -4,6 +4,7 @@ import { BarChart2, Clock, Eye, Plus, Search, Trophy } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { Pager, applyFilters, useDebouncedSearch, type Paged } from '@/components/shared/pager';
+import { useTranslation } from '@/lib/i18n';
 
 type Quiz = {
     id: number;
@@ -26,6 +27,7 @@ export default function Index({
     courses: Course[];
     filters?: { course_id?: number | null; q?: string };
 }) {
+    const { t: tp } = useTranslation();
     const [query, setQuery] = useState(filters?.q ?? '');
     const courseId = filters?.course_id ? String(filters.course_id) : '';
     const setCourseId = (v: string) => applyFilters('/instructor/quizzes', { course_id: v || undefined, q: query });
@@ -65,10 +67,10 @@ export default function Index({
                     </div>
                     <div className="min-w-[200px]">
                         <label htmlFor="instructor-quizzes-2" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-[#97a6c6]">
-                            သင်တန်း
+                            {tp('page.course')}
                         </label>
                         <select id="instructor-quizzes-2" className={inputCls} value={courseId} onChange={(e) => setCourseId(e.target.value)}>
-                            <option value="">သင်တန်း အားလုံး</option>
+                            <option value="">{tp('page.all_courses')}</option>
                             {courses.map((c) => (
                                 <option key={c.id} value={c.id}>
                                     {c.title}

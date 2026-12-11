@@ -19,10 +19,12 @@ import {
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
 import { type SampleCoupon } from '@/pages/Admin/Academy/_sample';
+import { useTranslation } from '@/lib/i18n';
 
 type CouponRow = SampleCoupon & { id: number; discount_type: 'percent' | 'fixed'; expires_at: string | null };
 
 export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; stats?: { active: number; totalUsed: number } }) {
+    const { t: tp } = useTranslation();
     const [notice, setNotice] = useState('');
     const form = useForm({ code: '', discount_value: 10, usage_limit: '100', expires_at: '' });
     const [editing, setEditing] = useState<CouponRow | null>(null);
@@ -170,7 +172,7 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                             min={1}
                             value={form.data.usage_limit}
                             onChange={(e) => form.setData('usage_limit', e.target.value)}
-                            placeholder="အကန့်အသတ် မရှိ"
+                            placeholder={tp('page.unlimited')}
                         />
                     </div>
                     <div>
@@ -262,7 +264,7 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                                 min={1}
                                 value={editForm.data.usage_limit}
                                 onChange={(e) => editForm.setData('usage_limit', e.target.value)}
-                                placeholder="အကန့်အသတ် မရှိ"
+                                placeholder={tp('page.unlimited')}
                             />
                         </div>
                         <div>
@@ -290,10 +292,10 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                         </div>
                         <div className="flex flex-wrap gap-2 sm:col-span-4">
                             <button type="submit" className={btnAccentCls} disabled={editForm.processing}>
-                                ပြင်ဆင်မှု သိမ်းရန်
+                                {tp('page.save_changes')}
                             </button>
                             <button type="button" className={btnGhostCls} onClick={() => setEditing(null)}>
-                                ပယ်ဖျက်ရန်
+                                {tp('common.cancel')}
                             </button>
                         </div>
                     </form>
@@ -337,13 +339,13 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                                 </div>
                                 <div className="flex flex-none flex-wrap gap-2">
                                     <button type="button" className={btnGhostCls} onClick={() => startEdit(c)}>
-                                        <Pencil className="size-4" /> ပြင်ရန်
+                                        <Pencil className="size-4" /> {tp('page.edit')}
                                     </button>
                                     <button type="button" className={btnGhostCls} onClick={() => toggle(c)}>
                                         {c.active ? 'ပိတ်ရန်' : 'ပြန်ဖွင့်ရန်'}
                                     </button>
                                     <button type="button" className={btnGhostCls} onClick={() => remove(c)}>
-                                        <Trash2 className="size-4" /> ဖျက်ရန်
+                                        <Trash2 className="size-4" /> {tp('page.delete')}
                                     </button>
                                 </div>
                             </LmsCard>

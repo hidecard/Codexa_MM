@@ -8,6 +8,7 @@ import { ProgressBar } from '@/components/lms/progress-bar';
 import { formatDate, formatKyat, formatNumber } from '@/lib/format';
 import { PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { Pager, type Paged } from '@/components/shared/pager';
+import { useTranslation } from '@/lib/i18n';
 
 type PendingPayout = { id: number; amount: number; method: string; period?: string | null; created_at?: string | null };
 type CourseEarning = { id: number; title: string; price: number; students: number; revenue: number; share: number };
@@ -31,6 +32,7 @@ const PAYOUT_METHODS = [
 ] as const;
 
 export default function Index({ availableBalance = 0, pendingPayout = null, stats, courseEarnings, monthlyHistory, payouts: payoutsPage }: Props) {
+    const { t: tp } = useTranslation();
     const payouts = payoutsPage?.data ?? [];
     const { flash } = usePage<Props>().props;
     const maxRev = Math.max(...courseEarnings.map((c) => c.revenue), 1);
@@ -82,7 +84,7 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                 <div className="min-w-0 space-y-6 xl:col-span-2">
                     <SectionCard title="သင်တန်းအလိုက် ဝင်ငွေ ခွဲဝေမှု">
                         {courseEarnings.length === 0 ? (
-                            <p className={`text-sm ${mutedCls}`}>သင်တန်း မရှိသေးပါ။</p>
+                            <p className={`text-sm ${mutedCls}`}>{tp('page.no_courses_yet')}</p>
                         ) : (
                             <div className="space-y-5">
                                 {courseEarnings.map((c) => (
@@ -124,7 +126,7 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                                         </p>
                                     </div>
                                     <span className={`text-[.9rem] font-extrabold ${inkCls}`}>{formatKyat(m.share)}</span>
-                                    {m.status === 'paid' ? <Pill tone="teal">ပေးပြီး</Pill> : <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill>}
+                                    {m.status === 'paid' ? <Pill tone="teal">ပေးပြီး</Pill> : <Pill tone="amber">{tp('page.pending')}</Pill>}
                                 </div>
                             ))}
                         </div>
@@ -150,9 +152,9 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                                         {p.status === 'paid' ? (
                                             <Pill tone="teal">ပေးပြီး</Pill>
                                         ) : p.status === 'rejected' ? (
-                                            <Pill tone="rose">ပယ်ချပြီး</Pill>
+                                            <Pill tone="rose">{tp('page.rejected')}</Pill>
                                         ) : (
-                                            <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill>
+                                            <Pill tone="amber">{tp('page.pending')}</Pill>
                                         )}
                                     </div>
                                 ))}

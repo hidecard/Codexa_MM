@@ -6,6 +6,7 @@ import { SectionCard } from '@/components/lms/section-card';
 import { Award, Bell, BookOpen, Crown, Flame, MapPin, Pencil, ShieldCheck, Target } from 'lucide-react';
 import { formatNumber } from '@/lib/format';
 import NotificationPreferences from '@/components/notification-preferences';
+import { useTranslation } from '@/lib/i18n';
 
 const ICON_MAP: Record<string, React.ElementType> = {
     award: Award,
@@ -40,6 +41,7 @@ type Props = {
 };
 
 export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props) {
+    const { t: tp } = useTranslation();
     const { auth } = usePage<{ auth?: { user?: { name?: string | null; email?: string | null } } }>().props;
     const user = auth?.user;
     const name = user?.name ?? 'ကျောင်းသား';
@@ -118,7 +120,7 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                         </button>
                         <Link
                             href="/student/certificates"
-                            className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
                             <Award className="size-4" /> လက်မှတ်များ ကြည့်ရန်
                         </Link>
@@ -130,7 +132,7 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                 <StatCard label="စာရင်းသွင်း သင်တန်း" value={stats.enrolled ?? 0} tone="teal" />
                 <StatCard label="လေ့လာချိန်" value={`${stats.watch_hours ?? 0} နာရီ`} tone="blue" />
                 <StatCard label="ဆက်တိုက် လေ့လာမှု" value={`${stats.streak_days ?? 0} ရက်`} tone="amber" />
-                <StatCard label="လက်မှတ်" value={stats.certificates ?? 0} tone="purple" />
+                <StatCard label={tp('page.certificate')} value={stats.certificates ?? 0} tone="purple" />
             </div>
 
             {editing && (
@@ -138,7 +140,7 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                     <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Profile ပြင်ဆင်ရန်</h2>
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
                         <label className="block">
-                            <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">အမည်</span>
+                            <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">{tp('page.name')}</span>
                             <input
                                 value={displayName}
                                 onChange={(e) => setDisplayName(e.target.value)}
@@ -201,7 +203,7 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                             onClick={save}
                             className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            သိမ်းရန်
+                            {tp('common.save')}
                         </button>
                         {saved && <span className="text-sm font-semibold text-emerald-600">သိမ်းပြီးပါပြီ (ဤ browser တွင်သာ)</span>}
                     </div>
@@ -215,9 +217,9 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                     action={
                         <Link
                             href="/student/achievements"
-                            className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            className="text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            အားလုံး
+                            {tp('page.all')}
                         </Link>
                     }
                 >
@@ -264,7 +266,7 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                         action={
                             <Link
                                 href="/student/membership"
-                                className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                className="text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
                                 Plan စီမံရန်
                             </Link>
@@ -281,7 +283,7 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                         <ul className="space-y-4">
                             <li className="flex items-center justify-between gap-3">
                                 <span className="flex items-center gap-3">
-                                    <Bell className="size-5 text-teal-600" />
+                                    <Bell className="size-5 text-teal-600 dark:text-teal-300" />
                                     <span>
                                         <span className="block font-bold text-slate-900 dark:text-white">Live class သတိပေးချက်</span>
                                         <span className="block text-xs text-slate-500 dark:text-slate-400">အတန်း မစခင် 30 မိနစ် အလို</span>
@@ -291,7 +293,7 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                             </li>
                             <li className="flex items-center justify-between gap-3">
                                 <span className="flex items-center gap-3">
-                                    <Bell className="size-5 text-teal-600" />
+                                    <Bell className="size-5 text-teal-600 dark:text-teal-300" />
                                     <span>
                                         <span className="block font-bold text-slate-900 dark:text-white">Assignment သတိပေးချက်</span>
                                         <span className="block text-xs text-slate-500 dark:text-slate-400">သတ်မှတ် ရက် နီးလာလျှင်</span>
@@ -301,7 +303,7 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                             </li>
                             <li className="flex items-center justify-between gap-3">
                                 <span className="flex items-center gap-3">
-                                    <Bell className="size-5 text-teal-600" />
+                                    <Bell className="size-5 text-teal-600 dark:text-teal-300" />
                                     <span>
                                         <span className="block font-bold text-slate-900 dark:text-white">Community အကြောင်းကြားချက်</span>
                                         <span className="block text-xs text-slate-500 dark:text-slate-400">မှတ်ချက် အသစ် ရရှိလျှင်</span>
@@ -333,7 +335,7 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                                 href="/student/payments"
                                 className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                ငွေပေးချေမှု မှတ်တမ်း
+                                {tp('page.payment_history')}
                             </Link>
                         </div>
                     </SectionCard>

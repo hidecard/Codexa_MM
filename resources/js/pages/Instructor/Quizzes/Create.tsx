@@ -6,10 +6,12 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { LmsCard, PageIntro, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/lib/i18n';
 
 type Course = { id: number; title: string };
 
 export default function Create({ courses = [] }: { courses: Course[] }) {
+    const { t: tp } = useTranslation();
     const { data, setData, post, processing, errors } = useForm({
         course_id: '',
         title: '',
@@ -40,7 +42,7 @@ export default function Create({ courses = [] }: { courses: Course[] }) {
 
             <form onSubmit={handleSubmit} className="mt-6 max-w-2xl space-y-6">
                 <LmsCard className="p-5 sm:p-6">
-                    <h2 className={`text-lg font-extrabold ${inkCls}`}>အခြေခံ အချက်အလက်</h2>
+                    <h2 className={`text-lg font-extrabold ${inkCls}`}>{tp('page.basic_info')}</h2>
                     <p className={`mt-0.5 text-sm ${mutedCls}`}>Quiz အသေးစိတ်နဲ့ သင်တန်း ရွေးချယ်ပါ။</p>
                     <div className="mt-4 space-y-4">
                         <div>
@@ -53,7 +55,7 @@ export default function Create({ courses = [] }: { courses: Course[] }) {
                                 value={data.course_id}
                                 onChange={(e) => setData('course_id', e.target.value)}
                             >
-                                <option value="">သင်တန်း ရွေးပါ</option>
+                                <option value="">{tp('page.choose_course')}</option>
                                 {courses.map((c) => (
                                     <option key={c.id} value={c.id}>
                                         {c.title}
@@ -76,7 +78,7 @@ export default function Create({ courses = [] }: { courses: Course[] }) {
                         />
                         <div>
                             <label htmlFor="instructor-quizzes-create-2" className={labelCls}>
-                                ဖော်ပြချက်
+                                {tp('page.description')}
                             </label>
                             <Textarea
                                 id="instructor-quizzes-create-2"

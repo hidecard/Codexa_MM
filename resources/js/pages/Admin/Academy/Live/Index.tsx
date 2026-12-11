@@ -5,6 +5,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { SectionCard } from '@/components/lms/section-card';
 import { LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls, Pager, type Paged } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type SessionRow = {
     id: number;
@@ -65,6 +66,7 @@ function toLocalInput(iso: string | null): string {
 }
 
 export default function Index({ sessions, instructors = [], courses = [], recordings, stats = { total: 0, upcoming: 0, live: 0, ended: 0 } }: Props) {
+    const { t: tp } = useTranslation();
     const [notice, setNotice] = useState('');
     const [error, setError] = useState('');
     const [editingId, setEditingId] = useState<number | null>(null);
@@ -257,7 +259,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                     </div>
                     <div>
                         <label htmlFor="admin-academy-live-2" className={labelCls}>
-                            သင်ကြားသူ
+                            {tp('page.teacher')}
                         </label>
                         <select
                             id="admin-academy-live-2"
@@ -266,7 +268,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                             onChange={(e) => form.setData('instructor_id', e.target.value)}
                             required
                         >
-                            <option value="">ရွေးချယ်ပါ</option>
+                            <option value="">{tp('page.choose')}</option>
                             {instructors.map((i) => (
                                 <option key={i.id} value={i.id}>
                                     {i.name}
@@ -317,7 +319,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                     </div>
                     <div>
                         <label htmlFor="admin-academy-live-5" className={labelCls}>
-                            ကြာချိန် (မိနစ်)
+                            {tp('page.duration_minutes')}
                         </label>
                         <select
                             id="admin-academy-live-5"
@@ -365,7 +367,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                     </div>
                     <div className="sm:col-span-4">
                         <label htmlFor="admin-academy-live-8" className={labelCls}>
-                            ဖော်ပြချက်
+                            {tp('page.description')}
                         </label>
                         <input
                             id="admin-academy-live-8"
@@ -422,7 +424,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                                             rel="noreferrer"
                                             className="mt-1 inline-block text-[.8rem] font-bold text-teal-700 hover:underline dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                         >
-                                            Meeting link ဖွင့်ရန် →
+                                            Meeting link ဖွင့်ရန် → <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
                                         </a>
                                     )}
                                 </div>
@@ -449,14 +451,14 @@ export default function Index({ sessions, instructors = [], courses = [], record
                                         )
                                     )}
                                     <button type="button" className={btnGhostCls} onClick={() => startEdit(s)}>
-                                        <Pencil className="size-4" /> ပြင်ရန်
+                                        <Pencil className="size-4" /> {tp('page.edit')}
                                     </button>
                                     <button
-                                        aria-label="ဖျက်ရန်"
+                                        aria-label={tp('page.delete')}
                                         type="button"
                                         className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                         onClick={() => remove(s)}
-                                        title="ဖျက်ရန်"
+                                        title={tp('page.delete')}
                                     >
                                         <Trash2 className="size-4" />
                                     </button>
@@ -481,7 +483,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                             onChange={(e) => recForm.setData('live_session_id', e.target.value)}
                             required
                         >
-                            <option value="">ရွေးချယ်ပါ</option>
+                            <option value="">{tp('page.choose')}</option>
                             {sessionRows.map((s) => (
                                 <option key={s.id} value={s.id}>
                                     {s.title} — {s.when} {s.time}
@@ -576,19 +578,19 @@ export default function Index({ sessions, instructors = [], courses = [], record
                                         rel="noreferrer"
                                         className="mt-1 inline-block break-all text-[.8rem] font-bold text-teal-700 hover:underline dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
-                                        Video ဖွင့်ရန် →
+                                        Video ဖွင့်ရန် → <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
                                     </a>
                                 </div>
                                 <div className="flex flex-none items-center gap-2">
                                     <button type="button" className={btnGhostCls} onClick={() => startRecordingEdit(r)}>
-                                        <Pencil className="size-4" /> ပြင်ရန်
+                                        <Pencil className="size-4" /> {tp('page.edit')}
                                     </button>
                                     <button
-                                        aria-label="ဖျက်ရန်"
+                                        aria-label={tp('page.delete')}
                                         type="button"
                                         className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                         onClick={() => removeRecording(r)}
-                                        title="ဖျက်ရန်"
+                                        title={tp('page.delete')}
                                     >
                                         <Trash2 className="size-4" />
                                     </button>

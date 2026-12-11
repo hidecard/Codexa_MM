@@ -33,7 +33,7 @@ export default function Index({ categories }: { categories: Paginated<Category> 
                     <EmptyBox title="No categories yet" description="Create a category before adding services." />
                 </div>
             ) : (
-                <TableCard headers={['Category', 'Slug', 'Services', 'Position', 'Status', '']}>
+                <TableCard caption="Service categories" headers={['Category', 'Slug', 'Services', 'Position', 'Status', '']}>
                     {categories.data.map((category) => (
                         <tr key={category.id}>
                             <td className={tdCls}>

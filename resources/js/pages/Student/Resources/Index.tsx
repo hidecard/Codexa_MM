@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { Code2, Download, FileText, FolderDown, Presentation, Search, Zap } from 'lucide-react';
 import { Pager, applyFilters, useDebouncedSearch, type Paged } from '@/components/shared/pager';
+import { useTranslation } from '@/lib/i18n';
 
 type Resource = {
     id: number;
@@ -32,6 +33,7 @@ const TABS: { key: 'all' | Resource['type']; label: string }[] = [
 ];
 
 export default function Index({ resources, filters }: Props) {
+    const { t: tp } = useTranslation();
     const list = resources.data;
     const tab = (filters?.tab ?? 'all') as 'all' | Resource['type'];
     const setTab = (t: typeof tab) => applyFilters('/student/resources', { tab: t, q: query });
@@ -45,7 +47,7 @@ export default function Index({ resources, filters }: Props) {
             <Head title="Resources" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <FolderDown className="size-7 text-teal-600" /> ရင်းမြစ်များ
+                    <FolderDown className="size-7 text-teal-600 dark:text-teal-300" /> ရင်းမြစ်များ
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">စာရင်းသွင်းထားသော သင်တန်းများမှ အရင်းအမြစ် {list.length} ခု</p>
             </div>
@@ -104,7 +106,7 @@ export default function Index({ resources, filters }: Props) {
                                     href={`/student/courses/${r.courseId}/learn`}
                                     className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    သင်တန်း
+                                    {tp('page.course')}
                                 </Link>
                             </div>
                         </article>

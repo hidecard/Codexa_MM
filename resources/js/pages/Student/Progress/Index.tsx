@@ -27,7 +27,7 @@ export default function Index({ weeklyActivity, totalWatchMinutes, courses, quiz
             <Head title="Progress Report" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <BarChart3 className="size-7 text-teal-600" /> တိုးတက်မှု အစီရင်ခံစာ
+                    <BarChart3 className="size-7 text-teal-600 dark:text-teal-300" /> တိုးတက်မှု အစီရင်ခံစာ
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သင်ယူမှု တိုးတက်မှုကို သင်တန်းအလိုက် နှင့် အပတ်အလိုက် ပြန်ကြည့်ရန်</p>
             </div>
@@ -117,7 +117,7 @@ export default function Index({ weeklyActivity, totalWatchMinutes, courses, quiz
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                     <Link
                                         href={`/student/courses/${c.id}/learn`}
-                                        className="font-bold text-slate-900 hover:text-teal-700 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                        className="font-bold text-slate-900 hover:text-teal-700 dark:hover:text-teal-200 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
                                         {c.title}
                                     </Link>

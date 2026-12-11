@@ -74,14 +74,14 @@ export default function Index() {
             <LmsShell title="ကြိုဆိုပါတယ်" nav="student">
                 <Head title="Onboarding" />
                 <div className="mx-auto max-w-2xl text-center">
-                    <Rocket className="mx-auto size-16 text-teal-600" />
+                    <Rocket className="mx-auto size-16 text-teal-600 dark:text-teal-300" />
                     <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">စတင်ရန် အဆင်သင့်ဖြစ်ပါပြီ!</h1>
                     <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                         သင့်ရည်မှန်းချက် — {goal} · {level} · {daily} လေ့လာရန် စီစဉ်ထားပါတယ်။
                     </p>
                     <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 text-left dark:border-slate-800 dark:bg-slate-900">
                         <p className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white">
-                            <Target className="size-5 text-teal-600" /> သင့်အတွက် အကြံပြုထားသော လမ်းကြောင်း
+                            <Target className="size-5 text-teal-600 dark:text-teal-300" /> သင့်အတွက် အကြံပြုထားသော လမ်းကြောင်း
                         </p>
                         <Link
                             href={rec.href}
@@ -95,7 +95,7 @@ export default function Index() {
                                 <li key={c.title}>
                                     <Link
                                         href={c.href}
-                                        className="text-sm font-bold text-slate-900 hover:text-teal-700 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                        className="text-sm font-bold text-slate-900 hover:text-teal-700 dark:hover:text-teal-200 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
                                         → {c.title}
                                     </Link>
@@ -145,7 +145,7 @@ export default function Index() {
                                     <button aria-pressed={goal === g} key={g} onClick={() => setGoal(g)} className={optionBtn(goal === g)}>
                                         <span className="flex items-center justify-between gap-3">
                                             <span className="font-bold text-slate-900 dark:text-white">{g}</span>
-                                            {goal === g && <CheckCircle2 className="size-5 shrink-0 text-teal-600" />}
+                                            {goal === g && <CheckCircle2 className="size-5 shrink-0 text-teal-600 dark:text-teal-300" />}
                                         </span>
                                     </button>
                                 ))}
@@ -161,7 +161,7 @@ export default function Index() {
                                     <button aria-pressed={level === l} key={l} onClick={() => setLevel(l)} className={optionBtn(level === l)}>
                                         <span className="flex items-center justify-between gap-3">
                                             <span className="font-bold text-slate-900 dark:text-white">{l}</span>
-                                            {level === l && <CheckCircle2 className="size-5 shrink-0 text-teal-600" />}
+                                            {level === l && <CheckCircle2 className="size-5 shrink-0 text-teal-600 dark:text-teal-300" />}
                                         </span>
                                     </button>
                                 ))}
@@ -177,7 +177,7 @@ export default function Index() {
                                     <button aria-pressed={topics.includes(t)} key={t} onClick={() => toggleTopic(t)} className={optionBtn(topics.includes(t))}>
                                         <span className="flex items-center justify-between gap-3">
                                             <span className="font-bold text-slate-900 dark:text-white">{t}</span>
-                                            {topics.includes(t) && <CheckCircle2 className="size-5 shrink-0 text-teal-600" />}
+                                            {topics.includes(t) && <CheckCircle2 className="size-5 shrink-0 text-teal-600 dark:text-teal-300" />}
                                         </span>
                                     </button>
                                 ))}
@@ -193,7 +193,7 @@ export default function Index() {
                                     <button aria-pressed={daily === d} key={d} onClick={() => setDaily(d)} className={optionBtn(daily === d)}>
                                         <span className="flex items-center justify-between gap-3">
                                             <span className="font-bold text-slate-900 dark:text-white">{d}</span>
-                                            {daily === d && <CheckCircle2 className="size-5 shrink-0 text-teal-600" />}
+                                            {daily === d && <CheckCircle2 className="size-5 shrink-0 text-teal-600 dark:text-teal-300" />}
                                         </span>
                                     </button>
                                 ))}

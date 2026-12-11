@@ -5,6 +5,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { formatKyat } from '@/lib/format';
 import { Pager, type Paged } from '@/components/shared/pager';
 import { Download, Receipt } from 'lucide-react';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type Payment = {
     id: number | string;
@@ -20,22 +21,34 @@ type Payment = {
 
 type Props = { payments: Paged<Payment>; summary?: { total: number; paidCount: number; paidTotal: number } };
 
-function statusBadge(status?: string | null) {
+function statusBadge(status: string | null | undefined, tp: (key: TranslationKey) => string) {
     if (status === 'approved' || status === 'paid' || status === 'completed' || status === 'success') {
         return (
             <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
-                ပေးချေပြီး
+                {tp('page.paid')}
             </span>
         );
     }
     if (status === 'pending') {
-        return <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">စောင့်နေဆဲ</span>;
+        return (
+            <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">
+                {tp('page.waiting')}
+            </span>
+        );
     }
     if (status === 'refunded') {
-        return <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 dark:bg-rose-900/30 dark:text-rose-300">ငွေပြန်အမ်းပြီး</span>;
+        return (
+            <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 dark:bg-rose-900/30 dark:text-rose-300">
+                {tp('page.refunded')}
+            </span>
+        );
     }
     if (status === 'rejected') {
-        return <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 dark:bg-rose-900/30 dark:text-rose-300">ပယ်ချပြီး</span>;
+        return (
+            <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 dark:bg-rose-900/30 dark:text-rose-300">
+                {tp('page.rejected')}
+            </span>
+        );
     }
     return (
         <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">{status ?? '—'}</span>
@@ -45,16 +58,17 @@ function statusBadge(status?: string | null) {
 const isPaid = (status?: string | null) => status === 'approved' || status === 'paid' || status === 'completed' || status === 'success';
 
 export default function Index({ payments, summary }: Props) {
+    const { t: tp } = useTranslation();
     const list = payments?.data ?? [];
     // Whole-history aggregates come from the server; the list is one page.
     const total = summary?.paidTotal ?? list.filter((p) => isPaid(p.status)).reduce((s, p) => s + Number(p.amount), 0);
 
     return (
-        <LmsShell title="ငွေပေးချေမှု မှတ်တမ်း" nav="student">
+        <LmsShell title={tp('page.payment_history')} nav="student">
             <Head title="Payments" />
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">ငွေပေးချေမှု မှတ်တမ်း</h1>
+                    <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{tp('page.payment_history')}</h1>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ဝယ်ယူခဲ့တဲ့ သင်တန်းတိုင်းရဲ့ ပြေစာနဲ့ ငွေပေးချေမှု အခြေအနေ</p>
                 </div>
                 <Link
@@ -68,7 +82,7 @@ export default function Index({ payments, summary }: Props) {
             <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-3">
                 <StatCard label="ဝယ်ယူမှု စုစုပေါင်း" value={summary?.total ?? payments?.total ?? list.length} tone="teal" />
                 <StatCard label="သုံးစွဲငွေ စုစုပေါင်း" value={formatKyat(total)} tone="blue" />
-                <StatCard label="ပေးချေပြီး" value={summary?.paidCount ?? list.filter((p) => isPaid(p.status)).length} tone="green" />
+                <StatCard label={tp('page.paid')} value={summary?.paidCount ?? list.filter((p) => isPaid(p.status)).length} tone="green" />
             </div>
 
             {list.length === 0 ? (
@@ -82,14 +96,14 @@ export default function Index({ payments, summary }: Props) {
                             href="/courses"
                             className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            သင်တန်းများ ကြည့်ရန်
+                            {tp('page.view_courses')}
                         </Link>
                     }
                 />
             ) : (
                 <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
                     <div className="hidden grid-cols-[1fr_140px_120px_130px_120px] gap-4 border-b border-slate-200 px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 md:grid dark:border-slate-800 dark:text-slate-400">
-                        <span>သင်တန်း</span>
+                        <span>{tp('page.course')}</span>
                         <span>နည်းလမ်း</span>
                         <span>ရက်စွဲ</span>
                         <span>ငွေပမာဏ</span>
@@ -106,7 +120,7 @@ export default function Index({ payments, summary }: Props) {
                                 <span className="text-sm text-slate-600 dark:text-slate-300">{p.date ?? p.paid_at ?? '—'}</span>
                                 <span className="font-extrabold text-slate-900 dark:text-white">{formatKyat(Number(p.amount))}</span>
                                 <span className="flex items-center gap-2 md:justify-end">
-                                    {statusBadge(p.status)}
+                                    {statusBadge(p.status, tp)}
                                     <button
                                         aria-label="ပြေစာ ဒေါင်းလုဒ်ရန်"
                                         onClick={() => window.print()}

@@ -5,6 +5,7 @@ import { StatCard } from '@/components/lms/stat-card';
 import { SectionCard } from '@/components/lms/section-card';
 import { formatDate, formatKyat, formatNumber } from '@/lib/format';
 import { Avatar, BarChart, LmsCard, PageIntro, Pill, Stars, btnAccentCls, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type Stats = {
     courses: number;
@@ -31,6 +32,7 @@ type Props = {
 };
 
 export default function Dashboard({ stats, monthlyShare, recentReviews, unansweredQuestions, unansweredCount, upcomingLive }: Props) {
+    const { t: tp } = useTranslation();
     const { auth } = usePage<{ auth: { user: { name: string } | null } }>().props;
     const name = auth?.user?.name ?? '';
     const shareMax = Math.max(1, ...monthlyShare.map((m) => m.value));
@@ -85,7 +87,7 @@ export default function Dashboard({ stats, monthlyShare, recentReviews, unanswer
                         title="လစဉ် ခွဲဝေငွေ (ကျပ် သိန်းပေါင်း)"
                         action={
                             <Link href="/instructor/earnings" className={btnGhostCls}>
-                                အသေးစိတ်
+                                {tp('page.details')}
                             </Link>
                         }
                     >
@@ -183,7 +185,7 @@ export default function Dashboard({ stats, monthlyShare, recentReviews, unanswer
                         <Star className="size-4" /> Quizzes
                     </Link>
                     <Link href="/instructor/announcements" className={btnGhostCls}>
-                        ကြေညာချက်များ
+                        {tp('page.announcements')}
                     </Link>
                 </div>
             </LmsCard>

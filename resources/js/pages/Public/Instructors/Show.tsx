@@ -3,12 +3,14 @@ import { ArrowLeft, BookOpen, Star, Users } from 'lucide-react';
 import { PublicLayout } from '@/components/shared/public-layout';
 import { CourseCard } from '@/components/lms/course-card';
 import { SAMPLE_COURSES, formatCount, initials, instructorInfo, mapApiCourse, type ApiCourse } from '../sample-data';
+import { useTranslation } from '@/lib/i18n';
 
 type Instructor = { id?: number; name: string; profile?: { bio?: string | null } | null };
 type Review = { id: number; rating: number; comment?: string | null; student?: { name: string }; course?: { title: string; slug: string } };
 type Props = { instructor: Instructor; courses?: ApiCourse[]; reviews?: Review[] };
 
 export default function Show({ instructor, courses = [], reviews = [] }: Props) {
+    const { t: tp } = useTranslation();
     const info = instructorInfo(instructor.name);
     const sampleCourses = SAMPLE_COURSES.filter((c) => c.instructor === instructor.name);
     const displayCourses = courses.length > 0 ? courses.map(mapApiCourse) : sampleCourses;
@@ -68,7 +70,7 @@ export default function Show({ instructor, courses = [], reviews = [] }: Props) 
                     </h2>
                     {displayCourses.length === 0 ? (
                         <p className="mt-4 rounded-2xl bg-white p-8 text-center text-sm text-[#5a6a8a] ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:text-[#97a6c6]">
-                            သင်တန်း မရှိသေးပါ
+                            {tp('page.no_courses_short')}
                         </p>
                     ) : (
                         <div className="mt-5 grid gap-5 sm:grid-cols-2">

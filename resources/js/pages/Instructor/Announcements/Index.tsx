@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { formatDate } from '@/lib/format';
 import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { Pager, type Paged } from '@/components/shared/pager';
+import { useTranslation } from '@/lib/i18n';
 
 type Announcement = {
     id: number;
@@ -28,6 +29,7 @@ type Props = {
 };
 
 export default function Index({ announcements, courses = [] }: Props) {
+    const { t: tp } = useTranslation();
     const rows = announcements?.data ?? [];
     const { flash } = usePage<Props>().props;
     const [courseId, setCourseId] = useState<number | ''>('');
@@ -72,11 +74,11 @@ export default function Index({ announcements, courses = [] }: Props) {
     };
 
     return (
-        <LmsShell title="ကြေညာချက်များ" nav="instructor">
-            <Head title="ကြေညာချက်များ" />
+        <LmsShell title={tp('page.announcements')} nav="instructor">
+            <Head title={tp('page.announcements')} />
             <PageIntro
                 eyebrow="INSTRUCTOR"
-                title="ကြေညာချက်များ"
+                title={tp('page.announcements')}
                 description="ကျောင်းသားတွေထံ ကြေညာချက် အသစ် ထုတ်ပြန်ရန် — ထုတ်ပြန်ပြီးတာနဲ့ ကျောင်းသားတွေရဲ့ ကြေညာချက် page မှာ ချက်ချင်း ပေါ်ပါတယ်"
             />
 
@@ -108,7 +110,7 @@ export default function Index({ announcements, courses = [] }: Props) {
                                 <p className={`mt-2 text-[.88rem] leading-relaxed ${mutedCls}`}>{a.content}</p>
                                 <div className="mt-3 flex flex-wrap gap-2">
                                     <button type="button" className={btnGhostCls} onClick={() => startEdit(a)}>
-                                        <Pencil className="size-4" /> ပြင်ရန်
+                                        <Pencil className="size-4" /> {tp('page.edit')}
                                     </button>
                                     {a.is_published ? (
                                         <button
@@ -128,7 +130,7 @@ export default function Index({ announcements, courses = [] }: Props) {
                                         className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 px-3.5 py-2 text-sm font-bold text-rose-600 hover:bg-rose-50 dark:border-rose-900 dark:hover:bg-rose-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                         onClick={() => remove(a.id)}
                                     >
-                                        <Trash2 className="size-4" /> ဖျက်ရန်
+                                        <Trash2 className="size-4" /> {tp('page.delete')}
                                     </button>
                                 </div>
                             </LmsCard>
@@ -143,7 +145,7 @@ export default function Index({ announcements, courses = [] }: Props) {
                     <form onSubmit={submit(true)} className="mt-4 space-y-3">
                         <div>
                             <label htmlFor="instructor-announcements-1" className={labelCls}>
-                                သင်တန်း
+                                {tp('page.course')}
                             </label>
                             <select
                                 id="instructor-announcements-1"
@@ -152,7 +154,7 @@ export default function Index({ announcements, courses = [] }: Props) {
                                 onChange={(e) => setCourseId(e.target.value ? Number(e.target.value) : '')}
                                 required
                             >
-                                <option value="">သင်တန်း ရွေးပါ</option>
+                                <option value="">{tp('page.choose_course')}</option>
                                 {courses.map((c) => (
                                     <option key={c.id} value={c.id}>
                                         {c.title}
@@ -160,10 +162,10 @@ export default function Index({ announcements, courses = [] }: Props) {
                                 ))}
                             </select>
                         </div>
-                        <Input label="ခေါင်းစဉ်" value={title} onChange={(e) => setTitle(e.target.value)} required />
+                        <Input label={tp('page.title')} value={title} onChange={(e) => setTitle(e.target.value)} required />
                         <div>
                             <label htmlFor="instructor-announcements-2" className={labelCls}>
-                                အကြောင်းအရာ
+                                {tp('page.subject')}
                             </label>
                             <Textarea id="instructor-announcements-2" rows={4} value={content} onChange={(e) => setContent(e.target.value)} required />
                         </div>
@@ -177,7 +179,7 @@ export default function Index({ announcements, courses = [] }: Props) {
                         )}
                         {editingId && (
                             <button type="button" className={`${btnGhostCls} w-full`} onClick={resetForm}>
-                                ပယ်ဖျက်ရန်
+                                {tp('common.cancel')}
                             </button>
                         )}
                     </form>

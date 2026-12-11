@@ -72,7 +72,7 @@ export default function Index({ leads, users, filters, statuses }: Props) {
                     <EmptyBox title="No leads found" description="No lead matches the current filters, or none has been created yet." />
                 </div>
             ) : (
-                <TableCard headers={['Lead', 'Contact', 'Source', 'Status', 'Assigned to', 'Created']}>
+                <TableCard caption="Leads" headers={['Lead', 'Contact', 'Source', 'Status', 'Assigned to', 'Created']}>
                     {leads.data.map((lead) => (
                         <tr key={lead.id}>
                             <td className={tdCls}>

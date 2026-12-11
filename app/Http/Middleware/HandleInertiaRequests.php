@@ -53,8 +53,8 @@ class HandleInertiaRequests extends Middleware
      * Shared UI strings for the frontend t() helper, nested by group
      * (e.g. translations.nav.courses). English is the complete base; the active
      * locale overlays it, so untranslated keys fall back to English
-     * instead of leaking raw keys. Only the starter groups are shared —
-     * page copy stays in components until content owners translate it.
+     * instead of leaking raw keys. Page-body labels live in the 'page' group;
+     * longer content copy stays in components until content owners translate it.
      *
      * @return array<string, array<string, string>>
      */
@@ -62,7 +62,7 @@ class HandleInertiaRequests extends Middleware
     {
         $groups = [];
 
-        foreach (['nav', 'auth', 'common', 'portal'] as $group) {
+        foreach (['nav', 'auth', 'common', 'portal', 'page'] as $group) {
             $base = trans($group, [], 'en');
             $overlay = trans($group, [], app()->getLocale());
             $merged = array_replace_recursive(

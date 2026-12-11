@@ -17,6 +17,7 @@ export default function Index({ posts }: { posts: Paginator<Post> }) {
     return (
         <OverviewPage title="Blog posts" eyebrow="Content" description="All blog posts, newest first.">
             <OverviewTable
+                caption="Blog posts"
                 items={posts.data}
                 paginator={posts}
                 emptyTitle="No blog posts yet"

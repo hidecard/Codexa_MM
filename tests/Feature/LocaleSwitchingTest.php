@@ -22,7 +22,9 @@ test('guest can switch locale and it persists in the session', function () {
             ->component('Public/Home')
             ->where('locale', 'en')
             ->where('translations.nav.courses', 'Courses')
-            ->where('translations.auth.sign_in', 'Sign in'));
+            ->where('translations.auth.sign_in', 'Sign in')
+            ->where('translations.page.view_courses', 'View courses')
+            ->where('translations.common.opens_in_new_tab', '(opens in new tab)'));
 });
 
 test('locale switch rejects unsupported locales', function () {
@@ -59,7 +61,9 @@ test('middleware defaults to Burmese and falls back to English for untranslated 
             ->where('locale', 'my')
             ->where('translations.nav.courses', 'သင်တန်းများ')
             ->where('translations.nav.login', 'Login')
-            ->where('translations.auth.email', 'Email address'));
+            ->where('translations.auth.email', 'Email address')
+            ->where('translations.page.view_courses', 'သင်တန်းများ ကြည့်ရန်')
+            ->where('translations.common.save', 'သိမ်းရန်'));
 });
 
 test('middleware uses the signed-in user locale when the session has none', function () {

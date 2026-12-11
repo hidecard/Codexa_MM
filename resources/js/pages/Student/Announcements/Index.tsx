@@ -92,7 +92,7 @@ export default function Index({ announcements, filters }: { announcements?: Page
                                             {a.course?.title && (
                                                 <Link
                                                     href={`/courses/${a.course.slug}`}
-                                                    className="font-semibold text-teal-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                                    className="font-semibold text-teal-600 dark:text-teal-300 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                                 >
                                                     {a.course.title}
                                                 </Link>

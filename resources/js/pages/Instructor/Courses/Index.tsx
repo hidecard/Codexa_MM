@@ -4,6 +4,7 @@ import { Eye, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatKyat, formatNumber } from '@/lib/format';
 import { Chip, EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type Course = {
     id: number;
@@ -26,6 +27,7 @@ function statusPill(status: Course['status']) {
 }
 
 export default function Index({ courses = [] }: { courses: Course[] }) {
+    const { t: tp } = useTranslation();
     const [query, setQuery] = useState('');
     const [tab, setTab] = useState<'all' | 'published' | 'draft' | 'archived'>('all');
 
@@ -56,7 +58,7 @@ export default function Index({ courses = [] }: { courses: Course[] }) {
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
                     <input
-                        aria-label="သင်တန်း ရှာရန်"
+                        aria-label={tp('page.search_course_short')}
                         type="search"
                         className={`${inputCls} pl-9`}
                         placeholder="သင်တန်း ရှာရန်…"
@@ -66,7 +68,7 @@ export default function Index({ courses = [] }: { courses: Course[] }) {
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Chip active={tab === 'all'} onClick={() => setTab('all')}>
-                        အားလုံး
+                        {tp('page.all')}
                     </Chip>
                     <Chip active={tab === 'published'} onClick={() => setTab('published')}>
                         Published
@@ -83,7 +85,7 @@ export default function Index({ courses = [] }: { courses: Course[] }) {
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="သင်တန်း မရှိသေးပါ" description="သင်တန်း အသစ် ဖန်တီးပြီး သင်ရိုးကို Curriculum Builder မှာ ပြင်နိုင်ပါတယ်။" />
+                    <EmptyBox title={tp('page.no_courses_short')} description="သင်တန်း အသစ် ဖန်တီးပြီး သင်ရိုးကို Curriculum Builder မှာ ပြင်နိုင်ပါတယ်။" />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
@@ -128,7 +130,7 @@ export default function Index({ courses = [] }: { courses: Course[] }) {
                                         onClick={() => destroy(course.id)}
                                         className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-white px-4 py-2.5 text-sm font-bold text-rose-600 transition hover:bg-rose-50 dark:border-rose-900/50 dark:bg-[#0d1730] dark:hover:bg-rose-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
-                                        <Trash2 className="size-4" /> ဖျက်ရန်
+                                        <Trash2 className="size-4" /> {tp('page.delete')}
                                     </button>
                                 </div>
                             </LmsCard>

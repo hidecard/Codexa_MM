@@ -3,6 +3,7 @@ import { ArrowLeft, CheckCircle, Eye, Trophy, XCircle } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatDate } from '@/lib/format';
 import { Avatar, EmptyBox, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type Attempt = {
     id: number;
@@ -29,7 +30,7 @@ function initials(name: string) {
         .toUpperCase();
 }
 
-function statusPill(status: string) {
+function statusPill(status: string, tp: (key: TranslationKey) => string) {
     if (status === 'passed')
         return (
             <Pill tone="teal">
@@ -43,11 +44,12 @@ function statusPill(status: string) {
             </Pill>
         );
     if (status === 'in_progress') return <Pill tone="amber">ဖြေဆိုနေဆဲ</Pill>;
-    if (status === 'completed') return <Pill tone="slate">ပြီးဆုံး</Pill>;
+    if (status === 'completed') return <Pill tone="slate">{tp('page.completed')}</Pill>;
     return <Pill tone="slate">{status}</Pill>;
 }
 
 export default function Results({ quiz, attempts }: { quiz: Quiz; attempts: AttemptsProp }) {
+    const { t: tp } = useTranslation();
     const list: Attempt[] = Array.isArray(attempts) ? attempts : (attempts?.data ?? []);
     const total = Array.isArray(attempts) ? attempts.length : (attempts?.total ?? list.length);
     const passed = list.filter((a) => a.status === 'passed').length;
@@ -79,16 +81,17 @@ export default function Results({ quiz, attempts }: { quiz: Quiz; attempts: Atte
                 <LmsCard className="mt-6 overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
+                            <caption className="sr-only">Quiz ရလဒ်များ</caption>
                             <thead>
                                 <tr className={`border-b border-slate-200 text-left dark:border-[#1e2c52] ${mutedCls}`}>
                                     <th scope="col" className="px-4 py-3 font-semibold">
-                                        ကျောင်းသား
+                                        {tp('page.student')}
                                     </th>
                                     <th scope="col" className="px-4 py-3 font-semibold">
-                                        အမှတ်
+                                        {tp('page.score')}
                                     </th>
                                     <th scope="col" className="px-4 py-3 font-semibold">
-                                        အခြေအနေ
+                                        {tp('page.status')}
                                     </th>
                                     <th scope="col" className="px-4 py-3 font-semibold">
                                         စတင်ချိန်
@@ -117,7 +120,7 @@ export default function Results({ quiz, attempts }: { quiz: Quiz; attempts: Atte
                                             </div>
                                         </td>
                                         <td className={`px-4 py-4 font-bold ${inkCls}`}>{attempt.score}%</td>
-                                        <td className="px-4 py-4">{statusPill(attempt.status)}</td>
+                                        <td className="px-4 py-4">{statusPill(attempt.status, tp)}</td>
                                         <td className={`px-4 py-4 ${mutedCls}`}>{formatDate(attempt.started_at)}</td>
                                         <td className={`px-4 py-4 ${mutedCls}`}>{formatDate(attempt.completed_at)}</td>
                                         <td className={`px-4 py-4 ${mutedCls}`}>{attempt.answers_count}</td>

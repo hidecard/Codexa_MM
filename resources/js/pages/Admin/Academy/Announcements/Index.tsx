@@ -18,6 +18,7 @@ import {
     Pager,
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type AnnouncementRow = {
     id: number;
@@ -50,6 +51,7 @@ const AUDIENCE_OPTIONS = [
 ];
 
 export default function Index({ announcements, courses = [] }: { announcements?: Paged<AnnouncementRow>; courses?: CourseOption[] }) {
+    const { t: tp } = useTranslation();
     const [title, setTitle] = useState('');
     const [content, setContent] = useState('');
     const [courseId, setCourseId] = useState<number | ''>('');
@@ -169,10 +171,10 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                                         </button>
                                     )}
                                     <button type="button" className={btnGhostCls} onClick={() => startEdit(a)}>
-                                        <Pencil className="size-4" /> ပြင်ရန်
+                                        <Pencil className="size-4" /> {tp('page.edit')}
                                     </button>
                                     <button type="button" className={btnGhostCls} onClick={() => remove(a.id)}>
-                                        <Trash2 className="size-4" /> ဖျက်ရန်
+                                        <Trash2 className="size-4" /> {tp('page.delete')}
                                     </button>
                                 </div>
                             </LmsCard>
@@ -185,10 +187,10 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                         <Plus className="size-5" /> {editingId ? 'ကြေညာချက် ပြင်ဆင်ရန်' : 'ကြေညာချက် အသစ် ရေးရန်'}
                     </h2>
                     <form className="mt-4 space-y-3" onSubmit={(e) => submit(e, false)}>
-                        <Input label="ခေါင်းစဉ်" value={title} onChange={(e) => setTitle(e.target.value)} required />
+                        <Input label={tp('page.title')} value={title} onChange={(e) => setTitle(e.target.value)} required />
                         <div>
                             <label htmlFor="admin-academy-announcements-1" className={labelCls}>
-                                အကြောင်းအရာ
+                                {tp('page.subject')}
                             </label>
                             <Textarea id="admin-academy-announcements-1" rows={4} value={content} onChange={(e) => setContent(e.target.value)} />
                         </div>
@@ -203,7 +205,7 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                                 onChange={(e) => setCourseId(e.target.value ? Number(e.target.value) : '')}
                                 required
                             >
-                                <option value="">သင်တန်း ရွေးပါ</option>
+                                <option value="">{tp('page.choose_course')}</option>
                                 {courses.map((c) => (
                                     <option key={c.id} value={c.id}>
                                         {c.title}
@@ -214,7 +216,7 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                         <div className="grid grid-cols-2 gap-3">
                             <div>
                                 <label htmlFor="admin-academy-announcements-3" className={labelCls}>
-                                    အမျိုးအစား
+                                    {tp('page.category')}
                                 </label>
                                 <select id="admin-academy-announcements-3" className={inputCls} value={type} onChange={(e) => setType(e.target.value)}>
                                     {TYPE_OPTIONS.map((o) => (

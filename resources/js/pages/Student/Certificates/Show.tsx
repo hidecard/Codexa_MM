@@ -2,6 +2,7 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatDate } from '@/lib/format';
 import { Award, ChevronLeft, Download, ExternalLink, ShieldCheck } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type Certificate = {
     id: number;
@@ -15,17 +16,18 @@ type Certificate = {
 type Props = { certificate?: Certificate | null };
 
 export default function Show({ certificate = null }: Props) {
+    const { t: tp } = useTranslation();
     const { auth } = usePage<{ auth?: { user?: { name?: string | null } } }>().props;
     const studentName = certificate?.student_name ?? auth?.user?.name ?? 'ကျောင်းသား';
 
     if (!certificate) {
         return (
-            <LmsShell title="လက်မှတ်" nav="student">
+            <LmsShell title={tp('page.certificate')} nav="student">
                 <Head title="Certificate" />
                 <p className="text-slate-500 dark:text-slate-400">လက်မှတ် မတွေ့ပါ။</p>
                 <Link
                     href="/student/certificates"
-                    className="mt-4 inline-block text-sm font-bold text-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                    className="mt-4 inline-block text-sm font-bold text-teal-600 dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 >
                     လက်မှတ်များ သို့ ပြန်သွားရန်
                 </Link>
@@ -34,17 +36,17 @@ export default function Show({ certificate = null }: Props) {
     }
 
     return (
-        <LmsShell title="လက်မှတ်" nav="student">
+        <LmsShell title={tp('page.certificate')} nav="student">
             <Head title={`လက်မှတ် · ${certificate.course?.title ?? certificate.certificate_number}`} />
             <Link
                 href="/student/certificates"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
                 <ChevronLeft className="size-4" /> လက်မှတ်များ အားလုံး
             </Link>
 
             <div className="mt-6 overflow-hidden rounded-3xl border-4 border-double border-amber-300 bg-white p-8 text-center shadow-sm dark:border-amber-700 dark:bg-slate-900 sm:p-12">
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-teal-600">Codexa MM</p>
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-teal-600 dark:text-teal-300">Codexa MM</p>
                 <Award className="mx-auto mt-4 size-14 text-amber-500" />
                 <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">သင်တန်း ပြီးစီးကြောင်း လက်မှတ်</h1>
                 <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Certificate of Completion</p>
@@ -93,7 +95,7 @@ export default function Show({ certificate = null }: Props) {
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 >
-                    <ExternalLink className="size-4" /> ပုံနှိပ်ရန် စာမျက်နှာ ဖွင့်ရန်
+                    <ExternalLink className="size-4" /> ပုံနှိပ်ရန် စာမျက်နှာ ဖွင့်ရန် <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
                 </a>
                 {certificate.course?.slug && (
                     <Link

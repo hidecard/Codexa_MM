@@ -5,6 +5,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { Input } from '@/components/ui/input';
 import { formatDate } from '@/lib/format';
 import { Avatar, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type Submission = {
     id: number;
@@ -34,6 +35,7 @@ function initials(name: string) {
 }
 
 function GradeForm({ assignmentId, submission, maxScore }: { assignmentId: number; submission: Submission; maxScore: number }) {
+    const { t: tp } = useTranslation();
     const { data, setData, post, processing, errors } = useForm({
         score: submission.grade?.score ?? 0,
         feedback: submission.grade?.feedback ?? '',
@@ -46,7 +48,7 @@ function GradeForm({ assignmentId, submission, maxScore }: { assignmentId: numbe
     return (
         <form onSubmit={submit} className="mt-3 grid gap-3 sm:grid-cols-3">
             <Input
-                label="အမှတ်"
+                label={tp('page.score')}
                 type="number"
                 min={0}
                 max={maxScore}
@@ -63,7 +65,7 @@ function GradeForm({ assignmentId, submission, maxScore }: { assignmentId: numbe
             </div>
             <div>
                 <label htmlFor="instructor-assignments-show-2" className={labelCls}>
-                    အခြေအနေ
+                    {tp('page.status')}
                 </label>
                 <select
                     id="instructor-assignments-show-2"
@@ -85,6 +87,7 @@ function GradeForm({ assignmentId, submission, maxScore }: { assignmentId: numbe
 }
 
 export default function Show({ assignment, submissions = [] }: { assignment: Assignment; submissions: Submission[] }) {
+    const { t: tp } = useTranslation();
     const graded = submissions.filter((s) => s.status === 'graded' || s.status === 'returned').length;
     return (
         <LmsShell title={assignment.title} nav="instructor">
@@ -100,7 +103,7 @@ export default function Show({ assignment, submissions = [] }: { assignment: Ass
             />
 
             <LmsCard className="mt-6 p-6">
-                <h2 className={`text-lg font-extrabold ${inkCls}`}>ညွှန်ကြားချက်</h2>
+                <h2 className={`text-lg font-extrabold ${inkCls}`}>{tp('page.instructions')}</h2>
                 <div className={`mt-3 whitespace-pre-wrap leading-7 ${mutedCls}`}>{assignment.instructions}</div>
             </LmsCard>
 
@@ -128,7 +131,7 @@ export default function Show({ assignment, submissions = [] }: { assignment: Ass
                                     {s.status === 'graded' || s.status === 'returned' ? (
                                         <Pill tone="teal">{s.status === 'graded' ? 'အမှတ်ပေးပြီး' : 'ပြန်ပေးပြီး'}</Pill>
                                     ) : (
-                                        <Pill tone="amber">စစ်ဆေးရန်</Pill>
+                                        <Pill tone="amber">{tp('page.check')}</Pill>
                                     )}
                                 </div>
                                 {s.content && (

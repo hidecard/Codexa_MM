@@ -17,6 +17,7 @@ import {
     useDebouncedSearch,
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 // SAMPLE DATA fallback (prototype style): used until Admin/Academy/AssignmentController is wired.
 const SAMPLE_ASSIGNMENTS = [
@@ -88,6 +89,7 @@ export default function Index({
     filters?: { tab?: string; q?: string };
     pending?: number;
 }) {
+    const { t: tp } = useTranslation();
     const list = assignments?.data ?? SAMPLE_ASSIGNMENTS;
     const [query, setQuery] = useState(filters?.q ?? '');
     const tab = (filters?.tab ?? 'all') as 'all' | 'open' | 'closed';
@@ -119,13 +121,13 @@ export default function Index({
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Chip active={tab === 'all'} onClick={() => setTab('all')}>
-                        အားလုံး
+                        {tp('page.all')}
                     </Chip>
                     <Chip active={tab === 'open'} onClick={() => setTab('open')}>
                         ဖွင့်ထားဆဲ
                     </Chip>
                     <Chip active={tab === 'closed'} onClick={() => setTab('closed')}>
-                        ပိတ်ထား
+                        {tp('page.closed')}
                     </Chip>
                 </div>
             </div>
@@ -144,7 +146,7 @@ export default function Index({
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold leading-snug ${inkCls}`}>{a.title}</p>
-                                    {a.status === 'open' ? <Pill tone="teal">ဖွင့်ထားဆဲ</Pill> : <Pill tone="slate">ပိတ်ထား</Pill>}
+                                    {a.status === 'open' ? <Pill tone="teal">ဖွင့်ထားဆဲ</Pill> : <Pill tone="slate">{tp('page.closed')}</Pill>}
                                 </div>
                                 <p className={`mt-1 text-[.8rem] ${mutedCls}`}>
                                     {a.course} · {a.instructor} · အမှတ်ပြည့် {a.max_score} · နောက်ဆုံးရက် {formatDate(a.due_at)}

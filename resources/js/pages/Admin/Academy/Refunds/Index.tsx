@@ -5,6 +5,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { formatKyat } from '@/lib/format';
 import { Chip, EmptyBox, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, mutedCls, Pager, applyFilters, type Paged } from '@/pages/Admin/Academy/_shared';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type RefundRow = {
     id: number;
@@ -16,11 +17,11 @@ type RefundRow = {
     status: 'pending' | 'approved' | 'rejected' | 'processed';
 };
 
-function statusPill(status: string) {
-    if (status === 'pending') return <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill>;
-    if (status === 'approved') return <Pill tone="teal">အတည်ပြုပြီး</Pill>;
-    if (status === 'processed') return <Pill tone="blue">ငွေပြန်အမ်းပြီး</Pill>;
-    return <Pill tone="rose">ပယ်ချပြီး</Pill>;
+function statusPill(status: string, tp: (key: TranslationKey) => string) {
+    if (status === 'pending') return <Pill tone="amber">{tp('page.pending')}</Pill>;
+    if (status === 'approved') return <Pill tone="teal">{tp('page.approved')}</Pill>;
+    if (status === 'processed') return <Pill tone="blue">{tp('page.refunded')}</Pill>;
+    return <Pill tone="rose">{tp('page.rejected')}</Pill>;
 }
 
 export default function Index({
@@ -32,6 +33,7 @@ export default function Index({
     filters?: { tab?: string };
     stats?: { pending: number; pendingTotal: number; approved: number; rejected: number };
 }) {
+    const { t: tp } = useTranslation();
     const tab = (filters?.tab ?? 'all') as 'all' | 'pending' | 'approved' | 'rejected';
     const setTab = (t: typeof tab) => applyFilters('/admin/academy/refunds', { tab: t });
     const [notice, setNotice] = useState('');
@@ -79,21 +81,21 @@ export default function Index({
                 <StatCard label="စောင့်ဆိုင်းဆဲ တောင်းခံမှု" value={`${pendingCount} ခု`} icon={RotateCcw} tone="amber" />
                 <StatCard label="စောင့်ဆိုင်းဆဲ ပမာဏ" value={formatKyat(pendingTotal)} icon={RotateCcw} tone="blue" />
                 <StatCard label="အတည်ပြုပြီး (ဒီလ)" value={`${approvedCount} ခု`} icon={Check} tone="teal" />
-                <StatCard label="ပယ်ချပြီး" value={`${rejectedCount} ခု`} icon={X} tone="rose" />
+                <StatCard label={tp('page.rejected')} value={`${rejectedCount} ခု`} icon={X} tone="rose" />
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
                 <Chip active={tab === 'all'} onClick={() => setTab('all')}>
-                    အားလုံး
+                    {tp('page.all')}
                 </Chip>
                 <Chip active={tab === 'pending'} onClick={() => setTab('pending')}>
-                    စောင့်ဆိုင်းဆဲ
+                    {tp('page.pending')}
                 </Chip>
                 <Chip active={tab === 'approved'} onClick={() => setTab('approved')}>
-                    အတည်ပြုပြီး
+                    {tp('page.approved')}
                 </Chip>
                 <Chip active={tab === 'rejected'} onClick={() => setTab('rejected')}>
-                    ပယ်ချပြီး
+                    {tp('page.rejected')}
                 </Chip>
             </div>
 
@@ -109,7 +111,7 @@ export default function Index({
                                 <div className="min-w-0 flex-1">
                                     <div className="flex flex-wrap items-center gap-2">
                                         <p className={`text-[.95rem] font-extrabold ${inkCls}`}>{r.student}</p>
-                                        {statusPill(r.status)}
+                                        {statusPill(r.status, tp)}
                                     </div>
                                     <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
                                         {r.course} · {r.date} · {formatKyat(r.amount)}
@@ -119,7 +121,7 @@ export default function Index({
                                 {r.status === 'pending' && (
                                     <div className="flex flex-none flex-wrap gap-2">
                                         <button type="button" className={btnGhostCls} onClick={() => approve(r.id)}>
-                                            <Check className="size-4" /> အတည်ပြုရန်
+                                            <Check className="size-4" /> {tp('page.approve')}
                                         </button>
                                         <button type="button" className={btnGhostCls} onClick={() => reject(r.id)}>
                                             <X className="size-4" /> ပယ်ချရန်

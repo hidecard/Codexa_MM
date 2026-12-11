@@ -7,6 +7,7 @@ import { SectionCard } from '@/components/lms/section-card';
 import { formatKyat } from '@/lib/format';
 import { Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, btnGhostCls, inkCls, mutedCls, type Paged, applyFilters } from '@/pages/Admin/Academy/_shared';
 import { type SampleTxn } from '@/pages/Admin/Academy/_sample';
+import { useTranslation } from '@/lib/i18n';
 
 type PaymentRow = Omit<SampleTxn, 'status'> & { pid: number; status: 'success' | 'pending' | 'refunded' | 'rejected' };
 type PaymentStats = { todayRevenue: number; todayCount: number; weekRevenue: number; monthRevenue: number; monthCount: number; pendingCount: number };
@@ -23,6 +24,7 @@ export default function Index({
     payMix: PayMixRow[];
     filters?: { tab?: string };
 }) {
+    const { t: tp } = useTranslation();
     const tab = (filters?.tab ?? 'all') as 'all' | 'success' | 'pending' | 'refunded';
     const setTab = (t: typeof tab) => applyFilters('/admin/academy/payments', { tab: t });
     const [notice, setNotice] = useState('');
@@ -40,11 +42,11 @@ export default function Index({
     };
 
     return (
-        <LmsShell title="ငွေပေးချေမှုများ" nav="admin">
-            <Head title="ငွေပေးချေမှုများ" />
+        <LmsShell title={tp('page.payments')} nav="admin">
+            <Head title={tp('page.payments')} />
             <PageIntro
                 eyebrow="ADMIN"
-                title="ငွေပေးချေမှုများ"
+                title={tp('page.payments')}
                 description="သင်တန်းကြေးနဲ့ Pro Plan ပေးချေမှုအားလုံးကို စစ်ဆေး အတည်ပြုရန်"
                 actions={
                     <button type="button" className={btnGhostCls}>
@@ -71,13 +73,13 @@ export default function Index({
 
             <div className="mt-6 flex flex-wrap gap-2">
                 <Chip active={tab === 'all'} onClick={() => setTab('all')}>
-                    အားလုံး
+                    {tp('page.all')}
                 </Chip>
                 <Chip active={tab === 'success'} onClick={() => setTab('success')}>
                     အောင်မြင်
                 </Chip>
                 <Chip active={tab === 'pending'} onClick={() => setTab('pending')}>
-                    စောင့်ဆိုင်းဆဲ
+                    {tp('page.pending')}
                 </Chip>
                 <Chip active={tab === 'refunded'} onClick={() => setTab('refunded')}>
                     ငွေပြန်အမ်း
@@ -86,7 +88,7 @@ export default function Index({
 
             {list.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ဒီ filter မှာ ပေးချေမှု မရှိပါ" description="တခြား filter ဖြင့် ပြန်ကြည့်ပါ" />
+                    <EmptyBox title="ဒီ filter မှာ ပေးချေမှု မရှိပါ" description={tp('page.try_different_filter')} />
                 </div>
             ) : (
                 <div className="mt-4 space-y-3.5">
@@ -96,13 +98,13 @@ export default function Index({
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold ${inkCls}`}>{t.n}</p>
                                     {t.status === 'success' ? (
-                                        <Pill tone="teal">ပေးချေပြီး</Pill>
+                                        <Pill tone="teal">{tp('page.paid')}</Pill>
                                     ) : t.status === 'pending' ? (
-                                        <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill>
+                                        <Pill tone="amber">{tp('page.pending')}</Pill>
                                     ) : t.status === 'refunded' ? (
-                                        <Pill tone="rose">ငွေပြန်အမ်းပြီး</Pill>
+                                        <Pill tone="rose">{tp('page.refunded')}</Pill>
                                     ) : (
-                                        <Pill tone="rose">ပယ်ချပြီး</Pill>
+                                        <Pill tone="rose">{tp('page.rejected')}</Pill>
                                     )}
                                 </div>
                                 <p className={`mt-1 text-[.8rem] ${mutedCls}`}>
@@ -114,7 +116,7 @@ export default function Index({
                                 {t.status === 'pending' && (
                                     <>
                                         <button type="button" className={btnGhostCls} onClick={() => approve(t)}>
-                                            <Check className="size-4" /> အတည်ပြုရန်
+                                            <Check className="size-4" /> {tp('page.approve')}
                                         </button>
                                         <button type="button" className={btnGhostCls} onClick={() => reject(t)}>
                                             <X className="size-4" /> ပယ်ချရန်

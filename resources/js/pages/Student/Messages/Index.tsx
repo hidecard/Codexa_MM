@@ -129,7 +129,7 @@ export default function Index({ threads, contacts }: Props) {
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                        <MessageCircle className="size-7 text-teal-600" /> မက်ဆေ့ချ်များ
+                        <MessageCircle className="size-7 text-teal-600 dark:text-teal-300" /> မက်ဆေ့ချ်များ
                     </h1>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                         ဆရာ/ဆရာမများနှင့် Support အဖွဲ့နှင့် စကားပြောရန်{unreadTotal > 0 ? ` · မဖတ်ရသေး ${unreadTotal} စောင်` : ''}

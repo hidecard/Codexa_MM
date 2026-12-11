@@ -99,6 +99,7 @@ export default function Show({ quotation, flash }: Props) {
                             {quotation.items?.length ? (
                                 <div className="mt-4 overflow-x-auto">
                                     <table className="w-full text-left text-sm">
+                                        <caption className="sr-only">Quotation items</caption>
                                         <thead>
                                             <tr className="border-b border-slate-200 text-slate-500">
                                                 <th scope="col" className="py-2 pr-4 font-semibold">

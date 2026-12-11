@@ -4,12 +4,14 @@ import { ChevronDown, Play, Plus, Trash2 } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/lib/i18n';
 
 type LessonRow = { id: number; title: string; type: string; duration: number; video?: string | null };
 type ModuleRow = { id: number; title: string; description: string | null; position: number; lessons: LessonRow[] };
 type CourseOption = { id: number; title: string };
 
 export default function Index({ courses = [], courseId = 0, modules = [] }: { courses?: CourseOption[]; courseId?: number; modules?: ModuleRow[] }) {
+    const { t: tp } = useTranslation();
     const [open, setOpen] = useState<Record<number, boolean>>({});
     const [newModule, setNewModule] = useState('');
     const [lessonForm, setLessonForm] = useState<number | null>(null);
@@ -106,7 +108,7 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
                         သင်တန်း ရွေးရန်
                     </label>
                     <select id="admin-academy-curriculum-1" className={inputCls} value={courseId} onChange={(e) => pickCourse(Number(e.target.value))}>
-                        {courses.length === 0 && <option value={0}>သင်တန်း မရှိသေးပါ</option>}
+                        {courses.length === 0 && <option value={0}>{tp('page.no_courses_short')}</option>}
                         {courses.map((c) => (
                             <option key={c.id} value={c.id}>
                                 {c.title}
@@ -128,7 +130,7 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
                         />
                     </div>
                     <button type="submit" className={btnAccentCls}>
-                        <Plus className="size-4" /> ထည့်ရန်
+                        <Plus className="size-4" /> {tp('page.add')}
                     </button>
                 </form>
             </div>
@@ -182,7 +184,7 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
                                                     <span className={mutedCls}>{l.duration} မိနစ်</span>
                                                     {l.video && (
                                                         <a href={l.video} target="_blank" rel="noreferrer" className={btnGhostCls}>
-                                                            YouTube
+                                                            YouTube <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
                                                         </a>
                                                     )}
                                                     <button
@@ -247,10 +249,10 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
                                                 အခမဲ့
                                             </label>
                                             <button type="submit" className={btnAccentCls}>
-                                                <Plus className="size-4" /> ထည့်ရန်
+                                                <Plus className="size-4" /> {tp('page.add')}
                                             </button>
                                             <button type="button" className={btnGhostCls} onClick={() => setLessonForm(null)}>
-                                                ပယ်ဖျက်ရန်
+                                                {tp('common.cancel')}
                                             </button>
                                         </form>
                                     ) : (

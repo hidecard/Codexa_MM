@@ -3,12 +3,13 @@ import { usePage } from '@inertiajs/react';
 /**
  * i18n readiness scaffold.
  *
- * Strings live in lang/{en,my}/{nav,auth,common,portal}.php and are shared to
+ * Strings live in lang/{en,my}/{nav,auth,common,portal,page}.php and are shared to
  * every page by HandleInertiaRequests nested by group, English base
  * with the active locale overlaid (untranslated keys fall back to
  * English). Add a key to lang/en first, then to this union, then use
- * t('group.key') in shared components. Page copy is intentionally not
- * migrated yet — translation is owner/content work.
+ * t('group.key') in components. Page-body labels migrated so far live
+ * in the 'page' group (Burmese copied verbatim from existing UI);
+ * longer content copy is not migrated — translation is owner work.
  */
 export type Locale = 'en' | 'my';
 
@@ -236,9 +237,74 @@ export type TranslationKey =
     | 'auth.tagline'
     | 'auth.headline'
     | 'auth.subcopy'
-    | 'auth.footer_line';
+    | 'auth.footer_line'
+    | 'common.opens_in_new_tab'
+    | 'page.course'
+    | 'page.all'
+    | 'page.view_courses'
+    | 'page.category'
+    | 'page.delete'
+    | 'page.rejected'
+    | 'page.pending'
+    | 'page.title'
+    | 'page.student'
+    | 'page.description'
+    | 'page.status'
+    | 'page.search_courses'
+    | 'page.certificate'
+    | 'page.instructor'
+    | 'page.subject'
+    | 'page.no_courses_yet'
+    | 'page.paid'
+    | 'page.name'
+    | 'page.courses'
+    | 'page.open'
+    | 'page.approved'
+    | 'page.closed'
+    | 'page.completed'
+    | 'page.all_courses'
+    | 'page.payments'
+    | 'page.refunded'
+    | 'page.contact'
+    | 'page.details'
+    | 'page.payment_history'
+    | 'page.payment'
+    | 'page.price_kyat'
+    | 'page.edit'
+    | 'page.free_preview'
+    | 'page.correct_answer'
+    | 'page.reply'
+    | 'page.add'
+    | 'page.choose'
+    | 'page.overview'
+    | 'page.level'
+    | 'page.score'
+    | 'page.instructions'
+    | 'page.announcements'
+    | 'page.check'
+    | 'page.hidden'
+    | 'page.teacher'
+    | 'page.waiting'
+    | 'page.finished'
+    | 'page.pay'
+    | 'page.approve'
+    | 'page.basic_info'
+    | 'page.print'
+    | 'page.view_certificate'
+    | 'page.watch_recording'
+    | 'page.open_course'
+    | 'page.search_course_short'
+    | 'page.no_courses_short'
+    | 'page.try_different_filter'
+    | 'page.filter_hint'
+    | 'page.average_rating'
+    | 'page.duration_minutes'
+    | 'page.save_changes'
+    | 'page.unlimited'
+    | 'page.choose_course'
+    | 'page.total_students';
 
-export type Translations = Partial<Record<'nav' | 'auth' | 'common' | 'portal', Partial<Record<string, string>>>>;
+export type Translations = Partial<Record<'nav' | 'auth' | 'common' | 'portal' | 'page', Partial<Record<string, string>>>>;
 
 type I18nProps = {
     locale?: string;
@@ -247,7 +313,7 @@ type I18nProps = {
 
 /** Pure lookup, usable outside React. Falls back to the key itself. */
 export function translate(translations: Translations | undefined, key: TranslationKey, replacements?: Record<string, string | number>): string {
-    const [group, name] = key.split('.') as ['nav' | 'auth' | 'common' | 'portal', string];
+    const [group, name] = key.split('.') as ['nav' | 'auth' | 'common' | 'portal' | 'page', string];
     let text = translations?.[group]?.[name] ?? key;
     if (replacements) {
         for (const [name, value] of Object.entries(replacements)) {

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Head } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { Plus, Users } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type Group = { id: number; name: string; topic: string; members: number; desc: string; meet: string; joined: boolean };
 type Props = { groups?: Group[] };
@@ -67,6 +68,7 @@ const SAMPLE_GROUPS: Group[] = [
 const TOPICS = ['Web Development', 'Programming', 'Backend', 'Mobile', 'Design', 'Career'];
 
 export default function Index({ groups }: Props) {
+    const { t: tp } = useTranslation();
     const [list, setList] = useState<Group[]>(groups && groups.length > 0 ? groups : SAMPLE_GROUPS);
     const [showForm, setShowForm] = useState(false);
     const [name, setName] = useState('');
@@ -102,7 +104,7 @@ export default function Index({ groups }: Props) {
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                        <Users className="size-7 text-teal-600" /> လေ့လာမှု အဖွဲ့များ
+                        <Users className="size-7 text-teal-600 dark:text-teal-300" /> လေ့လာမှု အဖွဲ့များ
                     </h1>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                         အဖွဲ့ {list.length} ခု · ဝင်ထားတာ {joinedCount} ခု
@@ -122,14 +124,14 @@ export default function Index({ groups }: Props) {
                     <h2 className="font-extrabold text-slate-900 dark:text-white">အဖွဲ့ အသစ် ဖွဲ့ရန်</h2>
                     <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_200px]">
                         <input
-                            aria-label="အကြောင်းအရာ"
+                            aria-label={tp('page.subject')}
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="အဖွဲ့ အမည်"
                             className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                         />
                         <select
-                            aria-label="အကြောင်းအရာ"
+                            aria-label={tp('page.subject')}
                             value={topic}
                             onChange={(e) => setTopic(e.target.value)}
                             className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"

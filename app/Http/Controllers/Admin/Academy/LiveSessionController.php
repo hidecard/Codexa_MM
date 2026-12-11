@@ -11,6 +11,7 @@ use App\Models\SessionRecording;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -177,37 +178,82 @@ class LiveSessionController extends Controller
         // Real recordings attached to sessions, with real view counts,
         // plus ended sessions that have no recording yet (shown without
         // a video link, so they don't vanish from the recordings tab).
-        $recorded = SessionRecording::query()
-            ->with(['session:id,title,scheduled_at,course_id', 'session.instructor:id,name'])
-            ->whereHas('session', $visible)
-            ->latest()
-            ->get()
-            ->map(fn (SessionRecording $r) => $r->toDisplayArray());
+        // The two sets are UNIONed in SQL so the tab paginates server-side
+        // (50/page, recordings_page) instead of loading every row.
+        // Ordering matches the old in-PHP merge: session date desc, then
+        // recordings before unrecorded sessions on the same day, then
+        // newest recording / latest session first.
+        $visibleSessions = fn ($q) => $q
+            ->whereNull('live_sessions.course_id')
+            ->orWhereIn('live_sessions.course_id', $enrolledCourseIds);
 
-        $unrecorded = LiveSession::query()
-            ->where($visible)
-            ->with(['course:id,title', 'instructor:id,name'])
-            ->where('status', LiveSession::STATUS_ENDED)
-            ->whereDoesntHave('recordings')
-            ->orderByDesc('scheduled_at')
-            ->get()
-            ->map(fn (LiveSession $s) => [
-                'id' => 0,
-                'live_session_id' => $s->id,
-                'title' => $s->title,
-                'video_url' => null,
-                'duration' => '',
-                'dur' => $this->formatDuration($s->duration_minutes),
-                'views' => 0,
-                'session_title' => $s->title,
-                'instructor' => $s->instructor?->name ?? '',
-                'date' => $s->scheduled_at?->format('Y-m-d') ?? '',
-                'course' => $s->course_id ?? 0,
+        $recordings = DB::table('session_recordings')
+            ->join('live_sessions', 'live_sessions.id', '=', 'session_recordings.live_session_id')
+            ->join('users', 'users.id', '=', 'live_sessions.instructor_id')
+            ->where($visibleSessions)
+            ->select([
+                'session_recordings.id as id',
+                'session_recordings.live_session_id as live_session_id',
+                'session_recordings.title as title',
+                'session_recordings.video_url as video_url',
+                'session_recordings.duration as duration',
+                'session_recordings.views as views',
+                'live_sessions.title as session_title',
+                'users.name as instructor',
+                DB::raw('DATE(live_sessions.scheduled_at) as date'),
+                DB::raw('COALESCE(live_sessions.course_id, 0) as course'),
+                'live_sessions.duration_minutes as duration_minutes',
+                DB::raw('0 as is_unrecorded'),
+                'session_recordings.created_at as sort_ts',
             ]);
 
-        $recorded = $recorded->concat($unrecorded)
-            ->sortByDesc('date')
-            ->values();
+        $unrecorded = DB::table('live_sessions')
+            ->join('users', 'users.id', '=', 'live_sessions.instructor_id')
+            ->where($visibleSessions)
+            ->where('live_sessions.status', LiveSession::STATUS_ENDED)
+            ->whereNotExists(fn ($q) => $q->select(DB::raw(1))
+                ->from('session_recordings')
+                ->whereColumn('session_recordings.live_session_id', 'live_sessions.id'))
+            ->select([
+                DB::raw('0 as id'),
+                'live_sessions.id as live_session_id',
+                'live_sessions.title as title',
+                DB::raw('NULL as video_url'),
+                DB::raw("'' as duration"),
+                DB::raw('0 as views'),
+                'live_sessions.title as session_title',
+                'users.name as instructor',
+                DB::raw('DATE(live_sessions.scheduled_at) as date'),
+                DB::raw('COALESCE(live_sessions.course_id, 0) as course'),
+                'live_sessions.duration_minutes as duration_minutes',
+                DB::raw('1 as is_unrecorded'),
+                'live_sessions.scheduled_at as sort_ts',
+            ]);
+
+        $recorded = DB::query()
+            ->fromSub($recordings->unionAll($unrecorded), 'recorded_rows')
+            ->orderByDesc('date')
+            ->orderBy('is_unrecorded')
+            ->orderByDesc('sort_ts')
+            ->orderByDesc('live_session_id')
+            ->orderByDesc('id')
+            ->paginate(50, ['*'], 'recordings_page')
+            ->withQueryString()
+            ->through(fn ($row) => [
+                'id' => (int) $row->id,
+                'live_session_id' => (int) $row->live_session_id,
+                'title' => $row->title,
+                'video_url' => $row->video_url,
+                'duration' => $row->duration ?? '',
+                'dur' => (int) $row->id > 0
+                    ? ($row->duration ?? '')
+                    : $this->formatDuration($row->duration_minutes !== null ? (int) $row->duration_minutes : null),
+                'views' => (int) $row->views,
+                'session_title' => $row->session_title,
+                'instructor' => $row->instructor ?? '',
+                'date' => $row->date ?? '',
+                'course' => (int) $row->course,
+            ]);
 
         return Inertia::render('Student/LiveClasses/Index', [
             'upcoming' => $upcoming,

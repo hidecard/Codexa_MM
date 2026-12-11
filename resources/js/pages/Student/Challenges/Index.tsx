@@ -134,7 +134,7 @@ export default function Index({ challenges }: Props) {
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                        <Code2 className="size-7 text-teal-600" /> Code Challenge
+                        <Code2 className="size-7 text-teal-600 dark:text-teal-300" /> Code Challenge
                     </h1>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                         နေ့စဉ် coding challenge တွေ ဖြေပြီး XP စုပါ · ဖြေပြီးသား {solvedCount}/{list.length} · ရရှိပြီး XP {earnedXp}
@@ -224,7 +224,7 @@ export default function Index({ challenges }: Props) {
                             </div>
                             <button
                                 onClick={run}
-                                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-slate-950 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-slate-950 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
                                 <Play className="size-4" /> Run &amp; စစ်ဆေးရန်
                             </button>

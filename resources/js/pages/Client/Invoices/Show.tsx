@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { ClientPage, Meta, PortalCard, StatusBadge } from '@/components/client-portal';
 import { CardContent } from '@/components/ui/card';
 import { formatDate, formatKyat } from '@/lib/format';
+import { useTranslation } from '@/lib/i18n';
 
 type InvoiceItem = {
     id: number;
@@ -41,6 +42,7 @@ type Invoice = {
 type Props = { invoice: Invoice; paymentsEnabled?: boolean };
 
 export default function Show({ invoice, paymentsEnabled = false }: Props) {
+    const { t: tp } = useTranslation();
     const balance = Number(invoice.total) - Number(invoice.paid_amount);
     const payForm = useForm({ amount: '' });
 
@@ -61,7 +63,7 @@ export default function Show({ invoice, paymentsEnabled = false }: Props) {
                         rel="noreferrer"
                         className="text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                     >
-                        Print / PDF
+                        Print / PDF <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
                     </a>
                     <StatusBadge value={invoice.status} />
                 </div>
@@ -117,6 +119,7 @@ export default function Show({ invoice, paymentsEnabled = false }: Props) {
                             {invoice.items?.length ? (
                                 <div className="mt-4 overflow-x-auto">
                                     <table className="w-full text-left text-sm">
+                                        <caption className="sr-only">Invoice items</caption>
                                         <thead>
                                             <tr className="border-b border-slate-200 text-slate-500">
                                                 <th scope="col" className="py-2 pr-4 font-semibold">

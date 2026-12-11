@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { LocaleSwitcher } from '@/components/shared/locale-switcher';
@@ -20,7 +20,21 @@ export function AppShell({ navItems = [], children }: AppShellProps) {
     const { props, url } = usePage<SharedProps>();
     const user = props.auth?.user;
     const [open, setOpen] = useState(false);
+    const toggleRef = useRef<HTMLButtonElement>(null);
     const { t } = useTranslation();
+
+    // Inline disclosure, not a modal: Escape closes + focus back to toggle.
+    useEffect(() => {
+        if (!open) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setOpen(false);
+                toggleRef.current?.focus();
+            }
+        };
+        document.addEventListener('keydown', onKey);
+        return () => document.removeEventListener('keydown', onKey);
+    }, [open]);
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-950">
@@ -60,6 +74,7 @@ export function AppShell({ navItems = [], children }: AppShellProps) {
                         <LocaleSwitcher className="hidden sm:inline-flex" />
                         {navItems.length > 0 && (
                             <button
+                                ref={toggleRef}
                                 type="button"
                                 className="inline-flex items-center justify-center rounded-lg p-2 text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 md:hidden"
                                 aria-expanded={open}

@@ -6,6 +6,7 @@ import { StatCard } from '@/components/lms/stat-card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Avatar, LmsCard, PageIntro, btnAccentCls, btnGhostCls, inkCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type ProfileUser = { id: number; name: string; email: string };
 type ProfileData = { bio?: string | null; phone?: string | null; address?: string | null };
@@ -31,6 +32,7 @@ function initials(name: string) {
 }
 
 export default function Profile({ user, profile, stats, courses = [] }: Props) {
+    const { t: tp } = useTranslation();
     const { flash } = usePage<Props>().props;
     const name = user?.name ?? '';
     const { data, setData, put, processing, errors } = useForm({
@@ -74,16 +76,16 @@ export default function Profile({ user, profile, stats, courses = [] }: Props) {
                     <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                             <h2 className={`text-xl font-extrabold ${inkCls}`}>{name}</h2>
-                            <BadgeCheck className="size-5 text-teal-600" />
+                            <BadgeCheck className="size-5 text-teal-600 dark:text-teal-300" />
                         </div>
                         <p className={`mt-0.5 text-sm ${mutedCls}`}>{user?.email ?? ''}</p>
                     </div>
                 </div>
                 <div className="mt-6 grid gap-3.5 sm:grid-cols-3">
-                    <StatCard label="သင်တန်း" value={String(stats?.courses ?? 0)} sub="Published သင်တန်းများ" icon={BookOpen} tone="purple" />
-                    <StatCard label="ကျောင်းသား စုစုပေါင်း" value={(stats?.students ?? 0).toLocaleString()} sub="စာရင်းသွင်းထားသူ" icon={Users} tone="blue" />
+                    <StatCard label={tp('page.course')} value={String(stats?.courses ?? 0)} sub="Published သင်တန်းများ" icon={BookOpen} tone="purple" />
+                    <StatCard label={tp('page.total_students')} value={(stats?.students ?? 0).toLocaleString()} sub="စာရင်းသွင်းထားသူ" icon={Users} tone="blue" />
                     <StatCard
-                        label="ပျမ်းမျှ Rating"
+                        label={tp('page.average_rating')}
                         value={(stats?.avgRating ?? 0).toFixed(1)}
                         sub={`Review ${(stats?.reviewCount ?? 0).toLocaleString()} ခု`}
                         icon={Star}
@@ -97,7 +99,7 @@ export default function Profile({ user, profile, stats, courses = [] }: Props) {
                 <form onSubmit={submit} className="mt-4 grid gap-5">
                     <div className="grid gap-5 sm:grid-cols-2">
                         <div>
-                            <Input label="အမည်" value={data.name} onChange={(e) => setData('name', e.target.value)} required />
+                            <Input label={tp('page.name')} value={data.name} onChange={(e) => setData('name', e.target.value)} required />
                             {errors.name && (
                                 <p role="alert" className="mt-1 text-xs text-rose-600">
                                     {errors.name}
@@ -146,7 +148,7 @@ export default function Profile({ user, profile, stats, courses = [] }: Props) {
             <LmsCard className="mt-6 p-5 sm:p-6">
                 <h2 className={`text-lg font-extrabold ${inkCls}`}>သင်ကြားတဲ့ သင်တန်းများ</h2>
                 {courses.length === 0 ? (
-                    <p className={`mt-3 text-sm ${mutedCls}`}>သင်တန်း မရှိသေးပါ။</p>
+                    <p className={`mt-3 text-sm ${mutedCls}`}>{tp('page.no_courses_yet')}</p>
                 ) : (
                     <ul className="mt-3 space-y-2">
                         {courses.map((c) => (

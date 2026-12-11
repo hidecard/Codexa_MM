@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { PublicLayout } from '@/components/shared/public-layout';
+import { useTranslation } from '@/lib/i18n';
 
 const sections = [
     {
@@ -25,6 +26,7 @@ const sections = [
 ];
 
 export default function PrivacyPolicy() {
+    const { t: tp } = useTranslation();
     return (
         <PublicLayout>
             <Head title="ကိုယ်ရေး လုံခြုံမှု မူဝါဒ" />
@@ -59,7 +61,7 @@ export default function PrivacyPolicy() {
                 <p className="mt-8 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">
                     မေးခွန်း ရှိရင်{' '}
                     <Link href="/contact" className="font-semibold text-teal-700 dark:text-teal-300">
-                        ဆက်သွယ်ရန်
+                        {tp('page.contact')}
                     </Link>{' '}
                     page ကနေ မေးမြန်းနိုင်ပါတယ်။
                 </p>

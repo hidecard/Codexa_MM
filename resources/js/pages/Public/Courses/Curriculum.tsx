@@ -3,6 +3,7 @@ import { ArrowLeft, BookOpen, Check, Clock3, Play } from 'lucide-react';
 import { useState } from 'react';
 import { PublicLayout } from '@/components/shared/public-layout';
 import { SAMPLE_COURSES, categoryMeta } from '../sample-data';
+import { useTranslation } from '@/lib/i18n';
 
 type Lesson = { id: number; title: string; duration: number; type: string; is_free: boolean };
 type Module = { id: number; title: string; description?: string | null; position: number; lessons?: Lesson[] };
@@ -18,6 +19,7 @@ type Course = {
 type Props = { course?: Course | null };
 
 export default function Curriculum({ course: apiCourse }: Props) {
+    const { t: tp } = useTranslation();
     const usingSample = !apiCourse;
     const sample = SAMPLE_COURSES[3]; // React.js Complete Course
     const course: Course = apiCourse ?? {
@@ -138,7 +140,7 @@ export default function Curriculum({ course: apiCourse }: Props) {
                                                     )}
                                                     {lesson.is_free ? (
                                                         <span className="rounded-full bg-teal-500/10 px-2 py-0.5 font-bold text-teal-700 dark:text-teal-300">
-                                                            အခမဲ့ ကြည့်ရန်
+                                                            {tp('page.free_preview')}
                                                         </span>
                                                     ) : (
                                                         `${lesson.duration} မိနစ်`
@@ -172,7 +174,7 @@ export default function Curriculum({ course: apiCourse }: Props) {
                         href="/courses"
                         className="rounded-xl bg-white px-5 py-3 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                     >
-                        သင်တန်း အားလုံး
+                        {tp('page.all_courses')}
                     </Link>
                 </div>
             </div>

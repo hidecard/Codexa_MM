@@ -28,8 +28,14 @@
     --color-lms-accent-ink: var(--lms-accent-ink);
     --color-lms-glow: var(--lms-glow);
 
-    /* LMS accent palette (static). */
-    --color-lms-teal: #0ea892;
+    /* LMS accent palette (static).
+       AA: teal-600/lms-teal darkened #0d9488/#0ea892 -> #0a7568 so white
+       button text is 5.59:1 (was 3.74/2.99) and teal text on the light
+       page bg #edf0f7 is 4.90:1 (was 3.28/2.62). Brand blue #2563eb and
+       navy #0f172a/#0d1730 unchanged; teal-500 stays bright for focus
+       rings / decorative / dark tints only (never white text on it). */
+    --color-teal-600: #0a7568;
+    --color-lms-teal: #0a7568;
     --color-lms-teal-bright: #2dd4bf;
     --color-lms-navy: #0d1730;
     --color-lms-navy-deep: #070d1f;
@@ -54,7 +60,7 @@
         --lms-faint: #5a6a8a; /* AA: 5.44:1 white, 4.76:1 bg (was #8494b3, 3.06:1) */
         --lms-line: #dce3f0;
         --lms-line-soft: #e7ecf5;
-        --lms-accent: #078575;
+        --lms-accent: #0a6e63; /* AA: 6.13:1 white, 5.38:1 page bg (was #078575, 4.54/3.98) */
         --lms-accent-ink: #ffffff;
         --lms-chip: #eef3fb;
         --lms-glow: rgba(20, 184, 166, 0.16);

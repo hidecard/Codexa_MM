@@ -61,4 +61,5 @@ return [
     'status_client_review' => 'client review',
     'light_mode' => 'Light mode',
     'dark_mode' => 'Dark mode',
+    'opens_in_new_tab' => '(opens in new tab)',
 ];

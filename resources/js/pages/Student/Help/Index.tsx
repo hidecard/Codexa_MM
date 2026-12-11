@@ -37,7 +37,7 @@ export default function Index({ faqs, supportId }: Props) {
             <Head title="Help & FAQ" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <HelpCircle className="size-7 text-teal-600" /> အကူအညီ &amp; FAQ
+                    <HelpCircle className="size-7 text-teal-600 dark:text-teal-300" /> အကူအညီ &amp; FAQ
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">အမေးများသော မေးခွန်းများနှင့် Support အဖွဲ့ထံ ဆက်သွယ်ရန်</p>
             </div>
@@ -77,7 +77,7 @@ export default function Index({ faqs, supportId }: Props) {
                 <div className="lg:col-span-2">
                     <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-24">
                         <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
-                            <LifeBuoy className="size-5 text-teal-600" /> Support သို့ ဆက်သွယ်ရန်
+                            <LifeBuoy className="size-5 text-teal-600 dark:text-teal-300" /> Support သို့ ဆက်သွယ်ရန်
                         </h2>
                         {sent ? (
                             <div className="mt-4 rounded-xl bg-emerald-50 p-4 text-sm leading-6 text-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-200">

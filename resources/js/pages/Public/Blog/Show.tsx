@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import { PublicLayout } from '@/components/shared/public-layout';
 import { SAMPLE_POSTS, categoryMeta, initials, instructorInfo } from '../sample-data';
+import { useTranslation } from '@/lib/i18n';
 
 type Post = {
     title: string;
@@ -31,6 +32,7 @@ function formatDate(iso: string | null | undefined): string {
 }
 
 export default function Show({ post: apiPost, related = [] }: Props) {
+    const { t: tp } = useTranslation();
     const sample = SAMPLE_POSTS[0];
     const usingSample = !apiPost;
     const post: Post = apiPost ?? {
@@ -118,7 +120,7 @@ export default function Show({ post: apiPost, related = [] }: Props) {
                     </div>
                     <div className="mt-8 flex flex-wrap gap-2.5 border-t border-[#e7ecf5] pt-5 dark:border-[#18264a]">
                         <Link href="/courses" className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700">
-                            သင်တန်းများ ကြည့်ရန်
+                            {tp('page.view_courses')}
                         </Link>
                         <Link
                             href="/blog"

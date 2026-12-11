@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { Bell, CalendarDays, Eye, PlayCircle, Radio, Users } from 'lucide-react';
 import { postJson } from '@/lib/csrf';
+import { useTranslation } from '@/lib/i18n';
 
 type LiveClass = {
     id: number;
@@ -34,6 +35,7 @@ type Recorded = {
 type Props = { upcoming?: LiveClass[]; recorded?: Recorded[] };
 
 export default function Index({ upcoming = [], recorded = [] }: Props) {
+    const { t: tp } = useTranslation();
     const list = upcoming;
     const recs = recorded;
     const [tab, setTab] = useState<'all' | 'upcoming' | 'recorded'>('all');
@@ -135,7 +137,7 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
                                             href={`/student/live-classes/${s.id}`}
                                             className="rounded-xl border border-slate-200 px-4 py-2.5 text-center text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                         >
-                                            အသေးစိတ်
+                                            {tp('page.details')}
                                         </Link>
                                     </div>
                                 </article>
@@ -148,7 +150,7 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
             {tab !== 'upcoming' && (
                 <section className="mt-8">
                     <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
-                        <PlayCircle className="size-5 text-teal-600" /> Live မှတ်တမ်းများ
+                        <PlayCircle className="size-5 text-teal-600 dark:text-teal-300" /> Live မှတ်တမ်းများ
                     </h2>
                     {recs.length === 0 ? (
                         <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">မှတ်တမ်း မရှိသေးပါ — live class ပြီးဆုံးရင် မှတ်တမ်းတွေ ဒီမှာ ပေါ်လာပါမယ်။</p>
@@ -161,7 +163,7 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
                                 >
                                     {r.video_url ? (
                                         <a
-                                            aria-label={`${r.title} — မှတ်တမ်း ကြည့်ရန်`}
+                                            aria-label={`${r.title} — ${tp('page.watch_recording')} ${tp('common.opens_in_new_tab')}`}
                                             href={r.video_url}
                                             target="_blank"
                                             rel="noreferrer"
@@ -194,9 +196,9 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
                                                 target="_blank"
                                                 rel="noreferrer"
                                                 onClick={() => trackView(r)}
-                                                className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                                className="text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             >
-                                                မှတ်တမ်း ကြည့်ရန် →
+                                                {tp('page.watch_recording')} → <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
                                             </a>
                                         ) : (
                                             <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">မှတ်တမ်း မရှိသေးပါ</span>
@@ -204,7 +206,7 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
                                         {r.course > 0 && (
                                             <Link
                                                 href={`/student/courses/${r.course}/learn`}
-                                                className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                                className="text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             >
                                                 သင်တန်း ဖွင့်ရန် →
                                             </Link>

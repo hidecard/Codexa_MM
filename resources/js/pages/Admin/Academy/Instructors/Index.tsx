@@ -7,6 +7,7 @@ import { SectionCard } from '@/components/lms/section-card';
 import { formatKyat, formatNumber } from '@/lib/format';
 import { Avatar, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, mutedCls, Pager, type Paged } from '@/pages/Admin/Academy/_shared';
 import type { SampleInstructor } from '@/pages/Admin/Academy/_sample';
+import { useTranslation } from '@/lib/i18n';
 
 type InstructorRow = SampleInstructor & { id: number; status: string };
 type InstructorApp = {
@@ -33,6 +34,7 @@ export default function Index({
     applications?: Paged<InstructorApp>;
     stats?: { total: number; suspended: number; pendingApps: number; avgRating: number; monthShare: number };
 }) {
+    const { t: tp } = useTranslation();
     const [notice, setNotice] = useState('');
     const [appNotes, setAppNotes] = useState<Record<number, string>>({});
 
@@ -93,7 +95,7 @@ export default function Index({
                     tone="blue"
                 />
                 <StatCard label="လျှောက်လွှာ စောင့်ဆိုင်းဆဲ" value={`${pendingAppsCount} ခု`} sub="စစ်ဆေး အတည်ပြုရန် လိုအပ်ပါတယ်" icon={Users} tone="amber" />
-                <StatCard label="ပျမ်းမျှ Rating" value={`${avgRating.toFixed(1)} / 5`} icon={Star} tone="teal" />
+                <StatCard label={tp('page.average_rating')} value={`${avgRating.toFixed(1)} / 5`} icon={Star} tone="teal" />
                 <StatCard label="ဒီလ Instructor ခွဲဝေငွေ" value={formatKyat(monthShare)} sub="ဝင်ငွေရဲ့ 50% ခွဲဝေမှု" icon={Wallet} tone="purple" />
             </div>
 
@@ -109,9 +111,9 @@ export default function Index({
                                     <div className="min-w-0 flex-1">
                                         <div className="flex flex-wrap items-center gap-2">
                                             <p className={`text-[.95rem] font-extrabold ${inkCls}`}>{a.name}</p>
-                                            {a.status === 'pending' && <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill>}
-                                            {a.status === 'approved' && <Pill tone="teal">အတည်ပြုပြီး</Pill>}
-                                            {a.status === 'rejected' && <Pill tone="rose">ပယ်ချပြီး</Pill>}
+                                            {a.status === 'pending' && <Pill tone="amber">{tp('page.pending')}</Pill>}
+                                            {a.status === 'approved' && <Pill tone="teal">{tp('page.approved')}</Pill>}
+                                            {a.status === 'rejected' && <Pill tone="rose">{tp('page.rejected')}</Pill>}
                                         </div>
                                         <p className={`mt-0.5 text-[.8rem] font-semibold ${mutedCls}`}>
                                             {a.email} · {a.field} · {a.exp} · {a.when}
@@ -129,7 +131,7 @@ export default function Index({
                                                             rel="noreferrer"
                                                             className="font-bold text-teal-700 underline dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                                         >
-                                                            {link}
+                                                            {link} <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
                                                         </a>
                                                     </span>
                                                 ))}
@@ -152,7 +154,7 @@ export default function Index({
                                                     className={btnGhostCls}
                                                     onClick={() => reviewApp(a.id, 'approve', `${a.name} ကို Instructor အဖြစ် အတည်ပြုပြီးပါပြီ`)}
                                                 >
-                                                    <Check className="size-4" /> အတည်ပြုရန်
+                                                    <Check className="size-4" /> {tp('page.approve')}
                                                 </button>
                                                 <button
                                                     type="button"

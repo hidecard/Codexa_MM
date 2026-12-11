@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { BookOpen, Briefcase, Languages, Star, Users } from 'lucide-react';
 import { PublicLayout } from '@/components/shared/public-layout';
 import { SAMPLE_COURSES, SAMPLE_INSTRUCTORS, formatCount, initials, instructorInfo } from './sample-data';
+import { useTranslation } from '@/lib/i18n';
 
 type ApiInstructor = { id: number; name: string; courses_count?: number; profile?: { bio?: string | null } | null };
 type Props = { instructors?: ApiInstructor[]; stats?: { courses?: number; students?: number; instructors?: number; rating?: number | null } };
@@ -34,6 +35,7 @@ const milestones = [
 ];
 
 export default function About({ instructors: apiInstructors, stats }: Props) {
+    const { t: tp } = useTranslation();
     const usingSampleInstructors = !apiInstructors || apiInstructors.length === 0;
     const totalStudents = SAMPLE_COURSES.reduce((s, c) => s + (c.students ?? 0), 0);
     const avgRating = SAMPLE_COURSES.reduce((s, c) => s + (c.rating ?? 0), 0) / SAMPLE_COURSES.length;
@@ -193,13 +195,13 @@ export default function About({ instructors: apiInstructors, stats }: Props) {
                     <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-teal-100/85">သင်တန်းတွေ ကြည့်ပြီး ဒီနေ့ပဲ စတင်လိုက်ပါ — အကောင့် ဖွင့်တာ အခမဲ့ပါ။</p>
                     <div className="mt-5 flex flex-wrap justify-center gap-3">
                         <Link href="/courses" className="rounded-xl bg-white px-6 py-3 text-sm font-bold text-teal-900 transition hover:bg-teal-50">
-                            သင်တန်းများ ကြည့်ရန်
+                            {tp('page.view_courses')}
                         </Link>
                         <Link
                             href="/contact"
                             className="rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/15"
                         >
-                            ဆက်သွယ်ရန်
+                            {tp('page.contact')}
                         </Link>
                     </div>
                 </section>

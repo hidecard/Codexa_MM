@@ -16,6 +16,7 @@ import {
     useDebouncedSearch,
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type ModuleRow = { id: number; title: string; course: string; position: number; lessons_count: number; description: string | null };
 
@@ -28,6 +29,7 @@ export default function Index({
     courses?: { id: number; title: string }[];
     filters?: { course_id?: number | null; q?: string };
 }) {
+    const { t: tp } = useTranslation();
     const list = modules?.data ?? [];
     const [query, setQuery] = useState(filters?.q ?? '');
     const course = filters?.course_id ? String(filters.course_id) : 'all';
@@ -53,7 +55,7 @@ export default function Index({
                     />
                 </div>
                 <select aria-label="သင်တန်း အလိုက် စစ်ထုတ်ရန်" className={`${inputCls} w-64`} value={course} onChange={(e) => setCourse(e.target.value)}>
-                    <option value="all">သင်တန်း အားလုံး</option>
+                    <option value="all">{tp('page.all_courses')}</option>
                     {courses.map((c) => (
                         <option key={c.id} value={c.id}>
                             {c.title}
@@ -65,7 +67,7 @@ export default function Index({
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ကိုက်ညီတဲ့ အခန်း မတွေ့ပါ" description="Filter သို့မဟုတ် ရှာဖွေမှု ပြောင်းပြီး ပြန်ကြည့်ပါ" />
+                    <EmptyBox title="ကိုက်ညီတဲ့ အခန်း မတွေ့ပါ" description={tp('page.filter_hint')} />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">

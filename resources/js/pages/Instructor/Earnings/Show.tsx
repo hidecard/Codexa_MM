@@ -6,6 +6,7 @@ import { SectionCard } from '@/components/lms/section-card';
 import { BookOpen, Star, Users, Wallet } from 'lucide-react';
 import { formatDate, formatKyat, formatNumber } from '@/lib/format';
 import { BarChart, PageIntro, Pill, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type EarningCourse = {
     id: number;
@@ -27,6 +28,7 @@ type Props = {
 };
 
 export default function Show({ course, monthlyShare, courseEarnings, payouts }: Props) {
+    const { t: tp } = useTranslation();
     const c = course;
     const revenue = c.revenue;
     const share = Math.round(revenue * 0.5);
@@ -52,8 +54,8 @@ export default function Show({ course, monthlyShare, courseEarnings, payouts }: 
             />
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
-                <StatCard label="သင်တန်း" value={c.title} icon={BookOpen} tone="purple" />
-                <StatCard label="ကျောင်းသား စုစုပေါင်း" value={`${formatNumber(c.students)} ဦး`} icon={Users} tone="blue" />
+                <StatCard label={tp('page.course')} value={c.title} icon={BookOpen} tone="purple" />
+                <StatCard label={tp('page.total_students')} value={`${formatNumber(c.students)} ဦး`} icon={Users} tone="blue" />
                 <StatCard label="ရောင်းရငွေ စုစုပေါင်း" value={formatKyat(revenue)} icon={Wallet} tone="teal" />
                 <StatCard label="သင့် ခွဲဝေငွေ (50%)" value={formatKyat(share)} sub={`Rating ${c.rating}`} icon={Star} tone="amber" />
             </div>
@@ -62,16 +64,17 @@ export default function Show({ course, monthlyShare, courseEarnings, payouts }: 
                 <SectionCard title="သင်တန်းအလိုက် ခွဲခြမ်းစိတ်ဖြာမှု">
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
+                            <caption className="sr-only">သင်တန်းအလိုက် ခွဲခြမ်းစိတ်ဖြာမှု</caption>
                             <thead>
                                 <tr className={`border-b border-slate-200 text-left dark:border-[#1e2c52] ${mutedCls}`}>
                                     <th scope="col" className="py-2 pr-3 font-semibold">
-                                        သင်တန်း
+                                        {tp('page.course')}
                                     </th>
                                     <th scope="col" className="py-2 pr-3 font-semibold">
                                         ဈေးနှုန်း
                                     </th>
                                     <th scope="col" className="py-2 pr-3 font-semibold">
-                                        ကျောင်းသား
+                                        {tp('page.student')}
                                     </th>
                                     <th scope="col" className="py-2 pr-3 font-semibold">
                                         ရောင်းရငွေ
@@ -118,9 +121,9 @@ export default function Show({ course, monthlyShare, courseEarnings, payouts }: 
                                 {p.status === 'paid' ? (
                                     <Pill tone="teal">ပေးပြီး</Pill>
                                 ) : p.status === 'rejected' ? (
-                                    <Pill tone="rose">ပယ်ချပြီး</Pill>
+                                    <Pill tone="rose">{tp('page.rejected')}</Pill>
                                 ) : (
-                                    <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill>
+                                    <Pill tone="amber">{tp('page.pending')}</Pill>
                                 )}
                             </div>
                         ))}

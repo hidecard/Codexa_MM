@@ -20,6 +20,7 @@ export default function Index({ payments, total_paid }: { payments: Paginator<Pa
             description={`Payments recorded against client invoices. Completed total: ${formatKyat(total_paid)}.`}
         >
             <OverviewTable
+                caption="Invoice payments"
                 items={payments.data}
                 paginator={payments}
                 emptyTitle="No invoice payments yet"

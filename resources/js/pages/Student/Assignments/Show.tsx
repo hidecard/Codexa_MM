@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Award, ChevronLeft, Clock3, FileText, UploadCloud } from 'lucide-react';
 import type { FormEvent } from 'react';
+import { useTranslation } from '@/lib/i18n';
 
 type Assignment = {
     id: number;
@@ -25,6 +26,7 @@ type Submission = {
 } | null;
 
 export default function Show({ assignment, submission = null }: { assignment: Assignment; submission?: Submission }) {
+    const { t: tp } = useTranslation();
     const { data, setData, post, processing, errors } = useForm({ content: submission?.content ?? '' });
     const errs = errors as Record<string, string | undefined>;
     const submit = (e: FormEvent) => {
@@ -38,13 +40,13 @@ export default function Show({ assignment, submission = null }: { assignment: As
             <Head title={assignment.title} />
             <Link
                 href="/student/assignments"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
                 <ChevronLeft className="size-4" /> Assignment အားလုံး
             </Link>
             <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-600">{assignment.course?.title}</p>
+                    <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-300">{assignment.course?.title}</p>
                     <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{assignment.title}</h1>
                     <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500 dark:text-slate-400">
                         <span>အမှတ်အများဆုံး {assignment.max_score}</span>
@@ -65,7 +67,7 @@ export default function Show({ assignment, submission = null }: { assignment: As
 
             <Card className="mt-6">
                 <CardContent className="p-6">
-                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">ညွှန်ကြားချက်</h2>
+                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.instructions')}</h2>
                     <div className="mt-3 whitespace-pre-wrap leading-7 text-slate-700 dark:text-slate-200">{assignment.instructions}</div>
                     {assignment.attachments.length > 0 && (
                         <ul className="mt-4 space-y-2">
@@ -74,7 +76,7 @@ export default function Show({ assignment, submission = null }: { assignment: As
                                     key={a.id}
                                     className="flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-200"
                                 >
-                                    <FileText className="size-4 shrink-0 text-teal-600" /> {a.name ?? 'ဖိုင်'}
+                                    <FileText className="size-4 shrink-0 text-teal-600 dark:text-teal-300" /> {a.name ?? 'ဖိုင်'}
                                 </li>
                             ))}
                         </ul>
@@ -108,7 +110,7 @@ export default function Show({ assignment, submission = null }: { assignment: As
             <Card className="mt-4">
                 <CardContent className="p-6">
                     <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
-                        <UploadCloud className="size-5 text-teal-600" /> ကျွန်ုပ်၏ တင်ပြချက်
+                        <UploadCloud className="size-5 text-teal-600 dark:text-teal-300" /> ကျွန်ုပ်၏ တင်ပြချက်
                     </h2>
                     {graded ? (
                         <p className="mt-3 text-slate-600 dark:text-slate-300">ဤတင်ပြချက်ကို အမှတ်ပေးပြီးဖြစ်သဖြင့် ပြင်ဆင်၍ မရတော့ပါ။</p>

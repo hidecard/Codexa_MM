@@ -19,6 +19,7 @@ import {
     useDebouncedSearch,
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 // SAMPLE DATA fallback (prototype style): used until Admin/Academy/CertificateController is wired.
 const SAMPLE_CERTS = [
@@ -77,6 +78,7 @@ const SAMPLE_CERTS = [
 type CertRow = (typeof SAMPLE_CERTS)[number];
 
 export default function Index({ certificates, filters }: { certificates?: Paged<CertRow>; filters?: { tab?: string; q?: string } }) {
+    const { t: tp } = useTranslation();
     const list = certificates?.data ?? SAMPLE_CERTS;
     const [query, setQuery] = useState(filters?.q ?? '');
     const tab = (filters?.tab ?? 'all') as 'all' | 'verified' | 'unverified';
@@ -104,10 +106,10 @@ export default function Index({ certificates, filters }: { certificates?: Paged<
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Chip active={tab === 'all'} onClick={() => setTab('all')}>
-                        အားလုံး
+                        {tp('page.all')}
                     </Chip>
                     <Chip active={tab === 'verified'} onClick={() => setTab('verified')}>
-                        အတည်ပြုပြီး
+                        {tp('page.approved')}
                     </Chip>
                     <Chip active={tab === 'unverified'} onClick={() => setTab('unverified')}>
                         မအတည်ပြုရသေး
@@ -118,7 +120,7 @@ export default function Index({ certificates, filters }: { certificates?: Paged<
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ကိုက်ညီတဲ့ လက်မှတ် မတွေ့ပါ" description="Filter သို့မဟုတ် ရှာဖွေမှု ပြောင်းပြီး ပြန်ကြည့်ပါ" />
+                    <EmptyBox title="ကိုက်ညီတဲ့ လက်မှတ် မတွေ့ပါ" description={tp('page.filter_hint')} />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
@@ -128,7 +130,7 @@ export default function Index({ certificates, filters }: { certificates?: Paged<
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold ${inkCls}`}>{c.student}</p>
-                                    {c.verified ? <Pill tone="teal">အတည်ပြုပြီး</Pill> : <Pill tone="amber">မအတည်ပြုရသေး</Pill>}
+                                    {c.verified ? <Pill tone="teal">{tp('page.approved')}</Pill> : <Pill tone="amber">မအတည်ပြုရသေး</Pill>}
                                 </div>
                                 <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
                                     {c.course} · {c.number} · ထုတ်ပေးရက် {formatDate(c.issued_at)}
@@ -136,7 +138,7 @@ export default function Index({ certificates, filters }: { certificates?: Paged<
                             </div>
                             <div className="flex flex-none flex-wrap gap-2">
                                 <a href={`/verify/${c.number}`} className={btnGhostCls}>
-                                    <Award className="size-4" /> အတည်ပြုရန်
+                                    <Award className="size-4" /> {tp('page.approve')}
                                 </a>
                                 <button type="button" className={btnGhostCls}>
                                     <Download className="size-4" /> ဒေါင်းလုဒ်

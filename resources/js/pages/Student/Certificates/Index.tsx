@@ -4,6 +4,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { formatDate } from '@/lib/format';
 import { Award, ExternalLink, FileBadge } from 'lucide-react';
 import { Pager, type Paged } from '@/components/shared/pager';
+import { useTranslation } from '@/lib/i18n';
 
 type Certificate = {
     id: number;
@@ -14,6 +15,7 @@ type Certificate = {
 };
 
 export default function Index({ certificates }: { certificates?: Paged<Certificate> }) {
+    const { t: tp } = useTranslation();
     const rows = certificates?.data ?? [];
     return (
         <LmsShell title="လက်မှတ်များ" nav="student">
@@ -36,7 +38,7 @@ export default function Index({ certificates }: { certificates?: Paged<Certifica
                             href="/student/my-courses"
                             className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            သင်တန်းများ ကြည့်ရန်
+                            {tp('page.view_courses')}
                         </Link>
                     }
                 />
@@ -57,9 +59,9 @@ export default function Index({ certificates }: { certificates?: Paged<Certifica
                             <div className="mt-4 flex flex-wrap gap-2">
                                 <Link
                                     href={`/student/certificates/${c.id}`}
-                                    className="inline-flex items-center gap-2 rounded-lg bg-slate-950 px-3 py-2 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                    className="inline-flex items-center gap-2 rounded-lg bg-slate-950 px-3 py-2 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    လက်မှတ် ကြည့်ရန်
+                                    {tp('page.view_certificate')}
                                 </Link>
                                 <a
                                     href={`/student/certificates/${c.id}/print`}
@@ -67,14 +69,14 @@ export default function Index({ certificates }: { certificates?: Paged<Certifica
                                     rel="noreferrer"
                                     className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    ပုံနှိပ်ရန်
+                                    {tp('page.print')} <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
                                 </a>
                                 {c.course?.slug && (
                                     <Link
                                         href={`/courses/${c.course.slug}`}
                                         className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
-                                        သင်တန်း
+                                        {tp('page.course')}
                                     </Link>
                                 )}
                                 {c.verification_code && (
@@ -82,7 +84,7 @@ export default function Index({ certificates }: { certificates?: Paged<Certifica
                                         href={`/verify/${c.verification_code}`}
                                         className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
-                                        <ExternalLink className="size-4" /> အတည်ပြုရန်
+                                        <ExternalLink className="size-4" /> {tp('page.approve')}
                                     </Link>
                                 )}
                             </div>

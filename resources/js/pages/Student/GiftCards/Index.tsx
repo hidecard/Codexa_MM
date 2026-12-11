@@ -53,7 +53,7 @@ export default function Index({ balance = 20000, sent, received }: Props) {
             <Head title="Gift Cards" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <Gift className="size-7 text-teal-600" /> လက်ဆောင်ကတ်များ
+                    <Gift className="size-7 text-teal-600 dark:text-teal-300" /> လက်ဆောင်ကတ်များ
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သူငယ်ချင်းတွေကို သင်တန်း လက်ဆောင်ကတ် ပို့ပေးနိုင်ပြီး လက်ခံရရှိသော ကတ်ကို ဤနေရာတွင် အသုံးပြုနိုင်ပါသည်</p>
             </div>
@@ -76,7 +76,7 @@ export default function Index({ balance = 20000, sent, received }: Props) {
                     <button
                         onClick={redeem}
                         disabled={!code.trim()}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-500 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                     >
                         <Ticket className="size-4" /> ကတ် အသုံးပြုရန်
                     </button>
@@ -87,7 +87,7 @@ export default function Index({ balance = 20000, sent, received }: Props) {
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                     <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
-                        <Send className="size-5 text-teal-600" /> လက်ဆောင်ကတ် ပို့ရန်
+                        <Send className="size-5 text-teal-600 dark:text-teal-300" /> လက်ဆောင်ကတ် ပို့ရန်
                     </h2>
                     <div className="mt-4 space-y-3">
                         <input

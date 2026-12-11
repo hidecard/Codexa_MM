@@ -4,6 +4,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { EmptyState } from '@/components/ui/empty-state';
 import { formatKyat } from '@/lib/format';
 import { ShoppingCart, Tag, Trash2 } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type CartCourse = { id: number; slug: string; title: string; instructor?: string | null; price: number; oldPrice?: number | null; lessons?: number | null };
 type Props = { courses?: CartCourse[] };
@@ -11,6 +12,7 @@ type Props = { courses?: CartCourse[] };
 type CouponResult = { valid: boolean; code?: string; discount_type?: 'percent' | 'fixed'; discount_value?: number };
 
 export default function Index({ courses = [] }: Props) {
+    const { t: tp } = useTranslation();
     const [coupon, setCoupon] = useState('');
     const [applied, setApplied] = useState<CouponResult | null>(null);
     const [couponError, setCouponError] = useState('');
@@ -52,7 +54,7 @@ export default function Index({ courses = [] }: Props) {
             <Head title="Cart" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <ShoppingCart className="size-7 text-teal-600" /> ခြင်းတောင်း
+                    <ShoppingCart className="size-7 text-teal-600 dark:text-teal-300" /> ခြင်းတောင်း
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ဝယ်ယူရန် ရွေးထားသော သင်တန်း {courses.length} ခု</p>
             </div>
@@ -68,7 +70,7 @@ export default function Index({ courses = [] }: Props) {
                             href="/courses"
                             className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            သင်တန်းများ ရှာဖွေရန်
+                            {tp('page.search_courses')}
                         </Link>
                     }
                 />
@@ -90,7 +92,7 @@ export default function Index({ courses = [] }: Props) {
                                 <div className="min-w-0 flex-1">
                                     <Link
                                         href={`/courses/${c.slug}`}
-                                        className="font-extrabold leading-snug text-slate-900 hover:text-teal-700 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                        className="font-extrabold leading-snug text-slate-900 hover:text-teal-700 dark:hover:text-teal-200 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
                                         {c.title}
                                     </Link>
@@ -115,14 +117,14 @@ export default function Index({ courses = [] }: Props) {
                         ))}
                         <Link
                             href="/courses"
-                            className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            className="text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
                             ← သင်တန်း ထပ်ရှာရန်
                         </Link>
                     </div>
 
                     <div className="h-fit rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-24">
-                        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">အနှစ်ချုပ်</h2>
+                        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.overview')}</h2>
                         <div className="mt-4 space-y-2 text-sm">
                             <div className="flex justify-between">
                                 <span className="text-slate-500 dark:text-slate-400">စုစုပေါင်း (မူရင်းဈေး)</span>

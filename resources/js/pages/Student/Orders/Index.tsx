@@ -5,6 +5,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { formatDate, formatKyat } from '@/lib/format';
 import { Download, Package } from 'lucide-react';
 import { Pager, type Paged } from '@/components/shared/pager';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type Order = {
     id: string;
@@ -19,9 +20,13 @@ type Order = {
 };
 type Props = { orders?: Paged<Order>; stats?: { total: number; paidTotal: number; pending: number } };
 
-function statusBadge(status: string) {
+function statusBadge(status: string, tp: (key: TranslationKey) => string) {
     if (status === 'paid')
-        return <span className="rounded-full bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-700 dark:bg-teal-900/30 dark:text-teal-300">ပေးချေပြီး</span>;
+        return (
+            <span className="rounded-full bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-700 dark:bg-teal-900/30 dark:text-teal-300">
+                {tp('page.paid')}
+            </span>
+        );
     if (status === 'cancelled')
         return <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 dark:bg-rose-900/30 dark:text-rose-300">ပယ်ဖျက်ပြီး</span>;
     return (
@@ -30,6 +35,7 @@ function statusBadge(status: string) {
 }
 
 export default function Index({ orders, stats }: Props) {
+    const { t: tp } = useTranslation();
     const rows = orders?.data ?? [];
     const total = stats?.paidTotal ?? 0;
 
@@ -66,7 +72,7 @@ export default function Index({ orders, stats }: Props) {
                             href="/courses"
                             className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            သင်တန်းများ ကြည့်ရန်
+                            {tp('page.view_courses')}
                         </Link>
                     }
                 />
@@ -87,7 +93,7 @@ export default function Index({ orders, stats }: Props) {
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <h2 className="font-extrabold leading-snug text-slate-900 dark:text-white">{o.title}</h2>
-                                    {statusBadge(o.status)}
+                                    {statusBadge(o.status, tp)}
                                 </div>
                                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                                     {o.id} · {formatDate(o.date)} · {o.method}
@@ -99,9 +105,9 @@ export default function Index({ orders, stats }: Props) {
                                 {o.courseId && o.status === 'paid' && (
                                     <Link
                                         href={`/student/courses/${o.courseId}/learn`}
-                                        className="rounded-lg bg-slate-950 px-3 py-2 text-xs font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                        className="rounded-lg bg-slate-950 px-3 py-2 text-xs font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
-                                        သင်တန်း ဖွင့်ရန်
+                                        {tp('page.open_course')}
                                     </Link>
                                 )}
                                 {o.status === 'paid' && (

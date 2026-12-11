@@ -3,6 +3,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { YouTubeEmbed } from '@/components/lms/youtube-embed';
 import { CheckCircle2, ChevronLeft, ChevronRight, Clock3, Download, FileText, Gauge, HelpCircle, ListVideo, NotebookPen } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type NavLesson = { id: number; title: string; duration: number; is_completed: boolean };
 type Props = {
@@ -30,6 +31,7 @@ type Props = {
 type Tab = 'content' | 'resources' | 'notes' | 'qa';
 
 export default function Lesson({ course, modules = [], lesson, questions = [] }: Props) {
+    const { t: tp } = useTranslation();
     const videoRef = useRef<HTMLVideoElement | null>(null);
     const lastSentRef = useRef(0);
     const [speed, setSpeed] = useState(1);
@@ -150,7 +152,7 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <Link
                             href={`/student/courses/${course.id}/learn`}
-                            className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
                             <ChevronLeft className="size-4" /> သင်တန်း သို့ ပြန်သွားရန်
                         </Link>
@@ -162,7 +164,7 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                             <ListVideo className="size-4" /> သင်ခန်းစာများ
                         </button>
                     </div>
-                    <p className="mt-4 text-sm font-bold uppercase tracking-wider text-teal-600">{lesson.module.title}</p>
+                    <p className="mt-4 text-sm font-bold uppercase tracking-wider text-teal-600 dark:text-teal-300">{lesson.module.title}</p>
                     <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{lesson.title}</h1>
                     <div className="mt-2 flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
                         <span className="inline-flex items-center gap-1">
@@ -171,7 +173,7 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                         <span className="capitalize">{lesson.type}</span>
                         {lesson.is_completed && (
                             <span className="inline-flex items-center gap-1 font-semibold text-emerald-600">
-                                <CheckCircle2 className="size-4" /> ပြီးစီးပြီးပါပြီ
+                                <CheckCircle2 className="size-4" /> {tp('page.finished')}
                             </span>
                         )}
                     </div>
@@ -279,10 +281,10 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                                             key={r.id}
                                             className="flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-200"
                                         >
-                                            <FileText className="size-4 shrink-0 text-teal-600" /> <span className="flex-1">{r.name}</span>
+                                            <FileText className="size-4 shrink-0 text-teal-600 dark:text-teal-300" /> <span className="flex-1">{r.name}</span>
                                             <a
                                                 href={`/student/resources/${r.id}/download`}
-                                                className="inline-flex shrink-0 items-center gap-1 font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                                className="inline-flex shrink-0 items-center gap-1 font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             >
                                                 <Download className="size-4" /> ဒေါင်းလုဒ်ရန်
                                             </a>
@@ -297,7 +299,7 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                     {tab === 'notes' && (
                         <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                             <h2 className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white">
-                                <NotebookPen className="size-5 text-teal-600" /> ကိုယ်ပိုင် မှတ်စု
+                                <NotebookPen className="size-5 text-teal-600 dark:text-teal-300" /> ကိုယ်ပိုင် မှတ်စု
                             </h2>
                             <textarea
                                 aria-label="ဤသင်ခန်းစာအတွက် မှတ်စု ရေးရန်"
@@ -323,7 +325,7 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                                 မှတ်စုများကို{' '}
                                 <Link
                                     href="/student/notes"
-                                    className="font-bold text-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                    className="font-bold text-teal-600 dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
                                     မှတ်စုများ စာမျက်နှာ
                                 </Link>{' '}
@@ -335,7 +337,7 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                     {tab === 'qa' && (
                         <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                             <h2 className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white">
-                                <HelpCircle className="size-5 text-teal-600" /> ဆရာကို မေးခွန်း မေးရန်
+                                <HelpCircle className="size-5 text-teal-600 dark:text-teal-300" /> ဆရာကို မေးခွန်း မေးရန်
                             </h2>
                             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ဤ သင်ခန်းစာနဲ့ ပတ်သက်ပြီး နားမလည်တာ ရှိရင် မေးနိုင်ပါတယ် — ဆရာက ဖြေကြားပေးပါမယ်။</p>
                             {questionSent && (
@@ -396,7 +398,7 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                         )}
                         {lesson.is_completed ? (
                             <span className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 px-5 py-2.5 text-sm font-bold text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
-                                <CheckCircle2 className="size-5" /> ပြီးစီးပြီးပါပြီ
+                                <CheckCircle2 className="size-5" /> {tp('page.finished')}
                             </span>
                         ) : (
                             <button
@@ -410,7 +412,7 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                         {nextLesson ? (
                             <Link
                                 href={`/student/courses/${course.id}/lessons/${nextLesson.id}`}
-                                className="inline-flex items-center gap-1 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                className="inline-flex items-center gap-1 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
                                 နောက် သင်ခန်းစာ <ChevronRight className="size-4" />
                             </Link>

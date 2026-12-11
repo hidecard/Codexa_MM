@@ -5,6 +5,7 @@ import { StatCard } from '@/components/lms/stat-card';
 import { SectionCard } from '@/components/lms/section-card';
 import { formatKyat, formatNumber } from '@/lib/format';
 import { BarChart, PageIntro, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type TopCourse = { id: number; title: string; instructor: string; students: number; rating: number; price: number; revenue: number };
 type Share = { name: string; pct: number; amount: number; col: string };
@@ -28,6 +29,7 @@ type Props = {
 };
 
 export default function Index({ stats, monthlyRevenue, monthlyEnrollments, categoryShare, paymentMix, topCourses, funnel }: Props) {
+    const { t: tp } = useTranslation();
     const maxFunnel = Math.max(1, ...funnel.map((f) => f.value));
     const revenueMax = Math.max(1, ...monthlyRevenue.map((m) => m.value));
     const enrollMax = Math.max(1, ...monthlyEnrollments.map((m) => m.value));
@@ -130,7 +132,7 @@ export default function Index({ stats, monthlyRevenue, monthlyEnrollments, categ
             <div className="mt-6 grid items-start gap-5 xl:grid-cols-2">
                 <SectionCard title="အများဆုံး သင်တန်းများ">
                     {topCourses.length === 0 ? (
-                        <p className={`text-sm ${mutedCls}`}>သင်တန်း မရှိသေးပါ။</p>
+                        <p className={`text-sm ${mutedCls}`}>{tp('page.no_courses_yet')}</p>
                     ) : (
                         <div>
                             {topCourses.map((c, i) => (

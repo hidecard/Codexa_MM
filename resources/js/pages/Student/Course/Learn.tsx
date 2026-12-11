@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { ProgressBar } from '@/components/lms/progress-bar';
 import { CheckCircle2, ChevronDown, ChevronLeft, Clock3, FileText, PlayCircle, Video } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type Lesson = { id: number; title: string; duration: number; type: string; is_free: boolean; is_completed: boolean; resume_position?: number };
 type Module = { id: number; title: string; description?: string | null; position: number; lessons: Lesson[] };
@@ -17,10 +18,11 @@ function typeIcon(type: string) {
     if (type === 'quiz') return <FileText className="size-4 text-purple-600" />;
     if (type === 'assignment') return <FileText className="size-4 text-amber-600" />;
     if (type === 'text') return <FileText className="size-4 text-slate-500" />;
-    return <Video className="size-4 text-teal-600" />;
+    return <Video className="size-4 text-teal-600 dark:text-teal-300" />;
 }
 
 export default function Learn({ course, modules = [], progress = { completed: 0, total: 0, percent: 0 }, nextLessonId = null }: Props) {
+    const { t: tp } = useTranslation();
     const [open, setOpen] = useState<Record<number, boolean>>(() => {
         const initial: Record<number, boolean> = {};
         modules.forEach((m, i) => {
@@ -30,12 +32,12 @@ export default function Learn({ course, modules = [], progress = { completed: 0,
     });
     if (!course) {
         return (
-            <LmsShell title="သင်တန်း" nav="student">
+            <LmsShell title={tp('page.course')} nav="student">
                 <Head title="Learn" />
                 <p className="text-slate-500 dark:text-slate-400">သင်တန်း မတွေ့ပါ။</p>
                 <Link
                     href="/student/my-courses"
-                    className="mt-4 inline-block text-sm font-bold text-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                    className="mt-4 inline-block text-sm font-bold text-teal-600 dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 >
                     သင်တန်းများ သို့ ပြန်သွားရန်
                 </Link>
@@ -47,7 +49,7 @@ export default function Learn({ course, modules = [], progress = { completed: 0,
             <Head title={`Learn · ${course.title}`} />
             <Link
                 href="/student/my-courses"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
                 <ChevronLeft className="size-4" /> ကျွန်ုပ်၏ သင်တန်းများ
             </Link>
@@ -116,7 +118,9 @@ export default function Learn({ course, modules = [], progress = { completed: 0,
                                                     ) : (
                                                         <span className="grid size-5 shrink-0 place-items-center">{typeIcon(l.type)}</span>
                                                     )}
-                                                    <span className="font-semibold text-slate-800 hover:text-teal-700 dark:text-slate-100">{l.title}</span>
+                                                    <span className="font-semibold text-slate-800 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-100">
+                                                        {l.title}
+                                                    </span>
                                                     {l.is_free && (
                                                         <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-bold text-teal-700 dark:bg-teal-900/30 dark:text-teal-300">
                                                             အခမဲ့

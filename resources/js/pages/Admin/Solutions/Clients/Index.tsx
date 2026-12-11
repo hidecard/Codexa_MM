@@ -63,7 +63,7 @@ export default function Index({ clients, filters }: Props) {
                     <EmptyBox title="No clients found" description="No client matches the current filters, or none has been created yet." />
                 </div>
             ) : (
-                <TableCard headers={['Company', 'Contact user', 'Email / phone', 'Status', 'Created', '']}>
+                <TableCard caption="Clients" headers={['Company', 'Contact user', 'Email / phone', 'Status', 'Created', '']}>
                     {clients.data.map((client) => (
                         <tr key={client.id}>
                             <td className={tdCls}>

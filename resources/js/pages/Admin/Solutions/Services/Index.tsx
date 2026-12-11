@@ -65,7 +65,7 @@ export default function Index({ services, categories, filters }: Props) {
                     <EmptyBox title="No services found" description="No service matches the current filters, or none has been created yet." />
                 </div>
             ) : (
-                <TableCard headers={['Service', 'Category', 'Slug', 'Status', '']}>
+                <TableCard caption="Services" headers={['Service', 'Category', 'Slug', 'Status', '']}>
                     {services.data.map((service) => (
                         <tr key={service.id}>
                             <td className={tdCls}>
