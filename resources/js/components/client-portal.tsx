@@ -11,8 +11,11 @@ export const clientNav = [
     { label: 'Projects', href: '/client/projects' },
     { label: 'Milestones', href: '/client/milestones' },
     { label: 'Tasks', href: '/client/tasks' },
+    { label: 'Quotations', href: '/client/quotations' },
+    { label: 'Invoices', href: '/client/invoices' },
     { label: 'Documents', href: '/client/documents' },
     { label: 'Support', href: '/client/support' },
+    { label: 'Feedback', href: '/client/feedback' },
 ];
 
 export function ClientPage({ title, description, children }: { title: string; description: string; children: ReactNode }) {

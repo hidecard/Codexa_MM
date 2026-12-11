@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\Project;
 use App\Models\Quotation;
+use App\Support\ActivityLog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -71,7 +72,9 @@ class QuotationController extends Controller
             $quotation->items()->create($item);
         }
 
-        return redirect()->route('admin.solutions.quotations.index')->with('success', 'Quotation created.');
+        ActivityLog::record('quotation.created', 'Created quotation '.$quotation->quotation_number.' ('.number_format((float) $quotation->total).' Ks)', $quotation);
+
+        return redirect()->route('admin.finance.quotations.index')->with('success', 'Quotation created.');
     }
 
     public function show(Request $request, Quotation $quotation): Response
@@ -155,8 +158,11 @@ class QuotationController extends Controller
     public function destroy(Request $request, Quotation $quotation): RedirectResponse
     {
         $this->authorize('delete', $quotation);
+        $number = $quotation->quotation_number;
         $quotation->delete();
 
-        return redirect()->route('admin.solutions.quotations.index')->with('success', 'Quotation deleted.');
+        ActivityLog::record('quotation.deleted', 'Deleted quotation '.$number, level: 'warning');
+
+        return redirect()->route('admin.finance.quotations.index')->with('success', 'Quotation deleted.');
     }
 }

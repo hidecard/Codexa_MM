@@ -4,7 +4,7 @@ import { StatCard } from '@/components/lms/stat-card';
 import { SectionCard } from '@/components/lms/section-card';
 import { ProgressBar } from '@/components/lms/progress-bar';
 import { formatMinutes } from '@/lib/format';
-import { BookOpen, CalendarDays, Flame, PlayCircle, Radio, Video } from 'lucide-react';
+import { BookOpen, CalendarDays, Flame, PlayCircle, Radio, Trophy, Video } from 'lucide-react';
 
 type EnrollmentCard = {
     id: number;
@@ -54,6 +54,8 @@ export default function Dashboard({
     certificates = [],
     weeklyActivity,
     totalWatchMinutes = 0,
+    liveClasses = [],
+    leaderboard = [],
 }: Props) {
     const { auth } = usePage<{ auth?: { user?: { name?: string | null } } }>().props;
     const userName = auth?.user?.name?.split(' ')[0] ?? 'ကျောင်းသား';

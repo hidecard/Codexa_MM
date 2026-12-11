@@ -32,11 +32,13 @@ class MilestoneController extends Controller
         ]);
     }
 
-    public function show(Request $request, ProjectMilestone $milestone)
+    public function show(Request $request, ProjectMilestone $milestone): Response
     {
         $this->authorize('view', $milestone->project);
         $milestone->load(['project:id,title,client_id', 'tasks.assignee:id,name,email']);
 
-        return response()->json(['milestone' => $milestone]);
+        return Inertia::render('Client/Milestones/Show', [
+            'milestone' => $milestone,
+        ]);
     }
 }

@@ -39,6 +39,8 @@ class ActivityLog
         'role' => 'users',
         'auth' => 'auth',
         'settings' => 'settings',
+        'invoice' => 'payments',
+        'quotation' => 'payments',
     ];
 
     public static function record(

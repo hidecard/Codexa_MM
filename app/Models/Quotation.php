@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -19,6 +20,26 @@ class Quotation extends Model
             'status' => 'string',
             'valid_until' => 'date',
         ];
+    }
+
+
+    public function scopeFilter(Builder $query, array $filters): Builder
+    {
+        if (! empty($filters['status']) && $filters['status'] !== 'all') {
+            $query->where('status', $filters['status']);
+        }
+        if (! empty($filters['client_id']) && $filters['client_id'] !== 'all') {
+            $query->where('client_id', $filters['client_id']);
+        }
+        if (! empty($filters['search'])) {
+            $search = trim((string) $filters['search']);
+            $query->where(function (Builder $q) use ($search) {
+                $q->where('quotation_number', 'like', "%{$search}%")
+                    ->orWhere('notes', 'like', "%{$search}%");
+            });
+        }
+
+        return $query;
     }
 
     public function client(): BelongsTo

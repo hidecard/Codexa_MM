@@ -7,6 +7,8 @@ use App\Models\Client;
 use App\Models\Invoice;
 use App\Models\Project;
 use App\Models\Quotation;
+use App\Support\ActivityLog;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -74,7 +76,9 @@ class InvoiceController extends Controller
             $invoice->items()->create($item);
         }
 
-        return redirect()->route('admin.solutions.invoices.index')->with('success', 'Invoice created.');
+        ActivityLog::record('invoice.created', 'Created invoice '.$invoice->invoice_number.' ('.number_format((float) $invoice->total).' Ks)', $invoice);
+
+        return redirect()->route('admin.finance.invoices.index')->with('success', 'Invoice created.');
     }
 
     public function show(Request $request, Invoice $invoice): Response
@@ -165,21 +169,25 @@ class InvoiceController extends Controller
             'paid_at' => ['nullable', 'date'],
         ]);
 
-        $invoice->payments()->create([
-            'amount' => $validated['amount'],
-            'method' => $validated['method'],
-            'status' => 'completed',
-            'paid_at' => $validated['paid_at'] ?? now(),
-        ]);
+        DB::transaction(function () use ($invoice, $validated) {
+            $invoice->payments()->create([
+                'amount' => $validated['amount'],
+                'method' => $validated['method'],
+                'status' => 'completed',
+                'paid_at' => $validated['paid_at'] ?? now(),
+            ]);
 
-        // Update invoice paid amount and status
-        $invoice->paid_amount += $validated['amount'];
-        if ($invoice->paid_amount >= $invoice->total) {
-            $invoice->status = 'paid';
-        } elseif ($invoice->paid_amount > 0) {
-            $invoice->status = 'partial';
-        }
-        $invoice->save();
+            // Update invoice paid amount and status
+            $invoice->paid_amount += $validated['amount'];
+            if ($invoice->paid_amount >= $invoice->total) {
+                $invoice->status = 'paid';
+            } elseif ($invoice->paid_amount > 0) {
+                $invoice->status = 'partial';
+            }
+            $invoice->save();
+        });
+
+        ActivityLog::record('payment.recorded', 'Recorded payment of '.number_format((float) $validated['amount']).' Ks on invoice '.$invoice->invoice_number, $invoice);
 
         return back()->with('success', 'Payment recorded.');
     }
@@ -187,8 +195,11 @@ class InvoiceController extends Controller
     public function destroy(Request $request, Invoice $invoice): RedirectResponse
     {
         $this->authorize('delete', $invoice);
+        $number = $invoice->invoice_number;
         $invoice->delete();
 
-        return redirect()->route('admin.solutions.invoices.index')->with('success', 'Invoice deleted.');
+        ActivityLog::record('invoice.deleted', 'Deleted invoice '.$number, level: 'warning');
+
+        return redirect()->route('admin.finance.invoices.index')->with('success', 'Invoice deleted.');
     }
 }

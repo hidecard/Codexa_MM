@@ -2,7 +2,7 @@
 
 **Learn. Build. Innovate.** Codexa MM is a Myanmar-focused learning and digital-solutions platform. The repository contains a Laravel application with an Inertia.js, React, and TypeScript frontend.
 
-> **Project status:** Core public-site, learning-management, administration, client-portal, and finance code is present. This repository has not yet documented a production deployment or continuous-integration workflow. Treat seeded credentials and sample content as development-only. Review the [implementation roadmap](todo.md) and verify the current code and tests before deploying.
+> **Project status:** Core public-site, learning-management, administration, client-portal, and finance code is present. CI is defined in `.github/workflows/ci.yml` (Laravel tests + TypeScript/build) and production deployment is documented in [`docs/deployment.md`](docs/deployment.md), but no production deployment has been verified yet. Treat seeded credentials and sample content as development-only. Review the [implementation roadmap](todo.md) and verify the current code and tests before deploying.
 
 ## Product areas
 
@@ -77,7 +77,7 @@ Run the production frontend build with:
 npm run build
 ```
 
-TypeScript is configured in `tsconfig.json`. A dedicated `typecheck` script is not currently defined in `package.json`; use the project's chosen TypeScript command or add a maintained check script before relying on it in CI. Formatting and CI requirements are tracked in [`todo.md`](todo.md).
+Run the TypeScript check with `npm run typecheck` (`tsc --noEmit`). CI (`.github/workflows/ci.yml`) runs the Laravel test suite, the TypeScript check, and the production build on pushes to `main` and pull requests.
 
 ## Configuration notes
 

@@ -33,6 +33,9 @@ class Lead extends Model
         if (isset($filters['assigned_to']) && $filters['assigned_to'] !== 'all') {
             $query->where('assigned_to', $filters['assigned_to']);
         }
+        if (! empty($filters['search'])) {
+            $query->search(trim((string) $filters['search']));
+        }
 
         return $query;
     }

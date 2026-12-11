@@ -26,7 +26,7 @@ class SupportController extends Controller
         }
 
         $tickets = $client->supportTickets()
-            ->with(['project:id,title', 'messages.user:id,name'])
+            ->with(['project:id,title', 'messages' => fn ($q) => $q->where('is_internal', false), 'messages.user:id,name'])
             ->filter($request->only(['status', 'search']))
             ->latest()
             ->paginate(20);
@@ -78,7 +78,7 @@ class SupportController extends Controller
     public function show(Request $request, SupportTicket $ticket): Response
     {
         $this->authorize('view', $ticket);
-        $ticket->load(['project:id,title', 'messages.user:id,name', 'client:id,name,email']);
+        $ticket->load(['project:id,title', 'messages' => fn ($q) => $q->where('is_internal', false), 'messages.user:id,name', 'client:id,name,email']);
 
         return Inertia::render('Client/Support/Show', [
             'ticket' => $ticket,

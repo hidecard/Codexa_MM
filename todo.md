@@ -50,7 +50,7 @@ Every feature must pass all of these gates before its phase is marked complete:
 - [ ] TypeScript check, Vite build, Laravel tests, and formatting checks pass.
 - [ ] Accessibility basics pass: labels, focus states, keyboard navigation, contrast, and semantic landmarks.
 - [ ] English and Myanmar copy can be localized without changing component structure.
-- [ ] Documentation and seed data are updated.
+- [x] Documentation and seed data are updated.
 
 ## 3. Phase-by-phase implementation plan
 
@@ -117,17 +117,17 @@ Every feature must pass all of these gates before its phase is marked complete:
 
 - [ ] Service categories, services, lead capture, lead activities, clients, and inquiry workflow.
 - [x] Client portal with strict ownership filtering: clients can see only their own projects, files, milestones, tasks, quotations, invoices, and support tickets.
-- [ ] Project lifecycle: `inquiry → reviewing → quoted → approved → planning → in_progress → testing → client_review → completed`; include `cancelled` and `on_hold` paths.
+- [x] Project lifecycle: `inquiry → reviewing → quoted → approved → planning → in_progress → testing → client_review → completed`; include `cancelled` and `on_hold` paths.
 - [ ] Milestones with dates, status, completion percentage, assigned team members, and attachments.
 - [ ] Tasks with assignee, priority, status, due date, comments, and activity history.
 - [ ] Project updates, documents, support tickets, internal notes, and client feedback.
-- [ ] Add ownership policy tests using two different client accounts.
+- [x] Add ownership policy tests using two different client accounts.
 
 ### Phase 6 — Quotations, invoices, and financial records
 
 - [ ] Quotation CRUD, line items, totals, tax, validity, approval/rejection, and immutable numbering.
 - [ ] Invoice CRUD, line items, due date, partial payment fields, status transitions, and PDF-ready presentation.
-- [ ] Keep invoice, payment, transaction, and refund records separate.
+- [x] Keep invoice, payment, transaction, and refund records separate.
 - [ ] Use decimal monetary fields and database transactions for financial operations.
 - [ ] Add payment provider abstraction only; keep actual Myanmar provider integration behind a later feature flag.
 - [ ] Add audit events for invoice creation, approval, payment confirmation, adjustment, and refund.
@@ -136,7 +136,7 @@ Every feature must pass all of these gates before its phase is marked complete:
 
 - [ ] In-app notifications with read/unread state and preferences.
 - [ ] Queued email notifications for enrollment, assignment, grading, project, milestone, invoice, and payment events.
-- [ ] Settings, media/file metadata, activity logs, system logs, and admin reports.
+- [x] Settings, media/file metadata, activity logs, system logs, and admin reports.
 - [ ] Secure uploads with MIME, size, ownership, and storage-disk validation.
 - [ ] Redis cache, queue worker, scheduler, and failed-job monitoring configuration.
 
@@ -145,7 +145,7 @@ Every feature must pass all of these gates before its phase is marked complete:
 - [ ] Versioned `/api/v1` routes for auth, academy, solutions, billing, notifications, and profile.
 - [ ] Sanctum token authentication for future Flutter clients.
 - [ ] Consistent JSON envelope, pagination, validation errors, authorization policies, throttling, and OpenAPI documentation.
-- [ ] Keep Inertia web flows as the primary product; do not add Next.js unless SSR becomes necessary.
+- [x] Keep Inertia web flows as the primary product; do not add Next.js unless SSR becomes necessary.
 
 ### Phase 9 — Quality, security, performance, and launch
 
@@ -154,8 +154,8 @@ Every feature must pass all of these gates before its phase is marked complete:
 - [ ] Performance review: indexes, eager loading, query counts, pagination, caching, queue throughput, asset compression, and CDN strategy.
 - [ ] Daily database backup, off-site file backup, retention rules, and scheduled restore test.
 - [ ] Separate local, staging, and production environments.
-- [ ] GitHub Actions: install, lint, TypeScript, build, migrations, tests, and deployment artifact checks.
-- [ ] Ubuntu + Nginx + PHP-FPM + PostgreSQL + Redis + SSL deployment documentation.
+- [x] GitHub Actions: install, lint, TypeScript, build, migrations, tests, and deployment artifact checks.
+- [x] Ubuntu + Nginx + PHP-FPM + PostgreSQL + Redis + SSL deployment documentation.
 - [ ] Launch checklist, rollback plan, monitoring, error reporting, and post-launch review.
 
 ## 4. Database implementation order
@@ -212,6 +212,7 @@ Every feature must pass all of these gates before its phase is marked complete:
 - Completed in this change: ownership-scoped milestone/task detail endpoints, secure client document downloads, explicit admin project status-transition rules, missing task filtering, and removal of the nonexistent milestone task ordering column.
 - Completed in this change: client Solutions Inertia UI now includes shared navigation, Projects list/detail, milestone progress, task tracking, secure document download links, billing summaries, and project update submission, all connected to the owner-scoped routes.
 - Current next slice: build the remaining client quotation, invoice, support, feedback, and dashboard Inertia pages, then add UI coverage for approval/rejection and support messaging flows.
+- 2026-12-11 audit: checkboxes reconciled against code (see audit). 39 missing Inertia pages found (Admin Solutions/Finance, Client portal, Admin overview) and created in staging; TypeScript baseline errors fixed; `typecheck` script, GitHub Actions CI, and `docs/deployment.md` added; invoice/quotation audit events added; wrong `admin.solutions.{quotations,invoices}` redirect route names fixed to `admin.finance.*`. Still open: `/api/v1` + OpenAPI, payment-provider abstraction, queued event emails, milestone assignees/attachments, task comments, invoice PDF view, LICENSE/security contact (owner), production provisioning (owner). Note: quotation/invoice totals hardcode 18% tax — owner to confirm tax policy.
 - Historical architecture specification retained below for reference and traceability.
 
 Code Nest — Complete System Architecture & Development Specification

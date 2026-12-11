@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
 use App\Models\Quotation;
+use App\Support\ActivityLog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -50,6 +51,8 @@ class QuotationController extends Controller
         $this->authorize('approve', $quotation);
         $quotation->update(['status' => 'approved']);
 
+        ActivityLog::record('quotation.approved', 'Client approved quotation '.$quotation->quotation_number, $quotation);
+
         return back()->with('success', 'Quotation approved.');
     }
 
@@ -64,6 +67,8 @@ class QuotationController extends Controller
             'status' => 'rejected',
             'notes' => ($quotation->notes ? $quotation->notes."\n\n" : '').'Rejection reason: '.($validated['rejection_reason'] ?? 'Not specified'),
         ]);
+
+        ActivityLog::record('quotation.rejected', 'Client rejected quotation '.$quotation->quotation_number, $quotation, level: 'warning');
 
         return back()->with('success', 'Quotation rejected.');
     }

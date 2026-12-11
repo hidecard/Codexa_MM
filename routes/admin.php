@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\Academy\AnnouncementController as AcademyAnnouncementController;
 use App\Http\Controllers\Admin\ActivityLogController as AdminActivityLogController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\OverviewController as AdminOverviewController;
 use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\Academy\AssignmentController as AcademyAssignmentController;
@@ -26,7 +27,6 @@ use App\Http\Controllers\Admin\Solutions\QuotationController;
 use App\Http\Controllers\Admin\Solutions\ServiceCategoryController;
 use App\Http\Controllers\Admin\Solutions\ServiceController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::middleware(['auth', 'verified', 'admin.access'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', AdminDashboardController::class)->name('dashboard');
@@ -84,54 +84,41 @@ Route::middleware(['auth', 'verified', 'admin.access'])->prefix('admin')->name('
             });
         });
 
-        Route::resource('leads', LeadController::class)->names('leads');
+        Route::resource('leads', LeadController::class)->except(['edit'])->names('leads');
+        Route::post('/leads/{lead}/activities', [LeadController::class, 'addActivity'])->name('leads.activities.store');
 
         Route::resource('clients', ClientController::class)->names('clients');
 
-        Route::resource('projects', ProjectController::class)->names('projects');
+        Route::resource('projects', ProjectController::class)->except(['edit'])->names('projects');
         Route::post('/projects/{project}/transition', [ProjectController::class, 'transition'])->name('projects.transition');
         Route::post('/projects/{project}/members', [ProjectController::class, 'addMember'])->name('projects.members.store');
         Route::delete('/projects/{project}/members/{member}', [ProjectController::class, 'removeMember'])->name('projects.members.destroy');
     });
 
     Route::prefix('finance')->name('finance.')->group(function () {
-        Route::resource('quotations', QuotationController::class)->names('quotations');
+        Route::resource('quotations', QuotationController::class)->except(['edit'])->names('quotations');
         Route::post('/quotations/{quotation}/items', [QuotationController::class, 'updateItems'])->name('quotations.items.update');
 
-        Route::resource('invoices', InvoiceController::class)->names('invoices');
+        Route::resource('invoices', InvoiceController::class)->except(['edit'])->names('invoices');
         Route::post('/invoices/{invoice}/items', [InvoiceController::class, 'updateItems'])->name('invoices.items.update');
         Route::post('/invoices/{invoice}/payments', [InvoiceController::class, 'recordPayment'])->name('invoices.payments.store');
 
-        Route::get('/payments', function () {
-            return Inertia::render('Admin/Finance/Payments/Index');
-        })->name('payments.index');
+        Route::get('/payments', [AdminOverviewController::class, 'payments'])->name('payments.index');
 
-        Route::get('/transactions', function () {
-            return Inertia::render('Admin/Finance/Transactions/Index');
-        })->name('transactions.index');
+        Route::get('/transactions', [AdminOverviewController::class, 'transactions'])->name('transactions.index');
     });
 
     Route::prefix('content')->name('content.')->group(function () {
-        Route::get('/pages', function () {
-            return Inertia::render('Admin/Content/Pages/Index');
-        })->name('pages.index');
+        Route::get('/pages', [AdminOverviewController::class, 'pages'])->name('pages.index');
 
-        Route::get('/blog', function () {
-            return Inertia::render('Admin/Content/Blog/Index');
-        })->name('blog.index');
+        Route::get('/blog', [AdminOverviewController::class, 'blog'])->name('blog.index');
 
-        Route::get('/portfolio', function () {
-            return Inertia::render('Admin/Content/Portfolio/Index');
-        })->name('portfolio.index');
+        Route::get('/portfolio', [AdminOverviewController::class, 'portfolio'])->name('portfolio.index');
 
-        Route::get('/faq', function () {
-            return Inertia::render('Admin/Content/Faq/Index');
-        })->name('faq.index');
+        Route::get('/faq', [AdminOverviewController::class, 'faq'])->name('faq.index');
     });
 
-    Route::get('/notifications', function () {
-        return Inertia::render('Admin/Notifications/Index');
-    })->name('notifications.index');
+    Route::get('/notifications', [AdminOverviewController::class, 'notifications'])->name('notifications.index');
 
     Route::get('/reports', AdminReportController::class)->name('reports.index');
 
