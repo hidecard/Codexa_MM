@@ -34,6 +34,7 @@ use App\Policies\SubmissionPolicy;
 use App\Policies\SupportTicketPolicy;
 use App\Observers\CourseObserver;
 use App\Observers\EnrollmentObserver;
+use App\Observers\ProjectTaskObserver;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Support\Facades\Event;
@@ -79,6 +80,7 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(Logout::class, [LogAuthActivity::class, 'handleLogout']);
         Course::observe(CourseObserver::class);
         Enrollment::observe(EnrollmentObserver::class);
+        ProjectTask::observe(ProjectTaskObserver::class);
 
         Gate::define('access-student-portal', fn ($user) => $user->hasRole('student'));
         Gate::define('access-instructor-portal', fn ($user) => $user->hasRole('instructor'));

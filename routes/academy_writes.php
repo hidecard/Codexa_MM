@@ -66,7 +66,7 @@ Route::middleware(['auth', 'verified', 'role:student'])->prefix('student')->name
     Route::post('/cart', [StudentOrderController::class, 'addToCart'])->name('cart.store');
     Route::delete('/cart/{course}', [StudentOrderController::class, 'removeFromCart'])->name('cart.destroy');
     Route::get('/checkout', [StudentOrderController::class, 'checkout'])->name('checkout.index');
-    Route::get('/coupons/validate', [StudentOrderController::class, 'validateCoupon'])->name('coupons.validate');
+    Route::get('/coupons/validate', [StudentOrderController::class, 'validateCoupon'])->middleware('throttle:20,1')->name('coupons.validate');
     Route::post('/orders', [StudentOrderController::class, 'store'])->name('orders.store');
     Route::get('/orders', [StudentOrderController::class, 'index'])->name('orders.index');
 });

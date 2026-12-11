@@ -104,16 +104,19 @@ class QuizController extends Controller
         ]);
 
         $quiz->load('questions.options');
-        $totalPoints = 0;
+        // Score against every question in the quiz: unanswered questions
+        // earn 0. (Previously only answered questions counted, so
+        // answering one easy question scored 100%.)
+        $totalPoints = $quiz->questions->sum('points');
         $earnedPoints = 0;
+        $seenQuestionIds = [];
 
         foreach ($validated['answers'] as $answerData) {
             $question = $quiz->questions->firstWhere('id', $answerData['question_id']);
-            if (! $question) {
+            if (! $question || isset($seenQuestionIds[$question->id])) {
                 continue;
             }
-
-            $totalPoints += $question->points;
+            $seenQuestionIds[$question->id] = true;
 
             $isCorrect = $this->evaluateAnswer($question, $answerData['answer']);
             $earnedPoints += $isCorrect ? $question->points : 0;

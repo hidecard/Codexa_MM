@@ -16,12 +16,20 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             RolesAndPermissionsSeeder::class,
-            UserSeeder::class,
-            CourseCatalogSeeder::class,
-            LearningPathSeeder::class,
             ServiceCatalogSeeder::class,
             PublicContentSeeder::class,
             BadgeSeeder::class,
         ]);
+
+        // Demo accounts use known passwords and demo catalog content.
+        // Never seed them into production: a re-seed would also reset
+        // those accounts' passwords back to the known value.
+        if (app()->environment(['local', 'staging', 'testing'])) {
+            $this->call([
+                UserSeeder::class,
+                CourseCatalogSeeder::class,
+                LearningPathSeeder::class,
+            ]);
+        }
     }
 }

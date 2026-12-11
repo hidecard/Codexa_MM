@@ -3,6 +3,7 @@
 use App\Http\Controllers\CertificateVerificationController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\InstructorApplicationController;
+use App\Http\Controllers\NotificationPreferenceController;
 use App\Http\Controllers\PublicBlogController;
 use App\Http\Controllers\PublicCourseController;
 use App\Http\Controllers\PublicFaqController;
@@ -44,6 +45,10 @@ Route::get('/dashboard', function () {
         default => abort(403, 'No portal role is assigned to this account.'),
     };
 })->middleware('auth')->name('dashboard');
+
+Route::put('/notification-preferences', [NotificationPreferenceController::class, 'update'])
+    ->middleware('auth')
+    ->name('notification-preferences.update');
 
 Route::get('/about', function () {
     return Inertia::render('Public/About');

@@ -119,7 +119,7 @@ Route::middleware(['auth', 'verified', 'role:student'])->prefix('student')->name
     Route::get('/resources/{resource}/download', [StudentResourceController::class, 'download'])->name('resources.download');
     Route::get('/achievements', [StudentAchievementController::class, 'index'])->name('achievements.index');
     Route::get('/messages', [StudentMessageController::class, 'index'])->name('messages.index');
-    Route::post('/messages', [StudentMessageController::class, 'store'])->name('messages.store');
+    Route::post('/messages', [StudentMessageController::class, 'store'])->middleware('throttle:30,1')->name('messages.store');
     Route::post('/messages/{user}/read', [StudentMessageController::class, 'markRead'])->name('messages.read');
     Route::get('/schedule', [StudentScheduleController::class, 'index'])->name('schedule.index');
     Route::get('/progress', [StudentProgressController::class, 'index'])->name('progress.index');

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
 use App\Models\ProjectTask;
+use App\Models\SystemLog;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -42,8 +43,18 @@ class TaskController extends Controller
         $this->authorize('view', $task->milestone->project);
         $task->load(['milestone.project:id,title,client_id', 'assignee:id,name,email', 'comments.user:id,name']);
 
+        $activity = SystemLog::query()
+            ->where('event', 'like', 'project.task%')
+            ->where('context->subject_type', 'ProjectTask')
+            ->where('context->id', $task->id)
+            ->with('user:id,name')
+            ->latest()
+            ->limit(50)
+            ->get(['id', 'user_id', 'event', 'message', 'created_at']);
+
         return Inertia::render('Client/Tasks/Show', [
             'task' => $task,
+            'activity' => $activity,
         ]);
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Academy;
 
 use App\Http\Controllers\Controller;
+use App\Models\Enrollment;
 use App\Models\LiveAttendance;
 use App\Models\LiveChatMessage;
 use App\Models\LiveRaiseHand;
@@ -38,6 +39,8 @@ class LiveRoomController extends Controller
      */
     public function join(Request $request, LiveSession $liveSession): JsonResponse
     {
+        $this->authorizeRoomAccess($request, $liveSession);
+
         if ($liveSession->status !== LiveSession::STATUS_LIVE) {
             return response()->json([
                 'message' => 'Session live ဖြစ်နေမှ ဝင်ရောက်နိုင်ပါတယ်။',
@@ -120,6 +123,8 @@ class LiveRoomController extends Controller
      */
     public function raiseHand(Request $request, LiveSession $liveSession): JsonResponse
     {
+        $this->authorizeRoomAccess($request, $liveSession);
+
         if ($liveSession->status !== LiveSession::STATUS_LIVE) {
             return response()->json([
                 'message' => 'Session live ဖြစ်နေမှ လက်ထောင်နိုင်ပါတယ်။',
@@ -235,6 +240,19 @@ class LiveRoomController extends Controller
         }
 
         if ($user->hasRole('student')) {
+            // Course-bound sessions require an active/completed
+            // enrollment. Course-less sessions stay open to students
+            // (assumed intentional; owner to confirm).
+            if ($liveSession->course_id !== null) {
+                $enrolled = Enrollment::query()
+                    ->where('student_id', $user->id)
+                    ->where('course_id', $liveSession->course_id)
+                    ->whereIn('status', ['active', 'completed'])
+                    ->exists();
+
+                abort_unless($enrolled, 403, 'You are not enrolled in this course.');
+            }
+
             return;
         }
 

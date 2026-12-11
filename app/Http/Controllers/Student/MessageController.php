@@ -58,23 +58,7 @@ class MessageController extends Controller
             ->map(fn (array $thread) => collect($thread)->except('last_at')->all())
             ->values();
 
-        // People the student can start a conversation with: instructors of
-        // their enrolled courses plus the support (admin) account.
-        $courseIds = Enrollment::query()
-            ->where('student_id', $user->id)
-            ->whereIn('status', ['active', 'completed'])
-            ->pluck('course_id');
-
-        $instructorIds = \App\Models\Course::query()
-            ->whereIn('id', $courseIds)
-            ->pluck('instructor_id')
-            ->merge(\App\Models\Course::query()->whereIn('id', $courseIds)->with('instructors:id')->get()->flatMap->instructors->pluck('id'))
-            ->unique()
-            ->values();
-
-        $support = User::role('admin')->orderBy('id')->first();
-
-        $contactIds = $instructorIds->push($support?->id)->filter()->unique()->values();
+        $contactIds = $this->allowedContactIds($user);
         $contacts = User::query()->whereIn('id', $contactIds)->with('roles:id,name')->orderBy('name')->get()
             ->map(fn (User $contact) => [
                 'id' => $contact->id,
@@ -98,6 +82,14 @@ class MessageController extends Controller
             'body' => ['required', 'string', 'max:5000'],
         ]);
 
+        // Same allowed-contact set as the UI: instructors of enrolled
+        // courses plus support. Arbitrary user IDs are rejected.
+        abort_unless(
+            $this->allowedContactIds($request->user())->contains($validated['recipient_id']),
+            403,
+            'You can only message instructors of your enrolled courses or support.',
+        );
+
         Message::create([
             'sender_id' => $request->user()->id,
             'recipient_id' => $validated['recipient_id'],
@@ -117,6 +109,31 @@ class MessageController extends Controller
             ->update(['read_at' => now()]);
 
         return back();
+    }
+
+    /**
+     * People the student may message: instructors of their enrolled
+     * (active/completed) courses plus the support (admin) account.
+     *
+     * @return \Illuminate\Support\Collection<int, int>
+     */
+    private function allowedContactIds(User $user): \Illuminate\Support\Collection
+    {
+        $courseIds = Enrollment::query()
+            ->where('student_id', $user->id)
+            ->whereIn('status', ['active', 'completed'])
+            ->pluck('course_id');
+
+        $instructorIds = \App\Models\Course::query()
+            ->whereIn('id', $courseIds)
+            ->pluck('instructor_id')
+            ->merge(\App\Models\Course::query()->whereIn('id', $courseIds)->with('instructors:id')->get()->flatMap->instructors->pluck('id'))
+            ->unique()
+            ->values();
+
+        $support = User::role('admin')->orderBy('id')->first();
+
+        return $instructorIds->push($support?->id)->filter()->unique()->values();
     }
 
     private function roleLabel(?User $user): string

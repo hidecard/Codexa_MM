@@ -2,6 +2,7 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { FolderKanban, LifeBuoy, Receipt, UserRound } from 'lucide-react';
 import { ClientPage, Meta, PortalCard } from '@/components/client-portal';
 import { CardContent } from '@/components/ui/card';
+import NotificationPreferences from '@/components/notification-preferences';
 
 type SharedProps = {
     auth?: {
@@ -52,6 +53,14 @@ export default function Profile() {
                     </CardContent>
                 </PortalCard>
                 <div className="space-y-6">
+                    <PortalCard>
+                        <CardContent className="p-6">
+                            <h2 className="text-lg font-black">Notification preferences</h2>
+                            <div className="mt-4">
+                                <NotificationPreferences />
+                            </div>
+                        </CardContent>
+                    </PortalCard>
                     <PortalCard>
                         <CardContent className="p-6">
                             <h2 className="text-lg font-black">Quick links</h2>

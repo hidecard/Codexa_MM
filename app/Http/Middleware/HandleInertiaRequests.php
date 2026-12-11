@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\NotificationPreference;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 use Tighten\Ziggy\Ziggy;
@@ -36,6 +37,9 @@ class HandleInertiaRequests extends Middleware
                 ...$this->ziggyRoutes(),
                 'location' => $request->url(),
             ],
+            'notification_preferences' => fn () => $request->user()
+                ? NotificationPreference::forUser($request->user())->toSharedArray()
+                : null,
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),

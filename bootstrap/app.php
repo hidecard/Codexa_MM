@@ -29,6 +29,10 @@ return Application::configure(basePath: dirname(__DIR__))
             EnsureNotUnderMaintenance::class,
         ]);
 
+        $middleware->api(append: [
+            EnsureAccountIsActive::class,
+        ]);
+
         $middleware->alias([
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,

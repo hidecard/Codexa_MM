@@ -18,11 +18,9 @@ class QuotationPolicy
             return $quotation->client->user_id === $user->id;
         }
 
-        if ($user->can('quotations.view')) {
-            return true;
-        }
-
-        return true; // Admin and staff can view
+        // Staff only. Students hold quotations.view for their own course
+        // billing and must not read Solutions quotations.
+        return $user->hasAnyRole(['admin', 'finance', 'support']);
     }
 
     public function create(User $user): bool

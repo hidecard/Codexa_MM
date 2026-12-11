@@ -16,7 +16,15 @@ type Task = {
 
 const priorityLabel: Record<number, string> = { 1: 'Low', 2: 'Medium', 3: 'High', 4: 'Urgent' };
 
-export default function Show({ task }: { task: Task }) {
+type Activity = {
+    id: number;
+    event: string;
+    message: string;
+    created_at?: string;
+    user?: { id: number; name: string } | null;
+};
+
+export default function Show({ task, activity = [] }: { task: Task; activity?: Activity[] }) {
     const form = useForm({ body: '' });
 
     return (
@@ -53,6 +61,24 @@ export default function Show({ task }: { task: Task }) {
                     )}
                 </CardContent>
             </PortalCard>
+            <h2 className="mt-8 text-lg font-black text-slate-950">Activity history</h2>
+            <div className="mt-4 space-y-3">
+                {activity.length === 0 && (
+                    <p className="text-sm text-slate-500">No activity recorded for this task yet.</p>
+                )}
+                {activity.map((entry) => (
+                    <div key={entry.id} className="flex gap-3 text-sm">
+                        <span className="mt-1.5 size-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
+                        <div>
+                            <p className="text-slate-700">{entry.message}</p>
+                            <Meta>
+                                {entry.user?.name || 'System'}
+                                {entry.created_at ? ` · ${new Date(entry.created_at).toLocaleString()}` : ''}
+                            </Meta>
+                        </div>
+                    </div>
+                ))}
+            </div>
             <h2 className="mt-8 text-lg font-black text-slate-950">Comments</h2>
             <div className="mt-4 space-y-3">
                 {(task.comments ?? []).length === 0 && (

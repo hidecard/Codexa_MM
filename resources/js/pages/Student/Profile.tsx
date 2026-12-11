@@ -5,6 +5,7 @@ import { StatCard } from '@/components/lms/stat-card';
 import { SectionCard } from '@/components/lms/section-card';
 import { Award, Bell, BookOpen, Crown, Flame, MapPin, Pencil, ShieldCheck, Target } from 'lucide-react';
 import { formatNumber } from '@/lib/format';
+import NotificationPreferences from '@/components/notification-preferences';
 
 const ICON_MAP: Record<string, React.ElementType> = {
     award: Award,
@@ -207,6 +208,9 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                                 {toggle(notifCommunity, setNotifCommunity)}
                             </li>
                         </ul>
+                        <div className="mt-5 border-t border-slate-100 pt-5 dark:border-slate-800">
+                            <NotificationPreferences />
+                        </div>
                     </SectionCard>
 
                     <SectionCard title="အကောင့် & လုံခြုံရေး">

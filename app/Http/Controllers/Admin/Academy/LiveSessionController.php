@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Academy;
 
 use App\Http\Controllers\Controller;
 use App\Models\Course;
+use App\Models\Enrollment;
 use App\Models\LiveAttendance;
 use App\Models\LiveSession;
 use App\Models\SessionRecording;
@@ -153,9 +154,18 @@ class LiveSessionController extends Controller
 
     // ---- Student (read-only) ----
 
-    public function studentIndex(): Response
+    public function studentIndex(Request $request): Response
     {
+        // Students only see course-less sessions plus sessions of courses
+        // they are enrolled in (active/completed).
+        $enrolledCourseIds = Enrollment::query()
+            ->where('student_id', $request->user()->id)
+            ->whereIn('status', ['active', 'completed'])
+            ->pluck('course_id');
+        $visible = fn ($q) => $q->whereNull('course_id')->orWhereIn('course_id', $enrolledCourseIds);
+
         $upcoming = LiveSession::query()
+            ->where($visible)
             ->with(['course:id,title', 'instructor:id,name'])
             ->withCount('attendances')
             ->whereIn('status', [LiveSession::STATUS_SCHEDULED, LiveSession::STATUS_LIVE])
@@ -169,11 +179,13 @@ class LiveSessionController extends Controller
         // a video link, so they don't vanish from the recordings tab).
         $recorded = SessionRecording::query()
             ->with(['session:id,title,scheduled_at,course_id', 'session.instructor:id,name'])
+            ->whereHas('session', $visible)
             ->latest()
             ->get()
             ->map(fn (SessionRecording $r) => $r->toDisplayArray());
 
         $unrecorded = LiveSession::query()
+            ->where($visible)
             ->with(['course:id,title', 'instructor:id,name'])
             ->where('status', LiveSession::STATUS_ENDED)
             ->whereDoesntHave('recordings')
@@ -203,10 +215,20 @@ class LiveSessionController extends Controller
         ]);
     }
 
-    public function studentShow(LiveSession $liveSession): Response
+    public function studentShow(Request $request, LiveSession $liveSession): Response
     {
         if ($liveSession->status === LiveSession::STATUS_CANCELLED) {
             abort(404);
+        }
+
+        if ($liveSession->course_id !== null) {
+            $enrolled = Enrollment::query()
+                ->where('student_id', $request->user()->id)
+                ->where('course_id', $liveSession->course_id)
+                ->whereIn('status', ['active', 'completed'])
+                ->exists();
+
+            abort_unless($enrolled, 403, 'You are not enrolled in this course.');
         }
 
         $liveSession->load(['course:id,title', 'instructor:id,name']);

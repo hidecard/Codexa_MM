@@ -103,7 +103,13 @@ class QuotationController extends Controller
             'notes' => ['nullable', 'string'],
         ]);
 
+        $oldTotal = (float) $quotation->total;
         $quotation->update($validated);
+        ActivityLog::record(
+            'quotation.updated',
+            'Updated quotation '.$quotation->quotation_number.' (total '.number_format($oldTotal).' → '.number_format((float) $quotation->total).' Ks, status '.$quotation->status.')',
+            $quotation,
+        );
 
         return back()->with('success', 'Quotation updated.');
     }

@@ -41,6 +41,7 @@ class ActivityLog
         'settings' => 'settings',
         'invoice' => 'payments',
         'quotation' => 'payments',
+        'project' => 'projects',
     ];
 
     public static function record(

@@ -36,6 +36,11 @@ class User extends Authenticatable implements HasMedia
         return $this->hasOne(UserPreference::class);
     }
 
+    public function notificationPreference()
+    {
+        return $this->hasOne(NotificationPreference::class);
+    }
+
     public function client()
     {
         return $this->hasOne(Client::class);

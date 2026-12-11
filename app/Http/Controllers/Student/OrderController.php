@@ -36,6 +36,10 @@ class OrderController extends Controller
 
         $course = Course::query()->findOrFail($validated['course_id']);
 
+        if ($course->status !== 'published') {
+            return back()->with('error', 'This course is not available for purchase.');
+        }
+
         if ($this->isEnrolled($request->user()->id, $course->id)) {
             return back()->with('success', 'ဤသင်တန်းကို ဝယ်ယူပြီးသားဖြစ်သည်');
         }
@@ -150,7 +154,14 @@ class OrderController extends Controller
             ]);
         }
 
-        $courses = Course::query()->whereIn('id', $courseIds)->get(['id', 'price', 'sale_price']);
+        $courses = Course::query()->whereIn('id', $courseIds)->get(['id', 'price', 'sale_price', 'status']);
+
+        // Draft/archived courses cannot be ordered, even by direct POST.
+        if ($courses->contains(fn (Course $c) => $c->status !== 'published')) {
+            throw ValidationException::withMessages([
+                'course_ids' => 'One of the selected courses is not available for purchase.',
+            ]);
+        }
         $prices = $courses->mapWithKeys(fn (Course $c) => [$c->id => (float) ($c->sale_price ?? $c->price)]);
 
         $subtotal = $prices->sum();

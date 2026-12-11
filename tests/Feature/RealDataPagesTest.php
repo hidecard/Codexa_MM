@@ -235,6 +235,8 @@ test('student resources show only resources of enrolled courses', function () {
 test('student can send messages and see threads with unread counts', function () {
     $student = rdMakeUser('student');
     $instructor = rdMakeUser('instructor');
+    // Messaging is restricted to instructors of enrolled courses.
+    rdEnroll($student, rdMakeCourse($instructor));
 
     $this->actingAs($student)->post(route('student.messages.store'), ['recipient_id' => $instructor->id, 'body' => 'Hello teacher'])
         ->assertRedirect();

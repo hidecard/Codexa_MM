@@ -119,7 +119,7 @@ Every feature must pass all of these gates before its phase is marked complete:
 - [x] Client portal with strict ownership filtering: clients can see only their own projects, files, milestones, tasks, quotations, invoices, and support tickets.
 - [x] Project lifecycle: `inquiry → reviewing → quoted → approved → planning → in_progress → testing → client_review → completed`; include `cancelled` and `on_hold` paths.
 - [x] Milestones with dates, status, completion percentage, assigned team members, and attachments.
-- [ ] Tasks with assignee, priority, status, due date, comments, and activity history.
+- [x] Tasks with assignee, priority, status, due date, comments, and activity history.
 - [ ] Project updates, documents, support tickets, internal notes, and client feedback.
 - [x] Add ownership policy tests using two different client accounts.
 
@@ -130,11 +130,11 @@ Every feature must pass all of these gates before its phase is marked complete:
 - [x] Keep invoice, payment, transaction, and refund records separate.
 - [ ] Use decimal monetary fields and database transactions for financial operations.
 - [x] Add payment provider abstraction only; keep actual Myanmar provider integration behind a later feature flag.
-- [ ] Add audit events for invoice creation, approval, payment confirmation, adjustment, and refund.
+- [x] Add audit events for invoice creation, approval, payment confirmation, adjustment, and refund.
 
 ### Phase 7 — Shared operations
 
-- [ ] In-app notifications with read/unread state and preferences.
+- [x] In-app notifications with read/unread state and preferences.
 - [x] Queued email notifications for enrollment, assignment, grading, project, milestone, invoice, and payment events.
 - [x] Settings, media/file metadata, activity logs, system logs, and admin reports.
 - [ ] Secure uploads with MIME, size, ownership, and storage-disk validation.
@@ -211,6 +211,7 @@ Every feature must pass all of these gates before its phase is marked complete:
 - Completed in this change: client project-index authorization now accepts the existing `projects.view-own` permission, project updates are ownership-protected and size-bounded, and closed support tickets reject client replies through a dedicated reply policy.
 - Completed in this change: ownership-scoped milestone/task detail endpoints, secure client document downloads, explicit admin project status-transition rules, missing task filtering, and removal of the nonexistent milestone task ordering column.
 - Completed in this change: client Solutions Inertia UI now includes shared navigation, Projects list/detail, milestone progress, task tracking, secure document download links, billing summaries, and project update submission, all connected to the owner-scoped routes.
+- Completed in this change: task activity history (ProjectTaskObserver → system_logs project.task_* events + client task timeline), notification preferences (model + PUT endpoint + profile toggles; email-off gates queued event mail), invoice/quotation adjustment audit events, and security fixes from the 2026-12-11 review (API invoice scoping for students, auth route throttling, live-session enrollment gate, policy fall-throughs, demo-seeder production guard, Sanctum 30-day expiry + API active-account check, quiz scoring against all questions, message recipient restriction, published-only orders, coupon/message throttles). Still open from that review: Support/Finance admin scope (owner decision), staff-invite single-use, index pagination.
 - Current next slice: build the remaining client quotation, invoice, support, feedback, and dashboard Inertia pages, then add UI coverage for approval/rejection and support messaging flows.
 - 2026-12-11 audit: checkboxes reconciled against code (see audit). 39 missing Inertia pages found (Admin Solutions/Finance, Client portal, Admin overview) and created in staging; TypeScript baseline errors fixed; `typecheck` script, GitHub Actions CI, and `docs/deployment.md` added; invoice/quotation audit events added; wrong `admin.solutions.{quotations,invoices}` redirect route names fixed to `admin.finance.*`. Still open: `/api/v1` + OpenAPI, payment-provider abstraction, queued event emails, milestone assignees/attachments, task comments, invoice PDF view, LICENSE/security contact (owner), production provisioning (owner). Note: quotation/invoice totals hardcode 18% tax — owner to confirm tax policy.
 - Historical architecture specification retained below for reference and traceability.

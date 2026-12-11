@@ -14,15 +14,11 @@ class SupportTicketPolicy
 
     public function view(User $user, SupportTicket $ticket): bool
     {
-        if ($user->can('tickets.view')) {
+        if ($user->hasAnyRole(['admin', 'support', 'finance'])) {
             return true;
         }
 
-        if ($user->hasRole('client')) {
-            return $ticket->client_id === $user->id;
-        }
-
-        return true; // Admin and staff can view
+        return $ticket->client_id === $user->id;
     }
 
     public function create(User $user): bool
@@ -36,11 +32,11 @@ class SupportTicketPolicy
             return true;
         }
 
-        if ($user->hasRole('client')) {
-            return $ticket->client_id === $user->id;
+        if ($user->hasAnyRole(['admin', 'support'])) {
+            return true;
         }
 
-        return true; // Staff can update
+        return $ticket->client_id === $user->id;
     }
 
     public function reply(User $user, SupportTicket $ticket): bool

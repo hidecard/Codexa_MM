@@ -10,7 +10,9 @@ use Illuminate\Http\Request;
 /**
  * Client solutions + billing reads. Scoping mirrors the web portals:
  * clients see only their own records, project members their projects,
- * and holders of the view permissions everything.
+ * and only admin/finance staff see all invoices. The invoices.view
+ * permission alone is NOT enough: students hold it for their own course
+ * payments and must never enumerate Solutions billing.
  */
 class SolutionsController extends ApiController
 {
@@ -45,7 +47,7 @@ class SolutionsController extends ApiController
         $user = $request->user();
         $invoices = Invoice::query()
             ->when($user->hasRole('client'), fn ($q) => $q->whereHas('client', fn ($c) => $c->where('user_id', $user->id)))
-            ->when(! $user->hasRole('client') && ! $user->can('invoices.view'), fn ($q) => $q->whereRaw('1 = 0'))
+            ->when(! $user->hasRole('client') && ! $user->hasAnyRole(['admin', 'finance']), fn ($q) => $q->whereRaw('1 = 0'))
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')))
             ->latest()
             ->paginate($this->perPage($request->input('per_page')));
@@ -60,7 +62,7 @@ class SolutionsController extends ApiController
         // ownership and the invoices.view permission explicitly here.
         $allowed = $user->hasRole('client')
             ? $invoice->client?->user_id === $user->id
-            : $user->can('invoices.view');
+            : $user->hasAnyRole(['admin', 'finance']);
         abort_unless($allowed, 403);
 
         $invoice->load(['items', 'payments']);

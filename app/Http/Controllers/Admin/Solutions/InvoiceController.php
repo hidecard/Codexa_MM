@@ -116,7 +116,13 @@ class InvoiceController extends Controller
         ]);
 
         $wasDraft = $invoice->status === 'draft';
+        $oldTotal = (float) $invoice->total;
         $invoice->update($validated);
+        ActivityLog::record(
+            'invoice.updated',
+            'Updated invoice '.$invoice->invoice_number.' (total '.number_format($oldTotal).' → '.number_format((float) $invoice->total).' Ks, status '.$invoice->status.')',
+            $invoice,
+        );
 
         if ($wasDraft && ! in_array($invoice->status, ['draft', 'cancelled'], true)) {
             $invoice->client?->user?->notify(new InvoiceIssued($invoice));
