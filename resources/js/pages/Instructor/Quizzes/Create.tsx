@@ -28,14 +28,14 @@ export default function Create({ courses = [] }: { courses: Course[] }) {
     };
 
     return (
-        <LmsShell title="Quiz အသစ် ဖန်တီးရန်" nav="instructor">
-            <Head title="Quiz အသစ် ဖန်တီးရန်" />
+        <LmsShell title={tp('page.instructor_create_quiz_title')} nav="instructor">
+            <Head title={tp('page.instructor_create_quiz_title')} />
             <PageIntro
-                title="Quiz အသစ် ဖန်တီးရန်"
-                description="သင်တန်း တစ်ခု ရွေးပြီး quiz အခြေခံ အချက်အလက်တွေ ဖြည့်ပါ — မေးခွန်းတွေကို နောက် အဆင့်မှာ ထည့်နိုင်ပါတယ်"
+                title={tp('page.instructor_create_quiz_title')}
+                description={tp('page.instructor_create_quiz_intro')}
                 actions={
                     <Link href="/instructor/quizzes" className={btnGhostCls}>
-                        <ArrowLeft className="size-4" /> Quiz အားလုံး
+                        <ArrowLeft className="size-4" /> {tp('page.instructor_all_quizzes')}
                     </Link>
                 }
             />
@@ -43,11 +43,11 @@ export default function Create({ courses = [] }: { courses: Course[] }) {
             <form onSubmit={handleSubmit} className="mt-6 max-w-2xl space-y-6">
                 <LmsCard className="p-5 sm:p-6">
                     <h2 className={`text-lg font-extrabold ${inkCls}`}>{tp('page.basic_info')}</h2>
-                    <p className={`mt-0.5 text-sm ${mutedCls}`}>Quiz အသေးစိတ်နဲ့ သင်တန်း ရွေးချယ်ပါ။</p>
+                    <p className={`mt-0.5 text-sm ${mutedCls}`}>{tp('page.instructor_quiz_detail_choose_course')}</p>
                     <div className="mt-4 space-y-4">
                         <div>
                             <label htmlFor="instructor-quizzes-create-1" className={labelCls}>
-                                သင်တန်း *
+                                {tp('page.instructor_course_required_label')}
                             </label>
                             <select
                                 id="instructor-quizzes-create-1"
@@ -69,11 +69,11 @@ export default function Create({ courses = [] }: { courses: Course[] }) {
                             )}
                         </div>
                         <Input
-                            label="Quiz ခေါင်းစဉ် *"
+                            label={tp('page.instructor_quiz_title_label')}
                             value={data.title}
                             onChange={(e) => setData('title', e.target.value)}
                             error={errors.title}
-                            placeholder="ဥပမာ — HTML အခြေခံ Quiz"
+                            placeholder={tp('page.instructor_quiz_title_placeholder')}
                             required
                         />
                         <div>
@@ -84,13 +84,13 @@ export default function Create({ courses = [] }: { courses: Course[] }) {
                                 id="instructor-quizzes-create-2"
                                 value={data.description}
                                 onChange={(e) => setData('description', e.target.value)}
-                                placeholder="ကျောင်းသားတွေအတွက် ရှင်းလင်းချက် (optional)"
+                                placeholder={tp('page.instructor_quiz_description_placeholder')}
                                 rows={3}
                             />
                         </div>
                         <div className="grid gap-4 sm:grid-cols-2">
                             <Input
-                                label="အောင်မှတ် (%) *"
+                                label={tp('page.instructor_pass_mark_label')}
                                 type="number"
                                 min={0}
                                 max={100}
@@ -100,25 +100,25 @@ export default function Create({ courses = [] }: { courses: Course[] }) {
                                 required
                             />
                             <Input
-                                label="အချိန်ကန့်သတ်ချက် (မိနစ်, optional)"
+                                label={tp('page.instructor_time_limit_label')}
                                 type="number"
                                 min={1}
                                 max={600}
                                 value={data.time_limit}
                                 onChange={(e) => setData('time_limit', e.target.value ? parseInt(e.target.value) : '')}
-                                placeholder="ဥပမာ 30"
+                                placeholder={tp('page.instructor_example_30_placeholder')}
                             />
                         </div>
                     </div>
                 </LmsCard>
 
                 <LmsCard className="p-5 sm:p-6">
-                    <h2 className={`text-lg font-extrabold ${inkCls}`}>ချိန်ညှိမှုများ</h2>
+                    <h2 className={`text-lg font-extrabold ${inkCls}`}>{tp('page.instructor_settings_heading')}</h2>
                     <div className="mt-4 space-y-4">
                         <label className="flex cursor-pointer items-center justify-between gap-4">
                             <span>
-                                <span className={cn('block font-medium', inkCls)}>မေးခွန်း အစီအစဉ် ကျပန်းလုပ်ရန်</span>
-                                <span className={cn('text-sm', mutedCls)}>ဖြေဆိုမှု တစ်ကြိမ်ချင်းမှာ မေးခွန်း အစီအစဉ် ပြောင်းလဲပေးပါမယ်။</span>
+                                <span className={cn('block font-medium', inkCls)}>{tp('page.instructor_shuffle_questions')}</span>
+                                <span className={cn('text-sm', mutedCls)}>{tp('page.instructor_shuffle_questions_hint')}</span>
                             </span>
                             <input
                                 type="checkbox"
@@ -129,8 +129,8 @@ export default function Create({ courses = [] }: { courses: Course[] }) {
                         </label>
                         <label className="flex cursor-pointer items-center justify-between gap-4">
                             <span>
-                                <span className={cn('block font-medium', inkCls)}>အဖြေမှန် ပြရန်</span>
-                                <span className={cn('text-sm', mutedCls)}>တင်သွင်းပြီးနောက် ကျောင်းသားတွေ အဖြေမှန်ကို ကြည့်နိုင်ပါမယ်။</span>
+                                <span className={cn('block font-medium', inkCls)}>{tp('page.instructor_show_correct_answer')}</span>
+                                <span className={cn('text-sm', mutedCls)}>{tp('page.instructor_show_correct_hint')}</span>
                             </span>
                             <input
                                 type="checkbox"
@@ -144,10 +144,10 @@ export default function Create({ courses = [] }: { courses: Course[] }) {
 
                 <div className="flex items-center justify-end gap-3">
                     <Link href="/instructor/quizzes" className={btnGhostCls}>
-                        မလုပ်တော့ပါ
+                        {tp('page.instructor_cancel_action')}
                     </Link>
                     <button type="submit" className={btnAccentCls} disabled={processing}>
-                        <Plus className="size-4" /> Quiz ဖန်တီးရန်
+                        <Plus className="size-4" /> {tp('page.instructor_create_quiz_action')}
                     </button>
                 </div>
             </form>

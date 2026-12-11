@@ -3,6 +3,7 @@ import { Head } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { ProgressBar } from '@/components/lms/progress-bar';
 import { Award, BookOpen, Flame, HelpCircle, MessageCircle, Moon, Target, Video } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type Achievement = { name: string; desc: string; icon: string; earned: boolean; date?: string | null; cur?: number; total?: number; unit?: string };
 type XpEntry = { label: string; xp: number; when: string };
@@ -21,6 +22,7 @@ const ICONS: Record<string, typeof Award> = {
 };
 
 export default function Index({ achievements = [], xpHistory = [], totalXp = 0 }: Props) {
+    const { t: tp } = useTranslation();
     const list = achievements;
     const xp = xpHistory;
     const [filter, setFilter] = useState<'all' | 'earned' | 'locked'>('all');
@@ -30,14 +32,14 @@ export default function Index({ achievements = [], xpHistory = [], totalXp = 0 }
     const levelProgress = ((totalXp % 500) / 500) * 100;
 
     return (
-        <LmsShell title="အောင်မြင်မှုများ" nav="student">
+        <LmsShell title={tp('page.achievements_title')} nav="student">
             <Head title="Achievements" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <Award className="size-7 text-amber-500" /> အောင်မြင်မှုများ
+                    <Award className="size-7 text-amber-500" /> {tp('page.achievements_title')}
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    ရရှိထားတဲ့ badge {earned.length} ခု · စုစုပေါင်း {totalXp.toLocaleString()} XP · Level {level}
+                    {tp('page.badges_earned_summary', { count: earned.length, xp: totalXp.toLocaleString(), level })}
                 </p>
             </div>
 
@@ -46,7 +48,7 @@ export default function Index({ achievements = [], xpHistory = [], totalXp = 0 }
                     <p className="font-extrabold text-slate-900 dark:text-white">
                         Level {level}{' '}
                         <span className="ml-1 text-sm font-semibold text-slate-500 dark:text-slate-400">
-                            → Level {level + 1} သို့ {500 - (totalXp % 500)} XP လိုပါသေးတယ်
+                            {tp('page.xp_to_next_level', { level: level + 1, xp: 500 - (totalXp % 500) })}
                         </span>
                     </p>
                     <span className="rounded-full bg-amber-50 px-3 py-1 text-sm font-extrabold text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">
@@ -61,9 +63,9 @@ export default function Index({ achievements = [], xpHistory = [], totalXp = 0 }
             <div className="mt-6 flex flex-wrap gap-2">
                 {(
                     [
-                        { key: 'all', label: 'အားလုံး' },
-                        { key: 'earned', label: 'ရရှိပြီးသား' },
-                        { key: 'locked', label: 'မရသေးသော' },
+                        { key: 'all', label: tp('page.all') },
+                        { key: 'earned', label: tp('page.earned_filter') },
+                        { key: 'locked', label: tp('page.locked_filter') },
                     ] as { key: 'all' | 'earned' | 'locked'; label: string }[]
                 ).map((f) => (
                     <button
@@ -79,7 +81,7 @@ export default function Index({ achievements = [], xpHistory = [], totalXp = 0 }
 
             {filtered.length === 0 && (
                 <p className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">
-                    {filter === 'earned' ? 'Badge မရရှိသေးပါ — သင်ခန်းစာများ ပြီးဆုံးအောင် လေ့လာလိုက်ပါ။' : 'Badge မရှိသေးပါ။'}
+                    {filter === 'earned' ? tp('page.no_badges_earned_yet') : tp('page.badges_none_yet')}
                 </p>
             )}
 
@@ -104,7 +106,10 @@ export default function Index({ achievements = [], xpHistory = [], totalXp = 0 }
                                 </div>
                             </div>
                             {a.earned ? (
-                                <p className="mt-4 text-xs font-bold text-emerald-600 dark:text-emerald-400">✓ ရရှိပြီးပါပြီ{a.date ? ` · ${a.date}` : ''}</p>
+                                <p className="mt-4 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                                    {tp('page.earned_check')}
+                                    {a.date ? ` · ${a.date}` : ''}
+                                </p>
                             ) : (
                                 <div className="mt-4">
                                     <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
@@ -124,12 +129,8 @@ export default function Index({ achievements = [], xpHistory = [], totalXp = 0 }
             </div>
 
             <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-                <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">XP မှတ်တမ်း</h2>
-                {xp.length === 0 && (
-                    <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
-                        XP မှတ်တမ်း မရှိသေးပါ — သင်ခန်းစာ ပြီးဆုံးခြင်း၊ Quiz အောင်မြင်ခြင်း၊ Assignment တင်သွင်းခြင်းတို့မှ XP ရနိုင်ပါတယ်။
-                    </p>
-                )}
+                <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.xp_history')}</h2>
+                {xp.length === 0 && <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">{tp('page.no_xp_history')}</p>}
                 <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
                     {xp.map((x, i) => (
                         <li key={i} className="flex items-center justify-between gap-3 py-3">

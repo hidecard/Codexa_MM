@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { ProgressBar } from '@/components/lms/progress-bar';
 import { CheckCircle2, ChevronLeft, ChevronRight, Rocket, Target } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 const GOALS = ['အလုပ် ရရန် / Career ပြောင်းရန်', 'ကိုယ်ပိုင် project ဆောက်ရန်', 'ကျောင်း/တက္ကသိုလ် အတွက် အထောက်အကူ', 'ပျော်ရွှင်မှုအတွက် လေ့လာရန်'];
 const LEVELS = ['လုံးဝ အသစ် — code မရေးဖူးပါ', 'အခြေခံ နည်းနည်း သိပါတယ်', 'Project အသေးတွေ ဆောက်ဖူးပါတယ်', 'အလုပ် လုပ်နေဆဲ developer ပါ'];
@@ -55,6 +56,7 @@ const RECOMMENDATIONS: Record<string, { path: string; href: string; courses: { t
 };
 
 export default function Index() {
+    const { t: tp } = useTranslation();
     const [step, setStep] = useState(1);
     const [goal, setGoal] = useState('');
     const [level, setLevel] = useState('');
@@ -71,17 +73,15 @@ export default function Index() {
 
     if (done) {
         return (
-            <LmsShell title="ကြိုဆိုပါတယ်" nav="student">
+            <LmsShell title={tp('page.welcome_title')} nav="student">
                 <Head title="Onboarding" />
                 <div className="mx-auto max-w-2xl text-center">
                     <Rocket className="mx-auto size-16 text-teal-600 dark:text-teal-300" />
-                    <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">စတင်ရန် အဆင်သင့်ဖြစ်ပါပြီ!</h1>
-                    <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                        သင့်ရည်မှန်းချက် — {goal} · {level} · {daily} လေ့လာရန် စီစဉ်ထားပါတယ်။
-                    </p>
+                    <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">{tp('page.ready_to_start_title')}</h1>
+                    <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{tp('page.onboarding_goal_summary', { goal, level, daily })}</p>
                     <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 text-left dark:border-slate-800 dark:bg-slate-900">
                         <p className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white">
-                            <Target className="size-5 text-teal-600 dark:text-teal-300" /> သင့်အတွက် အကြံပြုထားသော လမ်းကြောင်း
+                            <Target className="size-5 text-teal-600 dark:text-teal-300" /> {tp('page.recommended_path_for_you')}
                         </p>
                         <Link
                             href={rec.href}
@@ -89,7 +89,7 @@ export default function Index() {
                         >
                             {rec.path}
                         </Link>
-                        <p className="mt-3 text-sm font-bold text-slate-500 dark:text-slate-400">စတင် သင်ယူရန် သင်တန်းများ</p>
+                        <p className="mt-3 text-sm font-bold text-slate-500 dark:text-slate-400">{tp('page.courses_to_start_learning')}</p>
                         <ul className="mt-2 space-y-2">
                             {rec.courses.map((c) => (
                                 <li key={c.title}>
@@ -108,13 +108,13 @@ export default function Index() {
                             href="/student/dashboard"
                             className="rounded-xl bg-teal-600 px-6 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            Dashboard သို့ သွားရန်
+                            {tp('page.go_to_dashboard')}
                         </Link>
                         <Link
                             href={rec.href}
                             className="rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            လမ်းကြောင်း ကြည့်ရန်
+                            {tp('page.view_path_label')}
                         </Link>
                     </div>
                 </div>
@@ -123,23 +123,25 @@ export default function Index() {
     }
 
     return (
-        <LmsShell title="ကြိုဆိုပါတယ်" nav="student">
+        <LmsShell title={tp('page.welcome_title')} nav="student">
             <Head title="Onboarding" />
             <div className="mx-auto max-w-2xl">
-                <h1 className="text-center text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">ကြိုဆိုပါတယ် — စတင် ပြင်ဆင်ကြရအောင်</h1>
-                <p className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400">အဆင့် ၄ ဆင့်ပဲ လိုပါတယ် — သင့်အတွက် သင့်တော်တဲ့ သင်ယူမှု လမ်းကြောင်းကို အကြံပြုပေးပါမယ်</p>
+                <h1 className="text-center text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+                    {tp('page.welcome_setup_title')}
+                </h1>
+                <p className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400">{tp('page.onboarding_steps_hint')}</p>
                 <div className="mt-6 flex items-center gap-3">
                     <div className="flex-1">
                         <ProgressBar value={(step / 4) * 100} tone="teal" />
                     </div>
-                    <span className="text-sm font-extrabold text-teal-700 dark:text-teal-300">အဆင့် {step} / 4</span>
+                    <span className="text-sm font-extrabold text-teal-700 dark:text-teal-300">{tp('page.step_of_total', { step })}</span>
                 </div>
 
                 <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
                     {step === 1 && (
                         <>
-                            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">သင် ဘာကြောင့် သင်ယူချင်တာလဲ?</h2>
-                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ရည်မှန်းချက် တစ်ခုကို ရွေးချယ်ပါ</p>
+                            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">{tp('page.why_do_you_want_to_learn')}</h2>
+                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.choose_a_goal')}</p>
                             <div className="mt-5 grid gap-3">
                                 {GOALS.map((g) => (
                                     <button aria-pressed={goal === g} key={g} onClick={() => setGoal(g)} className={optionBtn(goal === g)}>
@@ -154,8 +156,8 @@ export default function Index() {
                     )}
                     {step === 2 && (
                         <>
-                            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">သင့်အဆင့် ဘယ်လောက်ရှိပြီလဲ?</h2>
-                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">မှန်ကန်သော အဆင့်ကို ရွေးချယ်ပါ — သင်တန်း အကြံပြုချက်အတွက် အသုံးပြုပါမည်</p>
+                            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">{tp('page.what_is_your_level')}</h2>
+                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.choose_correct_level_hint')}</p>
                             <div className="mt-5 grid gap-3">
                                 {LEVELS.map((l) => (
                                     <button aria-pressed={level === l} key={l} onClick={() => setLevel(l)} className={optionBtn(level === l)}>
@@ -170,8 +172,8 @@ export default function Index() {
                     )}
                     {step === 3 && (
                         <>
-                            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">ဘယ် အကြောင်းအရာတွေကို စိတ်ဝင်စားလဲ?</h2>
-                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">တစ်ခုထက် ပိုရွေးနိုင်ပါသည်</p>
+                            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">{tp('page.what_topics_interest_you')}</h2>
+                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.can_choose_multiple')}</p>
                             <div className="mt-5 grid grid-cols-2 gap-3">
                                 {TOPICS.map((t) => (
                                     <button aria-pressed={topics.includes(t)} key={t} onClick={() => toggleTopic(t)} className={optionBtn(topics.includes(t))}>
@@ -186,8 +188,8 @@ export default function Index() {
                     )}
                     {step === 4 && (
                         <>
-                            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">တစ်နေ့ ဘယ်လောက် လေ့လာနိုင်မလဲ?</h2>
-                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">နေ့စဉ် ရည်မှန်းချက်ကို သတ်မှတ်ပါ — streak ထိန်းရန် အထောက်အကူ ပြုပါမည်</p>
+                            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">{tp('page.how_much_study_daily')}</h2>
+                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.set_daily_goal_hint')}</p>
                             <div className="mt-5 grid grid-cols-2 gap-3">
                                 {DAILY.map((d) => (
                                     <button aria-pressed={daily === d} key={d} onClick={() => setDaily(d)} className={optionBtn(daily === d)}>
@@ -207,14 +209,14 @@ export default function Index() {
                                 onClick={() => setStep((s) => s - 1)}
                                 className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                <ChevronLeft className="size-4" /> ယခင်
+                                <ChevronLeft className="size-4" /> {tp('page.previous_label')}
                             </button>
                         ) : (
                             <Link
                                 href="/student/dashboard"
                                 className="text-sm font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                နောက်မှ လုပ်ရန်
+                                {tp('page.do_it_later')}
                             </Link>
                         )}
                         {step < 4 ? (
@@ -223,7 +225,7 @@ export default function Index() {
                                 disabled={!canNext}
                                 className="inline-flex items-center gap-1 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                ဆက်သွားရန် <ChevronRight className="size-4" />
+                                {tp('page.continue_label')} <ChevronRight className="size-4" />
                             </button>
                         ) : (
                             <button
@@ -231,7 +233,7 @@ export default function Index() {
                                 disabled={!canNext}
                                 className="inline-flex items-center gap-1 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                ပြီးဆုံးပြီး စတင်ရန် <Rocket className="size-4" />
+                                {tp('page.finish_and_start')} <Rocket className="size-4" />
                             </button>
                         )}
                     </div>

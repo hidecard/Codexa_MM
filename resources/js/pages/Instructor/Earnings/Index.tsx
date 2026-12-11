@@ -47,14 +47,14 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
     };
 
     return (
-        <LmsShell title="ဆရာ ဝင်ငွေ & Payout" nav="instructor">
-            <Head title="ဆရာ ဝင်ငွေ & Payout" />
+        <LmsShell title={tp('page.instructor_earnings_title')} nav="instructor">
+            <Head title={tp('page.instructor_earnings_title')} />
             <PageIntro
-                title="ဆရာ ဝင်ငွေ & Payout"
-                description="သင်တန်း ရောင်းရငွေရဲ့ 50% ကို ခွဲဝေငွေ အဖြစ် ရရှိပါတယ် — လစဉ် အသေးစိတ်နဲ့ ထုတ်ယူမှု အခြေအနေကို ဒီမှာ ကြည့်နိုင်ပါတယ်"
+                title={tp('page.instructor_earnings_title')}
+                description={tp('page.instructor_earnings_intro')}
                 actions={
                     <button type="button" className={btnGhostCls}>
-                        <Download className="size-4" /> ဝင်ငွေ အစီရင်ခံစာ ဒေါင်းလုဒ်ရန်
+                        <Download className="size-4" /> {tp('page.instructor_download_earnings_report')}
                     </button>
                 }
             />
@@ -69,12 +69,12 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
             )}
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
-                <StatCard label="သင်တန်း ရောင်းရငွေ စုစုပေါင်း" value={formatKyat(stats.totalRevenue)} icon={BookOpen} tone="blue" />
-                <StatCard label="ခွဲဝေငွေ စုစုပေါင်း" value={formatKyat(stats.totalShare)} sub="50%" icon={Wallet} tone="teal" />
-                <StatCard label="ဒီလ ခွဲဝေငွေ" value={formatKyat(stats.thisMonthShare)} icon={Wallet} tone="amber" />
+                <StatCard label={tp('page.instructor_total_course_revenue')} value={formatKyat(stats.totalRevenue)} icon={BookOpen} tone="blue" />
+                <StatCard label={tp('page.instructor_total_share')} value={formatKyat(stats.totalShare)} sub="50%" icon={Wallet} tone="teal" />
+                <StatCard label={tp('page.share_this_month_label')} value={formatKyat(stats.thisMonthShare)} icon={Wallet} tone="amber" />
                 <StatCard
-                    label={`ကျောင်းသား စုစုပေါင်း · သင်တန်း ${stats.coursesCount} ခု`}
-                    value={`${formatNumber(stats.totalStudents)} ဦး`}
+                    label={tp('page.instructor_total_students_courses', { count: stats.coursesCount })}
+                    value={tp('page.instructor_people_count', { count: formatNumber(stats.totalStudents) })}
                     icon={Users}
                     tone="purple"
                 />
@@ -82,7 +82,7 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
 
             <div className="mt-6 grid items-start gap-5 xl:grid-cols-3">
                 <div className="min-w-0 space-y-6 xl:col-span-2">
-                    <SectionCard title="သင်တန်းအလိုက် ဝင်ငွေ ခွဲဝေမှု">
+                    <SectionCard title={tp('page.instructor_earnings_by_course')}>
                         {courseEarnings.length === 0 ? (
                             <p className={`text-sm ${mutedCls}`}>{tp('page.no_courses_yet')}</p>
                         ) : (
@@ -97,14 +97,14 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                                                 {c.title}
                                             </Link>
                                             <span className={`text-[.8rem] font-bold ${mutedCls}`}>
-                                                ဝင်ငွေ {formatKyat(c.revenue)} · ခွဲဝေ {formatKyat(c.share)}
+                                                {tp('page.instructor_revenue_share_line', { revenue: formatKyat(c.revenue), share: formatKyat(c.share) })}
                                             </span>
                                         </div>
                                         <div className="mt-2">
                                             <ProgressBar value={Math.round((c.revenue / maxRev) * 100)} />
                                         </div>
                                         <p className={`mt-1.5 text-[.76rem] ${mutedCls}`}>
-                                            ကျောင်းသား {formatNumber(c.students)} ဦး · ဈေးနှုန်း {formatKyat(c.price)}
+                                            {tp('page.instructor_students_price_line', { students: formatNumber(c.students), price: formatKyat(c.price) })}
                                         </p>
                                     </div>
                                 ))}
@@ -112,7 +112,7 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                         )}
                     </SectionCard>
 
-                    <SectionCard title="လစဉ် မှတ်တမ်း">
+                    <SectionCard title={tp('page.instructor_monthly_history')}>
                         <div>
                             {months.map((m) => (
                                 <div
@@ -122,19 +122,19 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                                     <div className="min-w-0 flex-1 basis-[130px]">
                                         <p className={`text-[.88rem] font-bold ${inkCls}`}>{m.label}</p>
                                         <p className={`mt-0.5 text-[.76rem] ${mutedCls}`}>
-                                            ရောင်းရမှု {m.sales} ခု · စုစုပေါင်း {formatKyat(m.total)}
+                                            {tp('page.instructor_sales_total_line', { sales: m.sales, total: formatKyat(m.total) })}
                                         </p>
                                     </div>
                                     <span className={`text-[.9rem] font-extrabold ${inkCls}`}>{formatKyat(m.share)}</span>
-                                    {m.status === 'paid' ? <Pill tone="teal">ပေးပြီး</Pill> : <Pill tone="amber">{tp('page.pending')}</Pill>}
+                                    {m.status === 'paid' ? <Pill tone="teal">{tp('page.paid_status')}</Pill> : <Pill tone="amber">{tp('page.pending')}</Pill>}
                                 </div>
                             ))}
                         </div>
                     </SectionCard>
 
-                    <SectionCard title="Payout မှတ်တမ်း">
+                    <SectionCard title={tp('page.instructor_payout_history')}>
                         {payouts.length === 0 ? (
-                            <p className={`text-sm ${mutedCls}`}>Payout မှတ်တမ်း မရှိသေးပါ။</p>
+                            <p className={`text-sm ${mutedCls}`}>{tp('page.instructor_no_payout_history')}</p>
                         ) : (
                             <div>
                                 {payouts.map((p) => (
@@ -150,7 +150,7 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                                         </div>
                                         <span className={`text-[.9rem] font-extrabold ${inkCls}`}>{formatKyat(p.amount)}</span>
                                         {p.status === 'paid' ? (
-                                            <Pill tone="teal">ပေးပြီး</Pill>
+                                            <Pill tone="teal">{tp('page.paid_status')}</Pill>
                                         ) : p.status === 'rejected' ? (
                                             <Pill tone="rose">{tp('page.rejected')}</Pill>
                                         ) : (
@@ -165,21 +165,23 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                 </div>
 
                 <div className="min-w-0 space-y-6">
-                    <SectionCard title="Payout ထုတ်ယူရန်">
+                    <SectionCard title={tp('page.instructor_request_payout_title')}>
                         <p className={`mt-3 text-[1.3rem] font-extrabold leading-none ${inkCls}`}>{formatKyat(availableBalance)}</p>
-                        <p className={`mt-1.5 text-[.8rem] font-semibold ${mutedCls}`}>ထုတ်ယူနိုင်သော ခွဲဝေငွေ (အတည်ပြုပြီး ရောင်းရငွေ၏ 50%)</p>
+                        <p className={`mt-1.5 text-[.8rem] font-semibold ${mutedCls}`}>{tp('page.instructor_available_share_hint')}</p>
                         {pendingPayout ? (
                             <div className="mt-4 rounded-xl bg-slate-50 p-3.5 dark:bg-[#12234a]">
-                                <p className={`text-[.86rem] font-bold ${inkCls}`}>တောင်းဆိုမှု ပို့ထားပြီး — {formatKyat(pendingPayout.amount)}</p>
+                                <p className={`text-[.86rem] font-bold ${inkCls}`}>
+                                    {tp('page.instructor_payout_requested', { amount: formatKyat(pendingPayout.amount) })}
+                                </p>
                                 <p className={`mt-1 text-[.8rem] leading-relaxed ${mutedCls}`}>
-                                    {formatDate(pendingPayout.created_at)} တွင် တောင်းဆိုထားသည်။ Admin စစ်ဆေးနေပါတယ်။ အတည်ပြုရင် ဒီ box မှာ အခြေအနေ ပြောင်းသွားပါမယ်။
+                                    {tp('page.instructor_payout_requested_hint', { date: formatDate(pendingPayout.created_at) })}
                                 </p>
                             </div>
                         ) : (
                             <form onSubmit={requestPayout} className="mt-4 space-y-3">
                                 <div>
                                     <label htmlFor="instructor-earnings-1" className={`mb-1.5 block text-[.8rem] font-bold ${inkCls}`}>
-                                        ထုတ်ယူမည့် ငွေ (ကျပ်)
+                                        {tp('page.instructor_payout_amount_kyat')}
                                     </label>
                                     <input
                                         id="instructor-earnings-1"
@@ -198,7 +200,7 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                                 </div>
                                 <div>
                                     <label htmlFor="instructor-earnings-2" className={`mb-1.5 block text-[.8rem] font-bold ${inkCls}`}>
-                                        ထုတ်ယူမှု နည်းလမ်း
+                                        {tp('page.instructor_payout_method')}
                                     </label>
                                     <select
                                         id="instructor-earnings-2"
@@ -219,16 +221,14 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                                     )}
                                 </div>
                                 <button type="submit" className={`${btnAccentCls} w-full py-3 text-[.95rem]`} disabled={processing || availableBalance <= 0}>
-                                    Payout တောင်းဆိုရန်
+                                    {tp('page.instructor_request_payout')}
                                 </button>
-                                {availableBalance <= 0 && (
-                                    <p className={`text-[.78rem] ${mutedCls}`}>ထုတ်ယူနိုင်သော ခွဲဝေငွေ မရှိသေးပါ — ငွေပေးချေမှု အတည်ပြုပြီးမှ ခွဲဝေငွေ ရရှိပါမယ်။</p>
-                                )}
+                                {availableBalance <= 0 && <p className={`text-[.78rem] ${mutedCls}`}>{tp('page.instructor_no_available_share')}</p>}
                             </form>
                         )}
                         <div className="mt-5 border-t border-slate-100 pt-4 dark:border-[#18264a]">
-                            <p className={`text-[.82rem] font-bold ${inkCls}`}>ထုတ်ယူမှု နည်းလမ်း</p>
-                            <p className={`mt-1 text-[.78rem] ${mutedCls}`}>Payout တောင်းဆိုမှုတွေကို Admin ဘက် "ဆရာ Payout စီမံရန်" မှာ အတည်ပြုပေးပါတယ်။</p>
+                            <p className={`text-[.82rem] font-bold ${inkCls}`}>{tp('page.instructor_payout_method')}</p>
+                            <p className={`mt-1 text-[.78rem] ${mutedCls}`}>{tp('page.instructor_payout_method_hint')}</p>
                         </div>
                     </SectionCard>
                 </div>

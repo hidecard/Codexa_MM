@@ -3,6 +3,7 @@ import { Head, router } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Bell, CheckCheck } from 'lucide-react';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type Notification = { id: number; title: string; message: string; type?: string | null; is_read: boolean; created_at?: string | null };
 type Paginator = {
@@ -14,26 +15,27 @@ type Paginator = {
 
 type Props = { notifications?: Paginator | Notification[] };
 
-function typeLabel(type?: string | null) {
+function typeLabel(type: string | null | undefined, tp: (key: TranslationKey) => string) {
     switch (type) {
         case 'live':
             return 'Live Class';
         case 'assignment':
             return 'Assignment';
         case 'certificate':
-            return 'လက်မှတ်';
+            return tp('page.certificate');
         case 'community':
             return 'Community';
         case 'payment':
-            return 'ငွေပေးချေမှု';
+            return tp('page.payment');
         case 'course':
-            return 'သင်တန်း';
+            return tp('page.course');
         default:
-            return type ?? 'အသိပေးချက်';
+            return type ?? tp('page.notification_label');
     }
 }
 
 export default function Index({ notifications }: Props) {
+    const { t: tp } = useTranslation();
     const items = Array.isArray(notifications) ? notifications : (notifications?.data ?? []);
     const [filter, setFilter] = useState<'all' | 'unread'>('all');
     const unread = items.some((n) => !n.is_read);
@@ -42,12 +44,12 @@ export default function Index({ notifications }: Props) {
     const markOne = (id: number) => router.post(`/student/notifications/${id}/read`, {}, { preserveScroll: true });
 
     return (
-        <LmsShell title="အသိပေးချက်များ" nav="student">
+        <LmsShell title={tp('common.notifications')} nav="student">
             <Head title="Notifications" />
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">အသိပေးချက်များ</h1>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Live class, assignment, လက်မှတ်နဲ့ community အကြောင်းကြားချက်များ အားလုံး</p>
+                    <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{tp('common.notifications')}</h1>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.notifications_intro')}</p>
                 </div>
                 {unread && (
                     <button
@@ -55,7 +57,7 @@ export default function Index({ notifications }: Props) {
                         onClick={markAll}
                         className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                     >
-                        <CheckCheck className="size-4" /> အားလုံး ဖတ်ပြီးကြောင်း မှတ်ရန်
+                        <CheckCheck className="size-4" /> {tp('page.mark_all_read')}
                     </button>
                 )}
             </div>
@@ -63,8 +65,8 @@ export default function Index({ notifications }: Props) {
             <div className="mt-6 flex flex-wrap gap-2">
                 {(
                     [
-                        { key: 'all', label: 'အားလုံး' },
-                        { key: 'unread', label: 'မဖတ်ရသေးသော' },
+                        { key: 'all', label: tp('page.all') },
+                        { key: 'unread', label: tp('page.unread_filter') },
                     ] as { key: 'all' | 'unread'; label: string }[]
                 ).map((f) => (
                     <button
@@ -82,8 +84,8 @@ export default function Index({ notifications }: Props) {
                 <EmptyState
                     className="mt-8"
                     icon={<Bell className="size-10" />}
-                    title={filter === 'unread' ? 'မဖတ်ရသေတဲ့ အသိပေးချက် မရှိပါ' : 'အသိပေးချက် မရှိသေးပါ'}
-                    description="အသိပေးချက် အသစ်ရှိရင် ဒီနေရာမှာ ပေါ်လာပါမယ်။"
+                    title={filter === 'unread' ? tp('page.no_unread_notifications') : tp('page.no_notifications_yet')}
+                    description={tp('page.notifications_empty_hint')}
                 />
             ) : (
                 <ul className="mt-6 space-y-3">
@@ -103,7 +105,9 @@ export default function Index({ notifications }: Props) {
                                         <p className="font-bold text-slate-900 dark:text-white">{n.title}</p>
                                         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{n.message}</p>
                                         <p className="mt-2 flex flex-wrap gap-2 text-xs text-slate-500 dark:text-slate-400">
-                                            <span className="rounded-full bg-slate-100 px-2 py-0.5 font-semibold dark:bg-slate-800">{typeLabel(n.type)}</span>
+                                            <span className="rounded-full bg-slate-100 px-2 py-0.5 font-semibold dark:bg-slate-800">
+                                                {typeLabel(n.type, tp)}
+                                            </span>
                                             {n.created_at && <span>{n.created_at}</span>}
                                         </p>
                                     </div>
@@ -114,7 +118,7 @@ export default function Index({ notifications }: Props) {
                                         onClick={() => markOne(n.id)}
                                         className="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
-                                        ဖတ်ပြီးကြောင်း မှတ်ရန်
+                                        {tp('page.mark_as_read')}
                                     </button>
                                 )}
                             </div>

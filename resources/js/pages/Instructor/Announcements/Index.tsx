@@ -69,18 +69,14 @@ export default function Index({ announcements, courses = [] }: Props) {
     };
 
     const remove = (id: number) => {
-        if (!window.confirm('ဤကြေညာချက်ကို ဖျက်မှာလား?')) return;
+        if (!window.confirm(tp('page.instructor_delete_announcement_confirm'))) return;
         router.delete(`/instructor/announcements/${id}`);
     };
 
     return (
         <LmsShell title={tp('page.announcements')} nav="instructor">
             <Head title={tp('page.announcements')} />
-            <PageIntro
-                eyebrow="INSTRUCTOR"
-                title={tp('page.announcements')}
-                description="ကျောင်းသားတွေထံ ကြေညာချက် အသစ် ထုတ်ပြန်ရန် — ထုတ်ပြန်ပြီးတာနဲ့ ကျောင်းသားတွေရဲ့ ကြေညာချက် page မှာ ချက်ချင်း ပေါ်ပါတယ်"
-            />
+            <PageIntro eyebrow="INSTRUCTOR" title={tp('page.announcements')} description={tp('page.instructor_announcements_intro')} />
 
             {flash?.success && (
                 <div
@@ -94,14 +90,14 @@ export default function Index({ announcements, courses = [] }: Props) {
             <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_380px]">
                 <div className="space-y-3.5">
                     {rows.length === 0 ? (
-                        <EmptyBox title="ကြေညာချက် မရှိသေးပါ" description="ညာဘက် form မှာ ကြေညာချက် အသစ် ရေးနိုင်ပါတယ်" />
+                        <EmptyBox title={tp('page.instructor_no_announcements')} description={tp('page.instructor_new_announcement_hint')} />
                     ) : (
                         rows.map((a) => (
                             <LmsCard key={a.id} className="p-5">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <Megaphone className="size-4 text-teal-700 dark:text-teal-300" />
                                     <p className={`text-[.95rem] font-extrabold leading-snug ${inkCls}`}>{a.title}</p>
-                                    {a.is_published ? <Pill tone="teal">ထုတ်ပြန်ပြီး</Pill> : <Pill tone="amber">Draft</Pill>}
+                                    {a.is_published ? <Pill tone="teal">{tp('page.instructor_published')}</Pill> : <Pill tone="amber">Draft</Pill>}
                                 </div>
                                 <p className={`mt-1 text-[.8rem] ${mutedCls}`}>
                                     {a.courseTitle ? `${a.courseTitle} · ` : ''}
@@ -118,11 +114,11 @@ export default function Index({ announcements, courses = [] }: Props) {
                                             className={btnGhostCls}
                                             onClick={() => router.post(`/instructor/announcements/${a.id}/unpublish`)}
                                         >
-                                            Draft ပြန်လုပ်ရန်
+                                            {tp('page.instructor_back_to_draft')}
                                         </button>
                                     ) : (
                                         <button type="button" className={btnGhostCls} onClick={() => router.post(`/instructor/announcements/${a.id}/publish`)}>
-                                            ထုတ်ပြန်ရန်
+                                            {tp('page.publish')}
                                         </button>
                                     )}
                                     <button
@@ -140,7 +136,7 @@ export default function Index({ announcements, courses = [] }: Props) {
 
                 <LmsCard className="h-fit p-5">
                     <h2 className={`flex items-center gap-2 text-lg font-extrabold ${inkCls}`}>
-                        <Plus className="size-5" /> {editingId ? 'ကြေညာချက် ပြင်ဆင်ရန်' : 'ကြေညာချက် အသစ် ရေးရန်'}
+                        <Plus className="size-5" /> {editingId ? tp('page.edit_announcement') : tp('page.write_new_announcement')}
                     </h2>
                     <form onSubmit={submit(true)} className="mt-4 space-y-3">
                         <div>
@@ -170,11 +166,11 @@ export default function Index({ announcements, courses = [] }: Props) {
                             <Textarea id="instructor-announcements-2" rows={4} value={content} onChange={(e) => setContent(e.target.value)} required />
                         </div>
                         <button type="submit" className={`${btnAccentCls} w-full`} disabled={processing}>
-                            {editingId ? 'ပြင်ဆင်မှု သိမ်းရန်' : 'ထုတ်ပြန်ရန်'}
+                            {editingId ? tp('page.save_changes') : tp('page.publish')}
                         </button>
                         {!editingId && (
                             <button type="button" className={`${btnGhostCls} w-full`} disabled={processing} onClick={submit(false)}>
-                                Draft အဖြစ် သိမ်းရန်
+                                {tp('page.save_as_draft')}
                             </button>
                         )}
                         {editingId && (

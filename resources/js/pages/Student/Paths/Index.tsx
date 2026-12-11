@@ -2,6 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { ProgressBar } from '@/components/lms/progress-bar';
 import { Map, Route } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type Path = {
     id: number;
@@ -19,22 +20,23 @@ type Path = {
 type Props = { paths: Path[] };
 
 export default function Index({ paths }: Props) {
+    const { t: tp } = useTranslation();
     const list = paths;
     const toggleJoin = (id: number) => router.post(`/student/paths/${id}/follow`, {}, { preserveScroll: true });
 
     return (
-        <LmsShell title="သင်ယူမှု လမ်းကြောင်းများ" nav="student">
+        <LmsShell title={tp('portal.learning_paths')} nav="student">
             <Head title="Learning Paths" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <Route className="size-7 text-teal-600 dark:text-teal-300" /> သင်ယူမှု လမ်းကြောင်းများ
+                    <Route className="size-7 text-teal-600 dark:text-teal-300" /> {tp('portal.learning_paths')}
                 </h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ရည်မှန်းချက်အလိုက် အဆင့်ဆင့် စီစဉ်ထားသော သင်တန်း အစုအဖွဲ့များ</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.learning_paths_intro')}</p>
             </div>
 
             {list.length === 0 ? (
                 <p className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">
-                    သင်ယူမှု လမ်းကြောင်း မရှိသေးပါ။
+                    {tp('page.no_learning_paths_yet')}
                 </p>
             ) : (
                 <div className="mt-6 flex flex-col gap-5">
@@ -50,7 +52,9 @@ export default function Index({ paths }: Props) {
                                     >
                                         <span className="font-mono text-4xl font-bold">{p.glyph}</span>
                                         {p.joined && (
-                                            <span className="absolute left-3 top-3 rounded-full bg-black/40 px-2.5 py-1 text-[11px] font-bold">လိုက်နာနေဆဲ</span>
+                                            <span className="absolute left-3 top-3 rounded-full bg-black/40 px-2.5 py-1 text-[11px] font-bold">
+                                                {tp('page.following_label')}
+                                            </span>
                                         )}
                                     </div>
                                     <div className="min-w-0 flex-1">
@@ -62,11 +66,9 @@ export default function Index({ paths }: Props) {
                                         </div>
                                         <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{p.goal}</p>
                                         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                                            <span>သင်တန်း {p.steps.length} ခု အဆင့်ဆင့်</span>
-                                            <span>ကြာချိန် ခန့်မှန်း {p.months}</span>
-                                            <span>
-                                                ပြီးစီးမှု {done} / {p.steps.length} သင်တန်း
-                                            </span>
+                                            <span>{tp('page.path_steps_count', { count: p.steps.length })}</span>
+                                            <span>{tp('page.estimated_duration', { value: p.months })}</span>
+                                            <span>{tp('page.path_progress_label', { done, total: p.steps.length })}</span>
                                         </div>
                                         <div className="mt-3.5 flex items-center gap-3">
                                             <div className="flex-1">
@@ -90,14 +92,14 @@ export default function Index({ paths }: Props) {
                                                 href={`/student/paths/${p.id}`}
                                                 className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             >
-                                                <Map className="size-4" /> လမ်းကြောင်း ကြည့်ရန်
+                                                <Map className="size-4" /> {tp('page.view_path_label')}
                                             </Link>
                                             <button
                                                 aria-pressed={p.joined}
                                                 onClick={() => toggleJoin(p.id)}
                                                 className={`rounded-xl px-4 py-2.5 text-sm font-bold ${p.joined ? 'border border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-800 dark:bg-teal-900/20 dark:text-teal-300' : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                                             >
-                                                {p.joined ? 'လိုက်နာနေဆဲ ✓' : 'လမ်းကြောင်း လိုက်နာရန်'}
+                                                {p.joined ? tp('page.following_check_label') : tp('page.follow_path_label')}
                                             </button>
                                         </div>
                                     </div>

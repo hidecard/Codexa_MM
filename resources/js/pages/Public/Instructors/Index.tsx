@@ -23,26 +23,26 @@ export default function Index({ instructors, filters = {} }: Props) {
 
     return (
         <PublicLayout>
-            <Head title="ဆရာ/ဆရာမများ" />
+            <Head title={tp('page.public_instructors_title')} />
             <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-                <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">ဆရာ/ဆရာမများ</h1>
-                <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">လက်တွေ့ အတွေ့အကြုံရှိတဲ့ instructor တွေဆီကနေ မြန်မာဘာသာဖြင့် သင်ယူလိုက်ပါ</p>
+                <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{tp('page.public_instructors_title')}</h1>
+                <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.public_instructors_intro')}</p>
 
                 <form onSubmit={submit} className="mt-6 flex gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
                     <label htmlFor="instructor-search" className="relative flex-1">
-                        <span className="sr-only">ဆရာ ရှာရန်</span>
+                        <span className="sr-only">{tp('page.public_search_instructor')}</span>
                         <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#5a6a8a] dark:text-[#8494b3]" />
                         <input
                             id="instructor-search"
                             type="search"
                             value={q}
                             onChange={(e) => setQ(e.target.value)}
-                            placeholder="ဆရာ အမည် ရှာရန်…"
+                            placeholder={tp('page.public_search_instructor_placeholder')}
                             className="w-full rounded-xl bg-white py-2.5 pl-10 pr-4 text-sm ring-1 ring-[#dce3f0] outline-none placeholder:text-[#5a6a8a] focus:ring-2 focus:ring-teal-500 dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:placeholder:text-[#8494b3]"
                         />
                     </label>
                     <button type="submit" className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700">
-                        ရှာဖွေရန်
+                        {tp('page.search_button')}
                     </button>
                 </form>
 
@@ -64,8 +64,8 @@ export default function Index({ instructors, filters = {} }: Props) {
                                             <p className="text-xs font-bold text-teal-700 dark:text-teal-300">{ins.role}</p>
                                             <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#5a6a8a] dark:text-[#97a6c6]">
                                                 <Star className="size-3 fill-amber-400 text-amber-400" />
-                                                <b className="text-[#0d1730] dark:text-white">{ins.rating.toFixed(1)}</b> · ကျောင်းသား{' '}
-                                                {formatCount(ins.students)} ယောက်
+                                                <b className="text-[#0d1730] dark:text-white">{ins.rating.toFixed(1)}</b> ·{' '}
+                                                {tp('page.public_students_count_line', { count: formatCount(ins.students) })}
                                             </p>
                                         </div>
                                     </div>
@@ -82,7 +82,9 @@ export default function Index({ instructors, filters = {} }: Props) {
                                         ))}
                                     </div>
                                     <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5">
-                                        <span className="text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">သင်တန်း {mine.length} ခု</span>
+                                        <span className="text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">
+                                            {tp('page.public_courses_count_badge', { count: mine.length })}
+                                        </span>
                                         <Link
                                             href={`/courses?q=${encodeURIComponent(ins.name)}`}
                                             className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
@@ -96,8 +98,8 @@ export default function Index({ instructors, filters = {} }: Props) {
                     </div>
                 ) : instructors!.data.length === 0 ? (
                     <div className="mt-8 rounded-2xl bg-white p-10 text-center ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
-                        <p className="text-lg font-extrabold">ရှာဖွေမှုနဲ့ ကိုက်ညီတဲ့ ဆရာ မတွေ့ပါ</p>
-                        <p className="mt-1.5 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">တခြား အမည် ဖြင့် ပြန်ရှာကြည့်ပါ</p>
+                        <p className="text-lg font-extrabold">{tp('page.public_no_matching_instructors')}</p>
+                        <p className="mt-1.5 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.public_try_other_name')}</p>
                     </div>
                 ) : (
                     <>
@@ -122,7 +124,9 @@ export default function Index({ instructors, filters = {} }: Props) {
                                             {ins.profile?.bio ?? info.bio}
                                         </p>
                                         <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5">
-                                            <span className="text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">သင်တန်း {ins.courses_count} ခု</span>
+                                            <span className="text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">
+                                                {tp('page.public_courses_count_badge', { count: ins.courses_count })}
+                                            </span>
                                             <span className="flex gap-2">
                                                 <Link
                                                     href={`/courses?q=${encodeURIComponent(ins.name)}`}
@@ -134,7 +138,7 @@ export default function Index({ instructors, filters = {} }: Props) {
                                                     href={`/instructors/${ins.id}`}
                                                     className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700"
                                                 >
-                                                    အသေးစိတ် ကြည့်ရန်
+                                                    {tp('page.view_details')}
                                                 </Link>
                                             </span>
                                         </div>

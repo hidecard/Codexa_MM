@@ -34,16 +34,16 @@ function statusPill(status: string, tp: (key: TranslationKey) => string) {
     if (status === 'passed')
         return (
             <Pill tone="teal">
-                <CheckCircle className="mr-1 size-3" /> အောင်မြင်
+                <CheckCircle className="mr-1 size-3" /> {tp('page.succeeded_status')}
             </Pill>
         );
     if (status === 'failed')
         return (
             <Pill tone="rose">
-                <XCircle className="mr-1 size-3" /> ကျရှုံး
+                <XCircle className="mr-1 size-3" /> {tp('page.instructor_failed_label')}
             </Pill>
         );
-    if (status === 'in_progress') return <Pill tone="amber">ဖြေဆိုနေဆဲ</Pill>;
+    if (status === 'in_progress') return <Pill tone="amber">{tp('page.instructor_in_progress_pill')}</Pill>;
     if (status === 'completed') return <Pill tone="slate">{tp('page.completed')}</Pill>;
     return <Pill tone="slate">{status}</Pill>;
 }
@@ -56,18 +56,18 @@ export default function Results({ quiz, attempts }: { quiz: Quiz; attempts: Atte
     const avg = list.length ? Math.round(list.reduce((s, a) => s + a.score, 0) / list.length) : 0;
 
     return (
-        <LmsShell title="Quiz ရလဒ်များ" nav="instructor">
-            <Head title={`Quiz ရလဒ်များ · ${quiz.title}`} />
+        <LmsShell title={tp('page.instructor_quiz_results_title')} nav="instructor">
+            <Head title={tp('page.instructor_quiz_results_named', { title: quiz.title })} />
             <PageIntro
-                title="Quiz ရလဒ်များ"
-                description={`${quiz.title} · အောင်မှတ် ${quiz.pass_mark}% · ဖြေဆိုမှု ${total} ကြိမ် · အောင်မြင် ${passed} ဦး · ပျမ်းမျှ ${avg}%`}
+                title={tp('page.instructor_quiz_results_title')}
+                description={tp('page.instructor_quiz_results_intro', { title: quiz.title, mark: quiz.pass_mark, total, passed, avg })}
                 actions={
                     <>
                         <Link href="/instructor/quizzes" className={btnGhostCls}>
-                            <ArrowLeft className="size-4" /> Quiz အားလုံး
+                            <ArrowLeft className="size-4" /> {tp('page.instructor_all_quizzes')}
                         </Link>
                         <Link href={`/instructor/quizzes/${quiz.id}`} className={btnGhostCls}>
-                            <Eye className="size-4" /> Quiz ပြင်ရန်
+                            <Eye className="size-4" /> {tp('page.instructor_edit_quiz_action')}
                         </Link>
                     </>
                 }
@@ -75,13 +75,13 @@ export default function Results({ quiz, attempts }: { quiz: Quiz; attempts: Atte
 
             {list.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ဖြေဆိုမှု မရှိသေးပါ" description="ကျောင်းသားတွေ ဒီ quiz ကို ဖြေဆိုရင် ဒီမှာ ပေါ်လာပါမယ်" />
+                    <EmptyBox title={tp('page.instructor_no_attempts')} description={tp('page.instructor_no_attempts_hint')} />
                 </div>
             ) : (
                 <LmsCard className="mt-6 overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
-                            <caption className="sr-only">Quiz ရလဒ်များ</caption>
+                            <caption className="sr-only">{tp('page.instructor_quiz_results_title')}</caption>
                             <thead>
                                 <tr className={`border-b border-slate-200 text-left dark:border-[#1e2c52] ${mutedCls}`}>
                                     <th scope="col" className="px-4 py-3 font-semibold">
@@ -94,16 +94,16 @@ export default function Results({ quiz, attempts }: { quiz: Quiz; attempts: Atte
                                         {tp('page.status')}
                                     </th>
                                     <th scope="col" className="px-4 py-3 font-semibold">
-                                        စတင်ချိန်
+                                        {tp('page.instructor_started_at')}
                                     </th>
                                     <th scope="col" className="px-4 py-3 font-semibold">
-                                        ပြီးဆုံးချိန်
+                                        {tp('page.instructor_finished_at')}
                                     </th>
                                     <th scope="col" className="px-4 py-3 font-semibold">
-                                        အဖြေ
+                                        {tp('page.instructor_answer_column')}
                                     </th>
                                     <th scope="col" className="px-4 py-3 text-right font-semibold">
-                                        လုပ်ဆောင်ချက်
+                                        {tp('page.action_label')}
                                     </th>
                                 </tr>
                             </thead>
@@ -126,7 +126,7 @@ export default function Results({ quiz, attempts }: { quiz: Quiz; attempts: Atte
                                         <td className={`px-4 py-4 ${mutedCls}`}>{attempt.answers_count}</td>
                                         <td className="px-4 py-4 text-right">
                                             <Link href={`/instructor/quizzes/${quiz.id}/attempts/${attempt.id}`} className={btnGhostCls}>
-                                                <Eye className="size-4" /> ကြည့်ရန်
+                                                <Eye className="size-4" /> {tp('page.view')}
                                             </Link>
                                         </td>
                                     </tr>
@@ -135,7 +135,7 @@ export default function Results({ quiz, attempts }: { quiz: Quiz; attempts: Atte
                         </table>
                     </div>
                     <div className={`flex items-center gap-2 border-t border-slate-100 px-4 py-3 text-sm dark:border-[#18264a] ${mutedCls}`}>
-                        <Trophy className="size-4" /> ဖြေဆိုမှု စုစုပေါင်း {total} ကြိမ်
+                        <Trophy className="size-4" /> {tp('page.instructor_total_attempts_line', { total })}
                     </div>
                 </LmsCard>
             )}

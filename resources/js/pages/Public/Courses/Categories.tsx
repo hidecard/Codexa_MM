@@ -25,10 +25,10 @@ export default function Categories({ categories: apiCategories }: Props) {
 
     return (
         <PublicLayout>
-            <Head title="သင်တန်း နယ်ပယ်များ" />
+            <Head title={tp('page.public_categories_title')} />
             <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-                <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">နယ်ပယ်အလိုက် သင်တန်းများ</h1>
-                <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">ကိုယ် စိတ်ဝင်စားတဲ့ လမ်းကြောင်းကို ရွေးပြီး စတင်လိုက်ပါ</p>
+                <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{tp('page.courses_by_field')}</h1>
+                <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.choose_your_path')}</p>
 
                 <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {categories.map((c) => {
@@ -43,7 +43,9 @@ export default function Categories({ categories: apiCategories }: Props) {
                                     <span className="font-mono text-3xl font-bold" style={{ textShadow: '0 4px 18px rgba(0,0,0,.35)' }}>
                                         {meta.glyph}
                                     </span>
-                                    <span className="rounded-full bg-black/25 px-3 py-1 text-xs font-bold backdrop-blur">သင်တန်း {c.count} ခု</span>
+                                    <span className="rounded-full bg-black/25 px-3 py-1 text-xs font-bold backdrop-blur">
+                                        {tp('page.public_courses_count_badge', { count: c.count })}
+                                    </span>
                                 </div>
                                 <div className="p-5">
                                     <h2 className="text-lg font-extrabold">{c.name}</h2>
@@ -52,7 +54,7 @@ export default function Categories({ categories: apiCategories }: Props) {
                                     ) : (
                                         <p className="mt-1.5 flex items-center gap-1.5 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">
                                             <BookOpen className="size-4" />
-                                            {c.students > 0 ? `ကျောင်းသား ${formatCount(c.students)} ယောက် သင်ယူနေပါတယ်` : 'သင်တန်းများ ကြည့်ရန်'}
+                                            {c.students > 0 ? tp('page.public_students_learning', { count: formatCount(c.students) }) : tp('page.view_courses')}
                                         </p>
                                     )}
                                     <p className="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-teal-700 group-hover:gap-2.5 dark:text-teal-300">
@@ -65,13 +67,13 @@ export default function Categories({ categories: apiCategories }: Props) {
                 </div>
 
                 <div className="mt-10 rounded-2xl bg-white p-6 text-center ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
-                    <p className="font-extrabold">ဘယ် နယ်ပယ်က စရမလဲ မသိသေးဘူးလား?</p>
-                    <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">အလုပ်အကိုင် လမ်းကြောင်းတွေက သင်တန်းတွေကို အဆင့်ဆင့် စီထားပေးပါတယ်။</p>
+                    <p className="font-extrabold">{tp('page.public_which_category_heading')}</p>
+                    <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.public_learning_paths_hint')}</p>
                     <Link
                         href="/student/paths"
                         className="mt-4 inline-block rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700"
                     >
-                        လမ်းကြောင်းများ ကြည့်ရန်
+                        {tp('page.view_paths')}
                     </Link>
                 </div>
             </div>

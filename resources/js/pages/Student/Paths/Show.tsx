@@ -28,13 +28,13 @@ export default function Show({ path }: { path: Path }) {
     const next = item.steps.find((st) => st.progress > 0 && st.progress < 100) ?? item.steps.find((st) => st.progress === 0) ?? null;
 
     return (
-        <LmsShell title="သင်ယူမှု လမ်းကြောင်း" nav="student">
+        <LmsShell title={tp('page.learning_path_title')} nav="student">
             <Head title={item.title} />
             <Link
                 href="/student/paths"
                 className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
-                <ChevronLeft className="size-4" /> လမ်းကြောင်းများ အားလုံး
+                <ChevronLeft className="size-4" /> {tp('page.all_paths_label')}
             </Link>
 
             <div className="mt-4 overflow-hidden rounded-3xl text-white" style={{ background: item.grad }}>
@@ -44,11 +44,9 @@ export default function Show({ path }: { path: Path }) {
                         <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{item.title}</h1>
                         <p className="mt-2 max-w-2xl text-sm leading-6 text-white/85">{item.goal}</p>
                         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-semibold text-white/80">
-                            <span>အဆင့် {item.level}</span>
-                            <span>ကြာချိန် ခန့်မှန်း {item.months}</span>
-                            <span>
-                                သင်တန်း {item.steps.length} ခု · ပြီးစီးမှု {done}/{item.steps.length}
-                            </span>
+                            <span>{tp('page.level_value_label', { level: item.level })}</span>
+                            <span>{tp('page.estimated_duration', { value: item.months })}</span>
+                            <span>{tp('page.path_courses_progress', { count: item.steps.length, done, total: item.steps.length })}</span>
                         </div>
                         <div className="mt-4 flex items-center gap-3">
                             <div className="max-w-md flex-1">
@@ -62,14 +60,14 @@ export default function Show({ path }: { path: Path }) {
                                 onClick={toggleJoin}
                                 className={`rounded-xl px-5 py-2.5 text-sm font-bold ${joined ? 'bg-white text-slate-900' : 'bg-teal-600 text-white hover:bg-teal-700'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                             >
-                                {joined ? 'လိုက်နာနေဆဲ ✓' : 'လမ်းကြောင်း လိုက်နာရန်'}
+                                {joined ? tp('page.following_check_label') : tp('page.follow_path_label')}
                             </button>
                             {next && (
                                 <Link
                                     href={`/student/courses/${next.id}/learn`}
                                     className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    <PlayCircle className="size-4" /> နောက်သင်တန်း: {next.title}
+                                    <PlayCircle className="size-4" /> {tp('page.next_course_label', { title: next.title })}
                                 </Link>
                             )}
                         </div>
@@ -79,7 +77,7 @@ export default function Show({ path }: { path: Path }) {
 
             <div className="mt-6 grid gap-6 lg:grid-cols-5">
                 <div className="lg:col-span-3">
-                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">အဆင့်ဆင့် သင်တန်းများ</h2>
+                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.step_by_step_courses')}</h2>
                     <ol className="mt-4 space-y-3">
                         {item.steps.map((st, i) => (
                             <li key={st.id} className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
@@ -92,7 +90,7 @@ export default function Show({ path }: { path: Path }) {
                                     {i < item.steps.length - 1 && <span className="mt-1 w-0.5 flex-1 bg-slate-200 dark:bg-slate-700" />}
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                    <p className="text-xs font-bold text-slate-500 dark:text-slate-400">အဆင့် {i + 1}</p>
+                                    <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{tp('page.step_number_label', { step: i + 1 })}</p>
                                     <Link
                                         href={`/courses/${st.slug}`}
                                         className="font-extrabold text-slate-900 hover:text-teal-700 dark:hover:text-teal-200 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
@@ -100,7 +98,7 @@ export default function Show({ path }: { path: Path }) {
                                         {st.title}
                                     </Link>
                                     <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                                        {st.lessons} သင်ခန်းစာ · {st.hours} နာရီ
+                                        {tp('page.lessons_hours_label', { lessons: st.lessons, hours: st.hours })}
                                     </p>
                                     <div className="mt-2 flex items-center gap-3">
                                         <div className="flex-1">
@@ -122,7 +120,7 @@ export default function Show({ path }: { path: Path }) {
                 <div className="lg:col-span-2">
                     <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
-                            <Target className="size-5 text-teal-600 dark:text-teal-300" /> လမ်းကြောင်း ပြီးဆုံးလျှင် ရရှိမည့် အရာ
+                            <Target className="size-5 text-teal-600 dark:text-teal-300" /> {tp('page.path_outcome_title')}
                         </h2>
                         <ul className="mt-4 space-y-3">
                             {item.outcomes.map((o) => (

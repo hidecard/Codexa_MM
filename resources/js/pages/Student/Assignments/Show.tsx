@@ -42,25 +42,25 @@ export default function Show({ assignment, submission = null }: { assignment: As
                 href="/student/assignments"
                 className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
-                <ChevronLeft className="size-4" /> Assignment အားလုံး
+                <ChevronLeft className="size-4" /> {tp('page.all_assignments')}
             </Link>
             <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-300">{assignment.course?.title}</p>
                     <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{assignment.title}</h1>
                     <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500 dark:text-slate-400">
-                        <span>အမှတ်အများဆုံး {assignment.max_score}</span>
+                        <span>{tp('page.max_score_plain', { score: assignment.max_score })}</span>
                         {assignment.due_at && (
                             <span className="inline-flex items-center gap-1">
-                                <Clock3 className="size-4" /> သတ်မှတ် {assignment.due_at}
+                                <Clock3 className="size-4" /> {tp('page.due_date', { date: assignment.due_at })}
                             </span>
                         )}
-                        <span>{assignment.allow_late_submission ? 'နောက်ကျပြီး တင်နိုင်သည်' : 'နောက်ကျပြီး တင်မရပါ'}</span>
+                        <span>{assignment.allow_late_submission ? tp('page.late_submission_allowed') : tp('page.late_submission_not_allowed')}</span>
                     </p>
                 </div>
                 {submission && (
                     <Badge variant={graded ? 'success' : 'secondary'}>
-                        {graded ? 'အမှတ်ပေးပြီးပါပြီ' : submission.status === 'submitted' ? 'တင်ပြီးပါပြီ' : submission.status}
+                        {graded ? tp('page.graded_label') : submission.status === 'submitted' ? tp('page.submitted_label') : submission.status}
                     </Badge>
                 )}
             </div>
@@ -76,7 +76,7 @@ export default function Show({ assignment, submission = null }: { assignment: As
                                     key={a.id}
                                     className="flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-200"
                                 >
-                                    <FileText className="size-4 shrink-0 text-teal-600 dark:text-teal-300" /> {a.name ?? 'ဖိုင်'}
+                                    <FileText className="size-4 shrink-0 text-teal-600 dark:text-teal-300" /> {a.name ?? tp('page.file_label')}
                                 </li>
                             ))}
                         </ul>
@@ -88,7 +88,7 @@ export default function Show({ assignment, submission = null }: { assignment: As
                 <Card className="mt-4">
                     <CardContent className="p-6">
                         <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
-                            <Award className="size-5 text-amber-500" /> ရရှိသော အမှတ်
+                            <Award className="size-5 text-amber-500" /> {tp('page.score_received')}
                         </h2>
                         <p className="mt-2 text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">
                             {submission.grade.score}
@@ -96,12 +96,16 @@ export default function Show({ assignment, submission = null }: { assignment: As
                         </p>
                         {submission.grade.feedback && (
                             <div className="mt-3 rounded-xl bg-slate-50 p-4 dark:bg-slate-800">
-                                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">ဆရာ့ မှတ်ချက်</p>
+                                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    {tp('page.instructor_feedback')}
+                                </p>
                                 <p className="mt-1 whitespace-pre-wrap text-slate-700 dark:text-slate-200">{submission.grade.feedback}</p>
                             </div>
                         )}
                         {submission.grade.graded_at && (
-                            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">အမှတ်ပေးခဲ့သည်: {submission.grade.graded_at}</p>
+                            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                                {tp('page.graded_at_label', { date: submission.grade.graded_at })}
+                            </p>
                         )}
                     </CardContent>
                 </Card>
@@ -110,15 +114,15 @@ export default function Show({ assignment, submission = null }: { assignment: As
             <Card className="mt-4">
                 <CardContent className="p-6">
                     <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
-                        <UploadCloud className="size-5 text-teal-600 dark:text-teal-300" /> ကျွန်ုပ်၏ တင်ပြချက်
+                        <UploadCloud className="size-5 text-teal-600 dark:text-teal-300" /> {tp('page.my_submission')}
                     </h2>
                     {graded ? (
-                        <p className="mt-3 text-slate-600 dark:text-slate-300">ဤတင်ပြချက်ကို အမှတ်ပေးပြီးဖြစ်သဖြင့် ပြင်ဆင်၍ မရတော့ပါ။</p>
+                        <p className="mt-3 text-slate-600 dark:text-slate-300">{tp('page.submission_graded_locked')}</p>
                     ) : (
                         <form onSubmit={submit} className="mt-4 space-y-4">
                             <div>
                                 <label htmlFor="student-assignments-show-1" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">
-                                    အဖြေ / တင်ပြချက်
+                                    {tp('page.answer_submission_label')}
                                 </label>
                                 <textarea
                                     id="student-assignments-show-1"
@@ -126,7 +130,7 @@ export default function Show({ assignment, submission = null }: { assignment: As
                                     rows={8}
                                     value={data.content}
                                     onChange={(e) => setData('content', e.target.value)}
-                                    placeholder="သင်၏ အဖြေကို ဤနေရာတွင် ရေးပါ…"
+                                    placeholder={tp('page.write_answer_placeholder')}
                                 />
                                 {errs.content && (
                                     <p role="alert" className="mt-1.5 text-sm text-rose-600">
@@ -140,11 +144,13 @@ export default function Show({ assignment, submission = null }: { assignment: As
                                 )}
                             </div>
                             <Button type="submit" disabled={processing} className="bg-teal-600 hover:bg-teal-700">
-                                {submission ? 'ပြန်လည် တင်ပြရန်' : 'Assignment တင်ပြရန်'}
+                                {submission ? tp('page.resubmit_assignment') : tp('page.submit_assignment')}
                             </Button>
                         </form>
                     )}
-                    {submission?.submitted_at && <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">တင်ပြခဲ့သည်: {submission.submitted_at}</p>}
+                    {submission?.submitted_at && (
+                        <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">{tp('page.submitted_at_label', { date: submission.submitted_at })}</p>
+                    )}
                     {submission?.content && graded && (
                         <div className="mt-4 whitespace-pre-wrap rounded-xl bg-slate-50 p-4 text-sm leading-7 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                             {submission.content}

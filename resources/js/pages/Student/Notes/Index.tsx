@@ -33,7 +33,7 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
     const [courseId, setCourseId] = useState<number | ''>('');
     const [processing, setProcessing] = useState(false);
 
-    const courseName = (n: Note) => n.course ?? courses.find((c) => c.id === n.courseId)?.title ?? 'သင်တန်း';
+    const courseName = (n: Note) => n.course ?? courses.find((c) => c.id === n.courseId)?.title ?? tp('page.course');
     const filtered = noteRows; // course + search filter server-side
 
     const startEdit = (n: Note) => {
@@ -62,7 +62,7 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
         }
     };
     const remove = (id: number) => {
-        if (!window.confirm('ဤမှတ်စုကို ဖျက်မှာလား?')) return;
+        if (!window.confirm(tp('page.delete_note_confirm'))) return;
         router.delete(`/student/notes/${id}`);
     };
     const downloadNote = (n: Note) => {
@@ -75,14 +75,14 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
     };
 
     return (
-        <LmsShell title="မှတ်စုများ" nav="student">
+        <LmsShell title={tp('page.notes_title')} nav="student">
             <Head title="My Notes" />
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                        <NotebookPen className="size-7 text-teal-600 dark:text-teal-300" /> မှတ်စုများ
+                        <NotebookPen className="size-7 text-teal-600 dark:text-teal-300" /> {tp('page.notes_title')}
                     </h1>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သင်ခန်းစာများမှ ကိုယ်ပိုင် မှတ်စုများ</p>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.notes_intro')}</p>
                 </div>
                 <button
                     aria-expanded={showForm}
@@ -95,7 +95,7 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
                     }}
                     className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 >
-                    <Plus className="size-4" /> မှတ်စု အသစ်
+                    <Plus className="size-4" /> {tp('page.new_note')}
                 </button>
             </div>
 
@@ -106,20 +106,20 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
             )}
 
             <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-3">
-                <StatCard label="မှတ်စု စုစုပေါင်း" value={notes?.total ?? noteRows.length} tone="teal" />
-                <StatCard label="သင်တန်း အရေအတွက်" value={courseCount} tone="blue" />
-                <StatCard label="နောက်ဆုံး မှတ်ထားသည်" value={lastDate ? formatDate(lastDate) : '—'} tone="purple" />
+                <StatCard label={tp('page.total_notes_label')} value={notes?.total ?? noteRows.length} tone="teal" />
+                <StatCard label={tp('page.course_count_label')} value={courseCount} tone="blue" />
+                <StatCard label={tp('page.last_noted_label')} value={lastDate ? formatDate(lastDate) : '—'} tone="purple" />
             </div>
 
             {showForm && (
                 <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-                    <h2 className="font-extrabold text-slate-900 dark:text-white">{editingId ? 'မှတ်စု ပြင်ဆင်ရန်' : 'မှတ်စု အသစ်'}</h2>
+                    <h2 className="font-extrabold text-slate-900 dark:text-white">{editingId ? tp('page.edit_note_title') : tp('page.new_note')}</h2>
                     <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_220px]">
                         <input
                             aria-label={tp('page.course')}
                             value={lesson}
                             onChange={(e) => setLesson(e.target.value)}
-                            placeholder="သင်ခန်းစာ / ခေါင်းစဉ်"
+                            placeholder={tp('page.lesson_title_placeholder')}
                             className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                         />
                         <select
@@ -128,7 +128,7 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
                             onChange={(e) => setCourseId(e.target.value ? Number(e.target.value) : '')}
                             className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                         >
-                            <option value="">သင်တန်း မရွေးပါ</option>
+                            <option value="">{tp('page.no_course_selected')}</option>
                             {courses.map((c) => (
                                 <option key={c.id} value={c.id}>
                                     {c.title}
@@ -137,11 +137,11 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
                         </select>
                     </div>
                     <textarea
-                        aria-label="မှတ်စု အကြောင်းအရာ ရေးရန်"
+                        aria-label={tp('page.write_note_content_label')}
                         value={body}
                         onChange={(e) => setBody(e.target.value)}
                         rows={4}
-                        placeholder="မှတ်စု အကြောင်းအရာ ရေးရန်…"
+                        placeholder={tp('page.write_note_content_placeholder')}
                         className="mt-3 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                     />
                     <div className="mt-3 flex gap-2">
@@ -166,15 +166,15 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
                 <div className="relative w-full sm:w-72">
                     <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
                     <input
-                        aria-label="သင်တန်း အလိုက် စစ်ထုတ်ရန်"
+                        aria-label={tp('page.filter_by_course')}
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder="မှတ်စု ရှာဖွေရန်…"
+                        placeholder={tp('page.search_notes_placeholder')}
                         className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                     />
                 </div>
                 <select
-                    aria-label="သင်တန်း အလိုက် စစ်ထုတ်ရန်"
+                    aria-label={tp('page.filter_by_course')}
                     value={courseFilter}
                     onChange={(e) => setCourseFilter(e.target.value)}
                     className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
@@ -195,7 +195,9 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
                             <span className="rounded-full bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-700 dark:bg-teal-900/30 dark:text-teal-300">
                                 {courseName(n)}
                             </span>
-                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{formatDate(n.date)} မှာ မှတ်ထားပါတယ်</span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                {tp('page.noted_on_date', { date: formatDate(n.date) })}
+                            </span>
                             <span className="ml-auto flex gap-2">
                                 <button
                                     onClick={() => startEdit(n)}
@@ -207,7 +209,7 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
                                     onClick={() => downloadNote(n)}
                                     className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    <Download className="size-3.5" /> ဒေါင်းလုဒ်
+                                    <Download className="size-3.5" /> {tp('page.download')}
                                 </button>
                                 <button
                                     onClick={() => remove(n.id)}
@@ -224,14 +226,14 @@ export default function Index({ notes, courses = [], filters, courseCount = 0, l
                                 href={`/student/courses/${n.courseId}/learn`}
                                 className="mt-3 inline-block text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                ဒီသင်ခန်းစာကို ပြန်ကြည့်ရန် →
+                                {tp('page.review_this_lesson_arrow')}
                             </Link>
                         )}
                     </article>
                 ))}
                 {filtered.length === 0 && (
                     <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">
-                        မှတ်စု မတွေ့ပါ။
+                        {tp('page.no_notes_found')}
                     </p>
                 )}
             </div>

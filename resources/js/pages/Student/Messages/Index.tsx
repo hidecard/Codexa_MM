@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { ChevronLeft, MessageCircle, Plus, Search, Send } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type Msg = { from: 'me' | 'them'; text: string; time: string };
 type Thread = { id: number; name: string; role: string; init: string; col: string; unread: number; time: string; msgs: Msg[] };
@@ -9,6 +10,7 @@ type Contact = { id: number; name: string; role: string; init: string; col: stri
 type Props = { threads: Thread[]; contacts: Contact[] };
 
 export default function Index({ threads, contacts }: Props) {
+    const { t: tp } = useTranslation();
     const [activeId, setActiveId] = useState<number | null>(null);
     const [query, setQuery] = useState('');
     const [input, setInput] = useState('');
@@ -41,11 +43,11 @@ export default function Index({ threads, contacts }: Props) {
             <div className="relative p-3">
                 <Search className="pointer-events-none absolute left-6 top-1/2 size-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
                 <input
-                    aria-label="ရှာဖွေရန်"
+                    aria-label={tp('common.search')}
                     type="search"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="ရှာဖွေရန်…"
+                    placeholder={tp('page.search_placeholder')}
                     className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 />
             </div>
@@ -55,13 +57,13 @@ export default function Index({ threads, contacts }: Props) {
                     onClick={() => setShowContacts((v) => !v)}
                     className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 >
-                    <Plus className="size-4" /> စာအသစ် ပို့ရန်
+                    <Plus className="size-4" /> {tp('page.send_new_message')}
                 </button>
             </div>
             {showContacts && (
                 <div className="border-b border-slate-200 px-3 pb-3 dark:border-slate-800">
                     {newContacts.length === 0 ? (
-                        <p className="py-2 text-xs text-slate-500 dark:text-slate-400">စာပို့နိုင်သူ အားလုံးနဲ့ စကားပြောခန်း ရှိပြီးပါပြီ။</p>
+                        <p className="py-2 text-xs text-slate-500 dark:text-slate-400">{tp('page.all_contacts_have_threads')}</p>
                     ) : (
                         newContacts.map((c) => (
                             <button
@@ -85,7 +87,7 @@ export default function Index({ threads, contacts }: Props) {
                 </div>
             )}
             <div className="flex-1 overflow-y-auto">
-                {filtered.length === 0 && <p className="p-4 text-center text-sm text-slate-500 dark:text-slate-400">မက်ဆေ့ချ် မရှိသေးပါ။</p>}
+                {filtered.length === 0 && <p className="p-4 text-center text-sm text-slate-500 dark:text-slate-400">{tp('page.no_messages_yet')}</p>}
                 {filtered.map((t) => {
                     const last = t.msgs[t.msgs.length - 1];
                     return (
@@ -120,26 +122,27 @@ export default function Index({ threads, contacts }: Props) {
         </div>
     );
 
-    // A contact picked from "စာအသစ်" has no thread yet — show an empty composer.
+    // A contact picked from "new message" has no thread yet — show an empty composer.
     const pendingContact = !active && activeId !== null ? (contacts.find((c) => c.id === activeId) ?? null) : null;
 
     return (
-        <LmsShell title="မက်ဆေ့ချ်များ" nav="student">
+        <LmsShell title={tp('portal.messages')} nav="student">
             <Head title="Messages" />
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                        <MessageCircle className="size-7 text-teal-600 dark:text-teal-300" /> မက်ဆေ့ချ်များ
+                        <MessageCircle className="size-7 text-teal-600 dark:text-teal-300" /> {tp('portal.messages')}
                     </h1>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                        ဆရာ/ဆရာမများနှင့် Support အဖွဲ့နှင့် စကားပြောရန်{unreadTotal > 0 ? ` · မဖတ်ရသေး ${unreadTotal} စောင်` : ''}
+                        {tp('page.messages_intro')}
+                        {unreadTotal > 0 ? tp('page.unread_count_suffix', { count: unreadTotal }) : ''}
                     </p>
                 </div>
                 <Link
                     href="/student/help"
                     className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 >
-                    အကူအညီ ရယူရန်
+                    {tp('page.get_help_label')}
                 </Link>
             </div>
 
@@ -153,7 +156,7 @@ export default function Index({ threads, contacts }: Props) {
                         <>
                             <div className="flex items-center gap-3 border-b border-slate-200 p-4 dark:border-slate-800">
                                 <button
-                                    aria-label="စကားပြောခန်း စာရင်းသို့ ပြန်သွားရန်"
+                                    aria-label={tp('page.back_to_conversation_list')}
                                     onClick={() => setActiveId(null)}
                                     className="grid size-8 place-items-center rounded-lg border border-slate-200 lg:hidden dark:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
@@ -187,13 +190,13 @@ export default function Index({ threads, contacts }: Props) {
                             </div>
                             <div className="flex gap-2.5 border-t border-slate-200 p-3.5 dark:border-slate-800">
                                 <input
-                                    aria-label="မက်ဆေ့ချ် ရေးရန်"
+                                    aria-label={tp('page.write_message_aria')}
                                     value={input}
                                     onChange={(e) => setInput(e.target.value)}
                                     onKeyDown={(e) => {
                                         if (e.key === 'Enter') send();
                                     }}
-                                    placeholder="မက်ဆေ့ချ် ရေးရန်…"
+                                    placeholder={tp('page.write_message_ellipsis')}
                                     className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                 />
                                 <button
@@ -201,7 +204,7 @@ export default function Index({ threads, contacts }: Props) {
                                     disabled={!input.trim()}
                                     className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    <Send className="size-4" /> ပို့ရန်
+                                    <Send className="size-4" /> {tp('page.send_action')}
                                 </button>
                             </div>
                         </>
@@ -209,7 +212,7 @@ export default function Index({ threads, contacts }: Props) {
                         <>
                             <div className="flex items-center gap-3 border-b border-slate-200 p-4 dark:border-slate-800">
                                 <button
-                                    aria-label="စကားပြောခန်း စာရင်းသို့ ပြန်သွားရန်"
+                                    aria-label={tp('page.back_to_conversation_list')}
                                     onClick={() => setActiveId(null)}
                                     className="grid size-8 place-items-center rounded-lg border border-slate-200 lg:hidden dark:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
@@ -228,12 +231,14 @@ export default function Index({ threads, contacts }: Props) {
                             </div>
                             <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
                                 <MessageCircle className="size-12 text-slate-300" />
-                                <p className="mt-3 font-bold text-slate-700 dark:text-slate-200">{pendingContact.name} နှင့် စကားပြောခန်း အသစ်</p>
-                                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">အောက်မှာ ပထမဆုံး မက်ဆေ့ချ် ရေးပြီး ပို့နိုင်ပါသည်။</p>
+                                <p className="mt-3 font-bold text-slate-700 dark:text-slate-200">
+                                    {tp('page.new_conversation_with', { name: pendingContact.name })}
+                                </p>
+                                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.first_message_hint')}</p>
                             </div>
                             <div className="flex gap-2.5 border-t border-slate-200 p-3.5 dark:border-slate-800">
                                 <input
-                                    aria-label="မက်ဆေ့ချ် ရေးရန်"
+                                    aria-label={tp('page.write_message_aria')}
                                     value={input}
                                     onChange={(e) => setInput(e.target.value)}
                                     onKeyDown={(e) => {
@@ -242,7 +247,7 @@ export default function Index({ threads, contacts }: Props) {
                                             setInput('');
                                         }
                                     }}
-                                    placeholder="မက်ဆေ့ချ် ရေးရန်…"
+                                    placeholder={tp('page.write_message_ellipsis')}
                                     className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                 />
                                 <button
@@ -254,15 +259,15 @@ export default function Index({ threads, contacts }: Props) {
                                     disabled={!input.trim()}
                                     className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    <Send className="size-4" /> ပို့ရန်
+                                    <Send className="size-4" /> {tp('page.send_action')}
                                 </button>
                             </div>
                         </>
                     ) : (
                         <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
                             <MessageCircle className="size-12 text-slate-300" />
-                            <p className="mt-3 font-bold text-slate-700 dark:text-slate-200">စကားပြောခန်း ရွေးချယ်ပါ</p>
-                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ဘယ်ဘက်မှ စကားပြောခန်း တစ်ခုကို နှိပ်ပြီး စာပို့နိုင်ပါသည်။</p>
+                            <p className="mt-3 font-bold text-slate-700 dark:text-slate-200">{tp('page.choose_conversation')}</p>
+                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.choose_conversation_hint')}</p>
                         </div>
                     )}
                 </div>

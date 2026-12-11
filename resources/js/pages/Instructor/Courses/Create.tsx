@@ -10,10 +10,9 @@ import { useTranslation } from '@/lib/i18n';
 
 type Category = { id: number; name: string };
 
-const STEPS = ['အခြေခံ အချက်အလက်', 'ဖော်ပြချက်', 'ဈေးနှုန်းနဲ့ အခြေအနေ', 'အတည်ပြုရန်'];
-
 export default function Create({ categories = [] }: { categories: Category[] }) {
     const { t: tp } = useTranslation();
+    const STEPS = [tp('page.basic_info'), tp('page.description'), tp('page.instructor_step_pricing_status'), tp('page.instructor_step_confirm')];
     const [step, setStep] = useState(0);
     const { data, setData, post, processing, errors } = useForm({
         category_id: categories[0]?.id ?? '',
@@ -42,15 +41,15 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
     const levelLabel = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' }[data.level] ?? data.level;
 
     return (
-        <LmsShell title="သင်တန်း အသစ် ဖန်တီးရန်" nav="instructor">
-            <Head title="သင်တန်း အသစ် ဖန်တီးရန်" />
+        <LmsShell title={tp('page.create_new_course')} nav="instructor">
+            <Head title={tp('page.create_new_course')} />
             <PageIntro
                 eyebrow="INSTRUCTOR"
-                title="သင်တန်း အသစ် ဖန်တီးရန်"
-                description="အဆင့် ၄ ဆင့်နဲ့ သင်တန်း တစ်ခု အစအဆုံး ဖန်တီးပါ — ထုတ်ပြန်ရင် သင်တန်းများ page မှာ ချက်ချင်း ပေါ်လာပါတယ်"
+                title={tp('page.create_new_course')}
+                description={tp('page.instructor_create_course_intro')}
                 actions={
                     <Link href="/instructor/courses" className={btnGhostCls}>
-                        <ChevronLeft className="size-4" /> ကျွန်ုပ်၏ သင်တန်းများ
+                        <ChevronLeft className="size-4" /> {tp('page.instructor_my_courses')}
                     </Link>
                 }
             />
@@ -91,7 +90,13 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                 <form onSubmit={submit} className="grid gap-5">
                     {step === 0 && (
                         <>
-                            <Input label="သင်တန်း ခေါင်းစဉ်" value={data.title} onChange={(e) => setData('title', e.target.value)} error={errors.title} required />
+                            <Input
+                                label={tp('page.instructor_course_title_label')}
+                                value={data.title}
+                                onChange={(e) => setData('title', e.target.value)}
+                                error={errors.title}
+                                required
+                            />
                             <div className="grid gap-5 sm:grid-cols-2">
                                 <Input label="Slug (optional)" value={data.slug} onChange={(e) => setData('slug', e.target.value)} error={errors.slug} />
                                 <div>
@@ -133,7 +138,12 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                                         <option value="advanced">Advanced</option>
                                     </select>
                                 </div>
-                                <Input label="ဘာသာစကား" value={data.language} onChange={(e) => setData('language', e.target.value)} error={errors.language} />
+                                <Input
+                                    label={tp('page.instructor_language_label')}
+                                    value={data.language}
+                                    onChange={(e) => setData('language', e.target.value)}
+                                    error={errors.language}
+                                />
                             </div>
                         </>
                     )}
@@ -141,14 +151,14 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                     {step === 1 && (
                         <>
                             <Input
-                                label="အကျဉ်းချုပ် ဖော်ပြချက်"
+                                label={tp('page.instructor_short_description')}
                                 value={data.short_description}
                                 onChange={(e) => setData('short_description', e.target.value)}
                                 error={errors.short_description}
                             />
                             <div>
                                 <label htmlFor="instructor-courses-create-3" className={labelCls}>
-                                    အသေးစိတ် ဖော်ပြချက်
+                                    {tp('page.instructor_detailed_description')}
                                 </label>
                                 <Textarea
                                     id="instructor-courses-create-3"
@@ -170,7 +180,7 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                             <div className="grid gap-5 sm:grid-cols-3">
                                 <div>
                                     <label htmlFor="instructor-courses-create-4" className={labelCls}>
-                                        ဈေးနှုန်း အမျိုးအစား
+                                        {tp('page.instructor_pricing_type')}
                                     </label>
                                     <select
                                         id="instructor-courses-create-4"
@@ -178,8 +188,8 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                                         value={data.pricing_type}
                                         onChange={(e) => setData('pricing_type', e.target.value)}
                                     >
-                                        <option value="free">အခမဲ့ (Free)</option>
-                                        <option value="paid">ပေးချေရမည် (Paid)</option>
+                                        <option value="free">{tp('page.instructor_free_option')}</option>
+                                        <option value="paid">{tp('page.instructor_paid_option')}</option>
                                         <option value="package">Package</option>
                                     </select>
                                 </div>
@@ -192,7 +202,7 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                                     error={errors.price}
                                 />
                                 <Input
-                                    label="လျှော့ဈေး (ကျပ်) — optional"
+                                    label={tp('page.instructor_discount_kyat_optional')}
                                     type="number"
                                     min={0}
                                     value={data.sale_price}
@@ -217,7 +227,7 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                                     </select>
                                 </div>
                                 <Input
-                                    label="ကြာချိန် (နာရီ)"
+                                    label={tp('page.instructor_duration_hours_label')}
                                     type="number"
                                     min={0}
                                     value={data.duration}
@@ -225,9 +235,7 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                                     error={errors.duration}
                                 />
                             </div>
-                            <p className={`text-sm leading-relaxed ${mutedCls}`}>
-                                အရင် Draft အဖြစ် သိမ်းပြီး သင်ရိုးကို Curriculum Builder မှာ ပြင်နိုင်ပါတယ်။ အဆင်သင့် ဖြစ်မှ Publish လုပ်ပါ — Publish လုပ်တဲ့ သင်တန်းပဲ ကျောင်းသားတွေ ဝယ်လို့ ရပါမယ်။
-                            </p>
+                            <p className={`text-sm leading-relaxed ${mutedCls}`}>{tp('page.instructor_create_draft_hint')}</p>
                         </>
                     )}
 
@@ -248,16 +256,20 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                                     <dd className={inkCls}>{levelLabel}</dd>
                                 </div>
                                 <div>
-                                    <dt className="font-semibold">ဈေးနှုန်း</dt>
-                                    <dd className={inkCls}>{data.pricing_type === 'free' ? 'အခမဲ့' : `${Number(data.price).toLocaleString()} ကျပ်`}</dd>
+                                    <dt className="font-semibold">{tp('page.instructor_price_label')}</dt>
+                                    <dd className={inkCls}>
+                                        {data.pricing_type === 'free'
+                                            ? tp('page.instructor_free_label')
+                                            : tp('page.instructor_kyat_amount', { amount: Number(data.price).toLocaleString() })}
+                                    </dd>
                                 </div>
                                 <div>
                                     <dt className="font-semibold">{tp('page.status')}</dt>
                                     <dd className={inkCls}>{data.status === 'draft' ? 'Draft' : data.status === 'published' ? 'Published' : 'Archived'}</dd>
                                 </div>
                                 <div>
-                                    <dt className="font-semibold">ကြာချိန်</dt>
-                                    <dd className={inkCls}>{data.duration} နာရီ</dd>
+                                    <dt className="font-semibold">{tp('page.instructor_duration_label')}</dt>
+                                    <dd className={inkCls}>{tp('page.instructor_hours_count', { count: data.duration })}</dd>
                                 </div>
                             </dl>
                             {data.short_description && <p className={`text-sm leading-relaxed ${mutedCls}`}>{data.short_description}</p>}
@@ -266,15 +278,15 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
 
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-[#18264a]">
                         <button type="button" className={btnGhostCls} disabled={step === 0} onClick={() => setStep(Math.max(0, step - 1))}>
-                            <ArrowLeft className="size-4" /> ရှေ့သို့
+                            <ArrowLeft className="size-4" /> {tp('page.instructor_previous_step')}
                         </button>
                         <button type="submit" className={btnAccentCls} disabled={processing}>
                             {step < STEPS.length - 1 ? (
                                 <>
-                                    နောက်သို့ <ArrowRight className="size-4" />
+                                    {tp('page.instructor_next_step')} <ArrowRight className="size-4" />
                                 </>
                             ) : (
-                                'Draft အဖြစ် ဖန်တီးရန်'
+                                tp('page.instructor_create_as_draft')
                             )}
                         </button>
                     </div>

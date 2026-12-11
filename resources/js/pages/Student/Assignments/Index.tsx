@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ClipboardList, Clock3 } from 'lucide-react';
 import { Pager, applyFilters, type Paged } from '@/components/shared/pager';
-import { useTranslation } from '@/lib/i18n';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type Assignment = {
     id: number;
@@ -17,11 +17,11 @@ type Assignment = {
 
 type Filter = 'all' | 'pending' | 'submitted' | 'graded';
 
-const FILTERS: { key: Filter; label: string }[] = [
-    { key: 'all', label: 'အားလုံး' },
-    { key: 'pending', label: 'မတင်ရသေး' },
-    { key: 'submitted', label: 'တင်ပြီးပါပြီ' },
-    { key: 'graded', label: 'အမှတ်ပေးပြီးပါပြီ' },
+const FILTERS: { key: Filter; labelKey: TranslationKey }[] = [
+    { key: 'all', labelKey: 'page.all' },
+    { key: 'pending', labelKey: 'page.not_submitted_yet' },
+    { key: 'submitted', labelKey: 'page.submitted_label' },
+    { key: 'graded', labelKey: 'page.graded_label' },
 ];
 
 function statusOf(a: Assignment): 'pending' | 'submitted' | 'graded' {
@@ -45,12 +45,13 @@ export default function Index({
     const filtered = assignments?.data ?? []; // filter applies server-side
 
     return (
-        <LmsShell title="Assignment များ" nav="student">
+        <LmsShell title={tp('portal.assignments')} nav="student">
             <Head title="Assignments" />
             <div>
-                <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">Assignment များ</h1>
+                <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{tp('portal.assignments')}</h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    စာရင်းသွင်းထားသော သင်တန်းများမှ Assignment များ{pendingCount > 0 ? ` · ${pendingCount} ခု မတင်ရသေးပါ` : ''}
+                    {tp('page.assignments_from_enrolled')}
+                    {pendingCount > 0 ? tp('page.pending_assignments_count', { count: pendingCount }) : ''}
                 </p>
             </div>
 
@@ -62,7 +63,7 @@ export default function Index({
                         onClick={() => setFilter(f.key)}
                         className={`rounded-full px-4 py-2 text-sm font-bold ${filter === f.key ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
-                        {f.label}
+                        {tp(f.labelKey)}
                     </button>
                 ))}
             </div>
@@ -71,8 +72,8 @@ export default function Index({
                 <EmptyState
                     className="mt-8"
                     icon={<ClipboardList className="size-10" />}
-                    title={(assignments?.total ?? 0) === 0 ? 'Assignment မရှိသေးပါ' : 'ဤအမျိုးအစား Assignment မရှိပါ'}
-                    description="သင်တန်းများတွင် Assignment အသစ်များ ရှိလာပါက ဤနေရာတွင် ပေါ်လာပါမည်။"
+                    title={(assignments?.total ?? 0) === 0 ? tp('page.assignments_none_yet') : tp('page.no_assignments_in_category')}
+                    description={tp('page.assignments_empty_hint')}
                     action={
                         <Link
                             href="/student/my-courses"
@@ -103,18 +104,22 @@ export default function Index({
                                                 {a.course?.title}
                                                 {a.due_at ? (
                                                     <span className="inline-flex items-center gap-1">
-                                                        <Clock3 className="size-3.5" /> သတ်မှတ် {a.due_at}
+                                                        <Clock3 className="size-3.5" /> {tp('page.due_date', { date: a.due_at })}
                                                     </span>
                                                 ) : (
-                                                    ' · သတ်မှတ် ရက်မရှိ'
+                                                    tp('page.no_due_date')
                                                 )}
-                                                <span>· အမှတ်အများဆုံး {a.max_score}</span>
+                                                <span>{tp('page.max_score_label', { score: a.max_score })}</span>
                                             </p>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-2">
                                         <Badge variant={status === 'graded' ? 'success' : status === 'submitted' ? 'secondary' : 'warning'}>
-                                            {status === 'graded' ? 'အမှတ်ပေးပြီးပါပြီ' : status === 'submitted' ? 'တင်ပြီးပါပြီ' : 'မတင်ရသေး'}
+                                            {status === 'graded'
+                                                ? tp('page.graded_label')
+                                                : status === 'submitted'
+                                                  ? tp('page.submitted_label')
+                                                  : tp('page.not_submitted_yet')}
                                         </Badge>
                                         {a.submission?.grade && (
                                             <Badge variant="outline">

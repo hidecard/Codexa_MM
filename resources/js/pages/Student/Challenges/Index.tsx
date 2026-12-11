@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Head } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { CheckCircle2, Code2, Play, Trophy, XCircle } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type Challenge = {
     id: number;
@@ -104,6 +105,7 @@ function diffBadge(diff: Challenge['diff']) {
 }
 
 export default function Index({ challenges }: Props) {
+    const { t: tp } = useTranslation();
     const [list, setList] = useState<Challenge[]>(challenges && challenges.length > 0 ? challenges : SAMPLE_CHALLENGES);
     const [diff, setDiff] = useState<'All' | Challenge['diff']>('All');
     const [activeId, setActiveId] = useState<number | null>(null);
@@ -137,7 +139,7 @@ export default function Index({ challenges }: Props) {
                         <Code2 className="size-7 text-teal-600 dark:text-teal-300" /> Code Challenge
                     </h1>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                        နေ့စဉ် coding challenge တွေ ဖြေပြီး XP စုပါ · ဖြေပြီးသား {solvedCount}/{list.length} · ရရှိပြီး XP {earnedXp}
+                        {tp('page.challenges_intro', { solved: solvedCount, total: list.length, xp: earnedXp })}
                     </p>
                 </div>
                 <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
@@ -153,7 +155,7 @@ export default function Index({ challenges }: Props) {
                         onClick={() => setDiff(d)}
                         className={`rounded-full px-4 py-2 text-sm font-bold ${diff === d ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
-                        {d === 'All' ? 'အားလုံး' : d}
+                        {d === 'All' ? tp('page.all') : d}
                     </button>
                 ))}
             </div>
@@ -175,7 +177,7 @@ export default function Index({ challenges }: Props) {
                                 </span>
                                 {c.solved && (
                                     <span className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-emerald-600">
-                                        <CheckCircle2 className="size-4" /> ဖြေပြီးပါပြီ
+                                        <CheckCircle2 className="size-4" /> {tp('page.solved_label')}
                                     </span>
                                 )}
                             </div>
@@ -185,7 +187,7 @@ export default function Index({ challenges }: Props) {
                                 onClick={() => open(c)}
                                 className="mt-4 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                {c.solved ? 'ပြန်ဖြေကြည့်ရန်' : 'Challenge ဖြေရန်'}
+                                {c.solved ? tp('page.retry_challenge') : tp('page.solve_challenge')}
                             </button>
                         </article>
                     ))}
@@ -199,7 +201,7 @@ export default function Index({ challenges }: Props) {
                                 {active.lang} · {active.diff} · +{active.xp} XP
                             </p>
                             <textarea
-                                aria-label="Code ရေးရန်"
+                                aria-label={tp('page.write_code_label')}
                                 value={code}
                                 onChange={(e) => {
                                     setCode(e.target.value);
@@ -226,27 +228,25 @@ export default function Index({ challenges }: Props) {
                                 onClick={run}
                                 className="mt-4 inline-flex items-center gap-2 rounded-xl bg-slate-950 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                <Play className="size-4" /> Run &amp; စစ်ဆေးရန်
+                                <Play className="size-4" /> {tp('page.run_and_check')}
                             </button>
                             {result === 'pass' && (
                                 <p className="mt-3 flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-sm font-bold text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300">
-                                    <CheckCircle2 className="size-5" /> အားလုံး မှန်ကန်ပါသည် — +{active.xp} XP ရရှိပါပြီ!
+                                    <CheckCircle2 className="size-5" /> {tp('page.challenge_correct', { xp: active.xp })}
                                 </p>
                             )}
                             {result === 'fail' && (
                                 <p className="mt-3 flex items-center gap-2 rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-700 dark:bg-rose-900/20 dark:text-rose-300">
-                                    <XCircle className="size-5" /> လိုအပ်သော ပုံစံ မပါသေးပါ — function နာမည်နှင့် return ကို စစ်ကြည့်ပါ။
+                                    <XCircle className="size-5" /> {tp('page.challenge_incorrect')}
                                 </p>
                             )}
-                            <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                                မှတ်ချက် — စစ်ဆေးမှုသည် ရိုးရှင်းသော ပုံစံ စစ်ဆေးခြင်းသာ ဖြစ်သည် (code runner အစစ်အမှန် မဟုတ်)။
-                            </p>
+                            <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{tp('page.challenge_check_note')}</p>
                         </>
                     ) : (
                         <div className="py-10 text-center">
                             <Code2 className="mx-auto size-12 text-slate-300" />
-                            <p className="mt-3 font-bold text-slate-700 dark:text-slate-200">Challenge တစ်ခု ရွေးချယ်ပါ</p>
-                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ဘယ်ဘက်မှ challenge ကို နှိပ်ပြီး code ရေးဖြေနိုင်ပါသည်။</p>
+                            <p className="mt-3 font-bold text-slate-700 dark:text-slate-200">{tp('page.choose_a_challenge')}</p>
+                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.choose_challenge_hint')}</p>
                         </div>
                     )}
                 </div>

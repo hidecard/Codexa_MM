@@ -73,13 +73,13 @@ function GradeForm({ assignmentId, submission, maxScore }: { assignmentId: numbe
                     value={data.status}
                     onChange={(e) => setData('status', e.target.value as 'graded' | 'returned')}
                 >
-                    <option value="graded">အမှတ်ပေးပြီး</option>
-                    <option value="returned">ပြန်ပေးပြီး</option>
+                    <option value="graded">{tp('page.instructor_graded')}</option>
+                    <option value="returned">{tp('page.instructor_returned')}</option>
                 </select>
             </div>
             <div className="flex items-end sm:col-span-2">
                 <button type="submit" className={btnAccentCls} disabled={processing}>
-                    အမှတ် သိမ်းရန်
+                    {tp('page.instructor_save_grade')}
                 </button>
             </div>
         </form>
@@ -94,10 +94,10 @@ export default function Show({ assignment, submissions = [] }: { assignment: Ass
             <Head title={assignment.title} />
             <PageIntro
                 title={assignment.title}
-                description={`${assignment.course?.title ?? ''} · အမှတ်ပြည့် ${assignment.max_score}${assignment.due_at ? ` · နောက်ဆုံးရက် ${formatDate(assignment.due_at)}` : ''}${assignment.allow_late_submission ? ' · နောက်ကျတင်ခွင့်ရှိ' : ''}`}
+                description={`${assignment.course?.title ?? ''}${tp('page.instructor_max_score_suffix', { score: assignment.max_score })}${assignment.due_at ? tp('page.instructor_due_date_suffix', { date: formatDate(assignment.due_at) }) : ''}${assignment.allow_late_submission ? tp('page.instructor_late_allowed_suffix') : ''}`}
                 actions={
                     <Link href="/instructor/assignments" className={btnGhostCls}>
-                        <ChevronLeft className="size-4" /> Assignment အားလုံး
+                        <ChevronLeft className="size-4" /> {tp('page.instructor_all_assignments')}
                     </Link>
                 }
             />
@@ -109,10 +109,10 @@ export default function Show({ assignment, submissions = [] }: { assignment: Ass
 
             <section className="mt-8">
                 <h2 className={`text-xl font-extrabold ${inkCls}`}>
-                    တင်သွင်းမှုများ ({submissions.length} ခု · အမှတ်ပေးပြီး {graded} ခု)
+                    {tp('page.instructor_submissions_summary', { total: submissions.length, graded: graded })}
                 </h2>
                 {submissions.length === 0 ? (
-                    <p className={`mt-3 ${mutedCls}`}>တင်သွင်းမှု မရှိသေးပါ။</p>
+                    <p className={`mt-3 ${mutedCls}`}>{tp('page.instructor_no_submissions')}</p>
                 ) : (
                     <div className="mt-4 space-y-4">
                         {submissions.map((s) => (
@@ -129,7 +129,7 @@ export default function Show({ assignment, submissions = [] }: { assignment: Ass
                                         </div>
                                     </div>
                                     {s.status === 'graded' || s.status === 'returned' ? (
-                                        <Pill tone="teal">{s.status === 'graded' ? 'အမှတ်ပေးပြီး' : 'ပြန်ပေးပြီး'}</Pill>
+                                        <Pill tone="teal">{s.status === 'graded' ? tp('page.instructor_graded') : tp('page.instructor_returned')}</Pill>
                                     ) : (
                                         <Pill tone="amber">{tp('page.check')}</Pill>
                                     )}

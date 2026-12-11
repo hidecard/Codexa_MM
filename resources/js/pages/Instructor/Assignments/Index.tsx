@@ -39,12 +39,12 @@ export default function Index({ assignments, courses = [] }: { assignments: Page
     return (
         <LmsShell title="Assignments" nav="instructor">
             <Head title="Assignments" />
-            <PageIntro title="Assignments" description="သင်တန်းတွေအတွက် assignment ဖန်တီးပြီး ကျောင်းသားတွေ တင်သွင်းတာကို အမှတ်ပေးရန်" />
+            <PageIntro title="Assignments" description={tp('page.instructor_assignments_intro')} />
 
             <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_380px]">
                 <div className="space-y-3">
                     {rows.length === 0 ? (
-                        <EmptyBox title="Assignment မရှိသေးပါ" description="ညာဘက် form ကနေ ပထမဆုံး assignment ဖန်တီးနိုင်ပါတယ်" />
+                        <EmptyBox title={tp('page.instructor_no_assignments')} description={tp('page.instructor_first_assignment_hint')} />
                     ) : (
                         rows.map((a) => (
                             <Link
@@ -61,10 +61,11 @@ export default function Index({ assignments, courses = [] }: { assignments: Page
                                             </div>
                                             <p className={`mt-1 text-sm ${mutedCls}`}>
                                                 {a.course?.title}
-                                                {a.due_at ? ` · နောက်ဆုံးရက် ${formatDate(a.due_at)}` : ''} · အမှတ်ပြည့် {a.max_score}
+                                                {a.due_at ? tp('page.instructor_due_date_suffix', { date: formatDate(a.due_at) }) : ''}
+                                                {tp('page.instructor_max_score_suffix', { score: a.max_score })}
                                             </p>
                                         </div>
-                                        <Pill tone="blue">{a.submissions_count} တင်သွင်းမှု</Pill>
+                                        <Pill tone="blue">{tp('page.instructor_submissions_count', { count: a.submissions_count })}</Pill>
                                     </div>
                                 </LmsCard>
                             </Link>
@@ -74,7 +75,7 @@ export default function Index({ assignments, courses = [] }: { assignments: Page
 
                 <LmsCard className="h-fit p-5">
                     <h2 className={`flex items-center gap-2 text-lg font-extrabold ${inkCls}`}>
-                        <Plus className="size-5" /> Assignment အသစ်
+                        <Plus className="size-5" /> {tp('page.instructor_new_assignment')}
                     </h2>
                     <form onSubmit={submit} className="mt-4 space-y-3">
                         <div>
@@ -119,7 +120,7 @@ export default function Index({ assignments, courses = [] }: { assignments: Page
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                             <Input
-                                label="အမှတ်ပြည့်"
+                                label={tp('page.instructor_max_score')}
                                 type="number"
                                 min={1}
                                 value={data.max_score}
@@ -127,7 +128,7 @@ export default function Index({ assignments, courses = [] }: { assignments: Page
                                 error={errors.max_score}
                             />
                             <Input
-                                label="နောက်ဆုံးရက်"
+                                label={tp('page.instructor_due_date')}
                                 type="datetime-local"
                                 value={data.due_at}
                                 onChange={(e) => setData('due_at', e.target.value)}
@@ -136,12 +137,12 @@ export default function Index({ assignments, courses = [] }: { assignments: Page
                         </div>
                         <label className={cn('flex items-center gap-2 text-sm font-medium', mutedCls)}>
                             <input type="checkbox" checked={data.allow_late_submission} onChange={(e) => setData('allow_late_submission', e.target.checked)} />{' '}
-                            နောက်ကျပြီး တင်သွင်းခွင့် ပြုရန်
+                            {tp('page.instructor_allow_late')}
                         </label>
                         <button type="submit" className={`${btnAccentCls} w-full`} disabled={processing || courses.length === 0}>
-                            ဖန်တီးရန်
+                            {tp('page.instructor_create_action')}
                         </button>
-                        {courses.length === 0 && <p className={`text-sm ${mutedCls}`}>အရင် သင်တန်း တစ်ခု ဖန်တီးပါ။</p>}
+                        {courses.length === 0 && <p className={`text-sm ${mutedCls}`}>{tp('page.instructor_create_course_first')}</p>}
                     </form>
                 </LmsCard>
             </div>

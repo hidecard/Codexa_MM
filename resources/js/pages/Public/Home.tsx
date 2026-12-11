@@ -222,7 +222,7 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
 
     return (
         <PublicLayout>
-            <Head title="Codexa MM — မြန်မာလို သင်ယူပြီး Developer ဖြစ်လာပါ" />
+            <Head title={tp('page.public_home_title')} />
             <div className="mx-auto max-w-7xl px-4 pb-4 pt-6 sm:px-6 lg:px-8">
                 {/* Promo strip */}
                 <div
@@ -233,7 +233,7 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                     <p className="min-w-[220px] flex-1 text-sm font-semibold">
                         {landing?.promo ?? (
                             <>
-                                သင်တန်းအားလုံး 50% အထိ လျှော့ဈေး — Checkout မှာ <b className="font-mono">CODEXA10</b> သုံးရင် အပို 10% ထပ် လျှော့ပေးပါတယ်
+                                {tp('page.public_home_promo_prefix')} <b className="font-mono">CODEXA10</b> {tp('page.public_home_promo_suffix')}
                             </>
                         )}
                     </p>
@@ -247,14 +247,14 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                     <div className="min-w-0">
                         <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-extrabold text-teal-700 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:text-teal-300 dark:ring-[#1e2c52]">
                             <span className="size-2 animate-pulse rounded-full bg-teal-400" />
-                            မြန်မာဘာသာဖြင့် Programming သင်ယူရန်
+                            {tp('page.public_home_hero_badge')}
                         </span>
                         <h1 className="mt-4 text-3xl font-extrabold leading-snug tracking-tight sm:text-4xl lg:text-[2.85rem] lg:leading-[1.35]">
                             {landing?.heroTitle ?? (
                                 <>
-                                    မြန်မာလို ရှင်းလင်းစွာ သင်ယူပြီး
+                                    {tp('page.public_home_hero_title_prefix')}
                                     <br />
-                                    <span className="text-teal-600 dark:text-teal-300">Developer</span> တစ်ဦး ဖြစ်လာပါ
+                                    <span className="text-teal-600 dark:text-teal-300">Developer</span> {tp('page.public_home_hero_title_suffix')}
                                 </>
                             )}
                         </h1>
@@ -294,8 +294,9 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                 ))}
                             </div>
                             <p className="text-sm font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">
-                                {tp('page.student')} <b className="text-[#0d1730] dark:text-white">{formatCount(displayStats.students)}+</b> ယောက် သင်ယူနေပြီး
-                                ပျမ်းမျှ rating <b className="text-[#0d1730] dark:text-white">{displayStats.rating.toFixed(1)} / 5</b>
+                                {tp('page.student')} <b className="text-[#0d1730] dark:text-white">{formatCount(displayStats.students)}+</b>{' '}
+                                {tp('page.public_students_learning_line')} {tp('page.public_average_rating_prefix')}{' '}
+                                <b className="text-[#0d1730] dark:text-white">{displayStats.rating.toFixed(1)} / 5</b>
                             </p>
                         </div>
                         <div className="mt-7 grid max-w-[480px] grid-cols-2 gap-3">
@@ -397,14 +398,14 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                     <Award className="size-5" />
                                 </span>
                                 <div className="min-w-0">
-                                    <p className="text-xs font-extrabold leading-snug">လက်မှတ် ရရှိပါပြီ</p>
+                                    <p className="text-xs font-extrabold leading-snug">{tp('page.public_certificate_received')}</p>
                                     <p className="truncate text-xs text-[#5a6a8a] dark:text-[#97a6c6]">UI/UX Design with Figma · CXMM-2026-1042</p>
                                 </div>
                                 <Link
                                     href="/student/certificates"
                                     className="flex-none rounded-lg bg-[#eef3fb] px-3 py-1.5 text-xs font-bold dark:bg-[#12234a]"
                                 >
-                                    ကြည့်ရန်
+                                    {tp('page.view')}
                                 </Link>
                             </div>
                         </div>
@@ -614,8 +615,8 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                               <p className="text-xs font-bold text-teal-700 dark:text-teal-300">{ins.role}</p>
                                               <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#5a6a8a] dark:text-[#97a6c6]">
                                                   <Star className="size-3 fill-amber-400 text-amber-400" />
-                                                  <b className="text-[#0d1730] dark:text-white">{ins.rating.toFixed(1)}</b> · ကျောင်းသား{' '}
-                                                  {tp('page.joined_count', { count: formatCount(ins.students) })}
+                                                  <b className="text-[#0d1730] dark:text-white">{ins.rating.toFixed(1)}</b> ·{' '}
+                                                  {tp('page.public_students_count_line', { count: formatCount(ins.students) })}
                                               </p>
                                           </div>
                                       </div>
@@ -890,7 +891,8 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                         </Link>
                     </div>
                     <p className="relative mt-6 flex items-center justify-center gap-2 text-xs text-teal-100/70">
-                        <GraduationCap className="size-4" /> <Users className="size-4" /> ကျောင်းသား {formatCount(displayStats.students)}+ ယောက် သင်ယူနေပါပြီ
+                        <GraduationCap className="size-4" /> <Users className="size-4" />{' '}
+                        {tp('page.public_students_joined_line', { count: formatCount(displayStats.students) })}
                     </p>
                 </section>
             </div>

@@ -3,7 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { Code2, Download, FileText, FolderDown, Presentation, Search, Zap } from 'lucide-react';
 import { Pager, applyFilters, useDebouncedSearch, type Paged } from '@/components/shared/pager';
-import { useTranslation } from '@/lib/i18n';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type Resource = {
     id: number;
@@ -24,8 +24,8 @@ const TYPE_STYLE: Record<Resource['type'], { icon: typeof FileText; bg: string; 
     worksheet: { icon: FileText, bg: 'bg-pink-50 dark:bg-pink-900/30', text: 'text-pink-600 dark:text-pink-300' },
 };
 
-const TABS: { key: 'all' | Resource['type']; label: string }[] = [
-    { key: 'all', label: 'အားလုံး' },
+const TABS: { key: 'all' | Resource['type']; labelKey?: TranslationKey; label?: string }[] = [
+    { key: 'all', labelKey: 'page.all' },
     { key: 'slides', label: 'Slides' },
     { key: 'code', label: 'Starter Code' },
     { key: 'cheat', label: 'Cheat Sheet' },
@@ -43,13 +43,13 @@ export default function Index({ resources, filters }: Props) {
     const filtered = list; // tab + search filter server-side
 
     return (
-        <LmsShell title="ရင်းမြစ်များ" nav="student">
+        <LmsShell title={tp('page.resources_title')} nav="student">
             <Head title="Resources" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <FolderDown className="size-7 text-teal-600 dark:text-teal-300" /> ရင်းမြစ်များ
+                    <FolderDown className="size-7 text-teal-600 dark:text-teal-300" /> {tp('page.resources_title')}
                 </h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">စာရင်းသွင်းထားသော သင်တန်းများမှ အရင်းအမြစ် {list.length} ခု</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.resources_count_intro', { count: list.length })}</p>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -61,18 +61,18 @@ export default function Index({ resources, filters }: Props) {
                             onClick={() => setTab(t.key)}
                             className={`rounded-full px-4 py-2 text-sm font-bold ${tab === t.key ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                         >
-                            {t.label}
+                            {t.labelKey ? tp(t.labelKey) : t.label}
                         </button>
                     ))}
                 </div>
                 <div className="relative ml-auto w-full sm:w-64">
                     <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
                     <input
-                        aria-label="ရင်းမြစ် ရှာဖွေရန်"
+                        aria-label={tp('page.search_resources_label')}
                         type="search"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder="ရင်းမြစ် ရှာဖွေရန်…"
+                        placeholder={tp('page.search_resources_placeholder')}
                         className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                     />
                 </div>
@@ -100,7 +100,7 @@ export default function Index({ resources, filters }: Props) {
                                     href={`/student/resources/${r.id}/download`}
                                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    <Download className="size-4" /> ဒေါင်းလုဒ်ရန်
+                                    <Download className="size-4" /> {tp('page.download_label')}
                                 </a>
                                 <Link
                                     href={`/student/courses/${r.courseId}/learn`}
@@ -115,7 +115,7 @@ export default function Index({ resources, filters }: Props) {
             </div>
             {filtered.length === 0 && (
                 <p className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">
-                    ရင်းမြစ် မတွေ့ပါ။
+                    {tp('page.no_resources_found')}
                 </p>
             )}
             <Pager page={resources} />

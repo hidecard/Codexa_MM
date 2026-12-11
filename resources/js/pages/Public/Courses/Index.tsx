@@ -24,10 +24,10 @@ type Props = {
 
 const levels = ['All', 'Beginner', 'Intermediate', 'Advanced'];
 const sorts = [
-    { value: 'newest', label: 'နောက်ဆုံးထွက်' },
-    { value: 'priceAsc', label: 'ဈေးအနည်းဆုံး' },
-    { value: 'priceDesc', label: 'ဈေးအများဆုံး' },
-];
+    { value: 'newest', labelKey: 'page.public_sort_newest' },
+    { value: 'priceAsc', labelKey: 'page.public_sort_price_asc' },
+    { value: 'priceDesc', labelKey: 'page.public_sort_price_desc' },
+] as const;
 
 export default function Index({ courses, categories = [], filters = {} }: Props) {
     const { t: tp } = useTranslation();
@@ -90,11 +90,12 @@ export default function Index({ courses, categories = [], filters = {} }: Props)
                     <div>
                         <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{tp('page.search_courses')}</h1>
                         <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">
-                            Programming, Web, Mobile နဲ့ Design သင်တန်း <b className="text-[#0d1730] dark:text-white">{formatCount(total)}</b> ခု ရှိပါတယ်
+                            {tp('page.public_catalog_intro_prefix')} <b className="text-[#0d1730] dark:text-white">{formatCount(total)}</b>{' '}
+                            {tp('page.public_catalog_intro_suffix')}
                         </p>
                     </div>
                     <Link href="/courses/categories" className="text-sm font-bold text-teal-700 dark:text-teal-300">
-                        နယ်ပယ်အလိုက် ကြည့်ရန် →
+                        {tp('page.public_browse_by_category')}
                     </Link>
                 </div>
 
@@ -135,7 +136,7 @@ export default function Index({ courses, categories = [], filters = {} }: Props)
                             type="search"
                             value={q}
                             onChange={(e) => setQ(e.target.value)}
-                            placeholder="သင်တန်းအမည်၊ နည်းပညာ ရှာရန်…"
+                            placeholder={tp('page.public_search_course_placeholder')}
                             className="w-full rounded-xl bg-white py-2.5 pl-10 pr-4 text-sm ring-1 ring-[#dce3f0] outline-none placeholder:text-[#5a6a8a] focus:ring-2 focus:ring-teal-500 dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:placeholder:text-[#8494b3]"
                         />
                     </label>
@@ -150,7 +151,7 @@ export default function Index({ courses, categories = [], filters = {} }: Props)
                     >
                         {levels.map((l) => (
                             <option key={l} value={l}>
-                                {l === 'All' ? 'Level အားလုံး' : l}
+                                {l === 'All' ? tp('page.public_all_levels') : l}
                             </option>
                         ))}
                     </select>
@@ -165,12 +166,12 @@ export default function Index({ courses, categories = [], filters = {} }: Props)
                     >
                         {sorts.map((s) => (
                             <option key={s.value} value={s.value}>
-                                {s.label}
+                                {tp(s.labelKey)}
                             </option>
                         ))}
                     </select>
                     <button type="submit" className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700">
-                        ရှာဖွေရန်
+                        {tp('page.search_button')}
                     </button>
                 </form>
 
@@ -239,16 +240,17 @@ export default function Index({ courses, categories = [], filters = {} }: Props)
 }
 
 function EmptyCatalog({ onReset }: { onReset: () => void }) {
+    const { t: tp } = useTranslation();
     return (
         <div className="mt-6 rounded-2xl bg-white p-10 text-center ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
-            <p className="text-lg font-extrabold">ရှာဖွေမှုနဲ့ ကိုက်ညီတဲ့ သင်တန်း မတွေ့ပါ</p>
-            <p className="mt-1.5 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">တခြား keyword သို့မဟုတ် category ဖြင့် ပြန်ရှာကြည့်ပါ</p>
+            <p className="text-lg font-extrabold">{tp('page.public_no_matching_courses')}</p>
+            <p className="mt-1.5 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.public_try_other_keyword_category2')}</p>
             <button
                 type="button"
                 onClick={onReset}
                 className="mt-4 rounded-xl bg-white px-4 py-2 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
             >
-                Filter အားလုံး ရှင်းရန်
+                {tp('page.public_clear_all_filters')}
             </button>
         </div>
     );

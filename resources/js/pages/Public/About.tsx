@@ -73,9 +73,7 @@ export default function About({ instructors: apiInstructors, stats }: Props) {
             <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
                 <div className="max-w-3xl">
                     <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{tp('page.about_codexa')}</h1>
-                    <p className="mt-2 text-base leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">
-                        မြန်မာ ကျောင်းသားတိုင်း နိုင်ငံတကာ အဆင့်မီ နည်းပညာ ပညာရေးကို မြန်မာဘာသာနဲ့ သင်ယူနိုင်ဖို့ ရည်ရွယ်ပါတယ်
-                    </p>
+                    <p className="mt-2 text-base leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.public_about_mission')}</p>
                 </div>
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -192,7 +190,7 @@ export default function About({ instructors: apiInstructors, stats }: Props) {
 
                 <section className="mt-10 rounded-2xl p-6 text-center text-white sm:p-8" style={{ background: 'linear-gradient(150deg,#0b2a4a,#07332e)' }}>
                     <h2 className="text-xl font-extrabold">{tp('page.ready_to_learn_with_us')}</h2>
-                    <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-teal-100/85">သင်တန်းတွေ ကြည့်ပြီး ဒီနေ့ပဲ စတင်လိုက်ပါ — အကောင့် ဖွင့်တာ အခမဲ့ပါ။</p>
+                    <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-teal-100/85">{tp('page.public_about_cta_hint')}</p>
                     <div className="mt-5 flex flex-wrap justify-center gap-3">
                         <Link href="/courses" className="rounded-xl bg-white px-6 py-3 text-sm font-bold text-teal-900 transition hover:bg-teal-50">
                             {tp('page.view_courses')}

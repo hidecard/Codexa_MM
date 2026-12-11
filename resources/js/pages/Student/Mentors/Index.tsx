@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Head } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { GraduationCap, Star } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type Mentor = { name: string; init: string; col: string; role: string; tags: string; rating: string; sessions: number };
 type MySession = { mentor: string; topic: string; when: string; status: string };
@@ -36,6 +37,7 @@ const TOPICS = ['Career အကြံဉာဏ်', 'Interview ပြင်ဆင
 const TIMES = ['စနေ မနက် 10:00', 'စနေ ညနေ 2:00', 'တနင်္ဂနွေ မနက် 10:00', 'တနင်္ဂနွေ ညနေ 4:00'];
 
 export default function Index({ mentors, mySessions }: Props) {
+    const { t: tp } = useTranslation();
     const list = mentors && mentors.length > 0 ? mentors : SAMPLE_MENTORS;
     const [sessions, setSessions] = useState<MySession[]>(mySessions && mySessions.length > 0 ? mySessions : SAMPLE_SESSIONS);
     const [mentor, setMentor] = useState(list[0]?.name ?? '');
@@ -44,7 +46,7 @@ export default function Index({ mentors, mySessions }: Props) {
     const [booked, setBooked] = useState(false);
 
     const book = () => {
-        setSessions((s) => [{ mentor, topic, when: `လာမည့် ${when}`, status: 'ကြိုတင်မှာပြီး' }, ...s]);
+        setSessions((s) => [{ mentor, topic, when: tp('page.upcoming_when', { when }), status: tp('page.booked_label') }, ...s]);
         setBooked(true);
     };
 
@@ -55,12 +57,12 @@ export default function Index({ mentors, mySessions }: Props) {
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
                     <GraduationCap className="size-7 text-teal-600 dark:text-teal-300" /> Mentorship
                 </h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">လုပ်ငန်းခွင် အတွေ့အကြုံရှိ mentor များနဲ့ 1-on-1 session မှာယူပြီး လမ်းညွှန်မှု ရယူပါ</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.mentors_intro')}</p>
             </div>
 
             <div className="mt-6 grid gap-6 lg:grid-cols-5">
                 <div className="lg:col-span-3">
-                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Mentor များ</h2>
+                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.mentors_title')}</h2>
                     <div className="mt-4 flex flex-col gap-4">
                         {list.map((m) => (
                             <article
@@ -78,7 +80,8 @@ export default function Index({ mentors, mySessions }: Props) {
                                     <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{m.role}</p>
                                     <p className="mt-1 text-xs font-semibold text-teal-600 dark:text-teal-300">{m.tags}</p>
                                     <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
-                                        <Star className="size-3.5 fill-amber-400 text-amber-400" /> {m.rating} · session {m.sessions} ကြိမ် ပြုလုပ်ပြီး
+                                        <Star className="size-3.5 fill-amber-400 text-amber-400" /> {m.rating} ·{' '}
+                                        {tp('page.mentor_sessions_done', { count: m.sessions })}
                                     </p>
                                 </div>
                                 <button
@@ -88,7 +91,7 @@ export default function Index({ mentors, mySessions }: Props) {
                                     }}
                                     className="shrink-0 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    Session မှာရန်
+                                    {tp('page.book_session')}
                                 </button>
                             </article>
                         ))}
@@ -97,7 +100,7 @@ export default function Index({ mentors, mySessions }: Props) {
 
                 <div className="lg:col-span-2">
                     <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-24">
-                        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Session ကြိုတင်မှာယူရန်</h2>
+                        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.book_session_title')}</h2>
                         <div className="mt-4 space-y-3">
                             <label className="block">
                                 <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Mentor</span>
@@ -114,7 +117,7 @@ export default function Index({ mentors, mySessions }: Props) {
                                 </select>
                             </label>
                             <label className="block">
-                                <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">ဆွေးနွေးလိုသော အကြောင်းအရာ</span>
+                                <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">{tp('page.discussion_topic_label')}</span>
                                 <select
                                     value={topic}
                                     onChange={(e) => setTopic(e.target.value)}
@@ -128,7 +131,7 @@ export default function Index({ mentors, mySessions }: Props) {
                                 </select>
                             </label>
                             <label className="block">
-                                <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">အချိန်</span>
+                                <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">{tp('page.time_label')}</span>
                                 <select
                                     value={when}
                                     onChange={(e) => setWhen(e.target.value)}
@@ -145,16 +148,16 @@ export default function Index({ mentors, mySessions }: Props) {
                                 onClick={book}
                                 className="w-full rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                Session မှာယူရန် (Pro Plan တွင် လစဉ် 1 ကြိမ် အခမဲ့)
+                                {tp('page.book_session_pro_hint')}
                             </button>
                             {booked && (
                                 <p className="rounded-xl bg-emerald-50 p-3 text-sm font-bold text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300">
-                                    Session ကြိုတင်မှာယူပြီးပါပြီ — Zoom link ကို Messages ထဲ ပို့ထားပါတယ်
+                                    {tp('page.session_booked_msg')}
                                 </p>
                             )}
                         </div>
 
-                        <h3 className="mt-6 font-extrabold text-slate-900 dark:text-white">ကျွန်ုပ်၏ Session များ</h3>
+                        <h3 className="mt-6 font-extrabold text-slate-900 dark:text-white">{tp('page.my_sessions_title')}</h3>
                         <div className="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
                             {sessions.map((s, i) => (
                                 <div key={i} className="py-3">
@@ -170,7 +173,7 @@ export default function Index({ mentors, mySessions }: Props) {
                                     </div>
                                 </div>
                             ))}
-                            {sessions.length === 0 && <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Session မရှိသေးပါ</p>}
+                            {sessions.length === 0 && <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{tp('page.no_sessions_yet')}</p>}
                         </div>
                     </div>
                 </div>

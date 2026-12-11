@@ -18,12 +18,12 @@ export default function Index({ certificates }: { certificates?: Paged<Certifica
     const { t: tp } = useTranslation();
     const rows = certificates?.data ?? [];
     return (
-        <LmsShell title="လက်မှတ်များ" nav="student">
+        <LmsShell title={tp('portal.certificates')} nav="student">
             <Head title="Certificates" />
             <div>
-                <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">လက်မှတ်များ</h1>
+                <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{tp('portal.certificates')}</h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    ပြီးစီးသော သင်တန်းများမှ ရရှိထားသော လက်မှတ်များ · {certificates?.total ?? rows.length} ခု
+                    {tp('page.certificates_from_completed', { count: certificates?.total ?? rows.length })}
                 </p>
             </div>
 
@@ -31,8 +31,8 @@ export default function Index({ certificates }: { certificates?: Paged<Certifica
                 <EmptyState
                     className="mt-8"
                     icon={<FileBadge className="size-10" />}
-                    title="လက်မှတ် မရှိသေးပါ"
-                    description="သင်တန်း တစ်ခု ပြီးစီးပါက လက်မှတ် ရရှိပါမည်။"
+                    title={tp('page.no_certificates_yet')}
+                    description={tp('page.certificate_empty_hint')}
                     action={
                         <Link
                             href="/student/my-courses"
@@ -51,9 +51,15 @@ export default function Index({ certificates }: { certificates?: Paged<Certifica
                                     <Award className="size-6" />
                                 </div>
                                 <div className="min-w-0">
-                                    <h2 className="text-lg font-extrabold leading-snug text-slate-900 dark:text-white">{c.course?.title ?? 'လက်မှတ်'}</h2>
+                                    <h2 className="text-lg font-extrabold leading-snug text-slate-900 dark:text-white">
+                                        {c.course?.title ?? tp('page.certificate')}
+                                    </h2>
                                     <p className="mt-1 font-mono text-sm text-slate-600 dark:text-slate-300">{c.certificate_number}</p>
-                                    {c.issued_at && <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ထုတ်ပေးခဲ့သည်: {formatDate(c.issued_at)}</p>}
+                                    {c.issued_at && (
+                                        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                                            {tp('page.issued_at_label', { date: formatDate(c.issued_at) })}
+                                        </p>
+                                    )}
                                 </div>
                             </div>
                             <div className="mt-4 flex flex-wrap gap-2">

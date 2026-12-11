@@ -44,7 +44,7 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
     const { t: tp } = useTranslation();
     const { auth } = usePage<{ auth?: { user?: { name?: string | null; email?: string | null } } }>().props;
     const user = auth?.user;
-    const name = user?.name ?? 'ကျောင်းသား';
+    const name = user?.name ?? tp('page.student');
     const initials = name
         .split(' ')
         .map((w) => w[0])
@@ -88,7 +88,7 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
             <Head title="Profile" />
             <div>
                 <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">Profile & Settings</h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သင့်အကောင့် အချက်အလက်၊ အောင်မြင်မှုများနဲ့ ချိန်ညှိမှုများကို ဒီနေရာမှာ စီမံနိုင်ပါတယ်</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.profile_intro')}</p>
             </div>
 
             <div className="mt-6 rounded-3xl bg-slate-950 p-6 text-white dark:bg-slate-800 sm:p-8">
@@ -116,28 +116,28 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                             onClick={() => setEditing((e) => !e)}
                             className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            <Pencil className="size-4" /> Profile ပြင်ဆင်ရန်
+                            <Pencil className="size-4" /> {tp('page.edit_profile_label')}
                         </button>
                         <Link
                             href="/student/certificates"
                             className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            <Award className="size-4" /> လက်မှတ်များ ကြည့်ရန်
+                            <Award className="size-4" /> {tp('page.view_certificates_label')}
                         </Link>
                     </div>
                 </div>
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-4">
-                <StatCard label="စာရင်းသွင်း သင်တန်း" value={stats.enrolled ?? 0} tone="teal" />
-                <StatCard label="လေ့လာချိန်" value={`${stats.watch_hours ?? 0} နာရီ`} tone="blue" />
-                <StatCard label="ဆက်တိုက် လေ့လာမှု" value={`${stats.streak_days ?? 0} ရက်`} tone="amber" />
+                <StatCard label={tp('page.enrolled_courses_stat')} value={stats.enrolled ?? 0} tone="teal" />
+                <StatCard label={tp('page.learning_time_stat')} value={tp('page.hours_count_label', { count: stats.watch_hours ?? 0 })} tone="blue" />
+                <StatCard label={tp('page.learning_streak_stat')} value={tp('page.days_count', { count: stats.streak_days ?? 0 })} tone="amber" />
                 <StatCard label={tp('page.certificate')} value={stats.certificates ?? 0} tone="purple" />
             </div>
 
             {editing && (
                 <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Profile ပြင်ဆင်ရန်</h2>
+                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.edit_profile_label')}</h2>
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
                         <label className="block">
                             <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">{tp('page.name')}</span>
@@ -148,7 +148,7 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                             />
                         </label>
                         <label className="block">
-                            <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">မြို့</span>
+                            <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">{tp('page.city_label')}</span>
                             <input
                                 value={city}
                                 onChange={(e) => setCity(e.target.value)}
@@ -165,7 +165,7 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                             />
                         </label>
                         <label className="block">
-                            <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">အဓိက ရည်မှန်းချက်</span>
+                            <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">{tp('page.main_goal_label')}</span>
                             <select
                                 value={goal}
                                 onChange={(e) => setGoal(e.target.value)}
@@ -179,14 +179,14 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                             </select>
                         </label>
                         <div>
-                            <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Interface ဘာသာစကား</span>
+                            <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">{tp('page.interface_language_label')}</span>
                             <div className="flex gap-2">
                                 <button
                                     aria-pressed={language === 'my'}
                                     onClick={() => setLanguage('my')}
                                     className={`rounded-xl px-4 py-2.5 text-sm font-bold ${language === 'my' ? 'bg-teal-600 text-white' : 'border border-slate-200 dark:border-slate-700'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                                 >
-                                    မြန်မာ
+                                    {tp('page.myanmar_language_label')}
                                 </button>
                                 <button
                                     aria-pressed={language === 'en'}
@@ -205,15 +205,15 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                         >
                             {tp('common.save')}
                         </button>
-                        {saved && <span className="text-sm font-semibold text-emerald-600">သိမ်းပြီးပါပြီ (ဤ browser တွင်သာ)</span>}
+                        {saved && <span className="text-sm font-semibold text-emerald-600">{tp('page.saved_in_browser_only')}</span>}
                     </div>
-                    <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">အကောင့် အမည်/အီးမေးလ် အပြောင်းအလဲ အပြည့်အစုံအတွက် အကောင့် ဆက်တင်များကို အသုံးပြုပါ။</p>
+                    <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{tp('page.account_settings_hint')}</p>
                 </div>
             )}
 
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
                 <SectionCard
-                    title="အောင်မြင်မှု Badges"
+                    title={tp('page.achievement_badges_title')}
                     action={
                         <Link
                             href="/student/achievements"
@@ -226,7 +226,10 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                     {badges.length > 0 ? (
                         <>
                             <p className="text-sm text-slate-500 dark:text-slate-400">
-                                ရရှိထားတဲ့ badge {badges.filter((b) => b.earned).length} ခု · နောက်ထပ် {badges.filter((b) => !b.earned).length} ခု ရရန် ကျန်ပါသေးတယ်
+                                {tp('page.badges_summary', {
+                                    earned: badges.filter((b) => b.earned).length,
+                                    remaining: badges.filter((b) => !b.earned).length,
+                                })}
                             </p>
                             <ul className="mt-4 space-y-3">
                                 {badges.map((b) => (
@@ -243,7 +246,7 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                                             <span className="block font-bold text-slate-900 dark:text-white">{b.name}</span>
                                             <span className="block text-xs text-slate-500 dark:text-slate-400">
                                                 {b.desc}
-                                                {!b.earned && ' · မရသေးပါ'}
+                                                {!b.earned && tp('page.not_yet_earned_suffix')}
                                                 {b.cur !== undefined && b.total !== undefined && (
                                                     <span className="ml-2 font-semibold text-teal-600 dark:text-teal-400">
                                                         ({b.cur} / {b.total} {b.unit})
@@ -256,37 +259,37 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                             </ul>
                         </>
                     ) : (
-                        <p className="text-sm text-slate-500 dark:text-slate-400">Badges မရှိသေးပါ။</p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">{tp('page.no_badges_yet_period')}</p>
                     )}
                 </SectionCard>
 
                 <div className="space-y-6">
                     <SectionCard
-                        title="လက်ရှိ PLAN"
+                        title={tp('page.current_plan_heading')}
                         action={
                             <Link
                                 href="/student/membership"
                                 className="text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                Plan စီမံရန်
+                                {tp('page.manage_plan_label')}
                             </Link>
                         }
                     >
                         <p className="text-lg font-extrabold text-slate-900 dark:text-white">Pro Plan</p>
-                        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သက်တမ်း — 2027 ဇန်နဝါရီ 15 အထိ · 30,000 ကျပ် / လ</p>
-                        <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                            သင်တန်းအားလုံး unlimited, Live class အားလုံး, လက်မှတ်နဲ့ ဆရာ feedback ပါဝင်ပါတယ်။
+                        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                            {tp('page.profile_plan_term', { date: '2027 ဇန်နဝါရီ 15', price: '30,000' })}
                         </p>
+                        <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{tp('page.profile_plan_features')}</p>
                     </SectionCard>
 
-                    <SectionCard title="အသိပေးချက် ချိန်ညှိမှုများ">
+                    <SectionCard title={tp('page.notification_settings_title')}>
                         <ul className="space-y-4">
                             <li className="flex items-center justify-between gap-3">
                                 <span className="flex items-center gap-3">
                                     <Bell className="size-5 text-teal-600 dark:text-teal-300" />
                                     <span>
-                                        <span className="block font-bold text-slate-900 dark:text-white">Live class သတိပေးချက်</span>
-                                        <span className="block text-xs text-slate-500 dark:text-slate-400">အတန်း မစခင် 30 မိနစ် အလို</span>
+                                        <span className="block font-bold text-slate-900 dark:text-white">{tp('page.live_class_reminder_label')}</span>
+                                        <span className="block text-xs text-slate-500 dark:text-slate-400">{tp('page.thirty_minutes_before_class')}</span>
                                     </span>
                                 </span>
                                 {toggle(notifLive, setNotifLive)}
@@ -295,8 +298,8 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                                 <span className="flex items-center gap-3">
                                     <Bell className="size-5 text-teal-600 dark:text-teal-300" />
                                     <span>
-                                        <span className="block font-bold text-slate-900 dark:text-white">Assignment သတိပေးချက်</span>
-                                        <span className="block text-xs text-slate-500 dark:text-slate-400">သတ်မှတ် ရက် နီးလာလျှင်</span>
+                                        <span className="block font-bold text-slate-900 dark:text-white">{tp('page.assignment_reminder_label')}</span>
+                                        <span className="block text-xs text-slate-500 dark:text-slate-400">{tp('page.when_due_date_near')}</span>
                                     </span>
                                 </span>
                                 {toggle(notifAssignments, setNotifAssignments)}
@@ -305,8 +308,8 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                                 <span className="flex items-center gap-3">
                                     <Bell className="size-5 text-teal-600 dark:text-teal-300" />
                                     <span>
-                                        <span className="block font-bold text-slate-900 dark:text-white">Community အကြောင်းကြားချက်</span>
-                                        <span className="block text-xs text-slate-500 dark:text-slate-400">မှတ်ချက် အသစ် ရရှိလျှင်</span>
+                                        <span className="block font-bold text-slate-900 dark:text-white">{tp('page.community_notification_label')}</span>
+                                        <span className="block text-xs text-slate-500 dark:text-slate-400">{tp('page.when_new_comment')}</span>
                                     </span>
                                 </span>
                                 {toggle(notifCommunity, setNotifCommunity)}
@@ -317,19 +320,19 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                         </div>
                     </SectionCard>
 
-                    <SectionCard title="အကောင့် & လုံခြုံရေး">
+                    <SectionCard title={tp('page.account_security_title')}>
                         <div className="flex flex-wrap gap-2">
                             <Link
                                 href="/student/security"
                                 className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                <ShieldCheck className="size-4" /> လုံခြုံရေး
+                                <ShieldCheck className="size-4" /> {tp('page.security_label')}
                             </Link>
                             <Link
                                 href="/student/payment-methods"
                                 className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                ငွေပေးချေမှု နည်းလမ်းများ
+                                {tp('portal.payment_methods')}
                             </Link>
                             <Link
                                 href="/student/payments"

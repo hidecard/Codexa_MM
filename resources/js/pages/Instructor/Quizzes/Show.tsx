@@ -138,24 +138,24 @@ export default function Show({ quiz }: { quiz: Quiz }) {
     };
 
     const handleDelete = () => {
-        if (confirm('ဒီ quiz ကို ဖျက်မှာ သေချာပါသလား? မေးခွန်းနဲ့ ကျောင်းသား ဖြေဆိုမှုတွေပါ ပျက်သွားပါမယ်။')) {
+        if (confirm(tp('page.instructor_delete_quiz_confirm'))) {
             destroy(`/instructor/quizzes/${quiz.id}`);
         }
     };
 
     return (
         <LmsShell title={quiz.title} nav="instructor">
-            <Head title={`Quiz ပြင်ဆင်ရန် · ${quiz.title}`} />
+            <Head title={tp('page.instructor_edit_quiz_named', { title: quiz.title })} />
             <PageIntro
                 title={quiz.title}
                 description={quiz.course?.title}
                 actions={
                     <>
                         <Link href="/instructor/quizzes" className={btnGhostCls}>
-                            <ArrowLeft className="size-4" /> Quiz အားလုံး
+                            <ArrowLeft className="size-4" /> {tp('page.instructor_all_quizzes')}
                         </Link>
                         <Link href={`/instructor/quizzes/${quiz.id}/results`} className={btnGhostCls}>
-                            <Eye className="size-4" /> ရလဒ် ကြည့်ရန်
+                            <Eye className="size-4" /> {tp('page.instructor_view_results_action')}
                         </Link>
                         <button type="button" className={btnAccentCls} disabled={processing} onClick={handleSubmit}>
                             <Save className="size-4" /> {tp('common.save')}
@@ -167,13 +167,13 @@ export default function Show({ quiz }: { quiz: Quiz }) {
             <form onSubmit={handleSubmit} className="mt-6 space-y-6">
                 <div className="flex flex-wrap gap-2">
                     <Chip active={tab === 'details'} onClick={() => setTab('details')}>
-                        Quiz အသေးစိတ်
+                        {tp('page.instructor_quiz_details_tab')}
                     </Chip>
                     <Chip active={tab === 'questions'} onClick={() => setTab('questions')}>
-                        မေးခွန်းများ ({data.questions.length})
+                        {tp('page.instructor_questions_tab', { count: data.questions.length })}
                     </Chip>
                     <Chip active={tab === 'settings'} onClick={() => setTab('settings')}>
-                        ချိန်ညှိမှုများ
+                        {tp('page.instructor_settings_heading')}
                     </Chip>
                 </div>
 
@@ -181,7 +181,12 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                     <LmsCard className="p-5 sm:p-6">
                         <h2 className={`text-lg font-extrabold ${inkCls}`}>{tp('page.basic_info')}</h2>
                         <div className="mt-4 space-y-4">
-                            <Input label="Quiz ခေါင်းစဉ် *" value={data.title} onChange={(e) => setData('title', e.target.value)} required />
+                            <Input
+                                label={tp('page.instructor_quiz_title_label')}
+                                value={data.title}
+                                onChange={(e) => setData('title', e.target.value)}
+                                required
+                            />
                             <div>
                                 <label htmlFor="instructor-quizzes-show-1" className={labelCls}>
                                     {tp('page.description')}
@@ -195,7 +200,7 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                             </div>
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <Input
-                                    label="အောင်မှတ် (%) *"
+                                    label={tp('page.instructor_pass_mark_label')}
                                     type="number"
                                     min={0}
                                     max={100}
@@ -204,7 +209,7 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                     required
                                 />
                                 <Input
-                                    label="အချိန်ကန့်သတ်ချက် (မိနစ်, optional)"
+                                    label={tp('page.instructor_time_limit_label')}
                                     type="number"
                                     min={1}
                                     max={600}
@@ -219,14 +224,14 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                 {tab === 'questions' && (
                     <div>
                         <div className="mb-4 flex items-center justify-between">
-                            <h2 className={`text-lg font-extrabold ${inkCls}`}>မေးခွန်းများ</h2>
+                            <h2 className={`text-lg font-extrabold ${inkCls}`}>{tp('page.instructor_questions_heading')}</h2>
                             <button type="button" className={btnGhostCls} onClick={addQuestion}>
-                                <Plus className="size-4" /> မေးခွန်း ထည့်ရန်
+                                <Plus className="size-4" /> {tp('page.add_question')}
                             </button>
                         </div>
                         {data.questions.length === 0 ? (
                             <LmsCard className="p-12 text-center">
-                                <p className={mutedCls}>မေးခွန်း မရှိသေးပါ — "မေးခွန်း ထည့်ရန်" နဲ့ ပထမဆုံး မေးခွန်း ဖန်တီးပါ။</p>
+                                <p className={mutedCls}>{tp('page.instructor_no_questions_hint')}</p>
                             </LmsCard>
                         ) : (
                             <div className="space-y-4">
@@ -235,12 +240,12 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                         <div className="flex items-center justify-between gap-3">
                                             <div className="flex flex-wrap items-center gap-3">
                                                 <GripVertical className="size-5 text-slate-500 dark:text-slate-400" />
-                                                <span className={`font-medium ${inkCls}`}>မေးခွန်း {qIndex + 1}</span>
+                                                <span className={`font-medium ${inkCls}`}>{tp('page.instructor_question_number', { number: qIndex + 1 })}</span>
                                                 <Pill tone="slate">{question.type.replace('_', ' ')}</Pill>
-                                                <Pill tone="blue">{question.points} မှတ်</Pill>
+                                                <Pill tone="blue">{tp('page.instructor_points_pill', { points: question.points })}</Pill>
                                             </div>
                                             <button
-                                                aria-label={`မေးခွန်း ${qIndex + 1} ဖျက်ရန်`}
+                                                aria-label={tp('page.instructor_delete_question_aria', { number: qIndex + 1 })}
                                                 type="button"
                                                 className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                                 onClick={() => removeQuestion(question.id)}
@@ -251,7 +256,7 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                         <div className="mt-4 space-y-4">
                                             <div>
                                                 <label htmlFor={`quiz-question-${qIndex}-field-2`} className={labelCls}>
-                                                    မေးခွန်း *
+                                                    {tp('page.instructor_question_required_label')}
                                                 </label>
                                                 <Textarea
                                                     id={`quiz-question-${qIndex}-field-2`}
@@ -289,7 +294,7 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                                 />
                                                 <div>
                                                     <label htmlFor={`quiz-question-${qIndex}-field-4`} className={labelCls}>
-                                                        ရှင်းလင်းချက် (တင်သွင်းပြီးနောက် ပြရန်)
+                                                        {tp('page.instructor_explanation_after_submit')}
                                                     </label>
                                                     <Textarea
                                                         id={`quiz-question-${qIndex}-field-4`}
@@ -300,13 +305,16 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                                 </div>
                                             </div>
                                             <div className="border-t border-slate-100 pt-4 dark:border-[#18264a]">
-                                                <h3 className={`mb-3 font-medium ${inkCls}`}>ရွေးချယ်စရာများ</h3>
+                                                <h3 className={`mb-3 font-medium ${inkCls}`}>{tp('page.instructor_options_heading')}</h3>
                                                 <div className="space-y-2">
                                                     {question.options.map((option, oIndex) => (
                                                         <div key={option.id} className="flex items-center gap-2">
                                                             <Input
-                                                                aria-label={`မေးခွန်း ${qIndex + 1} ရွေးချယ်မှု ${oIndex + 1} စာသား`}
-                                                                placeholder="ရွေးချယ်မှု စာသား"
+                                                                aria-label={tp('page.instructor_option_text_aria', {
+                                                                    question: qIndex + 1,
+                                                                    option: oIndex + 1,
+                                                                })}
+                                                                placeholder={tp('page.instructor_option_text_placeholder')}
                                                                 value={option.text}
                                                                 onChange={(e) => updateOption(qIndex, oIndex, 'text', e.target.value)}
                                                                 className="flex-1"
@@ -315,7 +323,10 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                                             {question.type === 'single_choice' || question.type === 'true_false' ? (
                                                                 <label className={cn('flex cursor-pointer items-center gap-2 text-sm', mutedCls)}>
                                                                     <input
-                                                                        aria-label={`မေးခွန်း ${qIndex + 1} ရွေးချယ်မှု ${oIndex + 1} ကို အဖြေမှန်အဖြစ် သတ်မှတ်ရန်`}
+                                                                        aria-label={tp('page.instructor_mark_correct_aria', {
+                                                                            question: qIndex + 1,
+                                                                            option: oIndex + 1,
+                                                                        })}
                                                                         type="radio"
                                                                         name={`correct_${question.id}`}
                                                                         checked={option.is_correct}
@@ -327,7 +338,10 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                                             ) : (
                                                                 <label className={cn('flex cursor-pointer items-center gap-2 text-sm', mutedCls)}>
                                                                     <input
-                                                                        aria-label={`မေးခွန်း ${qIndex + 1} ရွေးချယ်မှု ${oIndex + 1} ကို အဖြေမှန်အဖြစ် သတ်မှတ်ရန်`}
+                                                                        aria-label={tp('page.instructor_mark_correct_aria', {
+                                                                            question: qIndex + 1,
+                                                                            option: oIndex + 1,
+                                                                        })}
                                                                         type="checkbox"
                                                                         checked={option.is_correct}
                                                                         onChange={(e) => updateOption(qIndex, oIndex, 'is_correct', e.target.checked)}
@@ -337,7 +351,10 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                                                 </label>
                                                             )}
                                                             <button
-                                                                aria-label={`မေးခွန်း ${qIndex + 1} ရွေးချယ်မှု ${oIndex + 1} ဖျက်ရန်`}
+                                                                aria-label={tp('page.instructor_delete_option_aria', {
+                                                                    question: qIndex + 1,
+                                                                    option: oIndex + 1,
+                                                                })}
                                                                 type="button"
                                                                 className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 disabled:opacity-40 dark:hover:bg-rose-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                                                 onClick={() => removeOption(qIndex, option.id)}
@@ -348,7 +365,7 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                                         </div>
                                                     ))}
                                                     <button type="button" className={btnGhostCls} onClick={() => addOption(qIndex)}>
-                                                        <Plus className="size-4" /> ရွေးချယ်မှု ထည့်ရန်
+                                                        <Plus className="size-4" /> {tp('page.instructor_add_option')}
                                                     </button>
                                                 </div>
                                             </div>
@@ -363,12 +380,12 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                 {tab === 'settings' && (
                     <div className="space-y-6">
                         <LmsCard className="p-5 sm:p-6">
-                            <h2 className={`text-lg font-extrabold ${inkCls}`}>Quiz ချိန်ညှိမှုများ</h2>
+                            <h2 className={`text-lg font-extrabold ${inkCls}`}>{tp('page.instructor_quiz_settings_heading')}</h2>
                             <div className="mt-4 space-y-4">
                                 <label className="flex cursor-pointer items-center justify-between gap-4">
                                     <span>
-                                        <span className={cn('block font-medium', inkCls)}>မေးခွန်း အစီအစဉ် ကျပန်းလုပ်ရန်</span>
-                                        <span className={cn('text-sm', mutedCls)}>ဖြေဆိုမှု တစ်ကြိမ်ချင်းမှာ မေးခွန်း အစီအစဉ် ပြောင်းလဲပေးပါမယ်။</span>
+                                        <span className={cn('block font-medium', inkCls)}>{tp('page.instructor_shuffle_questions')}</span>
+                                        <span className={cn('text-sm', mutedCls)}>{tp('page.instructor_shuffle_questions_hint')}</span>
                                     </span>
                                     <input
                                         type="checkbox"
@@ -379,8 +396,8 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                 </label>
                                 <label className="flex cursor-pointer items-center justify-between gap-4">
                                     <span>
-                                        <span className={cn('block font-medium', inkCls)}>အဖြေမှန် ပြရန်</span>
-                                        <span className={cn('text-sm', mutedCls)}>တင်သွင်းပြီးနောက် ကျောင်းသားတွေ အဖြေမှန်ကို ကြည့်နိုင်ပါမယ်။</span>
+                                        <span className={cn('block font-medium', inkCls)}>{tp('page.instructor_show_correct_answer')}</span>
+                                        <span className={cn('text-sm', mutedCls)}>{tp('page.instructor_show_correct_hint')}</span>
                                     </span>
                                     <input
                                         type="checkbox"
@@ -393,10 +410,10 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                         </LmsCard>
 
                         <LmsCard className="border-rose-200 p-5 sm:p-6 dark:border-rose-900/50">
-                            <h2 className="text-lg font-extrabold text-rose-600">အန္တရာယ် ဇုန်</h2>
-                            <p className={`mt-1 text-sm ${mutedCls}`}>Quiz ကို ဖျက်ရင် မေးခွန်း၊ ရွေးချယ်မှုနဲ့ ကျောင်းသား ဖြေဆိုမှုတွေပါ အပြီးတိုင် ပျက်သွားပါမယ်။</p>
+                            <h2 className="text-lg font-extrabold text-rose-600">{tp('page.instructor_danger_zone')}</h2>
+                            <p className={`mt-1 text-sm ${mutedCls}`}>{tp('page.instructor_delete_quiz_hint')}</p>
                             <button type="button" className={`${btnDangerCls} mt-4`} onClick={handleDelete}>
-                                <Trash2 className="size-4" /> Quiz ဖျက်ရန်
+                                <Trash2 className="size-4" /> {tp('page.instructor_delete_quiz_action')}
                             </button>
                         </LmsCard>
                     </div>

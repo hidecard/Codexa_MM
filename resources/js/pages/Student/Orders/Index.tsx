@@ -28,9 +28,15 @@ function statusBadge(status: string, tp: (key: TranslationKey) => string) {
             </span>
         );
     if (status === 'cancelled')
-        return <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 dark:bg-rose-900/30 dark:text-rose-300">ပယ်ဖျက်ပြီး</span>;
+        return (
+            <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 dark:bg-rose-900/30 dark:text-rose-300">
+                {tp('page.cancelled_label')}
+            </span>
+        );
     return (
-        <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">အတည်ပြုရန် စောင့်နေဆဲ</span>
+        <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">
+            {tp('page.waiting_confirmation')}
+        </span>
     );
 }
 
@@ -40,33 +46,33 @@ export default function Index({ orders, stats }: Props) {
     const total = stats?.paidTotal ?? 0;
 
     return (
-        <LmsShell title="ဝယ်ယူမှု မှတ်တမ်း" nav="student">
+        <LmsShell title={tp('portal.order_history')} nav="student">
             <Head title="Orders" />
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">ဝယ်ယူမှု မှတ်တမ်း</h1>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ဝယ်ယူခဲ့တဲ့ သင်တန်းတိုင်းရဲ့ ပြေစာနဲ့ ငွေပေးချေမှု အခြေအနေကို ဒီမှာ ပြန်ကြည့်နိုင်ပါတယ်</p>
+                    <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{tp('portal.order_history')}</h1>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.orders_intro')}</p>
                 </div>
                 <button
                     onClick={() => window.print()}
                     className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 >
-                    <Download className="size-4" /> မှတ်တမ်း အားလုံး ဒေါင်းလုဒ်ရန်
+                    <Download className="size-4" /> {tp('page.download_all_history')}
                 </button>
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-3">
-                <StatCard label="ဝယ်ယူမှု စုစုပေါင်း" value={stats?.total ?? rows.length} tone="teal" />
-                <StatCard label="သုံးစွဲငွေ စုစုပေါင်း" value={formatKyat(total)} tone="blue" />
-                <StatCard label="အတည်ပြုရန် စောင့်နေဆဲ" value={stats?.pending ?? 0} tone="amber" />
+                <StatCard label={tp('page.total_purchases_label')} value={stats?.total ?? rows.length} tone="teal" />
+                <StatCard label={tp('page.total_spent_label')} value={formatKyat(total)} tone="blue" />
+                <StatCard label={tp('page.waiting_confirmation')} value={stats?.pending ?? 0} tone="amber" />
             </div>
 
             {rows.length === 0 ? (
                 <EmptyState
                     className="mt-8"
                     icon={<Package className="size-10" />}
-                    title="ဝယ်ယူမှု မှတ်တမ်း မရှိသေးပါ"
-                    description="ပထမဆုံး သင်တန်း ဝယ်ယူပြီးတာနဲ့ ဒီမှာ ပေါ်လာပါမယ်။"
+                    title={tp('page.no_purchase_history_yet')}
+                    description={tp('page.purchase_history_empty_hint')}
                     action={
                         <Link
                             href="/courses"
@@ -115,7 +121,7 @@ export default function Index({ orders, stats }: Props) {
                                         href="/student/refunds"
                                         className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
-                                        ငွေပြန်အမ်းရန်
+                                        {tp('page.request_refund_label')}
                                     </Link>
                                 )}
                             </div>

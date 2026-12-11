@@ -34,12 +34,12 @@ export default function Learn({ course, modules = [], progress = { completed: 0,
         return (
             <LmsShell title={tp('page.course')} nav="student">
                 <Head title="Learn" />
-                <p className="text-slate-500 dark:text-slate-400">သင်တန်း မတွေ့ပါ။</p>
+                <p className="text-slate-500 dark:text-slate-400">{tp('page.course_not_found')}</p>
                 <Link
                     href="/student/my-courses"
                     className="mt-4 inline-block text-sm font-bold text-teal-600 dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 >
-                    သင်တန်းများ သို့ ပြန်သွားရန်
+                    {tp('page.back_to_courses')}
                 </Link>
             </LmsShell>
         );
@@ -51,7 +51,7 @@ export default function Learn({ course, modules = [], progress = { completed: 0,
                 href="/student/my-courses"
                 className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
-                <ChevronLeft className="size-4" /> ကျွန်ုပ်၏ သင်တန်းများ
+                <ChevronLeft className="size-4" /> {tp('page.my_courses_title')}
             </Link>
             <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{course.title}</h1>
             {course.short_description && <p className="mt-1 max-w-2xl text-sm text-slate-500 dark:text-slate-400">{course.short_description}</p>}
@@ -59,18 +59,18 @@ export default function Learn({ course, modules = [], progress = { completed: 0,
             <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <p className="font-bold text-slate-900 dark:text-white">
-                        တိုးတက်မှု: {progress.completed}/{progress.total} သင်ခန်းစာ · {progress.percent}%
+                        {tp('page.course_progress_label', { completed: progress.completed, total: progress.total, percent: progress.percent })}
                     </p>
                     {nextLessonId ? (
                         <Link
                             href={`/student/courses/${course.id}/lessons/${nextLessonId}`}
                             className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            <PlayCircle className="size-4" /> {progress.completed === 0 ? 'စတင် သင်ယူရန်' : 'ဆက်လက် သင်ယူရန်'}
+                            <PlayCircle className="size-4" /> {progress.completed === 0 ? tp('page.start_learning_label') : tp('page.continue_learning_spaced')}
                         </Link>
                     ) : progress.percent === 100 ? (
                         <span className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-2.5 text-sm font-bold text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
-                            <CheckCircle2 className="size-4" /> သင်တန်း ပြီးစီးပါပြီ
+                            <CheckCircle2 className="size-4" /> {tp('page.course_completed_label')}
                         </span>
                     ) : null}
                 </div>
@@ -97,7 +97,7 @@ export default function Learn({ course, modules = [], progress = { completed: 0,
                                     <span className="block text-lg font-extrabold text-slate-900 dark:text-white">{m.title}</span>
                                     {m.description && <span className="mt-0.5 block text-sm text-slate-500 dark:text-slate-400">{m.description}</span>}
                                     <span className="mt-1 block text-xs font-semibold text-slate-500 dark:text-slate-400">
-                                        {done}/{m.lessons.length} သင်ခန်းစာ ပြီးစီး
+                                        {tp('page.lessons_done_count', { done, total: m.lessons.length })}
                                     </span>
                                 </span>
                                 <ChevronDown
@@ -123,12 +123,12 @@ export default function Learn({ course, modules = [], progress = { completed: 0,
                                                     </span>
                                                     {l.is_free && (
                                                         <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-bold text-teal-700 dark:bg-teal-900/30 dark:text-teal-300">
-                                                            အခမဲ့
+                                                            {tp('common.free')}
                                                         </span>
                                                     )}
                                                 </span>
                                                 <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                                                    <Clock3 className="size-3.5" /> {l.duration} မိနစ်
+                                                    <Clock3 className="size-3.5" /> {tp('page.minutes_option', { count: l.duration })}
                                                 </span>
                                             </Link>
                                         </li>

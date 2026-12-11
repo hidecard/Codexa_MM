@@ -27,13 +27,13 @@ export default function Index({ weekDays, agendaByDate, deadlines, liveThisWeek 
     const agenda = selected ? (agendaByDate[selected.date] ?? []) : [];
 
     return (
-        <LmsShell title="အချိန်ဇယား" nav="student">
+        <LmsShell title={tp('page.schedule')} nav="student">
             <Head title="Schedule" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <CalendarDays className="size-7 text-teal-600 dark:text-teal-300" /> အချိန်ဇယား
+                    <CalendarDays className="size-7 text-teal-600 dark:text-teal-300" /> {tp('page.schedule')}
                 </h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ဒီအပတ် လေ့လာမှု အစီအစဉ်၊ Live class နှင့် Assignment နောက်ဆုံးရက်များ</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.schedule_intro')}</p>
             </div>
 
             <div className="mt-6 grid grid-cols-7 gap-2">
@@ -46,7 +46,9 @@ export default function Index({ weekDays, agendaByDate, deadlines, liveThisWeek 
                     >
                         <p className="text-[11px] font-extrabold text-slate-500 dark:text-slate-400">{d.short}</p>
                         <p className="mt-1 text-lg font-extrabold leading-none text-slate-900 dark:text-white sm:text-xl">{d.day}</p>
-                        <p className="mt-1 hidden text-[11px] font-semibold text-slate-500 sm:block dark:text-slate-400">{d.today ? 'ယနေ့' : d.name}</p>
+                        <p className="mt-1 hidden text-[11px] font-semibold text-slate-500 sm:block dark:text-slate-400">
+                            {d.today ? tp('page.today_label') : d.name}
+                        </p>
                         <span className={`mx-auto mt-1.5 block size-1.5 rounded-full ${d.event ? 'bg-rose-500' : 'bg-transparent'}`} />
                     </button>
                 ))}
@@ -54,17 +56,21 @@ export default function Index({ weekDays, agendaByDate, deadlines, liveThisWeek 
             {selected && (
                 <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
                     {selected.today
-                        ? `ယနေ့ · ${selected.name}, ${selected.month} ${selected.day} — ဒီနေ့ အစီအစဉ်များကို အောက်မှာ ကြည့်နိုင်ပါတယ်`
-                        : `${selected.name}, ${selected.month} ${selected.day}${selected.event ? ' — Live class / deadline ရှိပါတယ်။' : ' — သီးသန့် အစီအစဉ် မရှိသေးပါ။ ကိုယ်ပိုင် လေ့လာချိန်အဖြစ် သုံးနိုင်ပါတယ်။'}`}
+                        ? tp('page.today_plan_summary', { name: selected.name, month: selected.month, day: selected.day })
+                        : selected.event
+                          ? tp('page.day_plan_with_event', { name: selected.name, month: selected.month, day: selected.day })
+                          : tp('page.day_plan_no_event', { name: selected.name, month: selected.month, day: selected.day })}
                 </p>
             )}
 
             <div className="mt-6 grid gap-6 lg:grid-cols-5">
                 <div className="lg:col-span-3">
-                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{selected?.today ? 'ယနေ့ အစီအစဉ်' : `${selected?.name ?? ''} အစီအစဉ်`}</h2>
+                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                        {selected?.today ? tp('page.today_plan_title') : tp('page.day_plan_title', { name: selected?.name ?? '' })}
+                    </h2>
                     <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         {agenda.length === 0 ? (
-                            <p className="text-sm text-slate-500 dark:text-slate-400">ဒီနေ့အတွက် စီစဉ်ထားသော Live class သို့မဟုတ် deadline မရှိပါ။</p>
+                            <p className="text-sm text-slate-500 dark:text-slate-400">{tp('page.no_live_or_deadline_today')}</p>
                         ) : (
                             agenda.map((a, i) => (
                                 <div key={a.title} className="flex gap-4">
@@ -92,11 +98,11 @@ export default function Index({ weekDays, agendaByDate, deadlines, liveThisWeek 
                     </div>
 
                     <h2 className="mt-8 flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
-                        <Clock3 className="size-5 text-amber-500" /> လာမည့် Deadline များ
+                        <Clock3 className="size-5 text-amber-500" /> {tp('page.upcoming_deadlines_title')}
                     </h2>
                     {deadlines.length === 0 ? (
                         <p className="mt-4 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
-                            လာမည့် deadline မရှိပါ။
+                            {tp('page.no_upcoming_deadlines')}
                         </p>
                     ) : (
                         <div className="mt-4 flex flex-col gap-3">
@@ -130,10 +136,10 @@ export default function Index({ weekDays, agendaByDate, deadlines, liveThisWeek 
                 <div className="lg:col-span-2">
                     <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
-                            <Radio className="size-5 text-rose-500" /> ဒီအပတ် Live Class များ
+                            <Radio className="size-5 text-rose-500" /> {tp('page.this_week_live_classes')}
                         </h2>
                         {liveThisWeek.length === 0 ? (
-                            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">ဒီအပတ် Live class မရှိပါ။</p>
+                            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">{tp('page.no_live_classes_this_week')}</p>
                         ) : (
                             <div className="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
                                 {liveThisWeek.map((s) => (
@@ -154,7 +160,7 @@ export default function Index({ weekDays, agendaByDate, deadlines, liveThisWeek 
                             href="/student/live-classes"
                             className="mt-3 inline-block text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            Live Classes အားလုံး →
+                            {tp('page.all_live_classes_arrow')}
                         </Link>
                     </div>
                 </div>

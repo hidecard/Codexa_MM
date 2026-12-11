@@ -44,7 +44,7 @@ export default function Show({ post: apiPost, related = [] }: Props) {
     };
     const paragraphs = post.content.split(/\n\s*\n/).filter((p) => p.trim().length > 0);
     const meta = categoryMeta(post.category?.name);
-    const authorName = post.author?.name ?? 'Codexa MM အဖွဲ့';
+    const authorName = post.author?.name ?? tp('page.public_codexa_team');
     const info = instructorInfo(authorName);
     const dateLabel = formatDate(post.published_at) || (usingSample ? sample.date : '');
 
@@ -66,7 +66,7 @@ export default function Show({ post: apiPost, related = [] }: Props) {
                   key: String(p.id),
                   title: p.title,
                   slug: p.slug,
-                  meta: `${p.author} · ${p.date} · ဖတ်ချိန် ${p.read}`,
+                  meta: `${p.author} · ${p.date}${tp('page.public_blog_meta_suffix', { read: p.read })}`,
                   grad: p.grad,
                   glyph: p.glyph,
               }));
@@ -79,7 +79,7 @@ export default function Show({ post: apiPost, related = [] }: Props) {
                     href="/blog"
                     className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                 >
-                    <ArrowLeft className="size-4" aria-hidden="true" /> နောက်သို့
+                    <ArrowLeft className="size-4" aria-hidden="true" /> {tp('page.instructor_next_step')}
                 </Link>
 
                 {post.featured_image ? (
@@ -126,14 +126,14 @@ export default function Show({ post: apiPost, related = [] }: Props) {
                             href="/blog"
                             className="rounded-xl bg-white px-4 py-2.5 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                         >
-                            ဆောင်းပါး အားလုံး
+                            {tp('page.public_all_articles')}
                         </Link>
                     </div>
                 </div>
 
                 {relatedPosts.length > 0 && (
                     <>
-                        <h2 className="mb-3.5 mt-8 text-lg font-extrabold tracking-tight">ဆက်စပ် ဆောင်းပါးများ</h2>
+                        <h2 className="mb-3.5 mt-8 text-lg font-extrabold tracking-tight">{tp('page.public_related_articles')}</h2>
                         <div className="space-y-3">
                             {relatedPosts.map((r) => (
                                 <div
@@ -156,7 +156,7 @@ export default function Show({ post: apiPost, related = [] }: Props) {
                                         href={`/blog/${r.slug}`}
                                         className="flex-none rounded-xl bg-white px-3.5 py-2 text-xs font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                                     >
-                                        ဖတ်ရန်
+                                        {tp('page.public_read_action')}
                                     </Link>
                                 </div>
                             ))}

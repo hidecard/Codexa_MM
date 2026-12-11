@@ -69,19 +69,19 @@ export default function Index({ payments, summary }: Props) {
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{tp('page.payment_history')}</h1>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ဝယ်ယူခဲ့တဲ့ သင်တန်းတိုင်းရဲ့ ပြေစာနဲ့ ငွေပေးချေမှု အခြေအနေ</p>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.payments_intro')}</p>
                 </div>
                 <Link
                     href="/student/orders"
                     className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 >
-                    ဝယ်ယူမှု မှတ်တမ်း
+                    {tp('portal.order_history')}
                 </Link>
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-3">
-                <StatCard label="ဝယ်ယူမှု စုစုပေါင်း" value={summary?.total ?? payments?.total ?? list.length} tone="teal" />
-                <StatCard label="သုံးစွဲငွေ စုစုပေါင်း" value={formatKyat(total)} tone="blue" />
+                <StatCard label={tp('page.total_purchases_label')} value={summary?.total ?? payments?.total ?? list.length} tone="teal" />
+                <StatCard label={tp('page.total_spent_label')} value={formatKyat(total)} tone="blue" />
                 <StatCard label={tp('page.paid')} value={summary?.paidCount ?? list.filter((p) => isPaid(p.status)).length} tone="green" />
             </div>
 
@@ -89,8 +89,8 @@ export default function Index({ payments, summary }: Props) {
                 <EmptyState
                     className="mt-8"
                     icon={<Receipt className="size-10" />}
-                    title="ငွေပေးချေမှု မှတ်တမ်း မရှိသေးပါ"
-                    description="ပထမဆုံး သင်တန်း ဝယ်ယူပြီးတာနဲ့ ဒီမှာ ပေါ်လာပါမယ်။"
+                    title={tp('page.no_payment_history_yet')}
+                    description={tp('page.purchase_history_empty_hint')}
                     action={
                         <Link
                             href="/courses"
@@ -104,16 +104,16 @@ export default function Index({ payments, summary }: Props) {
                 <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
                     <div className="hidden grid-cols-[1fr_140px_120px_130px_120px] gap-4 border-b border-slate-200 px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 md:grid dark:border-slate-800 dark:text-slate-400">
                         <span>{tp('page.course')}</span>
-                        <span>နည်းလမ်း</span>
-                        <span>ရက်စွဲ</span>
-                        <span>ငွေပမာဏ</span>
-                        <span className="text-right">အခြေအနေ / ပြေစာ</span>
+                        <span>{tp('page.method_column')}</span>
+                        <span>{tp('page.date_column')}</span>
+                        <span>{tp('page.amount_column')}</span>
+                        <span className="text-right">{tp('page.status_receipt_column')}</span>
                     </div>
                     <ul className="divide-y divide-slate-100 dark:divide-slate-800">
                         {list.map((p) => (
                             <li key={p.id} className="grid gap-2 px-5 py-4 md:grid-cols-[1fr_140px_120px_130px_120px] md:items-center md:gap-4">
                                 <div className="min-w-0">
-                                    <p className="font-bold text-slate-900 dark:text-white">{p.title ?? 'သင်တန်း'}</p>
+                                    <p className="font-bold text-slate-900 dark:text-white">{p.title ?? tp('page.course')}</p>
                                     {p.order_id && <p className="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">{p.order_id}</p>}
                                 </div>
                                 <span className="text-sm text-slate-600 dark:text-slate-300">{p.method ?? '—'}</span>
@@ -122,9 +122,9 @@ export default function Index({ payments, summary }: Props) {
                                 <span className="flex items-center gap-2 md:justify-end">
                                     {statusBadge(p.status, tp)}
                                     <button
-                                        aria-label="ပြေစာ ဒေါင်းလုဒ်ရန်"
+                                        aria-label={tp('page.download_receipt_label')}
                                         onClick={() => window.print()}
-                                        title="ပြေစာ ဒေါင်းလုဒ်ရန်"
+                                        title={tp('page.download_receipt_label')}
                                         className="grid size-8 place-items-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
                                         <Download className="size-4" />

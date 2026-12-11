@@ -9,7 +9,14 @@ import { useTranslation } from '@/lib/i18n';
 
 type Flash = { flash?: { success?: string } };
 
-const topics = ['သင်တန်း အကြောင်း မေးမြန်းရန်', 'ငွေပေးချေမှု ပြဿနာ', 'နည်းပညာ ပြဿနာ', 'အဖွဲ့လိုက် / ကုမ္ပဏီ သင်တန်း', 'အကြံပြုချက်', 'အခြား'];
+const topics = [
+    { value: 'သင်တန်း အကြောင်း မေးမြန်းရန်', labelKey: 'page.public_topic_course_question' },
+    { value: 'ငွေပေးချေမှု ပြဿနာ', labelKey: 'page.public_topic_payment_problem' },
+    { value: 'နည်းပညာ ပြဿနာ', labelKey: 'page.public_topic_technical_problem' },
+    { value: 'အဖွဲ့လိုက် / ကုမ္ပဏီ သင်တန်း', labelKey: 'page.public_topic_team_course' },
+    { value: 'အကြံပြုချက်', labelKey: 'page.public_topic_suggestion' },
+    { value: 'အခြား', labelKey: 'page.public_topic_other' },
+] as const;
 
 export default function Contact() {
     const { t: tp } = useTranslation();
@@ -130,14 +137,14 @@ export default function Contact() {
                                     </label>
                                     <select
                                         id="topic"
-                                        value={topics.includes(form.data.subject) ? form.data.subject : ''}
+                                        value={topics.some((t) => t.value === form.data.subject) ? form.data.subject : ''}
                                         onChange={(e) => form.setData('subject', e.target.value)}
                                         className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-slate-700 dark:bg-slate-900"
                                     >
                                         <option value="">{tp('page.choose')}</option>
                                         {topics.map((t) => (
-                                            <option key={t} value={t}>
-                                                {t}
+                                            <option key={t.value} value={t.value}>
+                                                {tp(t.labelKey)}
                                             </option>
                                         ))}
                                     </select>

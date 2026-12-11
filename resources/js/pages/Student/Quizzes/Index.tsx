@@ -20,19 +20,19 @@ export default function Index({ quizzes }: { quizzes?: Paged<Quiz> }) {
     const { t: tp } = useTranslation();
     const rows = quizzes?.data ?? [];
     return (
-        <LmsShell title="Quiz များ" nav="student">
+        <LmsShell title={tp('portal.quizzes')} nav="student">
             <Head title="Quizzes" />
             <div>
-                <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">Quiz များ</h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">စာရင်းသွင်းထားသော သင်တန်းများမှ Quiz များ</p>
+                <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{tp('portal.quizzes')}</h1>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.quizzes_from_enrolled')}</p>
             </div>
 
             {rows.length === 0 ? (
                 <EmptyState
                     className="mt-8"
                     icon={<ListChecks className="size-10" />}
-                    title="Quiz မရှိသေးပါ"
-                    description="သင်တန်းများတွင် Quiz အသစ်များ ရှိလာပါက ဤနေရာတွင် ပေါ်လာပါမည်။"
+                    title={tp('page.no_quizzes_yet')}
+                    description={tp('page.quizzes_empty_hint')}
                     action={
                         <Link
                             href="/student/my-courses"
@@ -55,7 +55,7 @@ export default function Index({ quizzes }: { quizzes?: Paged<Quiz> }) {
                                     <ListChecks className="size-5" />
                                 </span>
                                 <Badge variant="outline" className="gap-1">
-                                    <Trophy className="size-3" /> အောင်မှတ် {quiz.pass_mark}%
+                                    <Trophy className="size-3" /> {tp('page.pass_mark_label', { mark: quiz.pass_mark })}
                                 </Badge>
                             </div>
                             <h2 className="mt-3 text-lg font-extrabold leading-snug text-slate-900 group-hover:text-teal-700 dark:hover:text-teal-200 dark:text-white">
@@ -66,15 +66,17 @@ export default function Index({ quizzes }: { quizzes?: Paged<Quiz> }) {
                                 {quiz.course && <Badge variant="outline">{quiz.course.title}</Badge>}
                                 {quiz.time_limit ? (
                                     <Badge variant="secondary" className="gap-1">
-                                        <Clock className="size-3" /> {quiz.time_limit} မိနစ်
+                                        <Clock className="size-3" /> {tp('page.minutes_option', { count: quiz.time_limit })}
                                     </Badge>
                                 ) : (
-                                    <Badge variant="secondary">အချိန် ကန့်သတ်မရှိ</Badge>
+                                    <Badge variant="secondary">{tp('page.no_time_limit')}</Badge>
                                 )}
-                                {quiz.questions_count !== undefined && <Badge variant="outline">မေးခွန်း {quiz.questions_count} ခု</Badge>}
+                                {quiz.questions_count !== undefined && (
+                                    <Badge variant="outline">{tp('page.questions_count_label', { count: quiz.questions_count })}</Badge>
+                                )}
                             </div>
                             <span className="mt-4 inline-flex text-sm font-bold text-teal-600 dark:text-teal-300 group-hover:text-teal-700 dark:hover:text-teal-200">
-                                Quiz ဖြေရန် →
+                                {tp('page.take_quiz_arrow')}
                             </span>
                         </Link>
                     ))}

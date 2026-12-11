@@ -39,32 +39,32 @@ export default function Index({ courses = [] }: Props) {
                 setApplied(data);
             } else {
                 setApplied(null);
-                setCouponError('ကူပွန် ကုဒ် မမှန်ကန်ပါ။');
+                setCouponError(tp('page.coupon_code_invalid'));
             }
         } catch {
             setApplied(null);
-            setCouponError('ကူပွန် စစ်ဆေးမှု မအောင်မြင်ပါ — ထပ်ကြိုးစားပါ။');
+            setCouponError(tp('page.coupon_check_failed'));
         } finally {
             setCheckingCoupon(false);
         }
     };
 
     return (
-        <LmsShell title="ခြင်းတောင်း" nav="student">
+        <LmsShell title={tp('page.cart_title')} nav="student">
             <Head title="Cart" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <ShoppingCart className="size-7 text-teal-600 dark:text-teal-300" /> ခြင်းတောင်း
+                    <ShoppingCart className="size-7 text-teal-600 dark:text-teal-300" /> {tp('page.cart_title')}
                 </h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ဝယ်ယူရန် ရွေးထားသော သင်တန်း {courses.length} ခု</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.cart_courses_count', { count: courses.length })}</p>
             </div>
 
             {courses.length === 0 ? (
                 <EmptyState
                     className="mt-8"
                     icon={<ShoppingCart className="size-10" />}
-                    title="ခြင်းတောင်း ဗလာဖြစ်နေပါတယ်"
-                    description="သင်တန်း ရှာဖွေ၍ ခြင်းတောင်းထဲ ထည့်လိုက်ပါ။"
+                    title={tp('page.cart_empty')}
+                    description={tp('page.cart_empty_hint')}
                     action={
                         <Link
                             href="/courses"
@@ -98,7 +98,7 @@ export default function Index({ courses = [] }: Props) {
                                     </Link>
                                     <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                                         {c.instructor}
-                                        {c.lessons ? ` · သင်ခန်းစာ ${c.lessons} ခု` : ''}
+                                        {c.lessons ? tp('page.lessons_count_suffix', { count: c.lessons }) : ''}
                                     </p>
                                     <p className="mt-1.5">
                                         <span className="font-extrabold text-teal-700 dark:text-teal-300">{formatKyat(c.price)}</span>
@@ -111,7 +111,7 @@ export default function Index({ courses = [] }: Props) {
                                     onClick={() => router.delete(`/student/cart/${c.id}`)}
                                     className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:border-slate-700 dark:hover:bg-rose-900/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    <Trash2 className="size-3.5" /> ဖယ်ရှားရန်
+                                    <Trash2 className="size-3.5" /> {tp('page.remove_label')}
                                 </button>
                             </article>
                         ))}
@@ -119,7 +119,7 @@ export default function Index({ courses = [] }: Props) {
                             href="/courses"
                             className="text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            ← သင်တန်း ထပ်ရှာရန်
+                            {tp('page.find_more_courses_arrow')}
                         </Link>
                     </div>
 
@@ -127,30 +127,31 @@ export default function Index({ courses = [] }: Props) {
                         <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.overview')}</h2>
                         <div className="mt-4 space-y-2 text-sm">
                             <div className="flex justify-between">
-                                <span className="text-slate-500 dark:text-slate-400">စုစုပေါင်း (မူရင်းဈေး)</span>
+                                <span className="text-slate-500 dark:text-slate-400">{tp('page.subtotal_original_price')}</span>
                                 <span className="font-bold text-slate-900 line-through dark:text-white">{formatKyat(oldTotal)}</span>
                             </div>
                             <div className="flex justify-between">
-                                <span className="text-slate-500 dark:text-slate-400">လျှော့ဈေး</span>
+                                <span className="text-slate-500 dark:text-slate-400">{tp('page.discount_label')}</span>
                                 <span className="font-bold text-emerald-600">−{formatKyat(oldTotal - subtotal)}</span>
                             </div>
                             {applied?.valid && (
                                 <div className="flex justify-between">
                                     <span className="text-slate-500 dark:text-slate-400">
-                                        ကူပွန် {applied.code} {applied.discount_type === 'percent' ? `(${applied.discount_value}%)` : ''}
+                                        {tp('page.coupon_label', { code: applied.code ?? '' })}{' '}
+                                        {applied.discount_type === 'percent' ? `(${applied.discount_value}%)` : ''}
                                     </span>
                                     <span className="font-bold text-emerald-600">−{formatKyat(discount)}</span>
                                 </div>
                             )}
                             <div className="flex justify-between border-t border-slate-200 pt-3 text-base dark:border-slate-700">
-                                <span className="font-extrabold text-slate-900 dark:text-white">ပေးရမည့် စုစုပေါင်း</span>
+                                <span className="font-extrabold text-slate-900 dark:text-white">{tp('page.total_to_pay')}</span>
                                 <span className="font-extrabold text-teal-700 dark:text-teal-300">{formatKyat(total)}</span>
                             </div>
                         </div>
 
                         <div className="mt-5">
                             <label htmlFor="student-cart-1" className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-200">
-                                <Tag className="size-4" /> ကူပွန် ကုဒ်
+                                <Tag className="size-4" /> {tp('page.coupon_code_label')}
                             </label>
                             <div className="flex gap-2">
                                 <input
@@ -168,7 +169,7 @@ export default function Index({ courses = [] }: Props) {
                                     disabled={checkingCoupon}
                                     className="shrink-0 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    အသုံးပြုရန်
+                                    {tp('page.apply_label')}
                                 </button>
                             </div>
                             {couponError && (
@@ -176,14 +177,14 @@ export default function Index({ courses = [] }: Props) {
                                     {couponError}
                                 </p>
                             )}
-                            {applied?.valid && <p className="mt-1.5 text-xs font-bold text-emerald-600">ကူပွန် အသုံးပြုပြီးပါပြီ — ငွေပေးချေမှု စာမျက်နှာမှာ ထပ်ရိုက်ရန် မလိုပါ။</p>}
+                            {applied?.valid && <p className="mt-1.5 text-xs font-bold text-emerald-600">{tp('page.coupon_applied_checkout_hint')}</p>}
                         </div>
 
                         <Link
                             href={applied?.valid ? `/student/checkout?coupon=${encodeURIComponent(applied.code ?? '')}` : '/student/checkout'}
                             className="mt-6 block rounded-xl bg-teal-600 px-5 py-3 text-center text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            ငွေပေးချေရန် ဆက်သွားရန်
+                            {tp('page.continue_to_checkout')}
                         </Link>
                         <p className="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">KBZPay · WavePay · CB Pay · Bank Transfer</p>
                     </div>

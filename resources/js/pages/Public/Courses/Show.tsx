@@ -83,7 +83,7 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                 onSuccess: () => {
                     setReportingId(null);
                     setReportReason('');
-                    setReportNotice('Report တင်ပြီးပါပြီ — Admin အဖွဲ့က စစ်ဆေးပါမယ်');
+                    setReportNotice(tp('page.public_report_submitted_notice'));
                 },
             },
         );
@@ -91,7 +91,12 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
 
     const price = course.sale_price ?? course.price;
     const hasDiscount = course.sale_price != null && Number(course.sale_price) < Number(course.price);
-    const pricingLabel = course.pricing_type === 'free' ? 'အခမဲ့ သင်တန်း' : course.pricing_type === 'package' ? 'Package မှာ ပါဝင်ပါတယ်' : 'တစ်ခါဝယ် · အမြဲတမ်း ကြည့်နိုင်ပါတယ်';
+    const pricingLabel =
+        course.pricing_type === 'free'
+            ? tp('page.instructor_free_course')
+            : course.pricing_type === 'package'
+              ? tp('page.public_included_in_package')
+              : tp('page.public_buy_once_label');
     const instructorNames = Array.from(
         new Set([course.instructor?.name, ...(course.instructors ?? []).map((i) => i.name)].filter((n): n is string => Boolean(n))),
     );
@@ -137,8 +142,8 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                 <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur">{course.level}</span>
                                 {avgRating != null && (
                                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur">
-                                        <Star className="size-3.5 fill-amber-400 text-amber-400" /> {avgRating.toFixed(1)} · သုံးသပ်ချက်{' '}
-                                        {course.reviews?.length ?? 0} ခု
+                                        <Star className="size-3.5 fill-amber-400 text-amber-400" /> {avgRating.toFixed(1)} ·{' '}
+                                        {tp('page.public_reviews_count_line', { count: course.reviews?.length ?? 0 })}
                                     </span>
                                 )}
                             </div>
@@ -149,13 +154,14 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                     <GraduationCap className="size-4 text-teal-300" /> {course.level}
                                 </span>
                                 <span className="inline-flex items-center gap-2">
-                                    <Clock3 className="size-4 text-teal-300" /> {course.duration} နာရီ
+                                    <Clock3 className="size-4 text-teal-300" /> {tp('page.public_hours_line', { count: course.duration })}
                                 </span>
                                 <span className="inline-flex items-center gap-2">
-                                    <BookOpen className="size-4 text-teal-300" /> သင်ခန်းစာ {totalLessons} ခု
+                                    <BookOpen className="size-4 text-teal-300" /> {tp('page.public_lessons_count', { count: totalLessons })}
                                 </span>
                                 <span className="inline-flex items-center gap-2">
-                                    <Users className="size-4 text-teal-300" /> ဆရာ: {instructorNames.length ? instructorNames.join(', ') : 'TBA'}
+                                    <Users className="size-4 text-teal-300" />{' '}
+                                    {tp('page.public_instructor_prefix', { names: instructorNames.length ? instructorNames.join(', ') : 'TBA' })}
                                 </span>
                             </div>
                         </div>
@@ -174,14 +180,14 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                 <div className="min-w-0">
                     {course.description && (
                         <section className="rounded-2xl bg-white p-6 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:p-7">
-                            <h2 className="text-xl font-extrabold">သင်တန်း အကြောင်း</h2>
+                            <h2 className="text-xl font-extrabold">{tp('page.public_about_course_heading')}</h2>
                             <p className="mt-4 whitespace-pre-line leading-7 text-[#5a6a8a] dark:text-[#97a6c6]">{course.description}</p>
                         </section>
                     )}
 
                     {course.outcomes && course.outcomes.length > 0 && (
                         <section className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:p-7">
-                            <h2 className="text-xl font-extrabold">ဘာတွေ တတ်မြောက်မလဲ</h2>
+                            <h2 className="text-xl font-extrabold">{tp('page.public_what_you_learn_heading')}</h2>
                             <div className="mt-5 grid gap-4 sm:grid-cols-2">
                                 {course.outcomes.map((outcome) => (
                                     <div key={outcome} className="flex gap-3 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">
@@ -195,14 +201,16 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
 
                     <section className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:p-7">
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                            <h2 className="text-xl font-extrabold">သင်ရိုးညွှန်းတမ်း</h2>
+                            <h2 className="text-xl font-extrabold">{tp('page.public_curriculum_label')}</h2>
                             <span className="text-sm font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">
-                                အခန်း {course.modules.length} ခု · သင်ခန်းစာ {totalLessons} ခု
-                                {totalMinutes > 0 ? ` · ${Math.floor(totalMinutes / 60)} နာရီ ${totalMinutes % 60} မိနစ်` : ''}
+                                {tp('page.public_modules_lessons_line', { modules: course.modules.length, lessons: totalLessons })}
+                                {totalMinutes > 0
+                                    ? tp('page.public_hours_minutes_suffix', { hours: Math.floor(totalMinutes / 60), minutes: totalMinutes % 60 })
+                                    : ''}
                             </span>
                         </div>
                         {course.modules.length === 0 ? (
-                            <p className="mt-5 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">သင်ရိုးညွှန်းတမ်း မကြာမီ ထွက်ရှိပါမယ်။</p>
+                            <p className="mt-5 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.public_curriculum_coming_soon')}</p>
                         ) : (
                             <div className="mt-5 space-y-3">
                                 {course.modules.map((module, mi) => (
@@ -219,7 +227,7 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                             <span className="min-w-0 flex-1">
                                                 <span className="block truncate font-bold">{module.title}</span>
                                                 <span className="block text-xs text-[#5a6a8a] dark:text-[#97a6c6]">
-                                                    သင်ခန်းစာ {module.lessons?.length ?? 0} ခု
+                                                    {tp('page.public_lessons_count', { count: module.lessons?.length ?? 0 })}
                                                 </span>
                                             </span>
                                             <ChevronDown
@@ -243,13 +251,15 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                                                     {tp('page.free_preview')}
                                                                 </span>
                                                             ) : (
-                                                                `${lesson.duration} မိနစ်`
+                                                                `${tp('page.instructor_minutes_count', { count: lesson.duration })}`
                                                             )}
                                                         </span>
                                                     </div>
                                                 ))}
                                                 {(module.lessons ?? []).length === 0 && (
-                                                    <p className="px-4 py-3 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">ဒီ အခန်းမှာ သင်ခန်းစာ မရှိသေးပါ</p>
+                                                    <p className="px-4 py-3 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">
+                                                        {tp('page.public_no_lessons_in_module')}
+                                                    </p>
                                                 )}
                                             </div>
                                         )}
@@ -258,14 +268,14 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                             </div>
                         )}
                         <Link href={`/courses/${course.slug}/curriculum`} className="mt-5 inline-block text-sm font-bold text-teal-700 dark:text-teal-300">
-                            သင်ရိုးညွှန်းတမ်း အပြည့်အစုံ ကြည့်ရန် →
+                            {tp('page.public_view_full_curriculum')}
                         </Link>
                     </section>
 
                     {/* Instructor card */}
                     {mainInstructor && (
                         <section className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:p-7">
-                            <h2 className="text-xl font-extrabold">သင်ကြားပေးမည့် ဆရာ</h2>
+                            <h2 className="text-xl font-extrabold">{tp('page.public_your_instructor_heading')}</h2>
                             <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start">
                                 <span
                                     className="grid size-16 flex-none place-items-center rounded-2xl text-base font-extrabold text-white"
@@ -282,7 +292,7 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                             href={`/instructors/${course.instructor.id}`}
                                             className="mt-3 inline-block rounded-xl bg-white px-4 py-2 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                                         >
-                                            Instructor အသေးစိတ်
+                                            {tp('page.public_instructor_detail_action')}
                                         </Link>
                                     )}
                                 </div>
@@ -292,7 +302,7 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
 
                     {course.announcements && course.announcements.length > 0 && (
                         <section className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:p-7">
-                            <h2 className="text-xl font-extrabold">သင်တန်း အပ်ဒိတ်များ</h2>
+                            <h2 className="text-xl font-extrabold">{tp('page.public_course_updates_heading')}</h2>
                             <div className="mt-5 space-y-4">
                                 {course.announcements.map((a) => (
                                     <article key={a.id} className="border-l-2 border-teal-500 pl-4">
@@ -306,7 +316,7 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
 
                     {course.reviews && course.reviews.length > 0 && (
                         <section className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:p-7">
-                            <h2 className="text-xl font-extrabold">ကျောင်းသားများ၏ သုံးသပ်ချက်များ</h2>
+                            <h2 className="text-xl font-extrabold">{tp('page.public_student_reviews_heading')}</h2>
                             {reportNotice && (
                                 <p className="mt-4 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                                     {reportNotice}
@@ -326,7 +336,7 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                         {review.comment && <p className="mt-2 leading-7 text-[#5a6a8a] dark:text-[#97a6c6]">“{review.comment}”</p>}
                                         <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                                             <cite className="block text-sm font-semibold not-italic text-[#5a6a8a] dark:text-[#8494b3]">
-                                                {review.student?.name ?? 'Codexa ကျောင်းသား'}
+                                                {review.student?.name ?? tp('page.public_codexa_student')}
                                             </cite>
                                             {!isGuest && (
                                                 <button
@@ -344,13 +354,13 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                         {reportingId === review.id && (
                                             <div className="mt-3 flex gap-2">
                                                 <label htmlFor={`report-reason-${review.id}`} className="sr-only">
-                                                    Report အကြောင်းရင်း
+                                                    {tp('page.public_report_reason_label')}
                                                 </label>
                                                 <input
                                                     id={`report-reason-${review.id}`}
                                                     value={reportReason}
                                                     onChange={(e) => setReportReason(e.target.value)}
-                                                    placeholder="Report အကြောင်းရင်း ရေးပါ…"
+                                                    placeholder={tp('page.public_report_reason_placeholder')}
                                                     className="h-10 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-teal-500 dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb]"
                                                 />
                                                 <button
@@ -359,7 +369,7 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                                     disabled={!reportReason.trim()}
                                                     className="shrink-0 rounded-xl bg-rose-600 px-4 py-2 text-sm font-bold text-white hover:bg-rose-700 disabled:opacity-50"
                                                 >
-                                                    တင်ရန်
+                                                    {tp('page.public_submit_action')}
                                                 </button>
                                             </div>
                                         )}
@@ -372,15 +382,15 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                     {/* Review form — enrolled students only, one review per course. */}
                     {canReview && (
                         <section className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:p-7">
-                            <h2 className="text-xl font-extrabold">{myReview ? 'သင့် သုံးသပ်ချက် ပြင်ဆင်ရန်' : 'သုံးသပ်ချက် ရေးရန်'}</h2>
+                            <h2 className="text-xl font-extrabold">{myReview ? tp('page.public_edit_your_review') : tp('page.public_write_review')}</h2>
                             {reviewSent && (
                                 <p className="mt-4 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
-                                    သုံးသပ်ချက် တင်ပြီးပါပြီ — အတည်ပြုပြီးတာနဲ့ ပေါ်လာပါမယ်။
+                                    {tp('page.public_review_submitted_notice')}
                                 </p>
                             )}
                             {myReview && !reviewSent && (
                                 <p className="mt-4 text-sm font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">
-                                    {myReview.is_approved ? 'သင့် သုံးသပ်ချက်ကို အတည်ပြုပြီးပါပြီ — ပြန်ပြင်နိုင်ပါတယ်။' : 'သင့် သုံးသပ်ချက်ကို အတည်ပြုရန် စောင့်နေပါတယ် — ပြန်ပြင်နိုင်ပါတယ်။'}
+                                    {myReview.is_approved ? tp('page.public_review_approved_notice') : tp('page.public_review_pending_notice')}
                                 </p>
                             )}
                             <div className="mt-4 flex items-center gap-1.5" role="radiogroup" aria-label="Rating">
@@ -399,7 +409,7 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                 <span className="ml-2 text-sm font-bold text-[#5a6a8a] dark:text-[#97a6c6]">{rating} / 5</span>
                             </div>
                             <label htmlFor="course-review-comment" className="sr-only">
-                                သုံးသပ်ချက်
+                                {tp('page.public_review_label')}
                             </label>
                             <textarea
                                 id="course-review-comment"
@@ -407,7 +417,7 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                 onChange={(e) => setComment(e.target.value)}
                                 rows={4}
                                 maxLength={2000}
-                                placeholder="ဒီ သင်တန်းအကြောင်း ဘယ်လို ထင်ပါသလဲ…"
+                                placeholder={tp('page.public_review_placeholder')}
                                 className="mt-4 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb]"
                             />
                             <button
@@ -415,19 +425,23 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                 onClick={submitReview}
                                 className="mt-4 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-700"
                             >
-                                {myReview ? 'သုံးသပ်ချက် ပြင်ဆင်ရန်' : 'သုံးသပ်ချက် တင်ရန်'}
+                                {myReview ? tp('page.public_edit_review_action') : tp('page.public_submit_review_action')}
                             </button>
-                            <p className="mt-2 text-xs text-[#5a6a8a] dark:text-[#8494b3]">သုံးသပ်ချက်ကို admin အတည်ပြုပြီးမှ အများပြည်သူ မြင်ရပါမယ်။</p>
+                            <p className="mt-2 text-xs text-[#5a6a8a] dark:text-[#8494b3]">{tp('page.public_review_approval_hint')}</p>
                         </section>
                     )}
                 </div>
 
                 {/* Price / enroll card */}
                 <aside className="h-fit rounded-2xl bg-white p-6 shadow-xl shadow-slate-200/60 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:shadow-none lg:sticky lg:top-24 sm:p-7">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#5a6a8a] dark:text-[#8494b3]">သင်တန်းကြေး</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#5a6a8a] dark:text-[#8494b3]">{tp('page.public_course_fee_label')}</p>
                     <p className="mt-2 flex items-baseline gap-2">
                         <span className="text-3xl font-extrabold">
-                            {course.pricing_type === 'free' ? 'အခမဲ့' : course.pricing_type === 'package' ? 'Package' : formatKyat(Number(price))}
+                            {course.pricing_type === 'free'
+                                ? tp('page.instructor_free_label')
+                                : course.pricing_type === 'package'
+                                  ? 'Package'
+                                  : formatKyat(Number(price))}
                         </span>
                         {hasDiscount && (
                             <span className="text-sm font-semibold text-[#5a6a8a] line-through dark:text-[#8494b3]">{formatKyat(Number(course.price))}</span>
@@ -437,7 +451,8 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                     {course.pricing_type === 'package' &&
                         course.packages?.map((pkg) => (
                             <p key={pkg.id} className="mt-3 rounded-xl bg-teal-500/10 p-3 text-sm leading-6 text-teal-800 dark:text-teal-200">
-                                <strong>{pkg.name}</strong> package မှာ {formatKyat(Number(pkg.sale_price ?? pkg.price))} ဖြင့် ပါဝင်ပါတယ်။
+                                <strong>{pkg.name}</strong>{' '}
+                                {tp('page.public_package_includes_line', { price: formatKyat(Number(pkg.sale_price ?? pkg.price)) })}
                             </p>
                         ))}
 
@@ -446,10 +461,11 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                             <InfinityIcon className="size-4 flex-none text-teal-600 dark:text-teal-300" /> Lifetime access
                         </li>
                         <li className="flex items-center gap-2.5">
-                            <Award className="size-4 flex-none text-teal-600 dark:text-teal-300" /> ပြီးဆုံးရင် လက်မှတ် ရရှိမည်
+                            <Award className="size-4 flex-none text-teal-600 dark:text-teal-300" /> {tp('page.public_certificate_on_completion')}
                         </li>
                         <li className="flex items-center gap-2.5">
-                            <BookOpen className="size-4 flex-none text-teal-600 dark:text-teal-300" /> သင်ခန်းစာ {formatCount(totalLessons)} ခု · Assignment ပါဝင်
+                            <BookOpen className="size-4 flex-none text-teal-600 dark:text-teal-300" />{' '}
+                            {tp('page.public_lessons_assignment_line', { count: formatCount(totalLessons) })}
                         </li>
                     </ul>
 
@@ -457,59 +473,59 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                         <>
                             <p className="mt-5 text-sm leading-6 text-[#5a6a8a] dark:text-[#97a6c6]">
                                 {enrollment.status === 'active' || enrollment.status === 'completed'
-                                    ? 'သင် ဒီ သင်တန်းကို တက်ရောက်ခွင့် ရှိပါပြီ။'
-                                    : 'စာရင်းသွင်းမှု အတည်ပြုရန် စောင့်ဆိုင်းနေပါတယ်။'}
+                                    ? tp('page.public_you_have_access')
+                                    : tp('page.public_enrollment_pending')}
                             </p>
                             {enrollment.status === 'active' || enrollment.status === 'completed' ? (
                                 <Link
                                     href={`/student/courses/${course.id}/learn`}
                                     className="mt-5 block rounded-xl bg-teal-600 px-5 py-3.5 text-center font-bold text-white transition hover:bg-teal-700"
                                 >
-                                    ဆက်လက် သင်ယူရန်
+                                    {tp('page.public_continue_learning_action')}
                                 </Link>
                             ) : (
                                 <Link
                                     href="/student/my-courses"
                                     className="mt-5 block rounded-xl bg-[#0d1730] px-5 py-3.5 text-center font-bold text-white transition hover:bg-[#1e2c52]"
                                 >
-                                    စာရင်းသွင်းမှု ကြည့်ရန်
+                                    {tp('page.public_view_enrollment_action')}
                                 </Link>
                             )}
                         </>
                     ) : isGuest ? (
                         <>
-                            <p className="mt-5 text-sm leading-6 text-[#5a6a8a] dark:text-[#97a6c6]">အကောင့် ဖွင့်ပြီး စာရင်းသွင်းကာ တိုးတက်မှုကို မှတ်တမ်းတင်ပါ။</p>
+                            <p className="mt-5 text-sm leading-6 text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.public_signup_track_hint')}</p>
                             <Link
                                 href="/register"
                                 className="mt-5 block rounded-xl bg-teal-600 px-5 py-3.5 text-center font-bold text-white transition hover:bg-teal-700"
                             >
-                                အကောင့် ဖွင့်ရန်
+                                {tp('page.public_create_account_action')}
                             </Link>
                             <Link
                                 href="/login"
                                 className="mt-3 block rounded-xl px-5 py-3 text-center font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                             >
-                                Login ဝင်ရန်
+                                {tp('page.public_login_action')}
                             </Link>
                         </>
                     ) : canEnroll ? (
                         <>
                             <p className="mt-5 text-sm leading-6 text-[#5a6a8a] dark:text-[#97a6c6]">
-                                {course.pricing_type === 'free' ? 'အခု စာရင်းသွင်းပြီး ချက်ချင်း စတင် သင်ယူနိုင်ပါတယ်။' : 'စာရင်းသွင်းရန် နှိပ်ပြီး ငွေပေးချေမှု အဆင့်သို့ သွားပါ။'}
+                                {course.pricing_type === 'free' ? tp('page.public_free_enroll_hint') : tp('page.public_paid_enroll_hint')}
                             </p>
                             <button
                                 type="button"
                                 onClick={enroll}
                                 className="mt-5 block w-full rounded-xl bg-teal-600 px-5 py-3.5 text-center font-bold text-white transition hover:bg-teal-700"
                             >
-                                {course.pricing_type === 'free' ? 'အခမဲ့ စာရင်းသွင်းရန်' : 'စာရင်းသွင်းရန်'}
+                                {course.pricing_type === 'free' ? tp('page.public_enroll_free_action') : tp('page.public_enroll_action')}
                             </button>
                             {course.pricing_type !== 'free' &&
                                 (cartAdded ? (
                                     <p className="mt-3 rounded-xl bg-teal-50 px-4 py-3 text-center text-sm font-bold text-teal-800 dark:bg-teal-900/30 dark:text-teal-200">
-                                        ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ ·{' '}
+                                        {tp('page.public_added_to_cart_line')}{' '}
                                         <Link href="/student/cart" className="underline">
-                                            ခြင်းတောင်း ကြည့်ရန်
+                                            {tp('page.public_view_cart_action')}
                                         </Link>
                                     </p>
                                 ) : (
@@ -518,14 +534,14 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                         onClick={addToCart}
                                         className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-center font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                                     >
-                                        <ShoppingCart className="size-4" /> ခြင်းတောင်းထဲ ထည့်ရန်
+                                        <ShoppingCart className="size-4" /> {tp('page.public_add_to_cart_action')}
                                     </button>
                                 ))}
                         </>
                     ) : (
-                        <p className="mt-5 text-sm leading-6 text-[#5a6a8a] dark:text-[#97a6c6]">စာရင်းသွင်းရန် student အကောင့်ဖြင့် Login ဝင်ပါ။</p>
+                        <p className="mt-5 text-sm leading-6 text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.public_login_to_enroll_hint')}</p>
                     )}
-                    <p className="mt-4 text-center text-xs text-[#5a6a8a] dark:text-[#8494b3]">7 ရက်အတွင်း ငွေပြန်အမ်း မူဝါဒ ရှိပါတယ်</p>
+                    <p className="mt-4 text-center text-xs text-[#5a6a8a] dark:text-[#8494b3]">{tp('page.public_refund_policy_hint')}</p>
                 </aside>
             </div>
         </PublicLayout>

@@ -6,11 +6,13 @@ import { SectionCard } from '@/components/lms/section-card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { LmsCard, PageIntro, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { useTranslation } from '@/lib/i18n';
 
 type Application = { id: number; status: string; expertise: string; admin_note: string | null; created_at: string | null };
 type PageProps = { auth?: { user?: { id: number; name: string; email: string; roles?: string[] } | null } };
 
 export default function Teach({ application }: { application?: Application | null }) {
+    const { t: tp } = useTranslation();
     const { props } = usePage<PageProps>();
     const user = props.auth?.user ?? null;
     const [students, setStudents] = useState(120);
@@ -49,18 +51,18 @@ export default function Teach({ application }: { application?: Application | nul
 
     return (
         <PublicLayout>
-            <Head title="Instructor အဖြစ် လျှောက်ထားရန်" />
+            <Head title={tp('page.public_teach_title')} />
             <PageIntro
                 eyebrow="INSTRUCTOR"
-                title="သင် သိထားတာကို သင်ပေးပြီး ဝင်ငွေ ရှာပါ"
-                description="Codexa MM ဆရာတွေဟာ သင်တန်း ရောင်းရငွေရဲ့ 50% ကို ခွဲဝေငွေ အဖြစ် လစဉ် ရရှိကြပါတယ်။ မြန်မာဘာသာနဲ့ သင်ကြားနိုင်တဲ့ မည်သူမဆို လျှောက်ထားနိုင်ပါတယ်။"
+                title={tp('page.public_teach_heading')}
+                description={tp('page.public_teach_intro')}
                 actions={
                     <>
                         <a href="#apply-form" className={btnAccentCls}>
-                            လျှောက်လွှာ တင်ရန်
+                            {tp('page.public_submit_application_action')}
                         </a>
                         <Link href="/instructor/dashboard" className={btnGhostCls}>
-                            Instructor Dashboard ကြည့်ရန်
+                            {tp('page.public_view_instructor_dashboard')}
                         </Link>
                     </>
                 }
@@ -71,7 +73,7 @@ export default function Teach({ application }: { application?: Application | nul
                     <div className="grid size-11 place-items-center rounded-xl bg-teal-600/10 text-teal-700 dark:text-teal-300">
                         <Wallet className="size-5" />
                     </div>
-                    <h3 className={`mt-3 font-extrabold ${inkCls}`}>ဝင်ငွေ 50% ခွဲဝေမှု</h3>
+                    <h3 className={`mt-3 font-extrabold ${inkCls}`}>{tp('page.public_revenue_share_heading')}</h3>
                     <p className={`mt-1 text-sm leading-relaxed ${mutedCls}`}>
                         သင်တန်း တစ်ခု ရောင်းရတိုင်း ဈေးနှုန်းရဲ့ ထက်ဝက်ကို သင် ရပါတယ်။ KBZPay / WavePay / Bank ဖြင့် လစဉ် 5 ရက်နေ့မှာ ပေးချေပါတယ်။
                     </p>
@@ -80,7 +82,7 @@ export default function Teach({ application }: { application?: Application | nul
                     <div className="grid size-11 place-items-center rounded-xl bg-blue-600/10 text-blue-700 dark:text-blue-300">
                         <Users className="size-5" />
                     </div>
-                    <h3 className={`mt-3 font-extrabold ${inkCls}`}>ကျောင်းသား ထောင်ချီ</h3>
+                    <h3 className={`mt-3 font-extrabold ${inkCls}`}>{tp('page.public_thousands_students_heading')}</h3>
                     <p className={`mt-1 text-sm leading-relaxed ${mutedCls}`}>
                         Platform ပေါ်က ကျောင်းသား 4,280+ ဦးထံ သင့်သင်တန်း တိုက်ရိုက် ရောက်ပါတယ်။ Marketing ကို Codexa MM အဖွဲ့က တာဝန်ယူပေးပါတယ်။
                     </p>
@@ -89,14 +91,14 @@ export default function Teach({ application }: { application?: Application | nul
                     <div className="grid size-11 place-items-center rounded-xl bg-violet-600/10 text-violet-700 dark:text-violet-300">
                         <BarChart3 className="size-5" />
                     </div>
-                    <h3 className={`mt-3 font-extrabold ${inkCls}`}>Dashboard အပြည့်အစုံ</h3>
+                    <h3 className={`mt-3 font-extrabold ${inkCls}`}>{tp('page.public_full_dashboard_heading')}</h3>
                     <p className={`mt-1 text-sm leading-relaxed ${mutedCls}`}>
                         ရောင်းအား၊ Rating၊ ကျောင်းသား မေးခွန်းတွေကို Instructor Dashboard ကနေ အချိန်နဲ့တပြေးညီ ကြည့်ရှု စီမံနိုင်ပါတယ်။
                     </p>
                 </LmsCard>
             </div>
 
-            <SectionCard title="စတင်နည်း အဆင့် ၃ ဆင့်">
+            <SectionCard title={tp('page.public_how_to_start_heading')}>
                 <div className="grid gap-5 md:grid-cols-3">
                     {[
                         { n: '1', t: 'လျှောက်လွှာ တင်ပါ', d: 'အောက်က form မှာ သင်ကြားချင်တဲ့ နယ်ပယ်နဲ့ အတွေ့အကြုံကို ဖြည့်ပါ။ Admin အဖွဲ့က ၂ ရက်အတွင်း စစ်ဆေး အကြောင်းပြန်ပါမယ်။' },
@@ -118,12 +120,12 @@ export default function Teach({ application }: { application?: Application | nul
 
             <LmsCard className="mt-6 p-5 sm:p-6">
                 <h2 className={`flex items-center gap-2 text-lg font-extrabold ${inkCls}`}>
-                    <GraduationCap className="size-5" /> ဝင်ငွေ ခန့်မှန်းရန်
+                    <GraduationCap className="size-5" /> {tp('page.public_estimate_earnings')}
                 </h2>
-                <p className={`mt-1 text-sm ${mutedCls}`}>လစဉ် ကျောင်းသား အရေအတွက်ကို ရွှေ့ကြည့်ပါ — ပျမ်းမျှ သင်တန်းဈေး 65,000 ကျပ်၊ ခွဲဝေနှုန်း 50% နဲ့ တွက်ထားပါတယ်</p>
+                <p className={`mt-1 text-sm ${mutedCls}`}>{tp('page.public_estimate_earnings_hint')}</p>
                 <div className="mt-5 flex flex-wrap items-center gap-4">
                     <label htmlFor="teach-students" className="sr-only">
-                        လစဉ် ကျောင်းသား အရေအတွက်
+                        {tp('page.public_monthly_students_label')}
                     </label>
                     <input
                         id="teach-students"
@@ -135,52 +137,57 @@ export default function Teach({ application }: { application?: Application | nul
                         onChange={(e) => setStudents(Number(e.target.value))}
                         className="min-w-[200px] flex-1 accent-teal-700"
                     />
-                    <span className={`text-sm font-bold ${inkCls}`}>ကျောင်းသား {students} ဦး / လ</span>
+                    <span className={`text-sm font-bold ${inkCls}`}>{tp('page.public_students_per_month_line', { count: students })}</span>
                 </div>
                 <p className={`mt-4 text-xl font-extrabold ${inkCls}`}>
-                    လစဉ် ခန့်မှန်း ခွဲဝေငွေ — <span className="text-teal-700 dark:text-teal-300">{estimated.toLocaleString()} ကျပ်</span>
+                    {tp('page.public_estimated_monthly_share')}{' '}
+                    <span className="text-teal-700 dark:text-teal-300">
+                        {estimated.toLocaleString()} {tp('page.public_kyat_suffix')}
+                    </span>
                 </p>
             </LmsCard>
 
             <div id="apply-form" className="mt-6 scroll-mt-6">
                 <LmsCard className="p-5 sm:p-6">
-                    <h2 className={`text-lg font-extrabold ${inkCls}`}>လျှောက်လွှာ Form</h2>
+                    <h2 className={`text-lg font-extrabold ${inkCls}`}>{tp('page.public_application_form_heading')}</h2>
                     {!user ? (
                         <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900 dark:bg-amber-950/30">
-                            <p className="font-extrabold text-amber-800 dark:text-amber-200">လျှောက်လွှာ တင်ရန် အကောင့် ဝင်ထားဖို့ လိုပါတယ်</p>
-                            <p className={`mt-1 text-sm ${mutedCls}`}>အကောင့် ဝင်ပြီးမှ လျှောက်လွှာ တင်နိုင်ပါမယ်။ အကောင့် မရှိသေးရင် အခမဲ့ ဖွင့်နိုင်ပါတယ်။</p>
+                            <p className="font-extrabold text-amber-800 dark:text-amber-200">{tp('page.public_login_required_heading')}</p>
+                            <p className={`mt-1 text-sm ${mutedCls}`}>{tp('page.public_login_required_hint')}</p>
                             <div className="mt-3 flex flex-wrap gap-2">
                                 <Link href="/login" className={btnAccentCls}>
-                                    အကောင့် ဝင်ရန်
+                                    {tp('page.public_login_account_action')}
                                 </Link>
                                 <Link href="/register" className={btnGhostCls}>
-                                    အကောင့် အသစ် ဖွင့်ရန်
+                                    {tp('page.public_create_new_account_action')}
                                 </Link>
                             </div>
                         </div>
                     ) : submitted || application?.status === 'pending' ? (
                         <div className="mt-4 rounded-xl border border-teal-200 bg-teal-50 p-4 dark:border-teal-900 dark:bg-teal-950/30">
-                            <p className="font-extrabold text-teal-800 dark:text-teal-200">လျှောက်လွှာ တင်ပြီးပါပြီ — ကျေးဇူးတင်ပါတယ်!</p>
+                            <p className="font-extrabold text-teal-800 dark:text-teal-200">{tp('page.public_application_submitted_heading')}</p>
                             <p className={`mt-1 text-sm ${mutedCls}`}>
-                                Admin အဖွဲ့က ၂ ရက်အတွင်း စစ်ဆေး အကြောင်းပြန်ပါမယ်။
-                                {application?.expertise ? ` လျှောက်ထားသော နယ်ပယ် — ${application.expertise}` : ''}
-                                {application?.created_at ? ` · တင်ထားသော ရက် — ${application.created_at}` : ''}
+                                {tp('page.public_application_review_hint')}
+                                {application?.expertise ? tp('page.public_applied_field_suffix', { field: application.expertise }) : ''}
+                                {application?.created_at ? tp('page.public_applied_date_suffix', { date: application.created_at }) : ''}
                             </p>
                         </div>
                     ) : application?.status === 'approved' ? (
                         <div className="mt-4 rounded-xl border border-teal-200 bg-teal-50 p-4 dark:border-teal-900 dark:bg-teal-950/30">
-                            <p className="font-extrabold text-teal-800 dark:text-teal-200">သင့်လျှောက်လွှာ အတည်ပြုပြီးပါပြီ — Instructor ဖြစ်ပါပြီ!</p>
-                            <p className={`mt-1 text-sm ${mutedCls}`}>Instructor Dashboard ကနေ သင်တန်း တည်ဆောက်နိုင်ပါပြီ။</p>
+                            <p className="font-extrabold text-teal-800 dark:text-teal-200">{tp('page.public_application_approved_heading')}</p>
+                            <p className={`mt-1 text-sm ${mutedCls}`}>{tp('page.public_build_course_hint')}</p>
                             <Link href="/instructor/dashboard" className={`${btnAccentCls} mt-3 inline-flex`}>
-                                Instructor Dashboard သို့
+                                {tp('page.public_to_instructor_dashboard')}
                             </Link>
                         </div>
                     ) : (
                         <form onSubmit={submit} className="mt-4 grid gap-5">
                             {application?.status === 'rejected' && (
                                 <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 dark:border-rose-900 dark:bg-rose-950/30">
-                                    <p className="font-extrabold text-rose-800 dark:text-rose-200">ယခင် လျှောက်လွှာ ပယ်ချခံခဲ့ရပါတယ် — အသစ် ပြန်တင်နိုင်ပါတယ်</p>
-                                    {application.admin_note && <p className={`mt-1 text-sm ${mutedCls}`}>Admin မှတ်ချက် — {application.admin_note}</p>}
+                                    <p className="font-extrabold text-rose-800 dark:text-rose-200">{tp('page.public_application_rejected_heading')}</p>
+                                    {application.admin_note && (
+                                        <p className={`mt-1 text-sm ${mutedCls}`}>{tp('page.public_admin_note_line', { note: application.admin_note })}</p>
+                                    )}
                                 </div>
                             )}
                             {errors.application && (
@@ -189,48 +196,48 @@ export default function Teach({ application }: { application?: Application | nul
                                 </p>
                             )}
                             <div className="grid gap-5 sm:grid-cols-2">
-                                <Input label="အမည် အပြည့်အစုံ" value={user.name} readOnly />
+                                <Input label={tp('page.public_full_name_label')} value={user.name} readOnly />
                                 <Input label="Email" type="email" value={user.email} readOnly />
                             </div>
                             <div className="grid gap-5 sm:grid-cols-2">
                                 <div>
                                     <Input
-                                        label="သင်ကြားချင်တဲ့ နယ်ပယ်"
+                                        label={tp('page.public_field_to_teach_label')}
                                         value={field}
                                         onChange={(e) => setField(e.target.value)}
-                                        placeholder="ဥပမာ — Python, React, UI/UX"
+                                        placeholder={tp('page.public_field_placeholder')}
                                         required
                                     />
                                     {errors.expertise && <p className="mt-1 text-xs font-semibold text-rose-600">{errors.expertise}</p>}
                                 </div>
                                 <div>
                                     <label htmlFor="teach-experience" className={labelCls}>
-                                        အတွေ့အကြုံ
+                                        {tp('page.public_experience_label')}
                                     </label>
                                     <select id="teach-experience" className={inputCls} value={experience} onChange={(e) => setExperience(e.target.value)}>
-                                        <option>အတွေ့အကြုံ 1–2 နှစ်</option>
-                                        <option>အတွေ့အကြုံ 3–4 နှစ်</option>
-                                        <option>အတွေ့အကြုံ 5 နှစ်</option>
-                                        <option>အတွေ့အကြုံ 6–8 နှစ်</option>
-                                        <option>အတွေ့အကြုံ 9 နှစ်အထက်</option>
+                                        <option value="အတွေ့အကြုံ 1–2 နှစ်">{tp('page.public_experience_1_2')}</option>
+                                        <option value="အတွေ့အကြုံ 3–4 နှစ်">{tp('page.public_experience_3_4')}</option>
+                                        <option value="အတွေ့အကြုံ 5 နှစ်">{tp('page.public_experience_5')}</option>
+                                        <option value="အတွေ့အကြုံ 6–8 နှစ်">{tp('page.public_experience_6_8')}</option>
+                                        <option value="အတွေ့အကြုံ 9 နှစ်အထက်">{tp('page.public_experience_9_plus')}</option>
                                     </select>
                                 </div>
                             </div>
                             <div>
                                 <label htmlFor="teach-about" className={labelCls}>
-                                    သင်ကြားချင်တဲ့ သင်တန်း အကြောင်း
+                                    {tp('page.public_course_to_teach_label')}
                                 </label>
                                 <Textarea
                                     id="teach-about"
                                     rows={4}
                                     value={about}
                                     onChange={(e) => setAbout(e.target.value)}
-                                    placeholder="သင်ကြားချင်တဲ့ သင်တန်း အကြောင်း အကျဉ်းချုပ် ရေးပါ"
+                                    placeholder={tp('page.public_course_to_teach_placeholder')}
                                 />
                             </div>
                             <div>
                                 <Input
-                                    label="Portfolio / Website လင့် (မဖြစ်မနေ မဟုတ်)"
+                                    label={tp('page.public_portfolio_link_label')}
                                     value={portfolio}
                                     onChange={(e) => setPortfolio(e.target.value)}
                                     placeholder="https://…"
@@ -239,9 +246,9 @@ export default function Teach({ application }: { application?: Application | nul
                             </div>
                             <div>
                                 <button type="submit" className={btnAccentCls} disabled={processing}>
-                                    {processing ? 'တင်နေပါသည်…' : 'လျှောက်လွှာ တင်ရန်'}
+                                    {processing ? tp('page.public_submitting_label') : tp('page.public_submit_application_action')}
                                 </button>
-                                <p className={`mt-2 text-[.8rem] ${mutedCls}`}>တင်လိုက်တဲ့ လျှောက်လွှာက Admin ဘက် "ဆရာ စီမံရန်" page ရဲ့ လျှောက်လွှာ စာရင်းထဲ ချက်ချင်း ရောက်သွားပါမယ်။</p>
+                                <p className={`mt-2 text-[.8rem] ${mutedCls}`}>{tp('page.public_application_destination_hint')}</p>
                             </div>
                         </form>
                     )}

@@ -160,6 +160,8 @@ Every feature must pass all of these gates before its phase is marked complete:
 
 > Evidence (2026-12-12, staging): Laravel suite 432 passed / 4,109 assertions (incl. authorization spot-tests + hot-page query-budget test); TypeScript, Vite build, Pint (492 files), and Prettier all pass. `composer audit` clean after framework 13.42→13.46, guzzle 8.5→8.7, laravel/mcp, webauthn, symfony/serializer updates (62 advisories → 0). npm audit endpoint blocked in VM (403); axios/form-data lock bumps applied for known advisories, full npm audit still owed in CI/real checkout. Queue sanity (database driver, SQLite, 1 worker): 300 trivial jobs dispatched in 0.14s, drained in 3.91s incl. worker startup (~77 jobs/s) — production Redis throughput not measured. Bundle entry 422→395 kB (gzip 133→125 kB) via lazy toaster + font links. Security/performance review items above stay open: CDN strategy, production throughput, and full review sign-off remain; backup/environments/launch are owner items.
 
+> Evidence (2026-12-12, staging, unpushed): unused npm deps pruned as own commit 3813a98 (24/37 removed, lock 389→263 entries); CI adds composer audit (gating, baseline 0) + npm audit --audit-level=high (report-only until CI establishes baseline — audit endpoint 403 in VM); i18n Student+Instructor+Public labels migrated (+1,078 page keys, en/my page.php 1,986 keys parity; Burmese .tsx lines 1,575→258, remainder sample/long-form/submitted values). Inertia 3/React 19 experiment green (typecheck+build) but NOT landed — runtime smoke test + deliberate lockfile regen owed. Suite 432/0, Pint/format/typecheck/build pass.
+
 ## 4. Database implementation order
 
 1. Identity: users, profiles, preferences, roles, permissions, activity logs.

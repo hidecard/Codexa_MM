@@ -49,34 +49,34 @@ export default function Curriculum({ course: apiCourse }: Props) {
 
     return (
         <PublicLayout>
-            <Head title={`${course.title} — သင်ရိုးညွှန်းတမ်း`} />
+            <Head title={tp('page.public_curriculum_named', { title: course.title })} />
             <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
                 <Link
                     href={`/courses/${course.slug}`}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-[#5a6a8a] hover:text-teal-700 dark:text-[#97a6c6] dark:hover:text-teal-300"
                 >
-                    <ArrowLeft className="size-4" /> {course.title} သို့ ပြန်သွားရန်
+                    <ArrowLeft className="size-4" /> {tp('page.public_back_to_course', { title: course.title })}
                 </Link>
 
                 <header className="mt-6 overflow-hidden rounded-2xl text-white" style={{ background: meta.grad }}>
                     <div className="p-6 sm:p-8">
-                        <p className="text-xs font-bold uppercase tracking-wider text-white/80">သင်ရိုးညွှန်းတမ်း</p>
+                        <p className="text-xs font-bold uppercase tracking-wider text-white/80">{tp('page.public_curriculum_label')}</p>
                         <h1 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{course.title}</h1>
                         {course.short_description && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/85">{course.short_description}</p>}
                         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-white/90">
                             <span className="inline-flex items-center gap-2">
-                                <BookOpen className="size-4" /> အခန်း {modules.length} ခု
+                                <BookOpen className="size-4" /> {tp('page.public_modules_count', { count: modules.length })}
                             </span>
                             <span className="inline-flex items-center gap-2">
-                                <Play className="size-4" /> သင်ခန်းစာ {totalLessons} ခု
+                                <Play className="size-4" /> {tp('page.public_lessons_count', { count: totalLessons })}
                             </span>
                             <span className="inline-flex items-center gap-2">
                                 <Clock3 className="size-4" />
-                                {totalMinutes > 0 ? `${Math.floor(totalMinutes / 60)} နာရီ ${totalMinutes % 60} မိနစ်` : '—'}
+                                {totalMinutes > 0 ? tp('page.public_hours_minutes', { hours: Math.floor(totalMinutes / 60), minutes: totalMinutes % 60 }) : '—'}
                             </span>
                             {freeLessons > 0 && (
                                 <span className="inline-flex items-center gap-2">
-                                    <Check className="size-4" /> အခမဲ့ သင်ခန်းစာ {freeLessons} ခု
+                                    <Check className="size-4" /> {tp('page.public_free_lessons_count', { count: freeLessons })}
                                 </span>
                             )}
                         </div>
@@ -85,7 +85,7 @@ export default function Curriculum({ course: apiCourse }: Props) {
 
                 {usingSample && (
                     <p className="mt-4 rounded-xl bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
-                        သင်ရိုးညွှန်းတမ်း နမူနာ ပြသနေပါတယ် — သင်တန်း အချက်အလက် မရရှိသေးပါ။
+                        {tp('page.public_curriculum_sample_notice')}
                     </p>
                 )}
 
@@ -104,8 +104,9 @@ export default function Curriculum({ course: apiCourse }: Props) {
                                 <span className="min-w-0 flex-1">
                                     <span className="block font-extrabold">{module.title}</span>
                                     <span className="block text-xs text-[#5a6a8a] dark:text-[#97a6c6]">
-                                        သင်ခန်းစာ {module.lessons?.length ?? 0} ခု
-                                        {(module.lessons ?? []).length > 0 && ` · ${(module.lessons ?? []).reduce((s, l) => s + (l.duration ?? 0), 0)} မိနစ်`}
+                                        {tp('page.public_lessons_count', { count: module.lessons?.length ?? 0 })}
+                                        {(module.lessons ?? []).length > 0 &&
+                                            tp('page.public_minutes_suffix', { count: (module.lessons ?? []).reduce((s, l) => s + (l.duration ?? 0), 0) })}
                                     </span>
                                 </span>
                                 <span className="flex-none text-sm font-bold text-teal-700 dark:text-teal-300">{openId === module.id ? '−' : '+'}</span>
@@ -143,13 +144,13 @@ export default function Curriculum({ course: apiCourse }: Props) {
                                                             {tp('page.free_preview')}
                                                         </span>
                                                     ) : (
-                                                        `${lesson.duration} မိနစ်`
+                                                        `${tp('page.instructor_minutes_count', { count: lesson.duration })}`
                                                     )}
                                                 </span>
                                             </li>
                                         ))}
                                         {(module.lessons ?? []).length === 0 && (
-                                            <li className="px-5 py-4 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">ဒီ အခန်းမှာ သင်ခန်းစာ မရှိသေးပါ</li>
+                                            <li className="px-5 py-4 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.public_no_lessons_in_module')}</li>
                                         )}
                                     </ul>
                                 </div>
@@ -158,7 +159,7 @@ export default function Curriculum({ course: apiCourse }: Props) {
                     ))}
                     {modules.length === 0 && (
                         <p className="rounded-2xl bg-white p-10 text-center text-sm text-[#5a6a8a] ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:text-[#97a6c6]">
-                            သင်ရိုးညွှန်းတမ်း မကြာမီ ထွက်ရှိပါမယ်။
+                            {tp('page.public_curriculum_coming_soon')}
                         </p>
                     )}
                 </div>
@@ -168,7 +169,7 @@ export default function Curriculum({ course: apiCourse }: Props) {
                         href={`/courses/${course.slug}`}
                         className="rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-700"
                     >
-                        သင်တန်း အသေးစိတ် ကြည့်ရန်
+                        {tp('page.public_view_course_detail')}
                     </Link>
                     <Link
                         href="/courses"

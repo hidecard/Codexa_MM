@@ -107,7 +107,7 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
         <div className="space-y-4">
             <div>
                 <p className="px-2 text-xs font-bold text-slate-500 dark:text-slate-400">
-                    တိုးတက်မှု {completedCount}/{allLessons.length} · {percent}%
+                    {tp('page.progress_count_label', { completed: completedCount, total: allLessons.length, percent })}
                 </p>
                 <div aria-hidden="true" className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                     <div className="h-full rounded-full bg-teal-600" style={{ width: `${percent}%` }} />
@@ -133,7 +133,9 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                                             )}{' '}
                                             {l.title}
                                         </span>
-                                        <span className="shrink-0 text-[11px] text-slate-500 dark:text-slate-400">{l.duration} မိနစ်</span>
+                                        <span className="shrink-0 text-[11px] text-slate-500 dark:text-slate-400">
+                                            {tp('page.minutes_option', { count: l.duration })}
+                                        </span>
                                     </Link>
                                 </li>
                             );
@@ -154,21 +156,21 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                             href={`/student/courses/${course.id}/learn`}
                             className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            <ChevronLeft className="size-4" /> သင်တန်း သို့ ပြန်သွားရန်
+                            <ChevronLeft className="size-4" /> {tp('page.back_to_course')}
                         </Link>
                         <button
                             aria-expanded={sidebarOpen}
                             onClick={() => setSidebarOpen((o) => !o)}
                             className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden dark:border-slate-700 dark:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            <ListVideo className="size-4" /> သင်ခန်းစာများ
+                            <ListVideo className="size-4" /> {tp('page.lessons_title')}
                         </button>
                     </div>
                     <p className="mt-4 text-sm font-bold uppercase tracking-wider text-teal-600 dark:text-teal-300">{lesson.module.title}</p>
                     <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{lesson.title}</h1>
                     <div className="mt-2 flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
                         <span className="inline-flex items-center gap-1">
-                            <Clock3 className="size-4" /> {lesson.duration} မိနစ်
+                            <Clock3 className="size-4" /> {tp('page.minutes_option', { count: lesson.duration })}
                         </span>
                         <span className="capitalize">{lesson.type}</span>
                         {lesson.is_completed && (
@@ -215,9 +217,9 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                                     ))}
                                 </video>
                                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-4 py-3 text-sm text-slate-200">
-                                    <span>{Math.floor(lesson.resume_position ?? 0)} စက္ကန့်မှ ပြန်စသည် · ကြည့်ရှုချိန် အလိုအလျောက် သိမ်းသည်</span>
+                                    <span>{tp('page.resume_position_note', { seconds: Math.floor(lesson.resume_position ?? 0) })}</span>
                                     <label className="inline-flex items-center gap-2 font-semibold">
-                                        <Gauge className="size-4" /> အမြန်နှုန်း
+                                        <Gauge className="size-4" /> {tp('page.speed_label')}
                                         <select
                                             value={speed}
                                             onChange={(e) => setSpeed(Number(e.target.value))}
@@ -234,8 +236,8 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                             </div>
                         ) : (
                             <div className="p-10 text-center text-slate-300">
-                                <p className="text-lg font-semibold">သင်ခန်းစာ အကြောင်းအရာ</p>
-                                <p className="mt-2 text-sm text-slate-400">ဗီဒီယို မရှိပါ — အောက်ပါ အကြောင်းအရာကို ဖတ်ရှုပါ။</p>
+                                <p className="text-lg font-semibold">{tp('page.lesson_content_title')}</p>
+                                <p className="mt-2 text-sm text-slate-400">{tp('page.no_video_read_content')}</p>
                             </div>
                         )}
                     </div>
@@ -243,10 +245,10 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                     <div className="mt-6 flex gap-2 border-b border-slate-200 dark:border-slate-800">
                         {(
                             [
-                                { key: 'content', label: 'အကြောင်းအရာ' },
-                                { key: 'resources', label: `ရင်းမြစ် (${lesson.resources.length})` },
-                                { key: 'notes', label: 'မှတ်စု' },
-                                { key: 'qa', label: `မေးခွန်း (${questions.length})` },
+                                { key: 'content', label: tp('page.subject') },
+                                { key: 'resources', label: tp('page.resources_tab', { count: lesson.resources.length }) },
+                                { key: 'notes', label: tp('page.notes_tab') },
+                                { key: 'qa', label: tp('page.questions_tab', { count: questions.length }) },
                             ] as { key: Tab; label: string }[]
                         ).map((t) => (
                             <button
@@ -265,7 +267,7 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                             {lesson.content ? (
                                 <div className="whitespace-pre-wrap leading-7 text-slate-700 dark:text-slate-200">{lesson.content}</div>
                             ) : (
-                                <p className="text-sm text-slate-500 dark:text-slate-400">ဤသင်ခန်းစာအတွက် စာသား အကြောင်းအရာ မရှိပါ။</p>
+                                <p className="text-sm text-slate-500 dark:text-slate-400">{tp('page.no_lesson_text_content')}</p>
                             )}
                         </section>
                     )}
@@ -273,7 +275,7 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                     {tab === 'resources' && (
                         <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                             {lesson.resources.length === 0 ? (
-                                <p className="text-sm text-slate-500 dark:text-slate-400">ရင်းမြစ် ဖိုင် မရှိပါ။</p>
+                                <p className="text-sm text-slate-500 dark:text-slate-400">{tp('page.no_resource_files')}</p>
                             ) : (
                                 <ul className="space-y-2">
                                     {lesson.resources.map((r) => (
@@ -286,30 +288,30 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                                                 href={`/student/resources/${r.id}/download`}
                                                 className="inline-flex shrink-0 items-center gap-1 font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             >
-                                                <Download className="size-4" /> ဒေါင်းလုဒ်ရန်
+                                                <Download className="size-4" /> {tp('page.download_label')}
                                             </a>
                                         </li>
                                     ))}
                                 </ul>
                             )}
-                            <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">ရင်းမြစ် ဖိုင်များကို စာရင်းသွင်းထားသော ကျောင်းသားများသာ ဒေါင်းလုဒ် လုပ်နိုင်ပါသည်။</p>
+                            <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{tp('page.resources_enrolled_only')}</p>
                         </section>
                     )}
 
                     {tab === 'notes' && (
                         <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                             <h2 className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white">
-                                <NotebookPen className="size-5 text-teal-600 dark:text-teal-300" /> ကိုယ်ပိုင် မှတ်စု
+                                <NotebookPen className="size-5 text-teal-600 dark:text-teal-300" /> {tp('page.personal_notes')}
                             </h2>
                             <textarea
-                                aria-label="ဤသင်ခန်းစာအတွက် မှတ်စု ရေးရန်"
+                                aria-label={tp('page.write_note_for_lesson_label')}
                                 value={note}
                                 onChange={(e) => {
                                     setNote(e.target.value);
                                     setSavedNote(false);
                                 }}
                                 rows={5}
-                                placeholder="ဤသင်ခန်းစာအတွက် မှတ်စု ရေးရန်…"
+                                placeholder={tp('page.write_note_for_lesson_placeholder')}
                                 className="mt-3 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                             />
                             <div className="mt-3 flex items-center gap-3">
@@ -317,19 +319,19 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                                     onClick={() => setSavedNote(true)}
                                     className="rounded-xl bg-teal-600 px-4 py-2 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    မှတ်စု သိမ်းရန်
+                                    {tp('page.save_note')}
                                 </button>
-                                {savedNote && <span className="text-sm font-semibold text-emerald-600">သိမ်းပြီးပါပြီ (ဤ browser တွင်သာ)</span>}
+                                {savedNote && <span className="text-sm font-semibold text-emerald-600">{tp('page.saved_in_browser_only')}</span>}
                             </div>
                             <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                                မှတ်စုများကို{' '}
+                                {tp('page.notes_page_link_hint_before')}{' '}
                                 <Link
                                     href="/student/notes"
                                     className="font-bold text-teal-600 dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    မှတ်စုများ စာမျက်နှာ
+                                    {tp('page.notes_page_label')}
                                 </Link>{' '}
-                                တွင် စုစည်း ကြည့်နိုင်သည်။
+                                {tp('page.notes_page_link_hint_after')}
                             </p>
                         </section>
                     )}
@@ -337,16 +339,16 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                     {tab === 'qa' && (
                         <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                             <h2 className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white">
-                                <HelpCircle className="size-5 text-teal-600 dark:text-teal-300" /> ဆရာကို မေးခွန်း မေးရန်
+                                <HelpCircle className="size-5 text-teal-600 dark:text-teal-300" /> {tp('page.ask_instructor_question')}
                             </h2>
-                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ဤ သင်ခန်းစာနဲ့ ပတ်သက်ပြီး နားမလည်တာ ရှိရင် မေးနိုင်ပါတယ် — ဆရာက ဖြေကြားပေးပါမယ်။</p>
+                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.ask_instructor_hint')}</p>
                             {questionSent && (
                                 <p className="mt-3 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
-                                    မေးခွန်း တင်ပြီးပါပြီ — ဆရာ ဖြေကြားပေးပါမယ်။
+                                    {tp('page.question_submitted_hint')}
                                 </p>
                             )}
                             <textarea
-                                aria-label="မေးခွန်း ရေးရန်"
+                                aria-label={tp('page.write_question_label')}
                                 value={question}
                                 onChange={(e) => {
                                     setQuestion(e.target.value);
@@ -354,7 +356,7 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                                 }}
                                 rows={3}
                                 maxLength={5000}
-                                placeholder="မေးခွန်း ရေးရန်…"
+                                placeholder={tp('page.write_question_ellipsis')}
                                 className="mt-3 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                             />
                             <button
@@ -362,21 +364,24 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                                 disabled={!question.trim()}
                                 className="mt-3 rounded-xl bg-teal-600 px-4 py-2 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                မေးခွန်း တင်ရန်
+                                {tp('page.submit_question')}
                             </button>
 
                             {questions.length > 0 && (
                                 <div className="mt-6 space-y-4 border-t border-slate-200 pt-5 dark:border-slate-800">
-                                    <h3 className="font-extrabold text-slate-900 dark:text-white">သင့် မေးခွန်းများ</h3>
+                                    <h3 className="font-extrabold text-slate-900 dark:text-white">{tp('page.your_questions')}</h3>
                                     {questions.map((q) => (
                                         <div key={q.id} className="rounded-xl bg-slate-50 p-4 dark:bg-slate-800">
                                             <p className="text-sm leading-6 text-slate-800 dark:text-slate-100">{q.question}</p>
                                             {q.is_answered && q.answer ? (
                                                 <p className="mt-3 border-l-2 border-teal-500 pl-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                                                    <span className="font-bold text-teal-700 dark:text-teal-300">{q.answered_by ?? 'ဆရာ'}:</span> {q.answer}
+                                                    <span className="font-bold text-teal-700 dark:text-teal-300">
+                                                        {q.answered_by ?? tp('page.instructor')}:
+                                                    </span>{' '}
+                                                    {q.answer}
                                                 </p>
                                             ) : (
-                                                <p className="mt-2 text-xs font-semibold text-amber-600">အဖြေ စောင့်နေပါတယ်</p>
+                                                <p className="mt-2 text-xs font-semibold text-amber-600">{tp('page.waiting_for_answer')}</p>
                                             )}
                                         </div>
                                     ))}
@@ -391,7 +396,7 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                                 href={`/student/courses/${course.id}/lessons/${prevLesson.id}`}
                                 className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                <ChevronLeft className="size-4" /> ယခင် သင်ခန်းစာ
+                                <ChevronLeft className="size-4" /> {tp('page.previous_lesson')}
                             </Link>
                         ) : (
                             <span />
@@ -406,7 +411,7 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                                 onClick={markComplete}
                                 className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                <CheckCircle2 className="size-5" /> ပြီးစီးကြောင်း မှတ်ရန်
+                                <CheckCircle2 className="size-5" /> {tp('page.mark_as_completed')}
                             </button>
                         )}
                         {nextLesson ? (
@@ -414,7 +419,7 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                                 href={`/student/courses/${course.id}/lessons/${nextLesson.id}`}
                                 className="inline-flex items-center gap-1 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                နောက် သင်ခန်းစာ <ChevronRight className="size-4" />
+                                {tp('page.next_lesson_label')} <ChevronRight className="size-4" />
                             </Link>
                         ) : (
                             <span />
@@ -425,7 +430,9 @@ export default function Lesson({ course, modules = [], lesson, questions = [] }:
                 <aside
                     className={`h-fit rounded-2xl border border-slate-200 bg-white p-4 lg:sticky lg:top-24 dark:border-slate-800 dark:bg-slate-900 ${sidebarOpen ? 'block' : 'hidden lg:block'}`}
                 >
-                    <h2 className="px-2 text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">သင်တန်း သင်ခန်းစာများ</h2>
+                    <h2 className="px-2 text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        {tp('page.course_lessons_title')}
+                    </h2>
                     <div className="mt-3">{sidebar}</div>
                 </aside>
             </div>

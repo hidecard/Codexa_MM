@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Bell } from 'lucide-react';
 import { Pager, applyFilters, type Paged } from '@/components/shared/pager';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type Announcement = {
     id: number;
@@ -18,31 +19,32 @@ type Announcement = {
 
 type Filter = 'all' | 'pinned' | 'general' | 'schedule' | 'assignment' | 'exam';
 
-const FILTERS: { key: Filter; label: string }[] = [
-    { key: 'all', label: 'အားလုံး' },
-    { key: 'pinned', label: 'ဖတ်ထားစာ' },
-    { key: 'general', label: 'မူဝါဒ' },
-    { key: 'schedule', label: 'စာရင်း' },
+const FILTERS: { key: Filter; labelKey?: TranslationKey; label?: string }[] = [
+    { key: 'all', labelKey: 'page.all' },
+    { key: 'pinned', labelKey: 'page.pinned_label' },
+    { key: 'general', labelKey: 'page.policy_label' },
+    { key: 'schedule', labelKey: 'page.timetable_label' },
     { key: 'assignment', label: 'Assignment' },
-    { key: 'exam', label: 'စာမေးပွဲ' },
+    { key: 'exam', labelKey: 'page.exam_label' },
 ];
 
-const typeLabel = (t: string) => {
+const typeLabel = (t: string, tp: (key: TranslationKey) => string) => {
     switch (t) {
         case 'general':
-            return 'မူဝါဒ';
+            return tp('page.policy_label');
         case 'schedule':
-            return 'စာရင်း';
+            return tp('page.timetable_label');
         case 'assignment':
             return 'Assignment';
         case 'exam':
-            return 'စာမေးပွဲ';
+            return tp('page.exam_label');
         default:
             return t;
     }
 };
 
 export default function Index({ announcements, filters }: { announcements?: Paged<Announcement>; filters?: { filter?: string } }) {
+    const { t: tp } = useTranslation();
     const filter = (filters?.filter ?? 'all') as Filter;
     const setFilter = (f: Filter) => applyFilters('/student/announcements', { filter: f });
     const filtered = announcements?.data ?? []; // filter applies server-side
@@ -52,7 +54,7 @@ export default function Index({ announcements, filters }: { announcements?: Page
             <Head title="Announcements" />
             <div>
                 <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">Announcements</h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သင်တန်းအကြောင်းကြားချက်များ</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.course_announcements')}</p>
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
@@ -63,7 +65,7 @@ export default function Index({ announcements, filters }: { announcements?: Page
                         onClick={() => setFilter(f.key)}
                         className={`rounded-full px-4 py-2 text-sm font-bold ${filter === f.key ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
-                        {f.label}
+                        {f.labelKey ? tp(f.labelKey) : f.label}
                     </button>
                 ))}
             </div>
@@ -72,8 +74,8 @@ export default function Index({ announcements, filters }: { announcements?: Page
                 <EmptyState
                     className="mt-8"
                     icon={<Bell className="size-10" />}
-                    title={(announcements?.total ?? 0) === 0 ? 'Announcement မရှိသေးပါ' : 'ဤအမျိုးအစား Announcement မရှိပါ'}
-                    description="ဆရာ/သင်တန်းထက်မှ Announcement အသစ်များ ပိုး၍လာပါက ဤနေရာတွင် ပေါ်လာပါမည်။"
+                    title={(announcements?.total ?? 0) === 0 ? tp('page.no_announcements_yet') : tp('page.no_announcements_in_category')}
+                    description={tp('page.announcements_empty_hint')}
                 />
             ) : (
                 <ul className="mt-6 divide-y divide-slate-200 dark:divide-slate-800">
@@ -85,8 +87,8 @@ export default function Index({ announcements, filters }: { announcements?: Page
                                     <div>
                                         <div className="flex items-center gap-2">
                                             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{a.title}</h2>
-                                            {a.pinned && <Badge variant="outline">ဖတ်ထားစာ</Badge>}
-                                            <Badge variant="secondary">{typeLabel(a.category)}</Badge>
+                                            {a.pinned && <Badge variant="outline">{tp('page.pinned_label')}</Badge>}
+                                            <Badge variant="secondary">{typeLabel(a.category, tp)}</Badge>
                                         </div>
                                         <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
                                             {a.course?.title && (

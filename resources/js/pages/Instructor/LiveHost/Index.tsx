@@ -5,6 +5,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { SectionCard } from '@/components/lms/section-card';
 import { Avatar, EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { getJson, postJson } from '@/lib/csrf';
+import { useTranslation } from '@/lib/i18n';
 
 type SessionRow = {
     id: number;
@@ -35,6 +36,7 @@ type RoomState = {
 };
 
 export default function Index({ sessions = [] }: Props) {
+    const { t: tp } = useTranslation();
     const defaultSession = sessions.find((s) => s.status === 'live') ?? sessions[0] ?? null;
     const [selectedId, setSelectedId] = useState<number | null>(null);
     const session = sessions.find((s) => s.id === selectedId) ?? defaultSession;
@@ -82,13 +84,13 @@ export default function Index({ sessions = [] }: Props) {
         try {
             const res = await postJson(`/instructor/live-host/${sessionId}/chat`, { message: text });
             if (!res.ok) {
-                setError('Chat ပို့ခြင်း မအောင်မြင်ပါ');
+                setError(tp('page.instructor_chat_send_failed'));
                 return;
             }
             setMsg('');
             fetchRoom();
         } catch {
-            setError('Chat ပို့ခြင်း မအောင်မြင်ပါ');
+            setError(tp('page.instructor_chat_send_failed'));
         }
     };
 
@@ -98,7 +100,7 @@ export default function Index({ sessions = [] }: Props) {
             await postJson(`/instructor/live-host/${sessionId}/raise-hands/${handId}/lower`);
             fetchRoom();
         } catch {
-            setError('လက်ချခြင်း မအောင်မြင်ပါ');
+            setError(tp('page.instructor_lower_hand_failed'));
         }
     };
 
@@ -110,7 +112,7 @@ export default function Index({ sessions = [] }: Props) {
             {},
             {
                 preserveScroll: true,
-                onSuccess: () => setNotice('အတန်း စတင်ပါပြီ — ကျောင်းသားတွေ ဝင်ရောက်နိုင်ပါပြီ'),
+                onSuccess: () => setNotice(tp('page.instructor_class_started_notice')),
                 onError: (errs) => setError(Object.values(errs)[0] as string),
             },
         );
@@ -124,7 +126,7 @@ export default function Index({ sessions = [] }: Props) {
             {},
             {
                 preserveScroll: true,
-                onSuccess: () => setNotice('အတန်း ပြီးဆုံးပါပြီ'),
+                onSuccess: () => setNotice(tp('page.instructor_class_ended_notice')),
                 onError: (errs) => setError(Object.values(errs)[0] as string),
             },
         );
@@ -138,12 +140,12 @@ export default function Index({ sessions = [] }: Props) {
                 title="Live Class Host View"
                 description={
                     session
-                        ? `${session.title} · ${session.when} ${session.time} · ${session.instructor} သင်ကြားမည်`
-                        : 'မိမိ၏ live session များကို ဒီကနေ စတင်/ပြီးဆုံးနိုင်ပါတယ်'
+                        ? tp('page.instructor_teaches_suffix', { title: session.title, when: session.when, time: session.time, instructor: session.instructor })
+                        : tp('page.instructor_live_host_intro')
                 }
                 actions={
                     <Link href="/student/live-classes" className={btnGhostCls}>
-                        Live Classes သို့
+                        {tp('page.instructor_to_live_classes')}
                     </Link>
                 }
             />
@@ -164,14 +166,14 @@ export default function Index({ sessions = [] }: Props) {
 
             {!session ? (
                 <div className="mt-6">
-                    <EmptyBox title="Live session မရှိသေးပါ" description="စီစဉ်ထားသော session မရှိသေးပါ — admin က session စီစဉ်ပေးပါမယ်" />
+                    <EmptyBox title={tp('page.instructor_no_live_sessions')} description={tp('page.instructor_no_live_sessions_hint')} />
                 </div>
             ) : (
                 <>
                     {sessions.length > 1 && (
                         <div className="mt-6 max-w-md">
                             <label htmlFor="instructor-livehost-1" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-[#97a6c6]">
-                                Host လုပ်မည့် session
+                                {tp('page.instructor_session_to_host')}
                             </label>
                             <select id="instructor-livehost-1" className={inputCls} value={session.id} onChange={(e) => setSelectedId(Number(e.target.value))}>
                                 {sessions.map((s) => (
@@ -191,20 +193,21 @@ export default function Index({ sessions = [] }: Props) {
                                     {live ? (
                                         <>
                                             <span className="flex items-center gap-2 rounded-full bg-rose-600 px-3 py-1 text-xs font-extrabold text-white">
-                                                <Radio className="size-3.5 animate-pulse" /> LIVE · ကြည့်ရှုသူ {room?.attendance_count ?? session.joined} ဦး
+                                                <Radio className="size-3.5 animate-pulse" />{' '}
+                                                {tp('page.instructor_live_viewers', { count: room?.attendance_count ?? session.joined })}
                                             </span>
                                             <p className="text-lg font-extrabold text-white">{session.title}</p>
-                                            <p className="text-sm text-slate-300">အတန်း လုပ်ဆောင်နေပါတယ် — ကျောင်းသားတွေ ဝင်ရောက်ကြည့်ရှုနေပါတယ်</p>
-                                            {recording && <Pill tone="rose">အသံဖမ်းနေပါတယ်</Pill>}
-                                            {sharing && <Pill tone="blue">စခရင် မျှဝေနေပါတယ်</Pill>}
+                                            <p className="text-sm text-slate-300">{tp('page.instructor_class_running')}</p>
+                                            {recording && <Pill tone="rose">{tp('page.instructor_recording_now')}</Pill>}
+                                            {sharing && <Pill tone="blue">{tp('page.instructor_sharing_screen_now')}</Pill>}
                                         </>
                                     ) : (
                                         <>
                                             <span className="flex items-center gap-2 rounded-full bg-slate-700 px-3 py-1 text-xs font-extrabold text-slate-200">
-                                                <Users className="size-3.5" /> ကြည့်ရှုသူ 0 ဦး
+                                                <Users className="size-3.5" /> {tp('page.instructor_viewers_zero')}
                                             </span>
-                                            <p className="text-lg font-extrabold text-white">အတန်း မစတင်ရသေးပါ</p>
-                                            <p className="max-w-md text-sm text-slate-300">စတင်ရန် ခလုတ်နှိပ်ရင် ကျောင်းသားတွေ ချက်ချင်း ဝင်ရောက်နိုင်ပါမယ်။</p>
+                                            <p className="text-lg font-extrabold text-white">{tp('page.instructor_class_not_started')}</p>
+                                            <p className="max-w-md text-sm text-slate-300">{tp('page.instructor_class_not_started_hint')}</p>
                                         </>
                                     )}
                                 </div>
@@ -215,15 +218,15 @@ export default function Index({ sessions = [] }: Props) {
                                             className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             onClick={end}
                                         >
-                                            <Square className="size-4" /> အတန်း ပြီးဆုံးရန်
+                                            <Square className="size-4" /> {tp('page.instructor_end_class')}
                                         </button>
                                     ) : (
                                         <button type="button" className={btnAccentCls} onClick={start}>
-                                            <Play className="size-4" /> အတန်း စတင်ရန်
+                                            <Play className="size-4" /> {tp('page.instructor_start_class')}
                                         </button>
                                     )}
                                     <button aria-pressed={sharing} type="button" className={btnGhostCls} onClick={() => setSharing(!sharing)} disabled={!live}>
-                                        <MonitorUp className="size-4" /> {sharing ? 'မျှဝေမှု ရပ်ရန်' : 'စခရင် မျှဝေရန်'}
+                                        <MonitorUp className="size-4" /> {sharing ? tp('page.instructor_stop_sharing') : tp('page.instructor_share_screen')}
                                     </button>
                                     <button
                                         aria-pressed={recording}
@@ -232,16 +235,16 @@ export default function Index({ sessions = [] }: Props) {
                                         onClick={() => setRecording(!recording)}
                                         disabled={!live}
                                     >
-                                        <Mic className="size-4" /> {recording ? 'အသံဖမ်းမှု ရပ်ရန်' : 'အသံဖမ်းရန်'}
+                                        <Mic className="size-4" /> {recording ? tp('page.instructor_stop_recording') : tp('page.instructor_start_recording')}
                                     </button>
                                 </div>
                             </LmsCard>
 
-                            <SectionCard title={`လက်ထောင်ထားသူများ (Raise Hand) — ${room?.raised_hands.length ?? 0} ဦး`}>
+                            <SectionCard title={tp('page.instructor_raised_hands_title', { count: room?.raised_hands.length ?? 0 })}>
                                 {!live ? (
-                                    <p className={`text-sm ${mutedCls}`}>အတန်း မစတင်ရသေးပါ — live ဖြစ်နေမှ ကျောင်းသားတွေ လက်ထောင်နိုင်ပါတယ်။</p>
+                                    <p className={`text-sm ${mutedCls}`}>{tp('page.instructor_raise_hand_hint')}</p>
                                 ) : (room?.raised_hands ?? []).length === 0 ? (
-                                    <p className={`text-sm ${mutedCls}`}>လက်ထောင်ထားသူ မရှိသေးပါ။</p>
+                                    <p className={`text-sm ${mutedCls}`}>{tp('page.instructor_no_raised_hands')}</p>
                                 ) : (
                                     <div className="space-y-2">
                                         {room!.raised_hands.map((h) => (
@@ -251,7 +254,7 @@ export default function Index({ sessions = [] }: Props) {
                                                 <span className={`text-[.76rem] font-semibold ${mutedCls}`}>{h.raised_at}</span>
                                                 <Hand className="size-4 text-amber-500" />
                                                 <button type="button" className={btnGhostCls} onClick={() => lowerHand(h.id)}>
-                                                    လက်ချရန်
+                                                    {tp('page.instructor_lower_hand')}
                                                 </button>
                                             </div>
                                         ))}
@@ -261,11 +264,11 @@ export default function Index({ sessions = [] }: Props) {
                         </div>
 
                         <div className="min-w-0 space-y-5">
-                            <SectionCard title={`တက်ရောက်သူ စာရင်း — ${room?.attendance_count ?? 0} ဦး`}>
+                            <SectionCard title={tp('page.instructor_attendees_title', { count: room?.attendance_count ?? 0 })}>
                                 {!live ? (
-                                    <p className={`text-sm ${mutedCls}`}>အတန်း မစတင်ရသေးပါ — စတင်မှ တက်ရောက်သူ စာရင်း ပေါ်လာပါမယ်။</p>
+                                    <p className={`text-sm ${mutedCls}`}>{tp('page.instructor_attendees_hint')}</p>
                                 ) : (room?.attendees ?? []).length === 0 ? (
-                                    <p className={`text-sm ${mutedCls}`}>တက်ရောက်သူ မရှိသေးပါ။</p>
+                                    <p className={`text-sm ${mutedCls}`}>{tp('page.instructor_no_attendees')}</p>
                                 ) : (
                                     <div className="space-y-2.5">
                                         {room!.attendees.map((a) => (
@@ -277,14 +280,14 @@ export default function Index({ sessions = [] }: Props) {
                                         ))}
                                     </div>
                                 )}
-                                <p className={`mt-3 text-[.78rem] ${mutedCls}`}>ပါဝင်ဖူးသူ စုစုပေါင်း {session.joined} ဦး</p>
+                                <p className={`mt-3 text-[.78rem] ${mutedCls}`}>{tp('page.instructor_total_participants', { count: session.joined })}</p>
                             </SectionCard>
 
                             <SectionCard title="Live Chat">
                                 <div ref={chatBoxRef} className="max-h-64 space-y-3 overflow-y-auto">
                                     {(room?.chat ?? []).length === 0 ? (
                                         <p className={`text-sm ${mutedCls}`}>
-                                            {live ? 'Chat မရှိသေးပါ — ပထမဆုံး စာတို ပို့နိုင်ပါတယ်။' : 'အတန်း မစတင်ရသေးပါ — live ဖြစ်မှ chat သုံးနိုင်ပါတယ်။'}
+                                            {live ? tp('page.instructor_chat_empty_live') : tp('page.instructor_chat_empty_offline')}
                                         </p>
                                     ) : (
                                         room!.chat.map((m) => (
@@ -305,9 +308,9 @@ export default function Index({ sessions = [] }: Props) {
                                 </div>
                                 <div className="mt-3 flex gap-2">
                                     <input
-                                        aria-label="စာတို ရေးရန်"
+                                        aria-label={tp('page.instructor_write_message')}
                                         className="h-10 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-                                        placeholder="စာတို ရေးရန်…"
+                                        placeholder={tp('page.instructor_write_message_placeholder')}
                                         value={msg}
                                         disabled={!live}
                                         onChange={(e) => setMsg(e.target.value)}
@@ -316,7 +319,7 @@ export default function Index({ sessions = [] }: Props) {
                                         }}
                                     />
                                     <button type="button" className={btnAccentCls} onClick={send} disabled={!live}>
-                                        <Send className="size-4" /> ပို့ရန်
+                                        <Send className="size-4" /> {tp('page.send_action')}
                                     </button>
                                 </div>
                             </SectionCard>

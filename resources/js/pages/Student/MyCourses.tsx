@@ -4,7 +4,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { ProgressBar } from '@/components/lms/progress-bar';
 import { EmptyState } from '@/components/ui/empty-state';
 import { BookOpen, CheckCircle2, PlayCircle, Search } from 'lucide-react';
-import { useTranslation } from '@/lib/i18n';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type Enrollment = {
     id: number;
@@ -18,11 +18,11 @@ type Enrollment = {
 
 type Filter = 'all' | 'active' | 'completed' | 'pending';
 
-const FILTERS: { key: Filter; label: string }[] = [
-    { key: 'all', label: 'အားလုံး' },
-    { key: 'active', label: 'သင်ယူနေဆဲ' },
-    { key: 'completed', label: 'ပြီးစီးပြီးသား' },
-    { key: 'pending', label: 'စောင့်နေဆဲ' },
+const FILTERS: { key: Filter; labelKey: TranslationKey }[] = [
+    { key: 'all', labelKey: 'page.all' },
+    { key: 'active', labelKey: 'page.learning_filter' },
+    { key: 'completed', labelKey: 'page.completed_filter' },
+    { key: 'pending', labelKey: 'page.waiting' },
 ];
 
 export default function MyCourses({ enrollments = [] }: { enrollments?: Enrollment[] }) {
@@ -43,14 +43,14 @@ export default function MyCourses({ enrollments = [] }: { enrollments?: Enrollme
             <Head title="My Courses" />
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">ကျွန်ုပ်၏ သင်တန်းများ</h1>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">စာရင်းသွင်းထားသော သင်တန်းများ · {enrollments.length} ခု</p>
+                    <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{tp('page.my_courses_title')}</h1>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.enrolled_courses_count', { count: enrollments.length })}</p>
                 </div>
                 <Link
                     href="/courses"
                     className="rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 >
-                    သင်တန်း ထပ်ရှာရန်
+                    {tp('page.find_more_courses')}
                 </Link>
             </div>
 
@@ -63,18 +63,18 @@ export default function MyCourses({ enrollments = [] }: { enrollments?: Enrollme
                             onClick={() => setFilter(f.key)}
                             className={`rounded-full px-4 py-2 text-sm font-bold ${filter === f.key ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                         >
-                            {f.label}
+                            {tp(f.labelKey)}
                         </button>
                     ))}
                 </div>
                 <div className="relative ml-auto w-full sm:w-64">
                     <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
                     <input
-                        aria-label="သင်တန်း ရှာဖွေရန်"
+                        aria-label={tp('page.search_course_label')}
                         type="search"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder="သင်တန်း ရှာဖွေရန်…"
+                        placeholder={tp('page.search_course_ellipsis')}
                         className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                     />
                 </div>
@@ -84,8 +84,8 @@ export default function MyCourses({ enrollments = [] }: { enrollments?: Enrollme
                 <EmptyState
                     className="mt-8"
                     icon={<BookOpen className="size-10" />}
-                    title={enrollments.length === 0 ? 'သင်တန်း မရှိသေးပါ' : 'ရှာဖွေမှု မတွေ့ပါ'}
-                    description={enrollments.length === 0 ? 'သင်တန်း စာရင်းသွင်းပြီး စတင် သင်ယူလိုက်ပါ။' : 'အခြား စကားလုံးဖြင့် ထပ်ရှာကြည့်ပါ။'}
+                    title={enrollments.length === 0 ? tp('page.no_courses_short') : tp('page.search_not_found')}
+                    description={enrollments.length === 0 ? tp('page.enroll_to_start_hint') : tp('page.try_different_keyword')}
                     action={
                         <Link
                             href="/courses"
@@ -123,9 +123,9 @@ export default function MyCourses({ enrollments = [] }: { enrollments?: Enrollme
                                 </div>
                                 <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
                                     {e.completed_lessons !== undefined && e.total_lessons !== undefined
-                                        ? `${e.completed_lessons}/${e.total_lessons} သင်ခန်းစာ · ${progress}% ပြီးစီး`
-                                        : `${progress}% ပြီးစီး`}
-                                    {e.enrolled_at ? ` · ${e.enrolled_at} တွင် စာရင်းသွင်း` : ''}
+                                        ? tp('page.lessons_progress', { completed: e.completed_lessons, total: e.total_lessons, progress })
+                                        : tp('page.percent_complete', { progress })}
+                                    {e.enrolled_at ? tp('page.enrolled_on_suffix', { date: e.enrolled_at }) : ''}
                                 </p>
                                 <div className="mt-5 flex flex-wrap gap-2">
                                     {e.status === 'active' || e.status === 'completed' ? (
@@ -133,11 +133,12 @@ export default function MyCourses({ enrollments = [] }: { enrollments?: Enrollme
                                             href={`/student/courses/${e.course.id}/learn`}
                                             className="inline-flex items-center gap-2 rounded-lg bg-slate-950 px-4 py-2 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                         >
-                                            <PlayCircle className="size-4" /> {e.status === 'completed' ? 'ပြန်ကြည့်ရန်' : 'ဆက်လက်သင်ယူရန်'}
+                                            <PlayCircle className="size-4" />{' '}
+                                            {e.status === 'completed' ? tp('page.review_again_label') : tp('page.continue_learning_label')}
                                         </Link>
                                     ) : (
                                         <span className="inline-flex items-center gap-2 rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-500 dark:bg-slate-800">
-                                            ငွေပေးချေ အတည်ပြုရန် စောင့်နေသည်
+                                            {tp('page.waiting_payment_confirmation')}
                                         </span>
                                     )}
                                     <Link

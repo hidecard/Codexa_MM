@@ -54,35 +54,33 @@ export default function Index({ posts, categories = [], filters = {} }: Props) {
 
     return (
         <PublicLayout>
-            <Head title="ဆောင်းပါးများ" />
+            <Head title={tp('page.public_blog_title')} />
             <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                     <div>
-                        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">ဆောင်းပါးများ</h1>
-                        <p className="mt-1 max-w-2xl text-sm text-[#5a6a8a] dark:text-[#97a6c6]">
-                            Programming သင်ယူနည်း၊ အလုပ်အကိုင် အကြံပြုချက်နဲ့ နည်းပညာ ဆောင်းပါးများ — Codexa MM အဖွဲ့နဲ့ ဆရာများက ရေးသားပါတယ်
-                        </p>
+                        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{tp('page.public_blog_title')}</h1>
+                        <p className="mt-1 max-w-2xl text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.public_blog_intro')}</p>
                     </div>
                     <span className="rounded-full bg-teal-500/10 px-3.5 py-1.5 text-xs font-extrabold text-teal-700 dark:text-teal-300">
-                        ဆောင်းပါး {formatCount(count)} ပုဒ်
+                        {tp('page.public_articles_count', { count: formatCount(count) })}
                     </span>
                 </div>
 
                 <form onSubmit={submit} className="mt-6 flex gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
                     <label htmlFor="blog-search" className="relative flex-1">
-                        <span className="sr-only">ဆောင်းပါး ရှာရန်</span>
+                        <span className="sr-only">{tp('page.public_search_articles')}</span>
                         <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#5a6a8a] dark:text-[#8494b3]" />
                         <input
                             id="blog-search"
                             type="search"
                             value={q}
                             onChange={(e) => setQ(e.target.value)}
-                            placeholder="ဆောင်းပါး ရှာရန်…"
+                            placeholder={tp('page.public_search_articles_placeholder')}
                             className="w-full rounded-xl bg-white py-2.5 pl-10 pr-4 text-sm ring-1 ring-[#dce3f0] outline-none placeholder:text-[#5a6a8a] focus:ring-2 focus:ring-teal-500 dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:placeholder:text-[#8494b3]"
                         />
                     </label>
                     <button type="submit" className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700">
-                        ရှာဖွေရန်
+                        {tp('page.search_button')}
                     </button>
                 </form>
 
@@ -99,7 +97,7 @@ export default function Index({ posts, categories = [], filters = {} }: Props) {
                                           : 'bg-white text-[#5a6a8a] ring-1 ring-[#dce3f0] hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:text-[#97a6c6] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]'
                                   }`}
                               >
-                                  {cat === 'All' ? 'အားလုံး' : cat}
+                                  {cat === 'All' ? tp('page.all') : cat}
                               </button>
                           ))
                         : [
@@ -159,13 +157,14 @@ export default function Index({ posts, categories = [], filters = {} }: Props) {
                                         </h3>
                                         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">{post.excerpt}</p>
                                         <p className="mt-3.5 text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">
-                                            <span className="text-[#0d1730] dark:text-white">{post.author}</span> · {post.date} · ဖတ်ချိန် {post.read}
+                                            <span className="text-[#0d1730] dark:text-white">{post.author}</span> · {post.date}{' '}
+                                            {tp('page.public_read_time_suffix', { read: post.read })}
                                         </p>
                                         <Link
                                             href={`/blog/${post.slug}`}
                                             className="mt-4 block rounded-xl bg-white py-2.5 text-center text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                                         >
-                                            ဆက်ဖတ်ရန်
+                                            {tp('page.public_read_more')}
                                         </Link>
                                     </div>
                                 </article>
@@ -173,7 +172,7 @@ export default function Index({ posts, categories = [], filters = {} }: Props) {
                         </div>
                     ) : (
                         <div className="mt-6 rounded-2xl bg-white p-10 text-center ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
-                            <p className="text-lg font-extrabold">ဒီ အမျိုးအစားမှာ ဆောင်းပါး မရှိသေးပါ</p>
+                            <p className="text-lg font-extrabold">{tp('page.public_no_articles_in_category')}</p>
                             <button
                                 type="button"
                                 onClick={() => {
@@ -182,14 +181,14 @@ export default function Index({ posts, categories = [], filters = {} }: Props) {
                                 }}
                                 className="mt-4 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700"
                             >
-                                ဆောင်းပါး အားလုံး ကြည့်ရန်
+                                {tp('page.public_view_all_articles')}
                             </button>
                         </div>
                     )
                 ) : posts!.data.length === 0 ? (
                     <div className="mt-6 rounded-2xl bg-white p-10 text-center ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
-                        <p className="text-lg font-extrabold">ဆောင်းပါး မတွေ့ပါ</p>
-                        <p className="mt-1.5 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">တခြား keyword သို့မဟုတ် အမျိုးအစား ဖြင့် ပြန်ရှာကြည့်ပါ</p>
+                        <p className="text-lg font-extrabold">{tp('page.public_no_articles_found')}</p>
+                        <p className="mt-1.5 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.public_try_other_keyword_category')}</p>
                     </div>
                 ) : (
                     <>
@@ -238,7 +237,7 @@ export default function Index({ posts, categories = [], filters = {} }: Props) {
                                                 href={`/blog/${post.slug}`}
                                                 className="mt-4 block rounded-xl bg-white py-2.5 text-center text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                                             >
-                                                ဆက်ဖတ်ရန်
+                                                {tp('page.public_read_more')}
                                             </Link>
                                         </div>
                                     </article>

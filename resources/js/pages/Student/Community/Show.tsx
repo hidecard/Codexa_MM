@@ -45,7 +45,7 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                 preserveScroll: true,
                 onSuccess: () => {
                     setCommentBody('');
-                    setNotice('မှတ်ချက် ရေးပြီးပါပြီ');
+                    setNotice(tp('page.comment_posted'));
                 },
             },
         );
@@ -60,15 +60,15 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                 preserveScroll: true,
                 onSuccess: () => {
                     setEditingCommentId(null);
-                    setNotice('မှတ်ချက် ပြင်ဆင်ပြီးပါပြီ');
+                    setNotice(tp('page.comment_updated'));
                 },
             },
         );
     };
 
     const removeComment = (id: number) => {
-        if (confirm('ဒီ မှတ်ချက်ကို ဖျက်မှာ သေချာပါသလား?')) {
-            router.delete(`/student/community/comments/${id}`, { preserveScroll: true, onSuccess: () => setNotice('မှတ်ချက် ဖျက်ပြီးပါပြီ') });
+        if (confirm(tp('page.delete_comment_confirm'))) {
+            router.delete(`/student/community/comments/${id}`, { preserveScroll: true, onSuccess: () => setNotice(tp('page.comment_deleted')) });
         }
     };
 
@@ -81,14 +81,14 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                 preserveScroll: true,
                 onSuccess: () => {
                     setEditing(false);
-                    setNotice('ပို့စ် ပြင်ဆင်ပြီးပါပြီ');
+                    setNotice(tp('page.post_updated'));
                 },
             },
         );
     };
 
     const removePost = () => {
-        if (confirm('ဒီ ပို့စ်ကို ဖျက်မှာ သေချာပါသလား?')) {
+        if (confirm(tp('page.delete_post_confirm'))) {
             router.delete(`/student/community/${post.id}`);
         }
     };
@@ -100,7 +100,7 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                 href="/student/community"
                 className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
-                <ChevronLeft className="size-4" /> Community သို့ ပြန်သွားရန်
+                <ChevronLeft className="size-4" /> {tp('page.back_to_community')}
             </Link>
 
             {notice && (
@@ -123,24 +123,24 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                     </span>
                     {post.status === 'hidden' && (
                         <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                            ဖျောက်ထားသည်
+                            {tp('page.hidden_label')}
                         </span>
                     )}
                     {post.mine && (
                         <div className="flex shrink-0 gap-2">
                             <button
                                 aria-expanded={editing}
-                                aria-label="ပို့စ် ပြင်ရန်"
+                                aria-label={tp('page.edit_post_label')}
                                 onClick={() => setEditing((v) => !v)}
-                                title="ပို့စ် ပြင်ရန်"
+                                title={tp('page.edit_post_label')}
                                 className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 hover:text-teal-700 dark:hover:text-teal-200 dark:border-slate-700 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
                                 <Pencil className="size-4" />
                             </button>
                             <button
-                                aria-label="ပို့စ် ဖျက်ရန်"
+                                aria-label={tp('page.delete_post_label')}
                                 onClick={removePost}
-                                title="ပို့စ် ဖျက်ရန်"
+                                title={tp('page.delete_post_label')}
                                 className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
                                 <Trash2 className="size-4" />
@@ -155,7 +155,7 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                                 aria-label={tp('page.category')}
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}
-                                placeholder="ခေါင်းစဉ် ရေးရန်…"
+                                placeholder={tp('page.write_title_placeholder')}
                                 className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                             />
                             <select
@@ -172,11 +172,11 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                             </select>
                         </div>
                         <textarea
-                            aria-label="အသေးစိတ် ရေးရန်"
+                            aria-label={tp('page.write_details_label')}
                             value={body}
                             onChange={(e) => setBody(e.target.value)}
                             rows={4}
-                            placeholder="အသေးစိတ် ရေးရန်…"
+                            placeholder={tp('page.write_details_placeholder')}
                             className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                         />
                         <div className="flex gap-2">
@@ -196,7 +196,7 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                                 }}
                                 className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                မလုပ်တော့ပါ
+                                {tp('page.cancel_button')}
                             </button>
                         </div>
                     </div>
@@ -219,14 +219,15 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                         onClick={() => setSaved((v) => !v)}
                         className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold ${saved ? 'border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-800 dark:bg-teal-900/20' : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
-                        <Bookmark className={`size-4 ${saved ? 'fill-teal-600 text-teal-600 dark:text-teal-300' : ''}`} /> {saved ? 'သိမ်းထားပြီး' : 'သိမ်းရန်'}
+                        <Bookmark className={`size-4 ${saved ? 'fill-teal-600 text-teal-600 dark:text-teal-300' : ''}`} />{' '}
+                        {saved ? tp('page.saved_label') : tp('common.save')}
                     </button>
                 </div>
             </article>
 
             <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                 <h2 className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white">
-                    <MessageCircle className="size-5 text-teal-600 dark:text-teal-300" /> မှတ်ချက်များ ({comments.length})
+                    <MessageCircle className="size-5 text-teal-600 dark:text-teal-300" /> {tp('page.comments_heading', { count: comments.length })}
                 </h2>
 
                 <div className="mt-4 flex flex-col gap-4">
@@ -245,20 +246,20 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                                     {c.mine && (
                                         <div className="ml-auto flex shrink-0 gap-1.5">
                                             <button
-                                                aria-label="မှတ်ချက် ပြင်ရန်"
+                                                aria-label={tp('page.edit_comment_label')}
                                                 onClick={() => {
                                                     setEditingCommentId(c.id);
                                                     setEditingCommentBody(c.body);
                                                 }}
-                                                title="မှတ်ချက် ပြင်ရန်"
+                                                title={tp('page.edit_comment_label')}
                                                 className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-50 hover:text-teal-700 dark:hover:text-teal-200 dark:border-slate-700 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             >
                                                 <Pencil className="size-3.5" />
                                             </button>
                                             <button
-                                                aria-label="မှတ်ချက် ဖျက်ရန်"
+                                                aria-label={tp('page.delete_comment_label')}
                                                 onClick={() => removeComment(c.id)}
-                                                title="မှတ်ချက် ဖျက်ရန်"
+                                                title={tp('page.delete_comment_label')}
                                                 className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             >
                                                 <Trash2 className="size-3.5" />
@@ -269,7 +270,7 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                                 {editingCommentId === c.id ? (
                                     <div className="mt-2 grid gap-2">
                                         <textarea
-                                            aria-label="မှတ်ချက် ပြင်ရန်"
+                                            aria-label={tp('page.edit_comment_label')}
                                             value={editingCommentBody}
                                             onChange={(e) => setEditingCommentBody(e.target.value)}
                                             rows={2}
@@ -287,7 +288,7 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                                                 onClick={() => setEditingCommentId(null)}
                                                 className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             >
-                                                မလုပ်တော့ပါ
+                                                {tp('page.cancel_button')}
                                             </button>
                                         </div>
                                     </div>
@@ -297,16 +298,16 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                             </div>
                         </div>
                     ))}
-                    {comments.length === 0 && <p className="text-sm text-slate-500 dark:text-slate-400">မှတ်ချက် မရှိသေးပါ — ပထမဆုံး မှတ်ချက် ရေးလိုက်ပါ။</p>}
+                    {comments.length === 0 && <p className="text-sm text-slate-500 dark:text-slate-400">{tp('page.no_comments_yet')}</p>}
                 </div>
 
                 <div className="mt-5 border-t border-slate-100 pt-4 dark:border-slate-800">
                     <textarea
-                        aria-label="မှတ်ချက် ရေးရန်"
+                        aria-label={tp('page.write_comment_label')}
                         value={commentBody}
                         onChange={(e) => setCommentBody(e.target.value)}
                         rows={2}
-                        placeholder="မှတ်ချက် ရေးရန်…"
+                        placeholder={tp('page.write_comment_placeholder')}
                         className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                     />
                     <button
@@ -314,7 +315,7 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                         disabled={!commentBody.trim()}
                         className="mt-2 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                     >
-                        မှတ်ချက် ရေးရန်
+                        {tp('page.write_comment_label')}
                     </button>
                 </div>
             </section>

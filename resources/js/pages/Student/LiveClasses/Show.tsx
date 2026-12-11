@@ -105,13 +105,13 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
             const res = await postJson(`/student/live-classes/${liveId}/join`);
             const data = (await res.json().catch(() => ({}))) as { message?: string };
             if (!res.ok) {
-                setRoomError(data.message ?? 'အတန်း ဝင်ခြင်း မအောင်မြင်ပါ');
+                setRoomError(data.message ?? tp('page.join_class_failed'));
                 return;
             }
             setJoined(true);
             fetchRoom();
         } catch {
-            setRoomError('အတန်း ဝင်ခြင်း မအောင်မြင်ပါ');
+            setRoomError(tp('page.join_class_failed'));
         }
     };
 
@@ -132,13 +132,13 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
         try {
             const res = await postJson(`/student/live-classes/${liveId}/chat`, { message: text });
             if (!res.ok) {
-                setRoomError('Chat ပို့ခြင်း မအောင်မြင်ပါ');
+                setRoomError(tp('page.chat_send_failed'));
                 return;
             }
             setChatMsg('');
             fetchRoom();
         } catch {
-            setRoomError('Chat ပို့ခြင်း မအောင်မြင်ပါ');
+            setRoomError(tp('page.chat_send_failed'));
         }
     };
 
@@ -149,7 +149,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
             await postJson(`/student/live-classes/${liveId}/${action}`);
             fetchRoom();
         } catch {
-            setRoomError('လက်ထောင်ခြင်း မအောင်မြင်ပါ');
+            setRoomError(tp('page.raise_hand_failed'));
         }
     };
 
@@ -166,10 +166,10 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                     href="/student/live-classes"
                     className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 >
-                    <ChevronLeft className="size-4" /> Live Classes အားလုံး
+                    <ChevronLeft className="size-4" /> {tp('page.all_live_classes')}
                 </Link>
                 <p className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-                    ဤ live class ကို ရှာမတွေ့ပါ။
+                    {tp('page.live_class_not_found')}
                 </p>
             </LmsShell>
         );
@@ -184,14 +184,14 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                 href="/student/live-classes"
                 className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
-                <ChevronLeft className="size-4" /> Live Classes အားလုံး
+                <ChevronLeft className="size-4" /> {tp('page.all_live_classes')}
             </Link>
 
             <div className="mt-4 rounded-3xl bg-slate-950 p-6 text-white dark:bg-slate-800 sm:p-8">
                 <div className="flex flex-wrap items-center gap-2">
                     {item.liveNow && (
                         <span className="inline-flex items-center gap-1 rounded-full bg-rose-600 px-3 py-1 text-xs font-bold">
-                            <Radio className="size-3" /> ယခု LIVE လွှင့်နေသည်
+                            <Radio className="size-3" /> {tp('page.live_now_label')}
                         </span>
                     )}
                     <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold">{item.courseTitle}</span>
@@ -209,7 +209,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                         <Clock3 className="size-4" /> {item.time}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                        <Users className="size-4" /> {item.joined} ယောက် ပါဝင်မည်
+                        <Users className="size-4" /> {tp('page.joined_count', { count: item.joined })}
                     </span>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-3">
@@ -219,14 +219,14 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                                 onClick={leaveClass}
                                 className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-rose-700 hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                <Radio className="size-4" /> အတန်းထဲ ရောက်ရှိနေပါပြီ — ထွက်ရန်
+                                <Radio className="size-4" /> {tp('page.in_class_leave')}
                             </button>
                         ) : (
                             <button
                                 onClick={joinClass}
                                 className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-3 text-sm font-bold text-white hover:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                <Radio className="size-4" /> အတန်း ဝင်ရန်
+                                <Radio className="size-4" /> {tp('page.join_class')}
                             </button>
                         )
                     ) : (
@@ -235,19 +235,21 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                             onClick={() => setReminded((r) => !r)}
                             className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            <Bell className="size-4" /> {reminded ? 'သတိပေးချက် ထားပြီးပါပြီ ✓' : 'သတိပေးချက် ထားရန်'}
+                            <Bell className="size-4" /> {reminded ? tp('page.reminder_set_check') : tp('page.set_reminder')}
                         </button>
                     )}
                     <Link
                         href="/student/schedule"
                         className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                     >
-                        အချိန်ဇယားတွင် ကြည့်ရန်
+                        {tp('page.view_in_schedule')}
                     </Link>
                 </div>
-                {reminded && !item.liveNow && <p className="mt-3 text-sm text-teal-300">အတန်း မစခင် 30 မိနစ် အလို သတိပေးပါမည်။</p>}
+                {reminded && !item.liveNow && <p className="mt-3 text-sm text-teal-300">{tp('page.reminder_before_class_hint')}</p>}
                 {roomError && <p className="mt-3 text-sm font-semibold text-rose-300">{roomError}</p>}
-                {item.liveNow && joined && room && <p className="mt-3 text-sm text-slate-300">ယခု {room.attendance_count} ယောက် ပါဝင်နေပါတယ်</p>}
+                {item.liveNow && joined && room && (
+                    <p className="mt-3 text-sm text-slate-300">{tp('page.attending_now_count', { count: room.attendance_count })}</p>
+                )}
             </div>
 
             {item.liveNow && joined && (
@@ -256,7 +258,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                         <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Live Chat</h2>
                         <div ref={chatBoxRef} className="mt-4 max-h-80 space-y-3 overflow-y-auto pr-1">
                             {(room?.chat ?? []).length === 0 ? (
-                                <p className="text-sm text-slate-500 dark:text-slate-400">Chat မရှိသေးပါ — ပထမဆုံး စာတို ပို့နိုင်ပါတယ်။</p>
+                                <p className="text-sm text-slate-500 dark:text-slate-400">{tp('page.no_chat_yet')}</p>
                             ) : (
                                 room!.chat.map((m) => (
                                     <div key={m.id}>
@@ -276,9 +278,9 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                         </div>
                         <div className="mt-4 flex gap-2">
                             <input
-                                aria-label="စာတို ရေးရန်"
+                                aria-label={tp('page.write_message_label')}
                                 className="h-10 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-                                placeholder="စာတို ရေးရန်…"
+                                placeholder={tp('page.write_message_placeholder')}
                                 value={chatMsg}
                                 onChange={(e) => setChatMsg(e.target.value)}
                                 onKeyDown={(e) => {
@@ -290,25 +292,27 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                                 className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 onClick={sendChat}
                             >
-                                <Send className="size-4" /> ပို့ရန်
+                                <Send className="size-4" /> {tp('page.send_action')}
                             </button>
                         </div>
                     </div>
                     <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">တက်ရောက်သူများ — {room?.attendance_count ?? 0} ဦး</h2>
+                            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                                {tp('page.attendees_count_heading', { count: room?.attendance_count ?? 0 })}
+                            </h2>
                             <button
                                 aria-pressed={room?.my_hand_raised ?? false}
                                 type="button"
                                 onClick={toggleHand}
                                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold ${room?.my_hand_raised ? 'bg-amber-100 text-amber-800 hover:bg-amber-200 dark:bg-amber-900/40 dark:text-amber-200' : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                             >
-                                <Hand className="size-4" /> {room?.my_hand_raised ? 'လက်ချရန်' : 'လက်ထောင်ရန်'}
+                                <Hand className="size-4" /> {room?.my_hand_raised ? tp('page.lower_hand') : tp('page.raise_hand')}
                             </button>
                         </div>
                         <div className="mt-4 space-y-2.5">
                             {(room?.attendees ?? []).length === 0 ? (
-                                <p className="text-sm text-slate-500 dark:text-slate-400">တက်ရောက်သူ မရှိသေးပါ။</p>
+                                <p className="text-sm text-slate-500 dark:text-slate-400">{tp('page.no_attendees_yet')}</p>
                             ) : (
                                 room!.attendees.map((a) => (
                                     <div key={a.user_id} className="flex items-center gap-3">
@@ -330,7 +334,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
 
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">အတန်း အစီအစဉ်</h2>
+                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.class_agenda_title')}</h2>
                     <ul className="mt-4 space-y-3">
                         {AGENDA.map((a) => (
                             <li key={a.time} className="flex gap-4 text-sm">
@@ -341,12 +345,12 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                     </ul>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">ပြင်ဆင်ထားရန်</h2>
+                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.prepare_before_class')}</h2>
                     <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                        <li>အတန်း မစခင် သက်ဆိုင်ရာ သင်ခန်းစာကို အရင် ကြည့်ထားပါ။</li>
-                        <li>မေးခွန်း ရှိပါက အတန်း အတွင်း chat မှ မေးမြန်းနိုင်ပါသည်။</li>
-                        <li>Live ပြီးနောက် မှတ်တမ်း video ကို ဤစာမျက်နှာတွင် ပြန်ကြည့်နိုင်ပါမည်။</li>
-                        <li>အင်တာနက် လိုင်းကောင်းသော နေရာမှ ဝင်ရောက်ပါ။</li>
+                        <li>{tp('page.prepare_review_lesson')}</li>
+                        <li>{tp('page.prepare_ask_in_chat')}</li>
+                        <li>{tp('page.prepare_recording_hint')}</li>
+                        <li>{tp('page.prepare_good_internet')}</li>
                     </ul>
                 </div>
             </div>
@@ -354,7 +358,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
             {recordings.length > 0 && (
                 <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                     <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
-                        <PlayCircle className="size-5 text-teal-600 dark:text-teal-300" /> အတန်း မှတ်တမ်းများ
+                        <PlayCircle className="size-5 text-teal-600 dark:text-teal-300" /> {tp('page.class_recordings')}
                     </h2>
                     <div className="mt-4 grid gap-4 md:grid-cols-2">
                         {recordings.map((r) => (
@@ -375,7 +379,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                                         <Clock3 className="size-3.5" /> {r.dur || '—'}
                                     </span>
                                     <span className="inline-flex items-center gap-1">
-                                        <Eye className="size-3.5" /> {r.views.toLocaleString()} ကြည့်ရှုမှု
+                                        <Eye className="size-3.5" /> {tp('page.views_count', { count: r.views.toLocaleString() })}
                                     </span>
                                     <span>{r.date}</span>
                                 </p>

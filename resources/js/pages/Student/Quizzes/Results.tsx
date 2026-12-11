@@ -37,40 +37,40 @@ export default function Results({ quiz, attempt }: Props) {
     const earnedPoints = attempt.answers.filter((a) => a.is_correct).reduce((sum, a) => sum + a.points, 0);
 
     return (
-        <LmsShell title="Quiz ရလဒ်" nav="student">
-            <Head title={`Quiz ရလဒ် · ${quiz.title}`} />
+        <LmsShell title={tp('page.quiz_result_title')} nav="student">
+            <Head title={tp('page.quiz_result_head_title', { title: quiz.title })} />
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-300">Quiz ရလဒ်</p>
+                    <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-300">{tp('page.quiz_result_title')}</p>
                     <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{quiz.title}</h1>
                 </div>
                 <Badge variant={passed ? 'success' : 'danger'} className="gap-2 px-4 py-2 text-base">
                     {passed ? (
                         <>
-                            <CheckCircle2 className="size-4" /> အောင်မြင်ပါသည်
+                            <CheckCircle2 className="size-4" /> {tp('page.passed_label')}
                         </>
                     ) : (
                         <>
-                            <XCircle className="size-4" /> မအောင်ပါ
+                            <XCircle className="size-4" /> {tp('page.failed_label')}
                         </>
                     )}
                 </Badge>
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-2">
                 <Badge variant="outline" className="gap-1">
-                    <Trophy className="size-3" /> ရမှတ် {attempt.score}%
+                    <Trophy className="size-3" /> {tp('page.score_percent_label', { score: attempt.score })}
                 </Badge>
-                <Badge variant="outline">အောင်မှတ် {quiz.pass_mark}%</Badge>
+                <Badge variant="outline">{tp('page.pass_mark_label', { mark: quiz.pass_mark })}</Badge>
                 <Badge variant="outline" className="gap-1">
-                    <Clock className="size-3" /> မှန်ကန်မှု {correctCount}/{attempt.answers.length}
+                    <Clock className="size-3" /> {tp('page.correct_count_label', { correct: correctCount, total: attempt.answers.length })}
                 </Badge>
             </div>
 
             <div className="mt-8 grid gap-6 lg:grid-cols-3">
                 <div className="space-y-6 lg:col-span-2">
                     <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-                        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">အဖြေများ ပြန်လည်ကြည့်ရန်</h2>
-                        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">အစိမ်းရောင် = မှန်ကန်သော အဖြေ၊ အနီရောင် = မှားယွင်းသော အဖြေ</p>
+                        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.review_answers_title')}</h2>
+                        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.answer_color_hint')}</p>
                         <div className="mt-5 space-y-6">
                             {attempt.answers.map((answer, index) => (
                                 <div
@@ -80,13 +80,16 @@ export default function Results({ quiz, attempt }: Props) {
                                     <div className="flex items-start justify-between gap-4">
                                         <div className="flex-1">
                                             <h3 className="font-bold text-slate-900 dark:text-white">
-                                                မေးခွန်း {index + 1} <span className="font-normal text-slate-500 dark:text-slate-400">({answer.points} မှတ်)</span>
+                                                {tp('page.question_number_label', { number: index + 1 })}{' '}
+                                                <span className="font-normal text-slate-500 dark:text-slate-400">
+                                                    {tp('page.points_label', { points: answer.points })}
+                                                </span>
                                             </h3>
                                             <p className="mt-1 text-slate-700 dark:text-slate-200">{answer.question}</p>
                                         </div>
                                         <Badge variant={answer.is_correct ? 'success' : 'danger'} className="shrink-0 gap-1">
                                             {answer.is_correct ? <CheckCircle2 className="size-3" /> : <XCircle className="size-3" />}
-                                            {answer.is_correct ? 'မှန်ကန်သည်' : 'မှားယွင်းသည်'}
+                                            {answer.is_correct ? tp('page.correct_label') : tp('page.wrong_label')}
                                         </Badge>
                                     </div>
 
@@ -115,7 +118,7 @@ export default function Results({ quiz, attempt }: Props) {
                                                         <span className="text-slate-700 dark:text-slate-200">{option.text}</span>
                                                         {quiz.show_correct_answers && isCorrect && (
                                                             <Badge variant="success" className="ml-auto shrink-0">
-                                                                မှန်ကန်သော အဖြေ
+                                                                {tp('page.correct_answer_label')}
                                                             </Badge>
                                                         )}
                                                     </div>
@@ -125,7 +128,7 @@ export default function Results({ quiz, attempt }: Props) {
                                             <div className="space-y-2">
                                                 <div className="flex items-center gap-3 rounded-lg border border-slate-200 p-3 dark:border-slate-700">
                                                     <span className="font-mono text-sm text-slate-700 dark:text-slate-200">
-                                                        {(answer.answer as string) || '(အဖြေ မရှိ)'}
+                                                        {(answer.answer as string) || tp('page.no_answer_label')}
                                                     </span>
                                                     {answer.is_correct ? (
                                                         <CheckCircle2 className="size-5 text-emerald-600" />
@@ -137,20 +140,20 @@ export default function Results({ quiz, attempt }: Props) {
                                                     <div className="flex items-center gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-3 dark:border-emerald-800 dark:bg-emerald-900/20">
                                                         <CheckCircle2 className="size-5 text-emerald-600" />
                                                         <span className="text-slate-700 dark:text-slate-200">
-                                                            မှန်ကန်သော အဖြေ: <span className="font-mono">{answer.correct_option}</span>
+                                                            {tp('page.correct_answer_colon')} <span className="font-mono">{answer.correct_option}</span>
                                                         </span>
                                                     </div>
                                                 )}
                                             </div>
                                         ) : (
-                                            <p className="text-sm text-slate-500">ဤမေးခွန်း အမျိုးအစားကို မပံ့ပိုးပါ</p>
+                                            <p className="text-sm text-slate-500">{tp('page.question_type_unsupported')}</p>
                                         )}
                                     </div>
 
                                     {answer.explanation && quiz.show_correct_answers && (
                                         <div className="rounded-lg border border-teal-200 bg-teal-50 p-3 dark:border-teal-800 dark:bg-teal-900/20">
                                             <p className="text-sm text-teal-900 dark:text-teal-100">
-                                                <strong>ရှင်းလင်းချက်:</strong> {answer.explanation}
+                                                <strong>{tp('page.explanation_label')}</strong> {answer.explanation}
                                             </p>
                                         </div>
                                     )}
@@ -166,26 +169,28 @@ export default function Results({ quiz, attempt }: Props) {
                         <div className="mt-4 text-center">
                             <div className={`text-4xl font-extrabold ${passed ? 'text-emerald-600' : 'text-rose-600'}`}>{attempt.score}%</div>
                             <div className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                                {earnedPoints} / {totalPoints} မှတ်
+                                {tp('page.points_total_label', { earned: earnedPoints, total: totalPoints })}
                             </div>
                         </div>
                         <div className="mt-5 space-y-2 text-sm">
                             <div className="flex justify-between">
                                 <span className="text-slate-500 dark:text-slate-400">{tp('page.status')}</span>
-                                <span className={`font-bold ${passed ? 'text-emerald-600' : 'text-rose-600'}`}>{passed ? 'အောင်မြင်ပါသည်' : 'မအောင်ပါ'}</span>
+                                <span className={`font-bold ${passed ? 'text-emerald-600' : 'text-rose-600'}`}>
+                                    {passed ? tp('page.passed_label') : tp('page.failed_label')}
+                                </span>
                             </div>
                             <div className="flex justify-between">
-                                <span className="text-slate-500 dark:text-slate-400">မှန်ကန်သော အဖြေ</span>
+                                <span className="text-slate-500 dark:text-slate-400">{tp('page.correct_answer_label')}</span>
                                 <span className="font-bold text-slate-900 dark:text-white">
                                     {correctCount} / {attempt.answers.length}
                                 </span>
                             </div>
                             <div className="flex justify-between">
-                                <span className="text-slate-500 dark:text-slate-400">စတင်ခဲ့သည်</span>
+                                <span className="text-slate-500 dark:text-slate-400">{tp('page.started_at_label')}</span>
                                 <span className="font-bold text-slate-900 dark:text-white">{formatDate(attempt.started_at)}</span>
                             </div>
                             <div className="flex justify-between">
-                                <span className="text-slate-500 dark:text-slate-400">ပြီးစီးခဲ့သည်</span>
+                                <span className="text-slate-500 dark:text-slate-400">{tp('page.completed_activity')}</span>
                                 <span className="font-bold text-slate-900 dark:text-white">{formatDate(attempt.completed_at)}</span>
                             </div>
                         </div>
@@ -197,14 +202,14 @@ export default function Results({ quiz, attempt }: Props) {
                                 href={`/student/quizzes/${quiz.id}`}
                                 className="rounded-xl bg-teal-600 px-4 py-3 text-center text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                ပြန်လည် ဖြေဆိုရန်
+                                {tp('page.retake_quiz_label')}
                             </Link>
                         )}
                         <Link
                             href="/student/quizzes"
                             className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            <ArrowLeft className="size-4" /> Quiz အားလုံး သို့ ပြန်သွားရန်
+                            <ArrowLeft className="size-4" /> {tp('page.back_to_all_quizzes')}
                         </Link>
                         <Link
                             href="/student/dashboard"

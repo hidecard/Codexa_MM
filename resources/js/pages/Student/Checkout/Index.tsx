@@ -4,7 +4,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { EmptyState } from '@/components/ui/empty-state';
 import { formatKyat } from '@/lib/format';
 import { BadgeCheck, Building2, CheckCircle2, CreditCard, Landmark, ShieldCheck, ShoppingCart, Smartphone, Tag } from 'lucide-react';
-import { useTranslation } from '@/lib/i18n';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type CartCourse = { id: number; slug: string; title: string; price: number; oldPrice?: number | null };
 type Props = { courses?: CartCourse[]; gateways?: Record<Method, boolean> };
@@ -12,11 +12,11 @@ type Props = { courses?: CartCourse[]; gateways?: Record<Method, boolean> };
 type CouponResult = { valid: boolean; code?: string; discount_type?: 'percent' | 'fixed'; discount_value?: number };
 
 type Method = 'kbzpay' | 'wavepay' | 'cbpay' | 'bank';
-const METHODS: { key: Method; label: string; desc: string; icon: typeof Smartphone }[] = [
-    { key: 'kbzpay', label: 'KBZPay', desc: 'KBZPay wallet ဖြင့် ပေးချေရန်', icon: Smartphone },
-    { key: 'wavepay', label: 'WavePay', desc: 'Wave Money wallet ဖြင့် ပေးချေရန်', icon: Smartphone },
-    { key: 'cbpay', label: 'CB Pay', desc: 'CB Pay wallet ဖြင့် ပေးချေရန်', icon: CreditCard },
-    { key: 'bank', label: 'Bank Transfer', desc: 'ဘဏ် လွှဲပြီး ပြေစာ တင်ရန်', icon: Landmark },
+const METHODS: { key: Method; label: string; descKey: TranslationKey; icon: typeof Smartphone }[] = [
+    { key: 'kbzpay', label: 'KBZPay', descKey: 'page.pay_with_kbzpay', icon: Smartphone },
+    { key: 'wavepay', label: 'WavePay', descKey: 'page.pay_with_wavepay', icon: Smartphone },
+    { key: 'cbpay', label: 'CB Pay', descKey: 'page.pay_with_cbpay', icon: CreditCard },
+    { key: 'bank', label: 'Bank Transfer', descKey: 'page.pay_by_bank_transfer', icon: Landmark },
 ];
 
 async function validateCouponCode(code: string): Promise<CouponResult> {
@@ -74,11 +74,11 @@ export default function Index({ courses = [], gateways }: Props) {
                 setApplied(data);
             } else {
                 setApplied(null);
-                setCouponError('ကူပွန် ကုဒ် မမှန်ကန်ပါ။');
+                setCouponError(tp('page.coupon_code_invalid'));
             }
         } catch {
             setApplied(null);
-            setCouponError('ကူပွန် စစ်ဆေးမှု မအောင်မြင်ပါ — ထပ်ကြိုးစားပါ။');
+            setCouponError(tp('page.coupon_check_failed'));
         } finally {
             setCheckingCoupon(false);
         }
@@ -102,7 +102,7 @@ export default function Index({ courses = [], gateways }: Props) {
             {
                 onFinish: () => setProcessing(false),
                 onSuccess: () => setDone(true),
-                onError: (errors) => setSubmitError(Object.values(errors).flat().join(' ') || 'အော်ဒါ တင်မှု မအောင်မြင်ပါ။'),
+                onError: (errors) => setSubmitError(Object.values(errors).flat().join(' ') || tp('page.order_submit_failed')),
             },
         );
     };
@@ -113,27 +113,25 @@ export default function Index({ courses = [], gateways }: Props) {
                 <Head title="Checkout" />
                 <div className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900">
                     <CheckCircle2 className="mx-auto size-16 text-emerald-500" />
-                    <h1 className="mt-4 text-2xl font-extrabold text-slate-900 dark:text-white">ငွေပေးချေမှု လက်ခံရရှိပါပြီ</h1>
+                    <h1 className="mt-4 text-2xl font-extrabold text-slate-900 dark:text-white">{tp('page.payment_received')}</h1>
                     <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                        {paidMethod === 'bank'
-                            ? 'ဘဏ် လွှဲပြေစာ တင်ပြချက် လက်ခံရရှိပါပြီ။ အတည်ပြုပြီးတာနဲ့ သင်တန်းများ ဖွင့်ပေးပါမည် (များသောအားဖြင့် 24 နာရီ အတွင်း)။'
-                            : 'ပေးချေမှု အတည်ပြုပြီးတာနဲ့ သင်တန်းကို ချက်ချင်း စတင်သင်ယူနိုင်ပါမယ်။'}
+                        {paidMethod === 'bank' ? tp('page.bank_receipt_received_hint') : tp('page.payment_confirmed_start_hint')}
                     </p>
                     <p className="mt-4 text-sm font-bold text-slate-900 dark:text-white">
-                        ပေးချေငွေ: {formatKyat(paidTotal)} · {METHODS.find((m) => m.key === paidMethod)?.label}
+                        {tp('page.amount_paid_label', { amount: formatKyat(paidTotal), method: METHODS.find((m) => m.key === paidMethod)?.label ?? '' })}
                     </p>
                     <div className="mt-6 flex flex-col gap-2">
                         <Link
                             href="/student/my-courses"
                             className="rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            သင်တန်းများ သို့ သွားရန်
+                            {tp('page.go_to_courses')}
                         </Link>
                         <Link
                             href="/student/orders"
                             className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            ဝယ်ယူမှု မှတ်တမ်း ကြည့်ရန်
+                            {tp('page.view_purchase_history')}
                         </Link>
                     </div>
                 </div>
@@ -149,8 +147,8 @@ export default function Index({ courses = [], gateways }: Props) {
                     headingLevel={1}
                     className="mt-8"
                     icon={<ShoppingCart className="size-10" />}
-                    title="ခြင်းတောင်း ဗလာဖြစ်နေပါတယ်"
-                    description="ငွေပေးချေရန် သင်တန်း အရင် ရွေးပါ။"
+                    title={tp('page.cart_empty')}
+                    description={tp('page.checkout_empty_hint')}
                     action={
                         <Link
                             href="/courses"
@@ -169,7 +167,7 @@ export default function Index({ courses = [], gateways }: Props) {
             <Head title="Checkout" />
             <div>
                 <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{tp('page.pay')}</h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ပေးချေမှု အတည်ပြုပြီးတာနဲ့ သင်တန်းကို ချက်ချင်း စတင်သင်ယူနိုင်ပါမယ်</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.checkout_confirm_hint')}</p>
             </div>
 
             {submitError && (
@@ -181,7 +179,7 @@ export default function Index({ courses = [], gateways }: Props) {
             <div className="mt-6 grid gap-6 lg:grid-cols-5">
                 <div className="space-y-6 lg:col-span-3">
                     <section className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-                        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">ဝယ်ယူမည့် သင်တန်းများ</h2>
+                        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.courses_to_buy')}</h2>
                         <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
                             {courses.map((c) => (
                                 <li key={c.id} className="flex items-center justify-between gap-3 py-3">
@@ -196,10 +194,10 @@ export default function Index({ courses = [], gateways }: Props) {
                     </section>
 
                     <section className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-                        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">ငွေပေးချေမှု နည်းလမ်း</h2>
+                        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.payment_method_heading')}</h2>
                         {enabledMethods.length === 0 && (
                             <p className="mt-4 rounded-xl bg-amber-50 p-4 text-sm font-semibold text-amber-800 dark:bg-amber-900/20 dark:text-amber-200">
-                                ငွေပေးချေမှု နည်းလမ်း အားလုံး လက်ရှိ ပိတ်ထားပါသည် — နောက်မှ ပြန်ကြိုးစားပါ။
+                                {tp('page.all_payment_methods_disabled')}
                             </p>
                         )}
                         <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -213,7 +211,7 @@ export default function Index({ courses = [], gateways }: Props) {
                                     <m.icon className={`mt-0.5 size-5 shrink-0 ${method === m.key ? 'text-teal-600' : 'text-slate-500 dark:text-slate-400'}`} />
                                     <span>
                                         <span className="block font-extrabold text-slate-900 dark:text-white">{m.label}</span>
-                                        <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{m.desc}</span>
+                                        <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{tp(m.descKey)}</span>
                                     </span>
                                     {method === m.key && <BadgeCheck className="ml-auto size-5 shrink-0 text-teal-600 dark:text-teal-300" />}
                                 </button>
@@ -223,25 +221,23 @@ export default function Index({ courses = [], gateways }: Props) {
                         {method === 'bank' ? (
                             <div className="mt-5 rounded-xl bg-slate-50 p-4 text-sm leading-6 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                                 <p className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white">
-                                    <Building2 className="size-4" /> ဘဏ် အကောင့် အချက်အလက်
+                                    <Building2 className="size-4" /> {tp('page.bank_account_details')}
                                 </p>
                                 <p className="mt-2">KBZ Bank — 0045 1234 5678 9012 (Codexa MM)</p>
                                 <p>CB Bank — 0012 3456 7890 1234 (Codexa MM)</p>
-                                <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                                    ငွေလွှဲပြီးနောက် အောက်တွင် ပြေစာ အမှတ် / မှတ်ချက် ထည့်ပါ။ အတည်ပြုရန် 24 နာရီ အထိ ကြာနိုင်ပါသည်။
-                                </p>
+                                <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{tp('page.bank_transfer_receipt_hint')}</p>
                                 <input
-                                    aria-label="ပြေစာ အမှတ် / လွှဲခဲ့သော ဖုန်း / အမည်"
+                                    aria-label={tp('page.receipt_reference_label')}
                                     value={receiptNote}
                                     onChange={(e) => setReceiptNote(e.target.value)}
-                                    placeholder="ပြေစာ အမှတ် / လွှဲခဲ့သော ဖုန်း / အမည်"
+                                    placeholder={tp('page.receipt_reference_label')}
                                     className="mt-3 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                                 />
                             </div>
                         ) : (
                             <div className="mt-5">
                                 <label htmlFor="student-checkout-1" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">
-                                    {METHODS.find((m) => m.key === method)?.label} ဖုန်းနံပါတ်
+                                    {tp('page.method_phone_number', { method: METHODS.find((m) => m.key === method)?.label ?? '' })}
                                 </label>
                                 <input
                                     id="student-checkout-1"
@@ -251,7 +247,7 @@ export default function Index({ courses = [], gateways }: Props) {
                                     inputMode="tel"
                                     className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                 />
-                                <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">ငွေပေးချေရန် အတည်ပြု link ကို ဤဖုန်းနံပါတ်သို့ ပို့ပေးပါမည်။</p>
+                                <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">{tp('page.payment_link_sms_hint')}</p>
                             </div>
                         )}
                     </section>
@@ -261,26 +257,27 @@ export default function Index({ courses = [], gateways }: Props) {
                     <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.overview')}</h2>
                     <div className="mt-4 space-y-2 text-sm">
                         <div className="flex justify-between">
-                            <span className="text-slate-500 dark:text-slate-400">သင်တန်း {courses.length} ခု</span>
+                            <span className="text-slate-500 dark:text-slate-400">{tp('page.courses_count_label', { count: courses.length })}</span>
                             <span className="font-bold text-slate-900 dark:text-white">{formatKyat(subtotal)}</span>
                         </div>
                         {applied?.valid && (
                             <div className="flex justify-between">
                                 <span className="text-slate-500 dark:text-slate-400">
-                                    ကူပွန် {applied.code} {applied.discount_type === 'percent' ? `(${applied.discount_value}%)` : ''}
+                                    {tp('page.coupon_label', { code: applied.code ?? '' })}{' '}
+                                    {applied.discount_type === 'percent' ? `(${applied.discount_value}%)` : ''}
                                 </span>
                                 <span className="font-bold text-emerald-600">−{formatKyat(discount)}</span>
                             </div>
                         )}
                         <div className="flex justify-between border-t border-slate-200 pt-3 text-base dark:border-slate-700">
-                            <span className="font-extrabold text-slate-900 dark:text-white">ပေးရမည့် စုစုပေါင်း</span>
+                            <span className="font-extrabold text-slate-900 dark:text-white">{tp('page.total_to_pay')}</span>
                             <span className="font-extrabold text-teal-700 dark:text-teal-300">{formatKyat(total)}</span>
                         </div>
                     </div>
 
                     <div className="mt-5">
                         <label htmlFor="student-checkout-2" className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-200">
-                            <Tag className="size-4" /> ကူပွန် ကုဒ်
+                            <Tag className="size-4" /> {tp('page.coupon_code_label')}
                         </label>
                         <div className="flex gap-2">
                             <input
@@ -298,7 +295,7 @@ export default function Index({ courses = [], gateways }: Props) {
                                 disabled={checkingCoupon}
                                 className="shrink-0 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                အသုံးပြုရန်
+                                {tp('page.apply_label')}
                             </button>
                         </div>
                         {couponError && (
@@ -308,8 +305,9 @@ export default function Index({ courses = [], gateways }: Props) {
                         )}
                         {applied?.valid && (
                             <p className="mt-1.5 text-xs font-bold text-emerald-600">
-                                ကူပွန် အသုံးပြုပြီးပါပြီ —{' '}
-                                {applied.discount_type === 'percent' ? `${applied.discount_value}%` : formatKyat(applied.discount_value ?? 0)} လျှော့ပေးထားသည်။
+                                {tp('page.coupon_applied_discount', {
+                                    discount: applied.discount_type === 'percent' ? `${applied.discount_value}%` : formatKyat(applied.discount_value ?? 0),
+                                })}
                             </p>
                         )}
                     </div>
@@ -319,10 +317,10 @@ export default function Index({ courses = [], gateways }: Props) {
                         disabled={enabledMethods.length === 0 || (method !== 'bank' && phone.trim().length < 7) || processing}
                         className="mt-6 w-full rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                     >
-                        {formatKyat(total)} ပေးချေရန်
+                        {tp('page.pay_amount', { amount: formatKyat(total) })}
                     </button>
                     <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-slate-500 dark:text-slate-400">
-                        <ShieldCheck className="size-3.5" /> ငွေပေးချေမှု လုံခြုံစွာ ကာကွယ်ထားပါသည် · 7 ရက် ငွေပြန်အမ်းမည်
+                        <ShieldCheck className="size-3.5" /> {tp('page.secure_payment_refund_note')}
                     </p>
                 </div>
             </div>

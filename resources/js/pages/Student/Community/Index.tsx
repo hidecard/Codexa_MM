@@ -63,15 +63,15 @@ export default function Index({ posts: postsPage, categories = [], activeCategor
                     setBody('');
                     setShowForm(false);
                     if (cat !== 'All') setCat('All');
-                    setNotice('ပို့စ် တင်ပြီးပါပြီ');
+                    setNotice(tp('page.post_published'));
                 },
             },
         );
     };
 
     const removePost = (id: number) => {
-        if (confirm('ဒီ ပို့စ်ကို ဖျက်မှာ သေချာပါသလား?')) {
-            router.delete(`/student/community/${id}`, { preserveScroll: true, onSuccess: () => setNotice('ပို့စ် ဖျက်ပြီးပါပြီ') });
+        if (confirm(tp('page.delete_post_confirm'))) {
+            router.delete(`/student/community/${id}`, { preserveScroll: true, onSuccess: () => setNotice(tp('page.post_deleted')) });
         }
     };
 
@@ -83,14 +83,14 @@ export default function Index({ posts: postsPage, categories = [], activeCategor
                     <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
                         <Users className="size-7 text-teal-600 dark:text-teal-300" /> Community
                     </h1>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">မေးခွန်းများ မေးမြန်းခြင်း၊ အတွေ့အကြုံများ မျှဝေခြင်းနှင့် အချင်းချင်း ကူညီခြင်း</p>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.community_intro')}</p>
                 </div>
                 <button
                     aria-expanded={showForm}
                     onClick={() => setShowForm((s) => !s)}
                     className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 >
-                    <PenLine className="size-4" /> ပို့စ် အသစ် ရေးရန်
+                    <PenLine className="size-4" /> {tp('page.write_new_post')}
                 </button>
             </div>
 
@@ -105,13 +105,13 @@ export default function Index({ posts: postsPage, categories = [], activeCategor
 
             {showForm && (
                 <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-                    <h2 className="font-extrabold text-slate-900 dark:text-white">ဆွေးနွေးချက် အသစ်</h2>
+                    <h2 className="font-extrabold text-slate-900 dark:text-white">{tp('page.new_discussion')}</h2>
                     <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_160px]">
                         <input
                             aria-label={tp('page.category')}
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder="ခေါင်းစဉ် ရေးရန်…"
+                            placeholder={tp('page.write_title_placeholder')}
                             className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                         />
                         <select
@@ -128,11 +128,11 @@ export default function Index({ posts: postsPage, categories = [], activeCategor
                         </select>
                     </div>
                     <textarea
-                        aria-label="အသေးစိတ် ရေးရန်… (မဖြစ်မနေ မဟုတ်)"
+                        aria-label={tp('page.write_details_optional_placeholder')}
                         value={body}
                         onChange={(e) => setBody(e.target.value)}
                         rows={3}
-                        placeholder="အသေးစိတ် ရေးရန်… (မဖြစ်မနေ မဟုတ်)"
+                        placeholder={tp('page.write_details_optional_placeholder')}
                         className="mt-3 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                     />
                     <button
@@ -140,7 +140,7 @@ export default function Index({ posts: postsPage, categories = [], activeCategor
                         disabled={!title.trim()}
                         className="mt-3 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                     >
-                        တင်ရန်
+                        {tp('page.post_button')}
                     </button>
                 </div>
             )}
@@ -153,7 +153,7 @@ export default function Index({ posts: postsPage, categories = [], activeCategor
                         onClick={() => setCat(c)}
                         className={`rounded-full px-4 py-2 text-sm font-bold ${cat === c ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
-                        {c === 'All' ? 'အားလုံး' : c}
+                        {c === 'All' ? tp('page.all') : c}
                     </button>
                 ))}
             </div>
@@ -180,9 +180,9 @@ export default function Index({ posts: postsPage, categories = [], activeCategor
                                 </span>
                                 {p.mine && (
                                     <button
-                                        aria-label="ပို့စ် ဖျက်ရန်"
+                                        aria-label={tp('page.delete_post_label')}
                                         onClick={() => removePost(p.id)}
-                                        title="ပို့စ် ဖျက်ရန်"
+                                        title={tp('page.delete_post_label')}
                                         className="shrink-0 rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
                                         <Trash2 className="size-4" />
@@ -210,7 +210,7 @@ export default function Index({ posts: postsPage, categories = [], activeCategor
                                     href={`/student/community/${p.id}`}
                                     className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    <MessageCircle className="size-4" /> မှတ်ချက် {p.comments}
+                                    <MessageCircle className="size-4" /> {tp('page.comments_count_label', { count: p.comments })}
                                 </Link>
                                 <button
                                     aria-pressed={saved}
@@ -218,7 +218,7 @@ export default function Index({ posts: postsPage, categories = [], activeCategor
                                     className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold ${saved ? 'border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-800 dark:bg-teal-900/20' : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                                 >
                                     <Bookmark className={`size-4 ${saved ? 'fill-teal-600 text-teal-600 dark:text-teal-300' : ''}`} />{' '}
-                                    {saved ? 'သိမ်းထားပြီး' : 'သိမ်းရန်'}
+                                    {saved ? tp('page.saved_label') : tp('common.save')}
                                 </button>
                             </div>
                         </article>
@@ -226,7 +226,7 @@ export default function Index({ posts: postsPage, categories = [], activeCategor
                 })}
                 {filtered.length === 0 && (
                     <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">
-                        ပို့စ် မရှိသေးပါ — ပထမဆုံး ပို့စ် ရေးလိုက်ပါ။
+                        {tp('page.no_posts_yet')}
                     </p>
                 )}
             </div>

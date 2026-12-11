@@ -3,6 +3,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, Clock, ListChecks, PlayCircle, Trophy } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type Question = {
     id: number;
@@ -30,6 +31,7 @@ type Props = {
 };
 
 export default function Show({ quiz, activeAttempt = null }: Props) {
+    const { t: tp } = useTranslation();
     const { data, setData, post, processing } = useForm({
         answers: [] as { question_id: number; answer: string | number | number[] }[],
     });
@@ -98,7 +100,7 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                 href="/student/quizzes"
                 className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:hover:text-teal-200 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
-                <ChevronLeft className="size-4" /> Quiz အားလုံး
+                <ChevronLeft className="size-4" /> {tp('page.all_quizzes_label')}
             </Link>
             <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -110,39 +112,38 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
             <div className="mt-4 flex flex-wrap items-center gap-2">
                 {quiz.time_limit ? (
                     <Badge variant="secondary" className="gap-1">
-                        <Clock className="size-3" /> {quiz.time_limit} မိနစ်
+                        <Clock className="size-3" /> {tp('page.minutes_option', { count: quiz.time_limit })}
                     </Badge>
                 ) : (
-                    <Badge variant="secondary">အချိန် ကန့်သတ်မရှိ</Badge>
+                    <Badge variant="secondary">{tp('page.no_time_limit')}</Badge>
                 )}
                 <Badge variant="outline" className="gap-1">
-                    <Trophy className="size-3" /> အောင်မှတ် {quiz.pass_mark}%
+                    <Trophy className="size-3" /> {tp('page.pass_mark_label', { mark: quiz.pass_mark })}
                 </Badge>
                 <Badge variant="outline" className="gap-1">
-                    <ListChecks className="size-3" /> မေးခွန်း {quiz.questions.length} ခု · စုစုပေါင်း {totalPoints} မှတ်
+                    <ListChecks className="size-3" /> {tp('page.quiz_questions_points_summary', { count: quiz.questions.length, points: totalPoints })}
                 </Badge>
             </div>
 
             {!activeAttempt ? (
                 <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
-                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">စတင် ဖြေဆိုရန် အဆင်သင့်ဖြစ်ပြီလား?</h2>
+                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.ready_to_start_quiz')}</h2>
                     <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                        ဤ Quiz တွင် မေးခွန်း {quiz.questions.length} ခု ပါဝင်သည်။
-                        {quiz.time_limit ? ` အချိန်ကန့်သတ်ချက် ${quiz.time_limit} မိနစ် ဖြစ်သည်။` : ' အချိန် ကန့်သတ်ချက် မရှိပါ။'} အောင်မြင်ရန် အနည်းဆုံး {quiz.pass_mark}% ရရှိရမည်။
+                        {tp('page.quiz_contains_questions', { count: quiz.questions.length })}
+                        {quiz.time_limit ? tp('page.quiz_time_limit_sentence', { minutes: quiz.time_limit }) : tp('page.quiz_no_time_limit_sentence')}{' '}
+                        {tp('page.quiz_pass_requirement', { mark: quiz.pass_mark })}
                     </p>
                     <Button onClick={handleStart} size="lg" className="mt-5 bg-teal-600 hover:bg-teal-700" disabled={processing}>
                         <PlayCircle className="mr-2 size-4" />
-                        Quiz စတင်ရန်
+                        {tp('page.start_quiz_label')}
                     </Button>
                 </div>
             ) : (
                 <form onSubmit={handleSubmit} className="mt-8 space-y-6">
                     <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                         <div className="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
-                            <span>
-                                ဖြေပြီးသား {answeredCount}/{quiz.questions.length} ခု
-                            </span>
-                            <Badge variant="secondary">ဖြေဆိုနေဆဲ</Badge>
+                            <span>{tp('page.answered_count_label', { answered: answeredCount, total: quiz.questions.length })}</span>
+                            <Badge variant="secondary">{tp('page.answering_label')}</Badge>
                         </div>
                         <div aria-hidden="true" className="h-2 w-40 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                             <div
@@ -159,13 +160,15 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                                     <div className="flex items-start justify-between gap-4">
                                         <div className="flex-1">
                                             <h3 className="font-bold text-slate-900 dark:text-white">
-                                                မေးခွန်း {index + 1}{' '}
-                                                <span className="font-normal text-slate-500 dark:text-slate-400">({question.points} မှတ်)</span>
+                                                {tp('page.question_number_label', { number: index + 1 })}{' '}
+                                                <span className="font-normal text-slate-500 dark:text-slate-400">
+                                                    {tp('page.points_label', { points: question.points })}
+                                                </span>
                                             </h3>
                                             <p className="mt-1 text-slate-700 dark:text-slate-200">{question.question}</p>
                                         </div>
                                         <Badge variant={isAnswered(question.id) ? 'default' : 'outline'} className="shrink-0">
-                                            {isAnswered(question.id) ? 'ဖြေပြီးပါပြီ' : 'မဖြေရသေး'}
+                                            {isAnswered(question.id) ? tp('page.solved_label') : tp('page.not_answered_yet')}
                                         </Badge>
                                     </div>
 
@@ -222,15 +225,15 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                                             })
                                         ) : question.type === 'short_answer' ? (
                                             <input
-                                                aria-label="သင်၏ အဖြေကို ရေးပါ"
+                                                aria-label={tp('page.write_your_answer_label')}
                                                 type="text"
                                                 value={(data.answers.find((a) => a.question_id === question.id)?.answer as string) || ''}
                                                 onChange={(e) => handleShortAnswerChange(question.id, e.target.value)}
-                                                placeholder="သင်၏ အဖြေကို ရေးပါ…"
+                                                placeholder={tp('page.write_your_answer_placeholder')}
                                                 className="w-full rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                             />
                                         ) : (
-                                            <p className="text-sm text-slate-500">ဤမေးခွန်း အမျိုးအစားကို မပံ့ပိုးပါ</p>
+                                            <p className="text-sm text-slate-500">{tp('page.question_type_unsupported')}</p>
                                         )}
                                     </div>
                                 </div>
@@ -243,10 +246,10 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                             href="/student/quizzes"
                             className="text-sm font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            နောက်မှ ဖြေရန်
+                            {tp('page.answer_later_label')}
                         </Link>
                         <Button type="submit" disabled={processing || answeredCount === 0} className="bg-teal-600 hover:bg-teal-700">
-                            Quiz တင်ပြရန်
+                            {tp('page.submit_quiz_label')}
                         </Button>
                     </div>
                 </form>

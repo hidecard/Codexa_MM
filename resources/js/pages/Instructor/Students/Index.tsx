@@ -41,15 +41,15 @@ export default function Index({
     const avg = avgProgress;
 
     return (
-        <LmsShell title="ဆရာ၏ ကျောင်းသားများ" nav="instructor">
-            <Head title="ဆရာ၏ ကျောင်းသားများ" />
+        <LmsShell title={tp('page.instructor_students_title')} nav="instructor">
+            <Head title={tp('page.instructor_students_title')} />
             <PageIntro
                 eyebrow="INSTRUCTOR"
-                title="ဆရာ၏ ကျောင်းသားများ"
-                description="သင့် သင်တန်းတွေမှာ စာရင်းသွင်းထားတဲ့ ကျောင်းသားတွေရဲ့ တိုးတက်မှုကို ကြည့်ပြီး message ပို့နိုင်ပါတယ်"
+                title={tp('page.instructor_students_title')}
+                description={tp('page.instructor_students_intro')}
                 actions={
                     <a href="/instructor/students" className={btnGhostCls}>
-                        <Download className="size-4" /> ကျောင်းသားစာရင်း ဒေါင်းလုဒ်ရန်
+                        <Download className="size-4" /> {tp('page.download_student_list')}
                     </a>
                 }
             />
@@ -66,12 +66,12 @@ export default function Index({
             </div>
 
             <p className={`mt-4 text-sm font-semibold ${mutedCls}`}>
-                ကျောင်းသား {formatNumber(students.total)} ဦး · ပျမ်းမျှ တိုးတက်မှု {avg}%
+                {tp('page.instructor_students_progress_summary', { count: formatNumber(students.total), avg })}
             </p>
 
             {list.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ဒီ သင်တန်းမှာ ကျောင်းသား မရှိသေးပါ" description="ကျောင်းသားတွေ စာရင်းသွင်းရင် ဒီမှာ ပေါ်လာပါမယ်" />
+                    <EmptyBox title={tp('page.instructor_no_students_in_course')} description={tp('page.instructor_students_appear_hint')} />
                 </div>
             ) : (
                 <div className="mt-4 space-y-3.5">
@@ -84,7 +84,8 @@ export default function Index({
                                     {s.xp > 0 && <span className={`text-[.78rem] font-semibold ${mutedCls}`}> · {formatNumber(s.xp)} XP</span>}
                                 </p>
                                 <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
-                                    {s.courseTitle} · နောက်ဆုံး တက်ရောက်မှု {s.last}
+                                    {s.courseTitle}
+                                    {tp('page.instructor_last_active_suffix', { last: s.last })}
                                 </p>
                                 <div className="mt-2 flex items-center gap-3">
                                     <div className="flex-1">
@@ -94,7 +95,7 @@ export default function Index({
                                 </div>
                             </div>
                             <Link href="/instructor/qa" className={`${btnGhostCls} flex-none`}>
-                                <MessageSquare className="size-4" /> Message ပို့ရန်
+                                <MessageSquare className="size-4" /> {tp('page.send_message')}
                             </Link>
                         </LmsCard>
                     ))}

@@ -53,14 +53,14 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
     const earnedPoints = attempt.answers.filter((a) => a.is_correct).reduce((sum, a) => sum + a.points, 0);
 
     return (
-        <LmsShell title="ဖြေဆိုမှု အသေးစိတ်" nav="instructor">
-            <Head title={`ဖြေဆိုမှု အသေးစိတ် · ${quiz.title}`} />
+        <LmsShell title={tp('page.instructor_attempt_detail_title')} nav="instructor">
+            <Head title={tp('page.instructor_attempt_detail_named', { title: quiz.title })} />
             <PageIntro
-                title="ဖြေဆိုမှု အသေးစိတ်"
+                title={tp('page.instructor_attempt_detail_title')}
                 description={`${quiz.title} · ${attempt.student?.name ?? 'Unknown'}`}
                 actions={
                     <Link href={`/instructor/quizzes/${quiz.id}/results`} className={btnGhostCls}>
-                        <ArrowLeft className="size-4" /> ရလဒ်များ ပြန်ကြည့်ရန်
+                        <ArrowLeft className="size-4" /> {tp('page.instructor_back_to_results')}
                     </Link>
                 }
             />
@@ -68,7 +68,7 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
             <div className="mt-6 grid gap-6 lg:grid-cols-3">
                 <div className="space-y-6 lg:col-span-2">
                     <LmsCard className="p-5 sm:p-6">
-                        <h2 className={`text-lg font-extrabold ${inkCls}`}>ကျောင်းသား အဖြေများ</h2>
+                        <h2 className={`text-lg font-extrabold ${inkCls}`}>{tp('page.instructor_student_answers')}</h2>
                         <div className="mt-4 space-y-6">
                             {attempt.answers.map((answer, index) => (
                                 <div
@@ -78,17 +78,17 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
                                     <div className="flex items-start justify-between gap-4">
                                         <div className="flex-1">
                                             <h3 className={`font-medium ${inkCls}`}>
-                                                မေးခွန်း {index + 1} <span className={cn('font-normal', mutedCls)}>({answer.points} မှတ်)</span>
+                                                {tp('page.instructor_question_points', { number: index + 1, points: answer.points })}
                                             </h3>
                                             <p className={`mt-1 ${inkCls}`}>{answer.question}</p>
                                         </div>
                                         {answer.is_correct ? (
                                             <Pill tone="teal">
-                                                <CheckCircle className="mr-1 size-3" /> မှန်ပါတယ်
+                                                <CheckCircle className="mr-1 size-3" /> {tp('page.instructor_correct_pill')}
                                             </Pill>
                                         ) : (
                                             <Pill tone="rose">
-                                                <XCircle className="mr-1 size-3" /> မှားပါတယ်
+                                                <XCircle className="mr-1 size-3" /> {tp('page.instructor_wrong_pill')}
                                             </Pill>
                                         )}
                                     </div>
@@ -164,7 +164,9 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
                                         ) : answer.question_type === 'short_answer' ? (
                                             <div className="space-y-2">
                                                 <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-[#1e2c52] dark:bg-[#0d1730]">
-                                                    <span className={cn('font-mono text-sm', inkCls)}>{(answer.answer as string) || '(အဖြေ မရှိ)'}</span>
+                                                    <span className={cn('font-mono text-sm', inkCls)}>
+                                                        {(answer.answer as string) || tp('page.instructor_no_answer')}
+                                                    </span>
                                                     {answer.is_correct ? (
                                                         <CheckCircle className="size-5 text-green-600" />
                                                     ) : (
@@ -175,20 +177,21 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
                                                     <div className="flex items-center gap-3 rounded-lg border border-green-200 bg-green-50 p-3 dark:border-green-900 dark:bg-green-950/30">
                                                         <CheckCircle className="size-5 text-green-600" />
                                                         <span className={inkCls}>
-                                                            အဖြေမှန်: <span className="font-mono">{answer.correct_option}</span>
+                                                            {tp('page.instructor_correct_answer_prefix')}{' '}
+                                                            <span className="font-mono">{answer.correct_option}</span>
                                                         </span>
                                                     </div>
                                                 )}
                                             </div>
                                         ) : (
-                                            <p className={`text-sm ${mutedCls}`}>မပံ့ပိုးသော မေးခွန်း အမျိုးအစား</p>
+                                            <p className={`text-sm ${mutedCls}`}>{tp('page.instructor_unsupported_question_type')}</p>
                                         )}
                                     </div>
 
                                     {answer.explanation && quiz.show_correct_answers && (
                                         <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-900 dark:bg-blue-950/30">
                                             <p className="text-sm text-blue-800 dark:text-blue-200">
-                                                <strong>ရှင်းလင်းချက်:</strong> {answer.explanation}
+                                                <strong>{tp('page.instructor_explanation_prefix')}</strong> {answer.explanation}
                                             </p>
                                         </div>
                                     )}
@@ -200,7 +203,7 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
 
                 <div className="space-y-4">
                     <LmsCard className="p-5">
-                        <h2 className={`text-lg font-extrabold ${inkCls}`}>ကျောင်းသား အချက်အလက်</h2>
+                        <h2 className={`text-lg font-extrabold ${inkCls}`}>{tp('page.instructor_student_info')}</h2>
                         <div className="mt-3 flex items-center gap-3">
                             <Avatar init={initials(attempt.student?.name ?? '?')} color="#0ea892" />
                             <div>
@@ -211,17 +214,17 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
                     </LmsCard>
 
                     <LmsCard className="p-5">
-                        <h2 className={`text-lg font-extrabold ${inkCls}`}>ဖြေဆိုမှု အကျဉ်းချုပ်</h2>
+                        <h2 className={`text-lg font-extrabold ${inkCls}`}>{tp('page.instructor_attempt_summary')}</h2>
                         <div className="mt-4 text-center">
                             <div className={`text-4xl font-extrabold ${inkCls}`}>{attempt.score}%</div>
-                            <div className={`text-sm ${mutedCls}`}>
-                                {earnedPoints} / {totalPoints} မှတ်
-                            </div>
+                            <div className={`text-sm ${mutedCls}`}>{tp('page.instructor_points_fraction', { earned: earnedPoints, total: totalPoints })}</div>
                         </div>
                         <div className="mt-4 space-y-2 text-sm">
                             <div className="flex justify-between">
                                 <span className={mutedCls}>{tp('page.status')}</span>
-                                <span className={cn('font-medium', passed ? 'text-green-600' : 'text-rose-600')}>{passed ? 'အောင်မြင်' : 'ကျရှုံး'}</span>
+                                <span className={cn('font-medium', passed ? 'text-green-600' : 'text-rose-600')}>
+                                    {passed ? tp('page.succeeded_status') : tp('page.instructor_failed_label')}
+                                </span>
                             </div>
                             <div className="flex justify-between">
                                 <span className={mutedCls}>{tp('page.correct_answer')}</span>
@@ -230,11 +233,11 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
                                 </span>
                             </div>
                             <div className="flex justify-between">
-                                <span className={mutedCls}>စတင်ချိန်</span>
+                                <span className={mutedCls}>{tp('page.instructor_started_at')}</span>
                                 <span className={cn('font-medium', inkCls)}>{formatDate(attempt.started_at)}</span>
                             </div>
                             <div className="flex justify-between">
-                                <span className={mutedCls}>ပြီးဆုံးချိန်</span>
+                                <span className={mutedCls}>{tp('page.instructor_finished_at')}</span>
                                 <span className={cn('font-medium', inkCls)}>{formatDate(attempt.completed_at)}</span>
                             </div>
                         </div>

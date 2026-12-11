@@ -53,10 +53,10 @@ export default function Profile({ user, profile, stats, courses = [] }: Props) {
             <PageIntro
                 eyebrow="INSTRUCTOR"
                 title="Instructor Profile"
-                description="ကျောင်းသားတွေ မြင်ရမယ့် သင့် profile အချက်အလက်များ"
+                description={tp('page.instructor_profile_intro')}
                 actions={
                     <Link href="/instructors" className={btnGhostCls}>
-                        Public Instructor Page ကြည့်ရန်
+                        {tp('page.instructor_view_public_page')}
                     </Link>
                 }
             />
@@ -82,12 +82,24 @@ export default function Profile({ user, profile, stats, courses = [] }: Props) {
                     </div>
                 </div>
                 <div className="mt-6 grid gap-3.5 sm:grid-cols-3">
-                    <StatCard label={tp('page.course')} value={String(stats?.courses ?? 0)} sub="Published သင်တန်းများ" icon={BookOpen} tone="purple" />
-                    <StatCard label={tp('page.total_students')} value={(stats?.students ?? 0).toLocaleString()} sub="စာရင်းသွင်းထားသူ" icon={Users} tone="blue" />
+                    <StatCard
+                        label={tp('page.course')}
+                        value={String(stats?.courses ?? 0)}
+                        sub={tp('page.instructor_published_courses_sub')}
+                        icon={BookOpen}
+                        tone="purple"
+                    />
+                    <StatCard
+                        label={tp('page.total_students')}
+                        value={(stats?.students ?? 0).toLocaleString()}
+                        sub={tp('page.instructor_enrolled_sub')}
+                        icon={Users}
+                        tone="blue"
+                    />
                     <StatCard
                         label={tp('page.average_rating')}
                         value={(stats?.avgRating ?? 0).toFixed(1)}
-                        sub={`Review ${(stats?.reviewCount ?? 0).toLocaleString()} ခု`}
+                        sub={tp('page.instructor_reviews_count_sub', { count: (stats?.reviewCount ?? 0).toLocaleString() })}
                         icon={Star}
                         tone="amber"
                     />
@@ -95,7 +107,7 @@ export default function Profile({ user, profile, stats, courses = [] }: Props) {
             </LmsCard>
 
             <LmsCard className="mt-6 p-5 sm:p-6">
-                <h2 className={`text-lg font-extrabold ${inkCls}`}>Profile ပြင်ဆင်ရန်</h2>
+                <h2 className={`text-lg font-extrabold ${inkCls}`}>{tp('page.instructor_edit_profile')}</h2>
                 <form onSubmit={submit} className="mt-4 grid gap-5">
                     <div className="grid gap-5 sm:grid-cols-2">
                         <div>
@@ -110,7 +122,7 @@ export default function Profile({ user, profile, stats, courses = [] }: Props) {
                     </div>
                     <div className="grid gap-5 sm:grid-cols-2">
                         <div>
-                            <Input label="ဖုန်းနံပါတ်" value={data.phone} onChange={(e) => setData('phone', e.target.value)} />
+                            <Input label={tp('page.instructor_phone_label')} value={data.phone} onChange={(e) => setData('phone', e.target.value)} />
                             {errors.phone && (
                                 <p role="alert" className="mt-1 text-xs text-rose-600">
                                     {errors.phone}
@@ -118,7 +130,7 @@ export default function Profile({ user, profile, stats, courses = [] }: Props) {
                             )}
                         </div>
                         <div>
-                            <Input label="လိပ်စာ" value={data.address} onChange={(e) => setData('address', e.target.value)} />
+                            <Input label={tp('page.instructor_address_label')} value={data.address} onChange={(e) => setData('address', e.target.value)} />
                             {errors.address && (
                                 <p role="alert" className="mt-1 text-xs text-rose-600">
                                     {errors.address}
@@ -128,7 +140,7 @@ export default function Profile({ user, profile, stats, courses = [] }: Props) {
                     </div>
                     <div>
                         <label htmlFor="instructor-profile-1" className={labelCls}>
-                            ကိုယ်ရေးအကျဉ်း (Bio)
+                            {tp('page.instructor_bio_label')}
                         </label>
                         <Textarea id="instructor-profile-1" rows={4} value={data.bio} onChange={(e) => setData('bio', e.target.value)} />
                         {errors.bio && (
@@ -139,14 +151,14 @@ export default function Profile({ user, profile, stats, courses = [] }: Props) {
                     </div>
                     <div>
                         <button type="submit" className={btnAccentCls} disabled={processing}>
-                            Profile သိမ်းရန်
+                            {tp('page.instructor_save_profile')}
                         </button>
                     </div>
                 </form>
             </LmsCard>
 
             <LmsCard className="mt-6 p-5 sm:p-6">
-                <h2 className={`text-lg font-extrabold ${inkCls}`}>သင်ကြားတဲ့ သင်တန်းများ</h2>
+                <h2 className={`text-lg font-extrabold ${inkCls}`}>{tp('page.instructor_courses_you_teach')}</h2>
                 {courses.length === 0 ? (
                     <p className={`mt-3 text-sm ${mutedCls}`}>{tp('page.no_courses_yet')}</p>
                 ) : (
@@ -160,7 +172,8 @@ export default function Profile({ user, profile, stats, courses = [] }: Props) {
                                     {c.title}
                                 </Link>
                                 <span className={mutedCls}>
-                                    ကျောင်းသား {c.students.toLocaleString()} ဦး{c.rating !== null ? ` · Rating ${c.rating}` : ''}
+                                    {tp('page.instructor_students_count_line', { count: c.students.toLocaleString() })}
+                                    {c.rating !== null ? ` · Rating ${c.rating}` : ''}
                                 </span>
                             </li>
                         ))}

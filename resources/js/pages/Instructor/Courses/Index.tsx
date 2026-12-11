@@ -32,7 +32,7 @@ export default function Index({ courses = [] }: { courses: Course[] }) {
     const [tab, setTab] = useState<'all' | 'published' | 'draft' | 'archived'>('all');
 
     const destroy = (id: number) => {
-        if (confirm('ဒီ သင်တန်းကို ဖျက်မှာ သေချာပါသလား?')) router.delete(`/instructor/courses/${id}`);
+        if (confirm(tp('page.instructor_delete_course_confirm'))) router.delete(`/instructor/courses/${id}`);
     };
 
     const filtered = courses.filter((c) => {
@@ -42,14 +42,14 @@ export default function Index({ courses = [] }: { courses: Course[] }) {
     });
 
     return (
-        <LmsShell title="ဆရာ၏ သင်တန်းများ" nav="instructor">
-            <Head title="ဆရာ၏ သင်တန်းများ" />
+        <LmsShell title={tp('page.instructor_courses_title')} nav="instructor">
+            <Head title={tp('page.instructor_courses_title')} />
             <PageIntro
-                title="ဆရာ၏ သင်တန်းများ"
-                description="သင် သင်ကြားတဲ့ သင်တန်းများ — အသစ် ဖန်တီးရင် Catalog နဲ့ Admin သင်တန်း စီမံရန် နှစ်ခုလုံးမှာ ပေါ်ပါတယ်"
+                title={tp('page.instructor_courses_title')}
+                description={tp('page.instructor_courses_intro')}
                 actions={
                     <Link href="/instructor/courses/create" className={btnAccentCls}>
-                        <Plus className="size-4" /> သင်တန်း အသစ် ဖန်တီးရန်
+                        <Plus className="size-4" /> {tp('page.create_new_course')}
                     </Link>
                 }
             />
@@ -61,7 +61,7 @@ export default function Index({ courses = [] }: { courses: Course[] }) {
                         aria-label={tp('page.search_course_short')}
                         type="search"
                         className={`${inputCls} pl-9`}
-                        placeholder="သင်တန်း ရှာရန်…"
+                        placeholder={tp('page.search_course_placeholder')}
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                     />
@@ -80,12 +80,14 @@ export default function Index({ courses = [] }: { courses: Course[] }) {
                         Archived
                     </Chip>
                 </div>
-                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>သင်တန်း {formatNumber(filtered.length)} ခု</p>
+                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>
+                    {tp('page.instructor_courses_count_label', { count: formatNumber(filtered.length) })}
+                </p>
             </div>
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title={tp('page.no_courses_short')} description="သင်တန်း အသစ် ဖန်တီးပြီး သင်ရိုးကို Curriculum Builder မှာ ပြင်နိုင်ပါတယ်။" />
+                    <EmptyBox title={tp('page.no_courses_short')} description={tp('page.instructor_no_courses_hint')} />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
@@ -104,26 +106,30 @@ export default function Index({ courses = [] }: { courses: Course[] }) {
                                         {statusPill(course.status)}
                                     </div>
                                     <p className={`mt-1 text-[.8rem] ${mutedCls}`}>
-                                        {course.category?.name ?? 'Uncategorized'} · {course.level} · Module {course.modules_count} ခု · ကျောင်းသား{' '}
-                                        {formatNumber(students)} ဦး
+                                        {course.category?.name ?? 'Uncategorized'} · {course.level}{' '}
+                                        {tp('page.instructor_modules_students_meta', { modules: course.modules_count, students: formatNumber(students) })}
                                     </p>
                                     <p className={`mt-1 text-[.84rem] font-bold ${inkCls}`}>
-                                        {course.pricing_type === 'free' ? 'အခမဲ့ သင်တန်း' : `ဈေးနှုန်း ${formatKyat(price)}`}
+                                        {course.pricing_type === 'free'
+                                            ? tp('page.instructor_free_course')
+                                            : tp('page.instructor_price_value', { price: formatKyat(price) })}
                                         {revenue > 0 && (
                                             <>
                                                 {' '}
-                                                · ဝင်ငွေ {formatKyat(revenue)} · ခွဲဝေငွေ{' '}
-                                                <span className="text-teal-700 dark:text-teal-300">{formatKyat(Math.round(revenue * 0.5))}</span>
+                                                {tp('page.instructor_revenue_share_meta', {
+                                                    revenue: formatKyat(revenue),
+                                                    share: formatKyat(Math.round(revenue * 0.5)),
+                                                })}
                                             </>
                                         )}
                                     </p>
                                 </div>
                                 <div className="flex flex-none flex-wrap gap-2">
                                     <Link href={`/courses/${course.slug}`} className={btnGhostCls}>
-                                        <Eye className="size-4" /> ကြည့်ရန်
+                                        <Eye className="size-4" /> {tp('page.view')}
                                     </Link>
                                     <Link href={`/instructor/courses/${course.id}/edit`} className={btnGhostCls}>
-                                        <Pencil className="size-4" /> သင်ရိုး ပြင်ရန်
+                                        <Pencil className="size-4" /> {tp('page.instructor_edit_curriculum')}
                                     </Link>
                                     <button
                                         type="button"

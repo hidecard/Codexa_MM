@@ -3,6 +3,7 @@ import { Briefcase, Check, ChevronDown, Clock3, MapPin, Wallet } from 'lucide-re
 import { useState } from 'react';
 import { PublicLayout } from '@/components/shared/public-layout';
 import { JOB_TYPES, SAMPLE_JOBS, formatCount } from './sample-data';
+import { useTranslation } from '@/lib/i18n';
 
 type Props = {
     jobs?: {
@@ -21,6 +22,7 @@ type Props = {
 };
 
 export default function Jobs({ jobs: apiJobs }: Props) {
+    const { t: tp } = useTranslation();
     const jobs = apiJobs && apiJobs.length > 0 ? apiJobs : SAMPLE_JOBS;
     const [type, setType] = useState('All');
     const [openId, setOpenId] = useState<number | null>(null);
@@ -30,17 +32,15 @@ export default function Jobs({ jobs: apiJobs }: Props) {
 
     return (
         <PublicLayout>
-            <Head title="အလုပ်အခွင့်အလမ်းများ" />
+            <Head title={tp('page.public_jobs_title')} />
             <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                     <div>
-                        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">အလုပ်အခွင့်အလမ်းများ</h1>
-                        <p className="mt-1 max-w-2xl text-sm text-[#5a6a8a] dark:text-[#97a6c6]">
-                            Codexa MM မိတ်ဖက် ကုမ္ပဏီတွေက သင်တန်း ပြီးဆုံးသူတွေအတွက် ဖွင့်ထားတဲ့ အလုပ်ခေါ်စာများ — သက်ဆိုင်ရာ Learning Path ပြီးထားရင် ဦးစားပေး စဉ်းစားပေးပါတယ်
-                        </p>
+                        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{tp('page.public_jobs_title')}</h1>
+                        <p className="mt-1 max-w-2xl text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.public_jobs_intro')}</p>
                     </div>
                     <span className="rounded-full bg-teal-500/10 px-3.5 py-1.5 text-xs font-extrabold text-teal-700 dark:text-teal-300">
-                        အလုပ်ခေါ်စာ {formatCount(list.length)} ခု
+                        {tp('page.public_jobs_count', { count: formatCount(list.length) })}
                     </span>
                 </div>
 
@@ -56,7 +56,7 @@ export default function Jobs({ jobs: apiJobs }: Props) {
                                     : 'bg-white text-[#5a6a8a] ring-1 ring-[#dce3f0] hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:text-[#97a6c6] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]'
                             }`}
                         >
-                            {t === 'All' ? 'အားလုံး' : t}
+                            {t === 'All' ? tp('page.all') : t}
                         </button>
                     ))}
                 </div>
@@ -103,7 +103,10 @@ export default function Jobs({ jobs: apiJobs }: Props) {
                                 <div className="border-t border-[#e7ecf5] px-5 pb-5 pt-4 dark:border-[#18264a]">
                                     <p className="text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">{job.desc}</p>
                                     <p className="mt-4 text-sm font-extrabold">
-                                        လိုအပ်ချက်များ <span className="font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">· သက်ဆိုင်ရာ {job.path}</span>
+                                        {tp('page.public_requirements_label')}{' '}
+                                        <span className="font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">
+                                            {tp('page.public_relevant_path_suffix', { path: job.path })}
+                                        </span>
                                     </p>
                                     <ul className="mt-2 space-y-2">
                                         {job.reqs.map((r) => (
@@ -123,15 +126,17 @@ export default function Jobs({ jobs: apiJobs }: Props) {
                                                     : 'bg-teal-600 text-white hover:bg-teal-700'
                                             }`}
                                         >
-                                            {applied[job.id] ? 'လျှောက်ထားပြီးပါပြီ ✓' : 'လျှောက်ထားရန်'}
+                                            {applied[job.id] ? tp('page.public_applied_label') : tp('page.public_apply_action')}
                                         </button>
                                         <a
-                                            href={`mailto:support@codexamm.com?subject=${encodeURIComponent(`အလုပ်လျှောက်ထားခြင်း — ${job.title} (${job.company})`)}`}
+                                            href={`mailto:support@codexamm.com?subject=${encodeURIComponent(tp('page.public_job_apply_subject', { title: job.title, company: job.company }))}`}
                                             className="rounded-xl bg-white px-4 py-2.5 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                                         >
-                                            CV ဖြင့် လျှောက်ထားရန်
+                                            {tp('page.public_apply_with_cv')}
                                         </a>
-                                        <span className="text-xs text-[#5a6a8a] dark:text-[#8494b3]">တင်ထားသည့်ရက် · {job.posted}</span>
+                                        <span className="text-xs text-[#5a6a8a] dark:text-[#8494b3]">
+                                            {tp('page.public_posted_date_line', { date: job.posted })}
+                                        </span>
                                     </div>
                                 </div>
                             )}
@@ -139,13 +144,13 @@ export default function Jobs({ jobs: apiJobs }: Props) {
                     ))}
                     {list.length === 0 && (
                         <div className="rounded-2xl bg-white p-10 text-center ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
-                            <p className="text-lg font-extrabold">ဒီ အမျိုးအစားမှာ အလုပ်ခေါ်စာ မရှိသေးပါ</p>
+                            <p className="text-lg font-extrabold">{tp('page.public_no_jobs_in_category')}</p>
                             <button
                                 type="button"
                                 onClick={() => setType('All')}
                                 className="mt-4 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700"
                             >
-                                အလုပ် အားလုံး ကြည့်ရန်
+                                {tp('page.public_view_all_jobs')}
                             </button>
                         </div>
                     )}
@@ -153,16 +158,14 @@ export default function Jobs({ jobs: apiJobs }: Props) {
 
                 <div className="mt-6 flex flex-col gap-4 rounded-2xl bg-white p-5 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:flex-row sm:items-center sm:p-6">
                     <div className="min-w-0 flex-1">
-                        <h2 className="font-extrabold">အလုပ်အတွက် ပြင်ဆင်မှု မပြည့်စုံသေးဘူးလား?</h2>
-                        <p className="mt-1 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">
-                            Learning Path တွေက သင်တန်း + project + လက်မှတ်ကို အဆင့်ဆင့် စီထားလို့ ပြီးဆုံးတာနဲ့ ဒီ အလုပ်တွေကို ယုံကြည်စွာ လျှောက်နိုင်ပါပြီ။
-                        </p>
+                        <h2 className="font-extrabold">{tp('page.public_not_ready_for_job_heading')}</h2>
+                        <p className="mt-1 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.public_jobs_paths_hint')}</p>
                     </div>
                     <Link
                         href="/student/paths"
                         className="flex-none rounded-xl bg-white px-4 py-2.5 text-center text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                     >
-                        လမ်းကြောင်းများ ကြည့်ရန်
+                        {tp('page.view_paths')}
                     </Link>
                 </div>
             </div>

@@ -67,12 +67,12 @@ export default function Index({ reviews, filters, stats }: Props) {
     };
 
     return (
-        <LmsShell title="ကျွန်ုပ်၏ Review များ" nav="instructor">
-            <Head title="ကျွန်ုပ်၏ Review များ" />
+        <LmsShell title={tp('page.instructor_my_reviews_title')} nav="instructor">
+            <Head title={tp('page.instructor_my_reviews_title')} />
             <PageIntro
                 eyebrow="INSTRUCTOR"
-                title="ကျွန်ုပ်၏ Review များ"
-                description="သင့် သင်တန်းတွေအပေါ် ကျောင်းသားတွေ ရေးထားတဲ့ review အားလုံး — ပြန်ကြားရင် ကျောင်းသားထံ အသိပေးချက် ရောက်ပါတယ်"
+                title={tp('page.instructor_my_reviews_title')}
+                description={tp('page.instructor_my_reviews_intro')}
                 actions={
                     <Link href="/instructor/dashboard" className={btnGhostCls}>
                         Instructor Dashboard
@@ -90,17 +90,35 @@ export default function Index({ reviews, filters, stats }: Props) {
             )}
 
             <div className="mt-6 grid gap-3.5 sm:grid-cols-3">
-                <StatCard label={tp('page.average_rating')} value={avg.toFixed(1)} sub={`Review ${totalReviews} ခု`} icon={Star} tone="amber" />
-                <StatCard label="5 ကြယ် Review" value={String(stats?.fiveStar ?? 0)} sub="အကောင်းဆုံး အဆင့်သတ်မှတ်ချက်" icon={Star} tone="teal" />
-                <StatCard label="4 ကြယ်အောက် Review" value={String(underFour)} sub="ပြန်ကြားဖို့ စဉ်းစားပါ" icon={Star} tone="rose" />
+                <StatCard
+                    label={tp('page.average_rating')}
+                    value={avg.toFixed(1)}
+                    sub={tp('page.instructor_reviews_count_sub', { count: totalReviews })}
+                    icon={Star}
+                    tone="amber"
+                />
+                <StatCard
+                    label={tp('page.instructor_five_star_reviews')}
+                    value={String(stats?.fiveStar ?? 0)}
+                    sub={tp('page.instructor_best_rating_sub')}
+                    icon={Star}
+                    tone="teal"
+                />
+                <StatCard
+                    label={tp('page.instructor_under_four_star_reviews')}
+                    value={String(underFour)}
+                    sub={tp('page.instructor_consider_replying_sub')}
+                    icon={Star}
+                    tone="rose"
+                />
             </div>
 
             <LmsCard className="mt-6 p-5">
-                <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>Rating ခွဲဝေမှု</h2>
+                <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>{tp('page.instructor_rating_distribution')}</h2>
                 <div className="mt-3 space-y-2">
                     {dist.map((d) => (
                         <div key={d.stars} className="flex items-center gap-3 text-sm">
-                            <span className={`w-10 flex-none font-bold ${inkCls}`}>{d.stars} ကြယ်</span>
+                            <span className={`w-10 flex-none font-bold ${inkCls}`}>{tp('page.instructor_stars_label', { stars: d.stars })}</span>
                             <div aria-hidden="true" className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-[#12234a]">
                                 <div
                                     className="h-full rounded-full bg-amber-400"
@@ -119,14 +137,14 @@ export default function Index({ reviews, filters, stats }: Props) {
                 </Chip>
                 {[5, 4, 3, 2, 1].map((s) => (
                     <Chip key={s} active={filter === s} onClick={() => setFilter(s)}>
-                        {s} ကြယ်
+                        {tp('page.instructor_stars_label', { stars: s })}
                     </Chip>
                 ))}
             </div>
 
             {shown.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ဒီ အမျိုးအစားမှာ review မရှိပါ" description={tp('page.try_different_filter')} />
+                    <EmptyBox title={tp('page.instructor_no_reviews_in_category')} description={tp('page.try_different_filter')} />
                 </div>
             ) : (
                 <div className="mt-4 space-y-3.5">
@@ -144,15 +162,15 @@ export default function Index({ reviews, filters, stats }: Props) {
                                     <p className={`mt-1.5 text-[.88rem] leading-relaxed ${mutedCls}`}>{r.text}</p>
                                     {r.reply ? (
                                         <div className="mt-3 rounded-xl bg-teal-50 p-3.5 dark:bg-teal-950/30">
-                                            <p className="text-[.76rem] font-bold text-teal-700 dark:text-teal-300">သင့် အကြောင်းပြန်ချက်</p>
+                                            <p className="text-[.76rem] font-bold text-teal-700 dark:text-teal-300">{tp('page.instructor_your_reply')}</p>
                                             <p className={`mt-1 text-[.86rem] leading-relaxed ${inkCls}`}>{r.reply}</p>
                                         </div>
                                     ) : (
                                         <div className="mt-3 flex flex-wrap gap-2">
                                             <input
-                                                aria-label="ကျောင်းသားထံ ပြန်ကြားရန်"
+                                                aria-label={tp('page.instructor_reply_to_student')}
                                                 className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-                                                placeholder="ကျောင်းသားထံ ပြန်ကြားရန်…"
+                                                placeholder={tp('page.instructor_reply_to_student_placeholder')}
                                                 value={draft[r.id] ?? ''}
                                                 onChange={(e) => setDraft({ ...draft, [r.id]: e.target.value })}
                                                 onKeyDown={(e) => {
@@ -160,7 +178,7 @@ export default function Index({ reviews, filters, stats }: Props) {
                                                 }}
                                             />
                                             <button type="button" className={btnGhostCls} onClick={() => reply(r.id)} disabled={replying === r.id}>
-                                                <Reply className="size-4" /> ပြန်ကြားရန်
+                                                <Reply className="size-4" /> {tp('page.instructor_reply_action')}
                                             </button>
                                         </div>
                                     )}

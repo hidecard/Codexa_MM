@@ -34,20 +34,18 @@ export default function Terms() {
     const { t: tp } = useTranslation();
     return (
         <PublicLayout>
-            <Head title="စည်းမျဉ်းစည်းကမ်း" />
+            <Head title={tp('page.public_terms_title')} />
             <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-                <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">စည်းမျဉ်းစည်းကမ်း & ကိုယ်ရေး လုံခြုံမှု</h1>
-                <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">
-                    Codexa MM ကို အသုံးပြုရာမှာ သဘောတူညီရမယ့် စည်းကမ်းတွေနဲ့ သင့်အချက်အလက်ကို ဘယ်လို ကိုင်တွယ်တယ် ဆိုတာ — နောက်ဆုံး ပြင်ဆင်ချိန် · 2026 နိုဝင်ဘာ 1
-                </p>
+                <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{tp('page.public_terms_privacy_heading')}</h1>
+                <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.public_terms_privacy_intro')}</p>
 
                 <div className="mt-8 inline-flex gap-1.5 rounded-full bg-white p-1.5 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
-                    <span className="rounded-full bg-teal-600 px-4 py-2 text-sm font-bold text-white">စည်းမျဉ်းစည်းကမ်း (Terms)</span>
+                    <span className="rounded-full bg-teal-600 px-4 py-2 text-sm font-bold text-white">{tp('page.public_terms_tab')}</span>
                     <Link
                         href="/privacy-policy"
                         className="rounded-full px-4 py-2 text-sm font-bold text-[#5a6a8a] transition hover:text-[#0d1730] dark:text-[#97a6c6] dark:hover:text-white"
                     >
-                        ကိုယ်ရေး လုံခြုံမှု (Privacy)
+                        {tp('page.public_privacy_tab')}
                     </Link>
                 </div>
 
@@ -64,11 +62,11 @@ export default function Terms() {
                 </div>
 
                 <p className="mt-8 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">
-                    မေးခွန်း ရှိရင်{' '}
+                    {tp('page.public_questions_prefix')}{' '}
                     <Link href="/contact" className="font-semibold text-teal-700 dark:text-teal-300">
                         {tp('page.contact')}
                     </Link>{' '}
-                    page ကနေ မေးမြန်းနိုင်ပါတယ်။
+                    {tp('page.public_questions_suffix')}
                 </p>
             </div>
         </PublicLayout>

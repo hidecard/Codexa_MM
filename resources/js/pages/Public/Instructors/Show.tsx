@@ -24,13 +24,13 @@ export default function Show({ instructor, courses = [], reviews = [] }: Props) 
 
     return (
         <PublicLayout>
-            <Head title={`${instructor.name} — ဆရာ/ဆရာမ`} />
+            <Head title={tp('page.public_instructor_named_title', { name: instructor.name })} />
             <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
                 <Link
                     href="/instructors"
                     className="inline-flex items-center gap-2 text-sm font-semibold text-[#5a6a8a] hover:text-teal-700 dark:text-[#97a6c6] dark:hover:text-teal-300"
                 >
-                    <ArrowLeft className="size-4" /> ဆရာ/ဆရာမများသို့
+                    <ArrowLeft className="size-4" /> {tp('page.public_to_instructors')}
                 </Link>
 
                 <header className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:p-8">
@@ -47,11 +47,13 @@ export default function Show({ instructor, courses = [], reviews = [] }: Props) 
                             <p className="mt-3 leading-7 text-[#5a6a8a] dark:text-[#97a6c6]">{instructor.profile?.bio ?? info.bio}</p>
                             <div className="mt-5 flex flex-wrap gap-3">
                                 <span className="inline-flex items-center gap-2 rounded-full bg-[#eef3fb] px-3.5 py-1.5 text-xs font-bold dark:bg-[#12234a]">
-                                    <BookOpen className="size-3.5 text-teal-600 dark:text-teal-300" /> သင်တန်း {displayCourses.length} ခု
+                                    <BookOpen className="size-3.5 text-teal-600 dark:text-teal-300" />{' '}
+                                    {tp('page.public_courses_count_badge', { count: displayCourses.length })}
                                 </span>
                                 {totalStudents > 0 && (
                                     <span className="inline-flex items-center gap-2 rounded-full bg-[#eef3fb] px-3.5 py-1.5 text-xs font-bold dark:bg-[#12234a]">
-                                        <Users className="size-3.5 text-teal-600 dark:text-teal-300" /> ကျောင်းသား {formatCount(totalStudents)} ယောက်
+                                        <Users className="size-3.5 text-teal-600 dark:text-teal-300" />{' '}
+                                        {tp('page.public_students_count_line', { count: formatCount(totalStudents) })}
                                     </span>
                                 )}
                                 {avgRating != null && (
@@ -66,7 +68,7 @@ export default function Show({ instructor, courses = [], reviews = [] }: Props) 
 
                 <section className="mt-10">
                     <h2 className="flex items-center gap-2 text-xl font-extrabold">
-                        <BookOpen className="size-5 text-teal-600 dark:text-teal-300" /> သင်ကြားသော သင်တန်းများ
+                        <BookOpen className="size-5 text-teal-600 dark:text-teal-300" /> {tp('page.public_courses_taught_heading')}
                     </h2>
                     {displayCourses.length === 0 ? (
                         <p className="mt-4 rounded-2xl bg-white p-8 text-center text-sm text-[#5a6a8a] ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:text-[#97a6c6]">
@@ -84,7 +86,7 @@ export default function Show({ instructor, courses = [], reviews = [] }: Props) 
                 {reviews.length > 0 && (
                     <section className="mt-10">
                         <h2 className="flex items-center gap-2 text-xl font-extrabold">
-                            <Star className="size-5 text-amber-400" /> ကျောင်းသားများ၏ သုံးသပ်ချက်များ
+                            <Star className="size-5 text-amber-400" /> {tp('page.public_student_reviews_heading')}
                         </h2>
                         <div className="mt-5 space-y-4">
                             {reviews.map((review) => (
@@ -99,7 +101,7 @@ export default function Show({ instructor, courses = [], reviews = [] }: Props) 
                                     </p>
                                     {review.comment && <p className="mt-2 leading-7 text-[#5a6a8a] dark:text-[#97a6c6]">“{review.comment}”</p>}
                                     <cite className="mt-2 block text-sm font-semibold not-italic text-[#5a6a8a] dark:text-[#8494b3]">
-                                        {review.student?.name ?? 'Codexa ကျောင်းသား'}
+                                        {review.student?.name ?? tp('page.public_codexa_student')}
                                         {review.course ? ` · ${review.course.title}` : ''}
                                     </cite>
                                 </blockquote>

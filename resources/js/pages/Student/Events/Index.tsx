@@ -3,6 +3,7 @@ import { Head } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { ProgressBar } from '@/components/lms/progress-bar';
 import { CalendarDays, MapPin, User } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 type Event = {
     id: number;
@@ -91,6 +92,7 @@ const SAMPLE_EVENTS: Event[] = [
 const TYPES = ['All', 'Workshop', 'Webinar', 'Meetup', 'Hackathon'];
 
 export default function Index({ events }: Props) {
+    const { t: tp } = useTranslation();
     const [list, setList] = useState<Event[]>(events && events.length > 0 ? events : SAMPLE_EVENTS);
     const [type, setType] = useState('All');
     const filtered = list.filter((e) => type === 'All' || e.type === type);
@@ -99,14 +101,14 @@ export default function Index({ events }: Props) {
     const toggleJoin = (id: number) => setList((l) => l.map((e) => (e.id === id ? { ...e, joined: !e.joined, seats: e.seats + (e.joined ? 1 : -1) } : e)));
 
     return (
-        <LmsShell title="ပွဲများ" nav="student">
+        <LmsShell title={tp('page.events_title')} nav="student">
             <Head title="Events" />
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    <CalendarDays className="size-7 text-teal-600 dark:text-teal-300" /> ပွဲများ
+                    <CalendarDays className="size-7 text-teal-600 dark:text-teal-300" /> {tp('page.events_title')}
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    ပွဲ {list.length} ခု · စာရင်းသွင်းပြီး {joinedCount} ခု
+                    {tp('page.events_joined_summary', { count: list.length, joined: joinedCount })}
                 </p>
             </div>
 
@@ -118,7 +120,7 @@ export default function Index({ events }: Props) {
                         onClick={() => setType(t)}
                         className={`rounded-full px-4 py-2 text-sm font-bold ${type === t ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
-                        {t === 'All' ? 'အားလုံး' : t}
+                        {t === 'All' ? tp('page.all') : t}
                     </button>
                 ))}
             </div>
@@ -146,21 +148,23 @@ export default function Index({ events }: Props) {
                                     <MapPin className="size-3.5" /> {e.place}
                                 </span>
                                 <span className="inline-flex items-center gap-1">
-                                    <User className="size-3.5" /> စီစဉ်သူ {e.host}
+                                    <User className="size-3.5" /> {tp('page.event_organizer', { host: e.host })}
                                 </span>
                             </p>
                             <div className="mt-3 flex items-center gap-3">
                                 <div className="flex-1">
                                     <ProgressBar value={pct} tone="teal" />
                                 </div>
-                                <span className="shrink-0 text-xs font-bold text-slate-500 dark:text-slate-400">နေရာ {e.seats} ခု ကျန်</span>
+                                <span className="shrink-0 text-xs font-bold text-slate-500 dark:text-slate-400">
+                                    {tp('page.seats_left', { count: e.seats })}
+                                </span>
                             </div>
                             <button
                                 aria-pressed={e.joined}
                                 onClick={() => toggleJoin(e.id)}
                                 className={`mt-4 w-full rounded-xl py-2.5 text-sm font-bold ${e.joined ? 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800' : 'bg-teal-600 text-white hover:bg-teal-700'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                             >
-                                {e.joined ? 'စာရင်းသွင်းပြီး — ပယ်ဖျက်ရန်' : 'စာရင်းသွင်းရန် (အခမဲ့)'}
+                                {e.joined ? tp('page.registered_cancel_label') : tp('page.register_free_label')}
                             </button>
                         </article>
                     );
@@ -168,7 +172,7 @@ export default function Index({ events }: Props) {
             </div>
             {filtered.length === 0 && (
                 <p className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">
-                    ဒီ အမျိုးအစားမှာ ပွဲ မရှိသေးပါ။
+                    {tp('page.no_events_in_category')}
                 </p>
             )}
         </LmsShell>

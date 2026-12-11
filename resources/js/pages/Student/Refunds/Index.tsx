@@ -26,11 +26,15 @@ function statusBadge(status: string, tp: (key: TranslationKey) => string) {
     if (status === 'approved' || status === 'processed')
         return (
             <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
-                အတည်ပြုပြီးပါပြီ
+                {tp('page.approved_badge_label')}
             </span>
         );
     if (status === 'rejected')
-        return <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 dark:bg-rose-900/30 dark:text-rose-300">ပယ်ချလိုက်ပါပြီ</span>;
+        return (
+            <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 dark:bg-rose-900/30 dark:text-rose-300">
+                {tp('page.rejected_badge_label')}
+            </span>
+        );
     return (
         <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">
             {tp('page.waiting')}
@@ -70,23 +74,23 @@ export default function Index({ refunds: refundsPage, payments = [] }: Props) {
     };
 
     return (
-        <LmsShell title="ငွေပြန်အမ်းရန် တောင်းဆိုမှု" nav="student">
+        <LmsShell title={tp('page.refund_requests_title')} nav="student">
             <Head title="Refunds" />
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                        <RotateCcw className="size-7 text-teal-600 dark:text-teal-300" /> ငွေပြန်အမ်းရန် တောင်းဆိုမှု
+                        <RotateCcw className="size-7 text-teal-600 dark:text-teal-300" /> {tp('page.refund_requests_title')}
                     </h1>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သင်တန်း ဝယ်ပြီး 7 ရက်အတွင်း၊ သင်ခန်းစာ 20% ထက် ပိုမကြည့်ရသေးရင် ငွေအပြည့် ပြန်အမ်းပေးပါတယ်</p>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.refund_policy_intro')}</p>
                 </div>
                 <button
                     aria-expanded={showForm}
                     onClick={() => setShowForm((s) => !s)}
                     disabled={payments.length === 0}
                     className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-                    title={payments.length === 0 ? 'ငွေပြန်အမ်းရန် တောင်းဆိုနိုင်သော ငွေပေးချေမှု မရှိသေးပါ' : undefined}
+                    title={payments.length === 0 ? tp('page.no_refundable_payments') : undefined}
                 >
-                    တောင်းဆိုမှု အသစ်
+                    {tp('page.new_request_label')}
                 </button>
             </div>
 
@@ -98,7 +102,7 @@ export default function Index({ refunds: refundsPage, payments = [] }: Props) {
 
             {showForm && (
                 <form onSubmit={submit} className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-                    <h2 className="font-extrabold text-slate-900 dark:text-white">ငွေပြန်အမ်းရန် တောင်းဆိုရန်</h2>
+                    <h2 className="font-extrabold text-slate-900 dark:text-white">{tp('page.request_refund_title')}</h2>
                     <div className="mt-4 grid gap-3 sm:grid-cols-2">
                         <label className="block">
                             <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">{tp('page.payment')}</span>
@@ -120,7 +124,7 @@ export default function Index({ refunds: refundsPage, payments = [] }: Props) {
                             )}
                         </label>
                         <label className="block">
-                            <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">အကြောင်းရင်း</span>
+                            <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">{tp('page.reason_label')}</span>
                             <select
                                 value={data.reason}
                                 onChange={(e) => setData('reason', e.target.value)}
@@ -140,7 +144,7 @@ export default function Index({ refunds: refundsPage, payments = [] }: Props) {
                         </label>
                     </div>
                     <label className="mt-3 block">
-                        <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">တောင်းဆိုငွေ (ကျပ်)</span>
+                        <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">{tp('page.requested_amount_kyat')}</span>
                         <input
                             type="number"
                             min={1}
@@ -150,7 +154,9 @@ export default function Index({ refunds: refundsPage, payments = [] }: Props) {
                             className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                         />
                         {selectedPayment && (
-                            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">ပေးချေခဲ့သော ငွေ: {formatKyat(selectedPayment.amount)}</p>
+                            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                                {tp('page.amount_paid_hint', { amount: formatKyat(selectedPayment.amount) })}
+                            </p>
                         )}
                         {errors.amount && (
                             <p role="alert" className="mt-1 text-xs text-rose-600">
@@ -159,12 +165,12 @@ export default function Index({ refunds: refundsPage, payments = [] }: Props) {
                         )}
                     </label>
                     <label className="mt-3 block">
-                        <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">အသေးစိတ် (မဖြစ်မနေ မဟုတ်)</span>
+                        <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">{tp('page.details_optional_label')}</span>
                         <textarea
                             value={data.detail}
                             onChange={(e) => setData('detail', e.target.value)}
                             rows={3}
-                            placeholder="အကြောင်းရင်း အသေးစိတ် ရေးပါ…"
+                            placeholder={tp('page.describe_reason_placeholder')}
                             className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                         />
                         {errors.detail && (
@@ -178,7 +184,7 @@ export default function Index({ refunds: refundsPage, payments = [] }: Props) {
                         disabled={processing || !data.course_payment_id}
                         className="mt-4 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                     >
-                        တောင်းဆိုမှု တင်ပြရန်
+                        {tp('page.submit_request_label')}
                     </button>
                 </form>
             )}
@@ -200,7 +206,7 @@ export default function Index({ refunds: refundsPage, payments = [] }: Props) {
                         {r.detail && <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{r.detail}</p>}
                         {r.adminNote && (
                             <div className="mt-3 rounded-xl bg-slate-50 p-3.5 text-sm dark:bg-slate-800">
-                                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Admin မှတ်ချက်</p>
+                                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{tp('page.admin_note_heading')}</p>
                                 <p className="mt-1 text-slate-700 dark:text-slate-200">{r.adminNote}</p>
                             </div>
                         )}
@@ -208,21 +214,21 @@ export default function Index({ refunds: refundsPage, payments = [] }: Props) {
                 ))}
                 {refunds.length === 0 && (
                     <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">
-                        ငွေပြန်အမ်းရန် တောင်းဆိုမှု မရှိသေးပါ။
+                        {tp('page.no_refund_requests_yet')}
                     </p>
                 )}
             </div>
             <Pager page={refundsPage} label="Refunds" />
 
             <p className="mt-6 text-sm text-slate-500 dark:text-slate-400">
-                မူဝါဒ အပြည့်အစုံကို{' '}
+                {tp('page.full_policy_link_before')}{' '}
                 <Link
                     href="/student/help"
                     className="font-bold text-teal-600 dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 >
-                    အကူအညီ စာမျက်နှာ
+                    {tp('page.help_page_label')}
                 </Link>{' '}
-                တွင် ဖတ်နိုင်ပါသည်။
+                {tp('page.full_policy_link_after')}
             </p>
         </LmsShell>
     );

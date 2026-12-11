@@ -5,6 +5,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { ClipboardList, FileText, Download } from 'lucide-react';
 import { formatDate } from '@/lib/format';
 import { Pager, type Paged } from '@/components/shared/pager';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type Submission = {
     id: number;
@@ -16,14 +17,14 @@ type Submission = {
     files?: { id: number; name: string; type?: string | null; size: number }[];
 };
 
-function statusLabel(status: string) {
+function statusLabel(status: string, tp: (key: TranslationKey) => string) {
     switch (status) {
         case 'submitted':
-            return 'တင်ပြီးပါပြီ';
+            return tp('page.submitted_label');
         case 'graded':
-            return 'အမှတ်ပေးပြီးပါပြီ';
+            return tp('page.graded_label');
         case 'returned':
-            return 'ပြန်လာပြီး';
+            return tp('page.returned_label');
         default:
             return status;
     }
@@ -36,27 +37,28 @@ function statusVariant(status: string) {
 }
 
 export default function Index({ submissions }: { submissions?: Paged<Submission> }) {
+    const { t: tp } = useTranslation();
     const rows = submissions?.data ?? [];
     return (
-        <LmsShell title="တင်ပြချက်များ" nav="student">
+        <LmsShell title={tp('page.submissions_title')} nav="student">
             <Head title="My Submissions" />
             <div>
-                <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">တင်ပြချက်များ</h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သင်ပြချက်များ အားလုံးကို ဒီမှာ ကြည့်နိုင်ပါသည်</p>
+                <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{tp('page.submissions_title')}</h1>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.submissions_intro')}</p>
             </div>
 
             {rows.length === 0 ? (
                 <EmptyState
                     className="mt-8"
                     icon={<ClipboardList className="size-10" />}
-                    title="တင်ပြချက် မရှိသေးပါ"
-                    description="Assignment တင်ပြလာနတ်အောင် ဒီမှာ ပေါ်လာပါမယ်။"
+                    title={tp('page.no_submissions_yet')}
+                    description={tp('page.submissions_empty_hint')}
                     action={
                         <Link
                             href="/student/assignments"
                             className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            Assignments ကြည့်ရန်
+                            {tp('page.view_assignments_label')}
                         </Link>
                     }
                 />
@@ -89,13 +91,13 @@ export default function Index({ submissions }: { submissions?: Paged<Submission>
                                                         {s.assignment.course.title}
                                                     </Link>
                                                 )}
-                                                <span>· တင်ပြခဲ့သည်: {s.submitted_at ? formatDate(s.submitted_at) : '—'}</span>
-                                                <span>· အမှတ်အများဆုံး {s.assignment?.max_score ?? '—'}</span>
+                                                <span>{tp('page.submitted_on_suffix', { date: s.submitted_at ? formatDate(s.submitted_at) : '—' })}</span>
+                                                <span>{tp('page.max_score_label', { score: s.assignment?.max_score ?? '—' })}</span>
                                             </p>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-2">
-                                        <Badge variant={statusVariant(s.status)}>{statusLabel(s.status)}</Badge>
+                                        <Badge variant={statusVariant(s.status)}>{statusLabel(s.status, tp)}</Badge>
                                         {s.grade && (
                                             <Badge variant="outline">
                                                 {s.grade.score}/{s.assignment?.max_score}
@@ -103,7 +105,7 @@ export default function Index({ submissions }: { submissions?: Paged<Submission>
                                         )}
                                         <span
                                             className="grid size-8 place-items-center rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
-                                            title="ဒေါင်းလုဒ်ရန်"
+                                            title={tp('page.download_label')}
                                         >
                                             <Download className="size-4" />
                                         </span>

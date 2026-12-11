@@ -35,19 +35,19 @@ export default function Show({ course, monthlyShare, courseEarnings, payouts }: 
     const shareMax = Math.max(1, ...monthlyShare.map((m) => m.value));
 
     return (
-        <LmsShell title="ဝင်ငွေ အသေးစိတ်" nav="instructor">
-            <Head title={`ဝင်ငွေ အသေးစိတ် · ${c.title}`} />
+        <LmsShell title={tp('page.instructor_earnings_detail_title')} nav="instructor">
+            <Head title={tp('page.instructor_earnings_detail_named', { title: c.title })} />
             <PageIntro
                 eyebrow="INSTRUCTOR"
-                title="ဝင်ငွေ အသေးစိတ်"
-                description="သင်တန်းအလိုက် ရောင်းရငွေ၊ ခွဲဝေနှုန်း 50% နဲ့ payout မှတ်တမ်း အသေးစိတ်"
+                title={tp('page.instructor_earnings_detail_title')}
+                description={tp('page.instructor_earnings_detail_intro')}
                 actions={
                     <>
                         <Link href="/instructor/earnings" className={btnGhostCls}>
-                            <ChevronLeft className="size-4" /> ဝင်ငွေ အကျဉ်းချုပ်
+                            <ChevronLeft className="size-4" /> {tp('page.instructor_earnings_summary_link')}
                         </Link>
                         <button type="button" className={btnGhostCls}>
-                            <Download className="size-4" /> အသေးစိတ် CSV ဒေါင်းလုဒ်ရန်
+                            <Download className="size-4" /> {tp('page.instructor_download_detail_csv')}
                         </button>
                     </>
                 }
@@ -55,32 +55,37 @@ export default function Show({ course, monthlyShare, courseEarnings, payouts }: 
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
                 <StatCard label={tp('page.course')} value={c.title} icon={BookOpen} tone="purple" />
-                <StatCard label={tp('page.total_students')} value={`${formatNumber(c.students)} ဦး`} icon={Users} tone="blue" />
-                <StatCard label="ရောင်းရငွေ စုစုပေါင်း" value={formatKyat(revenue)} icon={Wallet} tone="teal" />
-                <StatCard label="သင့် ခွဲဝေငွေ (50%)" value={formatKyat(share)} sub={`Rating ${c.rating}`} icon={Star} tone="amber" />
+                <StatCard
+                    label={tp('page.total_students')}
+                    value={tp('page.instructor_people_count', { count: formatNumber(c.students) })}
+                    icon={Users}
+                    tone="blue"
+                />
+                <StatCard label={tp('page.instructor_total_revenue_label')} value={formatKyat(revenue)} icon={Wallet} tone="teal" />
+                <StatCard label={tp('page.instructor_your_share_50')} value={formatKyat(share)} sub={`Rating ${c.rating}`} icon={Star} tone="amber" />
             </div>
 
             <div className="mt-6 grid items-start gap-5 xl:grid-cols-2">
-                <SectionCard title="သင်တန်းအလိုက် ခွဲခြမ်းစိတ်ဖြာမှု">
+                <SectionCard title={tp('page.instructor_course_breakdown')}>
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
-                            <caption className="sr-only">သင်တန်းအလိုက် ခွဲခြမ်းစိတ်ဖြာမှု</caption>
+                            <caption className="sr-only">{tp('page.instructor_course_breakdown')}</caption>
                             <thead>
                                 <tr className={`border-b border-slate-200 text-left dark:border-[#1e2c52] ${mutedCls}`}>
                                     <th scope="col" className="py-2 pr-3 font-semibold">
                                         {tp('page.course')}
                                     </th>
                                     <th scope="col" className="py-2 pr-3 font-semibold">
-                                        ဈေးနှုန်း
+                                        {tp('page.instructor_price_label')}
                                     </th>
                                     <th scope="col" className="py-2 pr-3 font-semibold">
                                         {tp('page.student')}
                                     </th>
                                     <th scope="col" className="py-2 pr-3 font-semibold">
-                                        ရောင်းရငွေ
+                                        {tp('page.instructor_revenue_label')}
                                     </th>
                                     <th scope="col" className="py-2 font-semibold">
-                                        ခွဲဝေငွေ (50%)
+                                        {tp('page.instructor_share_50_label')}
                                     </th>
                                 </tr>
                             </thead>
@@ -99,14 +104,14 @@ export default function Show({ course, monthlyShare, courseEarnings, payouts }: 
                     </div>
                 </SectionCard>
 
-                <SectionCard title="လစဉ် ခွဲဝေငွေ လမ်းကြောင်း">
+                <SectionCard title={tp('page.instructor_monthly_share_trend')}>
                     <BarChart data={monthlyShare} max={Math.ceil(shareMax)} />
                 </SectionCard>
             </div>
 
-            <SectionCard title="Payout မှတ်တမ်း အသေးစိတ်">
+            <SectionCard title={tp('page.instructor_payout_history_detail')}>
                 {payouts.length === 0 ? (
-                    <p className={`text-sm ${mutedCls}`}>Payout မှတ်တမ်း မရှိသေးပါ။</p>
+                    <p className={`text-sm ${mutedCls}`}>{tp('page.instructor_no_payout_history')}</p>
                 ) : (
                     <div>
                         {payouts.map((p) => (
@@ -119,7 +124,7 @@ export default function Show({ course, monthlyShare, courseEarnings, payouts }: 
                                 </div>
                                 <span className={`text-[.9rem] font-extrabold ${inkCls}`}>{formatKyat(p.amount)}</span>
                                 {p.status === 'paid' ? (
-                                    <Pill tone="teal">ပေးပြီး</Pill>
+                                    <Pill tone="teal">{tp('page.paid_status')}</Pill>
                                 ) : p.status === 'rejected' ? (
                                     <Pill tone="rose">{tp('page.rejected')}</Pill>
                                 ) : (

@@ -22,6 +22,11 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist
 
+      # Gating: composer audit is clean (0 advisories) on current main,
+      # so a new advisory should fail CI rather than land silently.
+      - name: Composer audit
+        run: composer audit --locked
+
       - name: Prepare environment
         run: |
           cp .env.example .env
@@ -49,6 +54,15 @@ jobs:
 
       - name: Install npm dependencies
         run: npm ci
+
+      # Report-only for now: the npm audit endpoint returns 403 from
+      # the dev environment, so the current advisory baseline is
+      # unknown and gating immediately could break CI on pre-existing
+      # findings. First CI runs establish the baseline; once it is
+      # clean (or triaged), drop continue-on-error to make this gating.
+      - name: npm audit (report-only)
+        run: npm audit --audit-level=high
+        continue-on-error: true
 
       # Prettier baseline applied (style: prettier format baseline);
       # this check is gating. Run `npm run format` to fix failures.
