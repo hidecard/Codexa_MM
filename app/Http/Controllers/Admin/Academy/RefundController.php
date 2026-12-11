@@ -6,20 +6,26 @@ use App\Http\Controllers\Controller;
 use App\Models\Refund;
 use App\Support\ActivityLog;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class RefundController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $tab = in_array($request->query('tab'), ['pending', 'approved', 'rejected'], true) ? $request->query('tab') : 'all';
+
         // Course-linked refunds show the student/course; invoice-linked
         // refunds (Solutions) still show the payment reference.
         $refunds = Refund::query()
             ->with(['payment:id,amount,method,invoice_id', 'coursePayment.student:id,name', 'coursePayment.course:id,title'])
+            ->when($tab === 'approved', fn ($query) => $query->whereIn('status', ['approved', 'processed']))
+            ->when($tab !== 'all' && $tab !== 'approved', fn ($query) => $query->where('status', $tab))
             ->latest()
-            ->get()
-            ->map(function (Refund $r) {
+            ->paginate(50)
+            ->withQueryString()
+            ->through(function (Refund $r) {
                 $cp = $r->coursePayment;
 
                 return [
@@ -33,10 +39,17 @@ class RefundController extends Controller
                     'date' => optional($r->created_at)?->toDateString() ?? '',
                     'status' => $r->status,
                 ];
-            })->values();
+            });
 
         return Inertia::render('Admin/Academy/Refunds/Index', [
             'refunds' => $refunds,
+            'filters' => ['tab' => $tab],
+            'stats' => [
+                'pending' => Refund::query()->where('status', 'pending')->count(),
+                'pendingTotal' => (float) Refund::query()->where('status', 'pending')->sum('amount'),
+                'approved' => Refund::query()->whereIn('status', ['approved', 'processed'])->count(),
+                'rejected' => Refund::query()->where('status', 'rejected')->count(),
+            ],
         ]);
     }
 

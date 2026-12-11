@@ -125,15 +125,16 @@ export default function Index({ courses, categories = [], filters = {} }: Props)
                 </div>
 
                 <form onSubmit={submit} className="mt-4 flex flex-wrap gap-3">
-                    <label className="relative min-w-[210px] flex-1">
+                    <label htmlFor="course-search" className="relative min-w-[210px] flex-1">
                         <span className="sr-only">သင်တန်း ရှာရန်</span>
-                        <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#8494b3] dark:text-[#67779c]" />
+                        <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#5a6a8a] dark:text-[#8494b3]" />
                         <input
+                            id="course-search"
                             type="search"
                             value={q}
                             onChange={(e) => setQ(e.target.value)}
                             placeholder="သင်တန်းအမည်၊ နည်းပညာ ရှာရန်…"
-                            className="w-full rounded-xl bg-white py-2.5 pl-10 pr-4 text-sm ring-1 ring-[#dce3f0] outline-none placeholder:text-[#8494b3] focus:ring-2 focus:ring-teal-500 dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:placeholder:text-[#67779c]"
+                            className="w-full rounded-xl bg-white py-2.5 pl-10 pr-4 text-sm ring-1 ring-[#dce3f0] outline-none placeholder:text-[#5a6a8a] focus:ring-2 focus:ring-teal-500 dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:placeholder:text-[#8494b3]"
                         />
                     </label>
                     <select
@@ -204,7 +205,7 @@ export default function Index({ courses, categories = [], filters = {} }: Props)
                                             dangerouslySetInnerHTML={{ __html: link.label }}
                                         />
                                     ) : (
-                                        <span key={i} className="rounded-lg px-3 py-2 text-sm text-[#8494b3]" dangerouslySetInnerHTML={{ __html: link.label }} />
+                                        <span key={i} className="rounded-lg px-3 py-2 text-sm text-[#5a6a8a]" dangerouslySetInnerHTML={{ __html: link.label }} />
                                     ),
                                 )}
                             </nav>

@@ -27,14 +27,16 @@ export default function Index({ instructors, filters = {} }: Props) {
                 <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">လက်တွေ့ အတွေ့အကြုံရှိတဲ့ instructor တွေဆီကနေ မြန်မာဘာသာဖြင့် သင်ယူလိုက်ပါ</p>
 
                 <form onSubmit={submit} className="mt-6 flex gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
-                    <label className="relative flex-1">
+                    <label htmlFor="instructor-search" className="relative flex-1">
                         <span className="sr-only">ဆရာ ရှာရန်</span>
-                        <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8494b3] dark:text-[#67779c]" />
+                        <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#5a6a8a] dark:text-[#8494b3]" />
                         <input
+                            id="instructor-search"
+                            type="search"
                             value={q}
                             onChange={(e) => setQ(e.target.value)}
                             placeholder="ဆရာ အမည် ရှာရန်…"
-                            className="w-full rounded-xl bg-white py-2.5 pl-10 pr-4 text-sm ring-1 ring-[#dce3f0] outline-none placeholder:text-[#8494b3] focus:ring-2 focus:ring-teal-500 dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:placeholder:text-[#67779c]"
+                            className="w-full rounded-xl bg-white py-2.5 pl-10 pr-4 text-sm ring-1 ring-[#dce3f0] outline-none placeholder:text-[#5a6a8a] focus:ring-2 focus:ring-teal-500 dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:placeholder:text-[#8494b3]"
                         />
                     </label>
                     <button type="submit" className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700">
@@ -139,7 +141,7 @@ export default function Index({ instructors, filters = {} }: Props) {
                                             dangerouslySetInnerHTML={{ __html: link.label }}
                                         />
                                     ) : (
-                                        <span key={i} className="rounded-lg px-3 py-2 text-sm text-[#8494b3]" dangerouslySetInnerHTML={{ __html: link.label }} />
+                                        <span key={i} className="rounded-lg px-3 py-2 text-sm text-[#5a6a8a]" dangerouslySetInnerHTML={{ __html: link.label }} />
                                     ),
                                 )}
                             </nav>

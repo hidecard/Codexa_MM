@@ -35,12 +35,17 @@ class PaymentController extends Controller
         9 => 'စက်တင်ဘာ', 10 => 'အောက်တိုဘာ', 11 => 'နိုဝင်ဘာ', 12 => 'ဒီဇင်ဘာ',
     ];
 
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        // UI tab 'success' is DB status 'approved' (see map below).
+        $tab = in_array($request->query('tab'), ['success', 'pending', 'refunded'], true) ? $request->query('tab') : 'all';
+
         $payments = CoursePayment::query()
             ->with(['student:id,name', 'course:id,title'])
+            ->when($tab !== 'all', fn ($query) => $query->where('status', $tab === 'success' ? 'approved' : $tab))
             ->latest()
             ->paginate(50)
+            ->withQueryString()
             ->through(fn (CoursePayment $p) => [
                 'pid' => $p->id,
                 'id' => $p->displayCode(),
@@ -77,6 +82,7 @@ class PaymentController extends Controller
 
         return Inertia::render('Admin/Academy/Payments/Index', [
             'payments' => $payments,
+            'filters' => ['tab' => $tab],
             'stats' => [
                 'todayRevenue' => (float) $today->sum('amount'),
                 'todayCount' => $today->count(),

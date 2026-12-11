@@ -35,8 +35,9 @@ class AnnouncementController extends Controller
             ->with(['course:id,title'])
             ->orderByDesc('is_pinned')
             ->latest('published_at')
-            ->get()
-            ->map(fn (CourseAnnouncement $a) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (CourseAnnouncement $a) => [
                 'id' => $a->id,
                 'title' => $a->title,
                 'content' => $a->content,
@@ -49,7 +50,7 @@ class AnnouncementController extends Controller
                 'pinned' => (bool) $a->is_pinned,
                 'date' => optional($a->published_at)?->toDateString() ?? optional($a->created_at)?->toDateString() ?? '',
                 'draft' => $a->published_at === null,
-            ])->values();
+            ]);
 
         return Inertia::render('Admin/Academy/Announcements/Index', [
             'announcements' => $announcements,

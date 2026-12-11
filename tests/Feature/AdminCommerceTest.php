@@ -231,12 +231,12 @@ test('an admin can view the coupons index with mapped coupons', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/Academy/Coupons/Index')
-            ->has('coupons', 1)
-            ->where('coupons.0.code', 'CODEXA10')
-            ->where('coupons.0.pct', 10)
-            ->where('coupons.0.used', 5)
-            ->where('coupons.0.limit', 1000)
-            ->where('coupons.0.active', true));
+            ->has('coupons.data', 1)
+            ->where('coupons.data.0.code', 'CODEXA10')
+            ->where('coupons.data.0.pct', 10)
+            ->where('coupons.data.0.used', 5)
+            ->where('coupons.data.0.limit', 1000)
+            ->where('coupons.data.0.active', true));
 });
 
 test('an admin can create a payout and approve, hold and reject payouts', function () {
@@ -280,9 +280,9 @@ test('an admin can view the payouts index with instructors to choose from', func
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/Academy/Payouts/Index')
-            ->has('payouts', 1)
-            ->where('payouts.0.name', 'Thura Aung')
-            ->where('payouts.0.status', 'pending')
+            ->has('payouts.data', 1)
+            ->where('payouts.data.0.name', 'Thura Aung')
+            ->where('payouts.data.0.status', 'pending')
             ->has('instructors', 1)
             ->where('instructors.0.name', 'Thura Aung'));
 });
@@ -364,7 +364,7 @@ test('the refunds index shows the student and course for course-linked refunds',
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/Academy/Refunds/Index')
-            ->has('refunds', 1)
-            ->where('refunds.0.student', $payment->student->name)
-            ->where('refunds.0.course', $payment->course->title));
+            ->has('refunds.data', 1)
+            ->where('refunds.data.0.student', $payment->student->name)
+            ->where('refunds.data.0.course', $payment->course->title));
 });

@@ -117,7 +117,9 @@ export default function Teach({ application }: { application?: Application | nul
                     လစဉ် ကျောင်းသား အရေအတွက်ကို ရွှေ့ကြည့်ပါ — ပျမ်းမျှ သင်တန်းဈေး 65,000 ကျပ်၊ ခွဲဝေနှုန်း 50% နဲ့ တွက်ထားပါတယ်
                 </p>
                 <div className="mt-5 flex flex-wrap items-center gap-4">
+                    <label htmlFor="teach-students" className="sr-only">လစဉ် ကျောင်းသား အရေအတွက်</label>
                     <input
+                        id="teach-students"
                         type="range"
                         min={10}
                         max={500}
@@ -181,8 +183,8 @@ export default function Teach({ application }: { application?: Application | nul
                                 {errors.expertise && <p className="mt-1 text-xs font-semibold text-rose-600">{errors.expertise}</p>}
                             </div>
                             <div>
-                                <label className={labelCls}>အတွေ့အကြုံ</label>
-                                <select className={inputCls} value={experience} onChange={(e) => setExperience(e.target.value)}>
+                                <label htmlFor="teach-experience" className={labelCls}>အတွေ့အကြုံ</label>
+                                <select id="teach-experience" className={inputCls} value={experience} onChange={(e) => setExperience(e.target.value)}>
                                     <option>အတွေ့အကြုံ 1–2 နှစ်</option>
                                     <option>အတွေ့အကြုံ 3–4 နှစ်</option>
                                     <option>အတွေ့အကြုံ 5 နှစ်</option>
@@ -192,8 +194,8 @@ export default function Teach({ application }: { application?: Application | nul
                             </div>
                         </div>
                         <div>
-                            <label className={labelCls}>သင်ကြားချင်တဲ့ သင်တန်း အကြောင်း</label>
-                            <Textarea rows={4} value={about} onChange={(e) => setAbout(e.target.value)} placeholder="သင်ကြားချင်တဲ့ သင်တန်း အကြောင်း အကျဉ်းချုပ် ရေးပါ" />
+                            <label htmlFor="teach-about" className={labelCls}>သင်ကြားချင်တဲ့ သင်တန်း အကြောင်း</label>
+                            <Textarea id="teach-about" rows={4} value={about} onChange={(e) => setAbout(e.target.value)} placeholder="သင်ကြားချင်တဲ့ သင်တန်း အကြောင်း အကျဉ်းချုပ် ရေးပါ" />
                         </div>
                         <div>
                             <Input label="Portfolio / Website လင့် (မဖြစ်မနေ မဟုတ်)" value={portfolio} onChange={(e) => setPortfolio(e.target.value)} placeholder="https://…" />

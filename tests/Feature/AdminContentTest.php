@@ -66,10 +66,10 @@ test('reviews index maps status, reply and real stats', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/Academy/Reviews/Index')
-            ->has('reviews', 2)
-            ->where('reviews.0.status', 'pending')
-            ->where('reviews.1.status', 'approved')
-            ->where('reviews.1.reply', 'Welcome!')
+            ->has('reviews.data', 2)
+            ->where('reviews.data.0.status', 'pending')
+            ->where('reviews.data.1.status', 'approved')
+            ->where('reviews.data.1.reply', 'Welcome!')
             ->where('stats.average', 4) // JSON serializes 4.0 as 4.
             ->where('stats.total', 2));
 });
@@ -127,8 +127,8 @@ test('announcement create requires a course and stores drafts unpublished', func
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/Academy/Announcements/Index')
-            ->has('announcements', 1)
-            ->where('announcements.0.draft', true)
+            ->has('announcements.data', 1)
+            ->where('announcements.data.0.draft', true)
             ->has('courses', 1));
 });
 
@@ -176,9 +176,9 @@ test('admin can suspend and reactivate instructors', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/Academy/Instructors/Index')
-            ->has('instructors', 1)
-            ->where('instructors.0.courses', 1)
-            ->where('instructors.0.status', 'active'));
+            ->has('instructors.data', 1)
+            ->where('instructors.data.0.courses', 1)
+            ->where('instructors.data.0.status', 'active'));
 
     $this->actingAs($admin)->post("/admin/academy/instructors/{$instructor->id}/suspend")->assertRedirect();
     expect($instructor->fresh()->status)->toBe('suspended');
@@ -206,7 +206,7 @@ test('admin can view a ticket thread, reply and change status', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/Academy/Tickets/Index')
-            ->has('tickets', 1)
+            ->has('tickets.data', 1)
             ->where('selectedTicket.subject', 'Video broken')
             ->where('selectedTicket.status', 'open')
             ->where('selectedTicket.priority', 'high')
@@ -241,9 +241,9 @@ test('moderation lists only hidden or unapproved reviews', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/Academy/Moderation/Index')
-            ->has('reports', 2)
-            ->where('reports.0.status', 'hidden')
-            ->where('reports.1.status', 'pending'));
+            ->has('reports.data', 2)
+            ->where('reports.data.0.status', 'hidden')
+            ->where('reports.data.1.status', 'pending'));
 });
 
 test('moderation approve, hide and remove act on the review', function () {
@@ -308,9 +308,9 @@ test('admin can manage modules and lessons including video urls', function () {
     expect($lesson->fresh()->type)->toBe('text')->and($lesson->fresh()->video_url)->toBeNull();
 
     $this->actingAs($admin)->get('/admin/academy/modules')->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->component('Admin/Academy/Modules/Index')->has('modules', 1));
+        ->assertInertia(fn (Assert $page) => $page->component('Admin/Academy/Modules/Index')->has('modules.data', 1));
     $this->actingAs($admin)->get('/admin/academy/lessons')->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->component('Admin/Academy/Lessons/Index')->has('lessons', 1));
+        ->assertInertia(fn (Assert $page) => $page->component('Admin/Academy/Lessons/Index')->has('lessons.data', 1));
 
     $this->actingAs($admin)->delete("/admin/academy/lessons/{$lesson->id}")->assertRedirect();
     expect(Lesson::query()->find($lesson->id))->toBeNull();

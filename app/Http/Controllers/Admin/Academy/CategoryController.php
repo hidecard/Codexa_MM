@@ -20,8 +20,9 @@ class CategoryController extends Controller
                 $q->join('enrollments', 'enrollments.course_id', '=', 'courses.id');
             }])
             ->orderBy('position')
-            ->get()
-            ->map(fn (CourseCategory $c) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (CourseCategory $c) => [
                 'id' => $c->id,
                 'name' => $c->name,
                 'slug' => $c->slug,
@@ -29,7 +30,7 @@ class CategoryController extends Controller
                 'is_active' => (bool) $c->is_active,
                 'courses' => $c->courses_count,
                 'students' => (int) $c->students_count,
-            ])->values();
+            ]);
 
         return Inertia::render('Admin/Academy/Categories/Index', [
             'categories' => $categories,

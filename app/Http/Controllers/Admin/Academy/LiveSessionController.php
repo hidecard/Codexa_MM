@@ -25,9 +25,9 @@ class LiveSessionController extends Controller
             ->with(['course:id,title', 'instructor:id,name'])
             ->withCount('attendances')
             ->orderBy('scheduled_at')
-            ->get()
-            ->map(fn (LiveSession $s) => $s->toDisplayArray())
-            ->values();
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (LiveSession $s) => $s->toDisplayArray());
 
         return Inertia::render('Admin/Academy/Live/Index', [
             'sessions' => $sessions,
@@ -36,9 +36,9 @@ class LiveSessionController extends Controller
             'recordings' => SessionRecording::query()
                 ->with(['session:id,title,scheduled_at,course_id', 'session.instructor:id,name'])
                 ->latest()
-                ->get()
-                ->map(fn (SessionRecording $r) => $r->toDisplayArray())
-                ->values(),
+                ->paginate(50, ['*'], 'recordings_page')
+                ->withQueryString()
+                ->through(fn (SessionRecording $r) => $r->toDisplayArray()),
             'stats' => [
                 'total' => LiveSession::count(),
                 'upcoming' => LiveSession::where('status', LiveSession::STATUS_SCHEDULED)->count(),

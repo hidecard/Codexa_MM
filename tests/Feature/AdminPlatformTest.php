@@ -198,12 +198,12 @@ test('staff index lists admin and instructor users, not students', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/Academy/Staff/Index')
-            ->has('staff', 2)
-            ->where('staff.0.name', 'Aaron Admin')
-            ->where('staff.0.role', 'Admin')
-            ->where('staff.0.status', 'active')
-            ->where('staff.1.name', 'Ivy Instructor')
-            ->where('staff.1.role', 'Instructor')
+            ->has('staff.data', 2)
+            ->where('staff.data.0.name', 'Aaron Admin')
+            ->where('staff.data.0.role', 'Admin')
+            ->where('staff.data.0.status', 'active')
+            ->where('staff.data.1.name', 'Ivy Instructor')
+            ->where('staff.data.1.role', 'Instructor')
         );
 });
 

@@ -14,7 +14,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class SystemLog extends Model
 {
-    protected $guarded = [];
+    protected $fillable = [
+        'user_id',
+        'level',
+        'channel',
+        'event',
+        'message',
+        'context',
+        'request_id',
+        'ip_address',
+    ];
 
     protected function casts(): array
     {

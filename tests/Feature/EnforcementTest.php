@@ -649,11 +649,11 @@ test('the student list respects audience and shows pinned first', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('Student/Announcements/Index')
             // Pinned first even though it is older; instructor-only hidden.
-            ->where('announcements.0.title', 'Pinned promo')
-            ->where('announcements.0.pinned', true)
-            ->where('announcements.0.category', 'promo')
-            ->where('announcements.1.title', 'Old general notice')
-            ->has('announcements', 2));
+            ->where('announcements.data.0.title', 'Pinned promo')
+            ->where('announcements.data.0.pinned', true)
+            ->where('announcements.data.0.category', 'promo')
+            ->where('announcements.data.1.title', 'Old general notice')
+            ->has('announcements.data', 2));
 });
 
 // --- Landing page CMS ---

@@ -5,6 +5,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Stars, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { formatDate } from '@/lib/format';
+import { Pager, applyFilters, type Paged } from '@/components/shared/pager';
 
 type Review = {
     id: number;
@@ -18,7 +19,9 @@ type Review = {
 };
 
 type Props = {
-    reviews?: Review[];
+    reviews?: Paged<Review>;
+    filters?: { stars?: number | null };
+    stats?: { total: number; average: number; distribution: { stars: number; count: number }[]; fiveStar: number };
     flash?: { success?: string | null };
 };
 
@@ -34,15 +37,18 @@ function initials(name: string) {
         .toUpperCase();
 }
 
-export default function Index({ reviews = [] }: Props) {
+export default function Index({ reviews, filters, stats }: Props) {
     const { flash } = usePage<Props>().props;
-    const [filter, setFilter] = useState<number | 'all'>('all');
+    const filter: number | 'all' = filters?.stars ?? 'all';
+    const setFilter = (f: number | 'all') => applyFilters('/instructor/reviews', { stars: f === 'all' ? undefined : f });
     const [draft, setDraft] = useState<Record<number, string>>({});
     const [replying, setReplying] = useState<number | null>(null);
 
-    const avg = reviews.length ? reviews.reduce((s, r) => s + r.stars, 0) / reviews.length : 0;
-    const shown = reviews.filter((r) => filter === 'all' || r.stars === filter);
-    const dist = [5, 4, 3, 2, 1].map((s) => ({ stars: s, count: reviews.filter((r) => r.stars === s).length }));
+    const avg = stats?.average ?? 0;
+    const shown = reviews?.data ?? []; // star filter applies server-side
+    const dist = stats?.distribution ?? [5, 4, 3, 2, 1].map((s) => ({ stars: s, count: 0 }));
+    const totalReviews = stats?.total ?? 0;
+    const underFour = dist.filter((d) => d.stars < 4).reduce((s, d) => s + d.count, 0);
 
     const reply = (id: number) => {
         const text = (draft[id] ?? '').trim();
@@ -79,9 +85,9 @@ export default function Index({ reviews = [] }: Props) {
             )}
 
             <div className="mt-6 grid gap-3.5 sm:grid-cols-3">
-                <StatCard label="ပျမ်းမျှ Rating" value={avg.toFixed(1)} sub={`Review ${reviews.length} ခု`} icon={Star} tone="amber" />
-                <StatCard label="5 ကြယ် Review" value={String(reviews.filter((r) => r.stars === 5).length)} sub="အကောင်းဆုံး အဆင့်သတ်မှတ်ချက်" icon={Star} tone="teal" />
-                <StatCard label="4 ကြယ်အောက် Review" value={String(reviews.filter((r) => r.stars < 4).length)} sub="ပြန်ကြားဖို့ စဉ်းစားပါ" icon={Star} tone="rose" />
+                <StatCard label="ပျမ်းမျှ Rating" value={avg.toFixed(1)} sub={`Review ${totalReviews} ခု`} icon={Star} tone="amber" />
+                <StatCard label="5 ကြယ် Review" value={String(stats?.fiveStar ?? 0)} sub="အကောင်းဆုံး အဆင့်သတ်မှတ်ချက်" icon={Star} tone="teal" />
+                <StatCard label="4 ကြယ်အောက် Review" value={String(underFour)} sub="ပြန်ကြားဖို့ စဉ်းစားပါ" icon={Star} tone="rose" />
             </div>
 
             <LmsCard className="mt-6 p-5">
@@ -91,7 +97,7 @@ export default function Index({ reviews = [] }: Props) {
                         <div key={d.stars} className="flex items-center gap-3 text-sm">
                             <span className={`w-10 flex-none font-bold ${inkCls}`}>{d.stars} ကြယ်</span>
                             <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-[#12234a]">
-                                <div className="h-full rounded-full bg-amber-400" style={{ width: `${reviews.length ? Math.round((d.count / reviews.length) * 100) : 0}%` }} />
+                                <div className="h-full rounded-full bg-amber-400" style={{ width: `${totalReviews ? Math.round((d.count / totalReviews) * 100) : 0}%` }} />
                             </div>
                             <span className={`w-8 flex-none text-right font-semibold ${mutedCls}`}>{d.count}</span>
                         </div>
@@ -155,6 +161,7 @@ export default function Index({ reviews = [] }: Props) {
                     ))}
                 </div>
             )}
+            {reviews && <Pager page={reviews} />}
         </LmsShell>
     );
 }

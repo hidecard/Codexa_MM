@@ -14,14 +14,28 @@ use Inertia\Response;
 
 class LessonController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
-        $lessons = Lesson::query()
+        $type = in_array($request->query('type'), ['video', 'text', 'quiz', 'assignment'], true) ? $request->query('type') : 'all';
+        $q = trim((string) $request->query('q', ''));
+        $like = '%'.addcslashes($q, '%_\\').'%';
+
+        $query = Lesson::query()
+            ->when($type !== 'all', fn ($query) => $query->where('type', $type))
+            ->when($q !== '', fn ($query) => $query->where(fn ($w) => $w
+                ->where('title', 'like', $like)
+                ->orWhereHas('module', fn ($m) => $m->where('title', 'like', $like)
+                    ->orWhereHas('course', fn ($c) => $c->where('title', 'like', $like)))));
+
+        $totalMinutes = (int) (clone $query)->sum('duration');
+
+        $lessons = $query
             ->with(['module:id,course_id,title', 'module.course:id,title'])
             ->orderBy('module_id')
             ->orderBy('position')
-            ->get()
-            ->map(fn (Lesson $l) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (Lesson $l) => [
                 'id' => $l->id,
                 'title' => $l->title,
                 'course' => $l->module?->course?->title ?? '—',
@@ -29,10 +43,12 @@ class LessonController extends Controller
                 'type' => $l->type,
                 'duration' => $l->duration,
                 'is_free' => (bool) $l->is_free,
-            ])->values();
+            ]);
 
         return Inertia::render('Admin/Academy/Lessons/Index', [
             'lessons' => $lessons,
+            'filters' => ['type' => $type, 'q' => $q],
+            'totalMinutes' => $totalMinutes,
         ]);
     }
 

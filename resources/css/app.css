@@ -51,7 +51,7 @@
         --lms-surface-3: #e9edf6;
         --lms-ink: #0d1730;
         --lms-muted: #5a6a8a;
-        --lms-faint: #8494b3;
+        --lms-faint: #5a6a8a; /* AA: 5.44:1 white, 4.76:1 bg (was #8494b3, 3.06:1) */
         --lms-line: #dce3f0;
         --lms-line-soft: #e7ecf5;
         --lms-accent: #078575;
@@ -67,7 +67,7 @@
         --lms-surface-3: #152448;
         --lms-ink: #e9eefb;
         --lms-muted: #97a6c6;
-        --lms-faint: #67779c;
+        --lms-faint: #8494b3; /* AA: 5.81:1 dark surface (was #67779c, 3.97:1) */
         --lms-line: #1e2c52;
         --lms-line-soft: #18264a;
         --lms-accent: #2dd4bf;
@@ -79,6 +79,23 @@
     html { scroll-behavior: smooth; }
     body { margin: 0; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
     button, a { -webkit-tap-highlight-color: transparent; }
+
+    /* Visible keyboard focus everywhere, even where a component forgot
+       its own focus-visible ring. Mouse/touch focus is unaffected. */
+    :focus-visible {
+        outline: 2px solid var(--lms-accent);
+        outline-offset: 2px;
+    }
+
+    /* Honour reduced-motion: kill smooth scroll + decorative animation. */
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
 }
 
 @layer components {

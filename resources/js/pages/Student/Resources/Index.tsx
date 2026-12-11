@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { Code2, Download, FileText, FolderDown, Presentation, Search, Zap } from 'lucide-react';
+import { Pager, applyFilters, useDebouncedSearch, type Paged } from '@/components/shared/pager';
 
 type Resource = { id: number; type: 'slides' | 'code' | 'cheat' | 'worksheet'; label: string; title: string; course: string; courseId: number; size: string; meta: string };
-type Props = { resources: Resource[] };
+type Props = { resources: Paged<Resource>; filters?: { tab?: string; q?: string } };
 
 const TYPE_STYLE: Record<Resource['type'], { icon: typeof FileText; bg: string; text: string }> = {
     slides: { icon: Presentation, bg: 'bg-indigo-50 dark:bg-indigo-900/30', text: 'text-indigo-600 dark:text-indigo-300' },
@@ -21,17 +22,14 @@ const TABS: { key: 'all' | Resource['type']; label: string }[] = [
     { key: 'worksheet', label: 'Worksheet' },
 ];
 
-export default function Index({ resources }: Props) {
-    const list = resources;
-    const [tab, setTab] = useState<'all' | Resource['type']>('all');
-    const [query, setQuery] = useState('');
+export default function Index({ resources, filters }: Props) {
+    const list = resources.data;
+    const tab = (filters?.tab ?? 'all') as 'all' | Resource['type'];
+    const setTab = (t: typeof tab) => applyFilters('/student/resources', { tab: t, q: query });
+    const [query, setQuery] = useState(filters?.q ?? '');
+    useDebouncedSearch(query, filters?.q ?? '', (q) => applyFilters('/student/resources', { tab, q }));
 
-    const filtered = list.filter((r) => {
-        if (tab !== 'all' && r.type !== tab) return false;
-        const q = query.trim().toLowerCase();
-        if (!q) return true;
-        return r.title.toLowerCase().includes(q) || r.course.toLowerCase().includes(q);
-    });
+    const filtered = list; // tab + search filter server-side
 
     return (
         <LmsShell title="ရင်းမြစ်များ" nav="student">
@@ -81,6 +79,7 @@ export default function Index({ resources }: Props) {
                 })}
             </div>
             {filtered.length === 0 && <p className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">ရင်းမြစ် မတွေ့ပါ။</p>}
+            <Pager page={resources} />
         </LmsShell>
     );
 }

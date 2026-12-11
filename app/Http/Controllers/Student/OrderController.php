@@ -227,19 +227,22 @@ class OrderController extends Controller
     {
         $userId = $request->user()->id;
 
-        // Order-level payments are linked via notes ("Order #<id>").
-        $paymentMethods = CoursePayment::query()
-            ->where('student_id', $userId)
-            ->where('notes', 'like', 'Order #%')
-            ->get(['notes', 'method'])
-            ->mapWithKeys(fn (CoursePayment $p) => [(int) Str::after((string) $p->notes, 'Order #') => $p->method]);
-
-        $orders = Order::query()
+        $page = Order::query()
             ->with(['items' => fn ($q) => $q->with('course:id,title,slug')->orderBy('id')])
             ->where('student_id', $userId)
             ->latest()
-            ->get()
-            ->map(function (Order $o) use ($paymentMethods) {
+            ->paginate(50)
+            ->withQueryString();
+
+        // Order-level payments are linked via notes ("Order #<id>"); only
+        // the current page's orders need their method looked up.
+        $paymentMethods = CoursePayment::query()
+            ->where('student_id', $userId)
+            ->whereIn('notes', $page->getCollection()->map(fn (Order $o) => 'Order #'.$o->id)->all())
+            ->get(['notes', 'method'])
+            ->mapWithKeys(fn (CoursePayment $p) => [(int) Str::after((string) $p->notes, 'Order #') => $p->method]);
+
+        $orders = $page->through(function (Order $o) use ($paymentMethods) {
                 $titles = $o->items->map(fn ($item) => $item->course?->title)->filter()->values();
                 $first = $o->items->first();
 
@@ -256,10 +259,15 @@ class OrderController extends Controller
                     'date' => optional($o->created_at)?->toDateString(),
                     'status' => $o->status,
                 ];
-            })->values();
+            });
 
         return Inertia::render('Student/Orders/Index', [
             'orders' => $orders,
+            'stats' => [
+                'total' => $orders->total(),
+                'paidTotal' => (float) Order::query()->where('student_id', $userId)->where('status', 'paid')->sum('total'),
+                'pending' => Order::query()->where('student_id', $userId)->where('status', 'pending')->count(),
+            ],
         ]);
     }
 

@@ -3,7 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import { Eye, Pencil, Plus, Search } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatKyat, formatNumber } from '@/lib/format';
-import { Chip, EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Chip, EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, mutedCls, Pager, applyFilters, useDebouncedSearch, type Paged } from '@/pages/Admin/Academy/_shared';
 import { SAMPLE_COURSES } from '@/pages/Admin/Academy/_sample';
 
 type AdminCourse = {
@@ -29,10 +29,10 @@ function statusPill(status: string) {
     return <Pill tone="amber">DRAFT</Pill>;
 }
 
-export default function Index({ courses }: { courses?: AdminCourse[] }) {
+export default function Index({ courses, filters }: { courses?: Paged<AdminCourse>; filters?: { tab?: string; q?: string } }) {
     // SAMPLE DATA fallback (prototype): used until Admin/Academy/CourseController is wired.
     const list: AdminCourse[] =
-        courses ??
+        courses?.data ??
         SAMPLE_COURSES.map((c) => ({
             id: c.id,
             title: c.title,
@@ -48,16 +48,14 @@ export default function Index({ courses }: { courses?: AdminCourse[] }) {
             enrollments_count: c.students,
             rating: c.rating,
         }));
-    const [query, setQuery] = useState('');
-    const [tab, setTab] = useState<'all' | 'published' | 'draft' | 'review'>('all');
+    const [query, setQuery] = useState(filters?.q ?? '');
+    const tab = (filters?.tab ?? 'all') as 'all' | 'published' | 'draft' | 'review';
+    const setTab = (t: typeof tab) => applyFilters('/admin/academy/courses', { tab: t, q: query });
+    useDebouncedSearch(query, filters?.q ?? '', (q) => applyFilters('/admin/academy/courses', { tab, q }));
     const [showForm, setShowForm] = useState(false);
     const [notice, setNotice] = useState('');
 
-    const filtered = list.filter((c) => {
-        if (tab !== 'all' && c.status !== tab) return false;
-        if (query && !c.title.toLowerCase().includes(query.toLowerCase())) return false;
-        return true;
-    });
+    const filtered = list; // tab + search filter server-side
 
     return (
         <LmsShell title="သင်တန်း စီမံခန့်ခွဲမှု" nav="admin">
@@ -167,6 +165,7 @@ export default function Index({ courses }: { courses?: AdminCourse[] }) {
                     ))}
                 </div>
             )}
+            {courses && <Pager page={courses} />}
         </LmsShell>
     );
 }

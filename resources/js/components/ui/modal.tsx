@@ -1,6 +1,7 @@
-﻿import * as React from 'react';
+import * as React from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 const Modal = DialogPrimitive.Root;
@@ -19,7 +20,9 @@ ModalOverlay.displayName = DialogPrimitive.Overlay.displayName;
 const ModalContent = React.forwardRef<
     React.ElementRef<typeof DialogPrimitive.Content>,
     React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, ...props }, ref) => (
+>(({ className, children, ...props }, ref) => {
+    const { t } = useTranslation();
+    return (
     <ModalPortal>
         <ModalOverlay />
         <DialogPrimitive.Content
@@ -28,12 +31,13 @@ const ModalContent = React.forwardRef<
             {...props}
         >
             {children}
-            <DialogPrimitive.Close className="absolute right-4 top-4 rounded-md p-1 text-slate-500 opacity-70 transition hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label="Close">
-                <X className="size-4" />
+            <DialogPrimitive.Close className="absolute right-4 top-4 rounded-md p-1 text-slate-500 opacity-70 transition hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label={t('common.close')}>
+                <X className="size-4" aria-hidden="true" />
             </DialogPrimitive.Close>
         </DialogPrimitive.Content>
     </ModalPortal>
-));
+    );
+});
 ModalContent.displayName = DialogPrimitive.Content.displayName;
 
 const ModalHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (

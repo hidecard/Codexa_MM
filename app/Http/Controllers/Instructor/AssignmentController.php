@@ -32,15 +32,16 @@ class AssignmentController extends Controller
             ->withCount('submissions')
             ->whereIn('course_id', $courses)
             ->latest()
-            ->get()
-            ->map(fn (Assignment $a) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (Assignment $a) => [
                 'id' => $a->id,
                 'title' => $a->title,
                 'due_at' => optional($a->due_at)?->toDateTimeString(),
                 'max_score' => $a->max_score,
                 'submissions_count' => $a->submissions_count,
                 'course' => $a->course ? ['id' => $a->course->id, 'title' => $a->course->title] : null,
-            ])->values();
+            ]);
 
         $courseOptions = Course::query()->whereIn('id', $courses)->get(['id', 'title']);
 

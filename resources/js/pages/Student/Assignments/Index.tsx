@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ClipboardList, Clock3 } from 'lucide-react';
+import { Pager, applyFilters, type Paged } from '@/components/shared/pager';
 
 type Assignment = {
     id: number;
@@ -29,10 +29,10 @@ function statusOf(a: Assignment): 'pending' | 'submitted' | 'graded' {
     return 'submitted';
 }
 
-export default function Index({ assignments = [] }: { assignments?: Assignment[] }) {
-    const [filter, setFilter] = useState<Filter>('all');
-    const filtered = assignments.filter((a) => filter === 'all' || statusOf(a) === filter);
-    const pendingCount = assignments.filter((a) => statusOf(a) === 'pending').length;
+export default function Index({ assignments, filters, pendingCount = 0 }: { assignments?: Paged<Assignment>; filters?: { filter?: string }; pendingCount?: number }) {
+    const filter = (filters?.filter ?? 'all') as Filter;
+    const setFilter = (f: Filter) => applyFilters('/student/assignments', { filter: f });
+    const filtered = assignments?.data ?? []; // filter applies server-side
 
     return (
         <LmsShell title="Assignment များ" nav="student">
@@ -60,7 +60,7 @@ export default function Index({ assignments = [] }: { assignments?: Assignment[]
                 <EmptyState
                     className="mt-8"
                     icon={<ClipboardList className="size-10" />}
-                    title={assignments.length === 0 ? 'Assignment မရှိသေးပါ' : 'ဤအမျိုးအစား Assignment မရှိပါ'}
+                    title={(assignments?.total ?? 0) === 0 ? 'Assignment မရှိသေးပါ' : 'ဤအမျိုးအစား Assignment မရှိပါ'}
                     description="သင်တန်းများတွင် Assignment အသစ်များ ရှိလာပါက ဤနေရာတွင် ပေါ်လာပါမည်။"
                     action={<Link href="/student/my-courses" className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700">သင်တန်းများ ကြည့်ရန်</Link>}
                 />
@@ -94,6 +94,7 @@ export default function Index({ assignments = [] }: { assignments?: Assignment[]
                     })}
                 </div>
             )}
+            {assignments && <Pager page={assignments} />}
         </LmsShell>
     );
 }

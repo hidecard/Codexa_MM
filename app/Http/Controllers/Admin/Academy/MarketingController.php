@@ -21,12 +21,16 @@ class MarketingController extends Controller
                 'trackings as clicked_count' => fn ($query) => $query->whereNotNull('clicked_at'),
             ])
             ->latest()
-            ->get()
-            ->map(fn (EmailCampaign $c) => $c->toDisplayArray())
-            ->values();
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (EmailCampaign $c) => $c->toDisplayArray());
 
         return Inertia::render('Admin/Academy/Marketing/Index', [
             'campaigns' => $campaigns,
+            'stats' => [
+                'total' => EmailCampaign::query()->count(),
+                'totalSent' => (int) EmailCampaign::query()->where('status', 'sent')->sum('recipients_count'),
+            ],
             'audiences' => EmailCampaign::AUDIENCE_LABELS,
             'mailConfigured' => $dispatcher->mailIsConfigured(),
         ]);

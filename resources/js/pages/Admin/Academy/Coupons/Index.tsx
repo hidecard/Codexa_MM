@@ -4,19 +4,19 @@ import { Pencil, Plus, Ticket, Trash2 } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { ProgressBar } from '@/components/lms/progress-bar';
 import { formatKyat, formatNumber } from '@/lib/format';
-import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls, Pager, type Paged } from '@/pages/Admin/Academy/_shared';
 import { type SampleCoupon } from '@/pages/Admin/Academy/_sample';
 
 type CouponRow = SampleCoupon & { id: number; discount_type: 'percent' | 'fixed'; expires_at: string | null };
 
-export default function Index({ coupons }: { coupons: CouponRow[] }) {
+export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; stats?: { active: number; totalUsed: number } }) {
     const [notice, setNotice] = useState('');
     const form = useForm({ code: '', discount_value: 10, usage_limit: '100', expires_at: '' });
     const [editing, setEditing] = useState<CouponRow | null>(null);
     const editForm = useForm({ code: '', discount_type: 'percent' as 'percent' | 'fixed', discount_value: 10, usage_limit: '', expires_at: '', is_active: true });
 
-    const activeCount = coupons.filter((c) => c.active).length;
-    const totalUsed = coupons.reduce((s, c) => s + c.used, 0);
+    const activeCount = stats?.active ?? 0;
+    const totalUsed = stats?.totalUsed ?? 0;
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
@@ -175,13 +175,13 @@ export default function Index({ coupons }: { coupons: CouponRow[] }) {
                 Active coupon {activeCount} ခု · အသုံးပြုမှု စုစုပေါင်း {formatNumber(totalUsed)} ကြိမ်
             </p>
 
-            {coupons.length === 0 ? (
+            {coupons.data.length === 0 ? (
                 <div className="mt-4">
                     <EmptyBox title="Coupon မရှိတော့ပါ" description="အပေါ်က form မှာ coupon အသစ် ဖန်တီးနိုင်ပါတယ်" />
                 </div>
             ) : (
                 <div className="mt-4 space-y-3.5">
-                    {coupons.map((c) => {
+                    {coupons.data.map((c) => {
                         const pctUsed = c.limit ? Math.min(100, Math.round((c.used / c.limit) * 100)) : 0;
                         const exhausted = c.limit > 0 && c.used >= c.limit;
                         return (
@@ -222,6 +222,7 @@ export default function Index({ coupons }: { coupons: CouponRow[] }) {
                     })}
                 </div>
             )}
+            <Pager page={coupons} />
         </LmsShell>
     );
 }

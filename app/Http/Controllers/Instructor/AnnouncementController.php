@@ -23,8 +23,9 @@ class AnnouncementController extends Controller
             ->with('course:id,title')
             ->whereIn('course_id', $courseIds)
             ->latest()
-            ->get()
-            ->map(fn (CourseAnnouncement $a) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (CourseAnnouncement $a) => [
                 'id' => $a->id,
                 'title' => $a->title,
                 'content' => $a->content,
@@ -33,7 +34,7 @@ class AnnouncementController extends Controller
                 'is_published' => $a->published_at !== null && $a->published_at->lte(now()),
                 'published_at' => optional($a->published_at)?->toDateTimeString(),
                 'date' => optional($a->published_at ?? $a->created_at)?->toDateString(),
-            ])->values();
+            ]);
 
         $courses = Course::query()
             ->whereIn('id', $courseIds)

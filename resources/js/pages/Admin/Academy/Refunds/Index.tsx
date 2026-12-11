@@ -4,7 +4,7 @@ import { Check, Download, RotateCcw, X } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { formatKyat } from '@/lib/format';
-import { Chip, EmptyBox, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Chip, EmptyBox, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, mutedCls, Pager, applyFilters, type Paged } from '@/pages/Admin/Academy/_shared';
 
 type RefundRow = { id: number; student: string; course: string; amount: number; reason: string; date: string; status: 'pending' | 'approved' | 'rejected' | 'processed' };
 
@@ -15,15 +15,16 @@ function statusPill(status: string) {
     return <Pill tone="rose">ပယ်ချပြီး</Pill>;
 }
 
-export default function Index({ refunds }: { refunds: RefundRow[] }) {
-    const [tab, setTab] = useState<'all' | 'pending' | 'approved' | 'rejected'>('all');
+export default function Index({ refunds, filters, stats }: { refunds: Paged<RefundRow>; filters?: { tab?: string }; stats?: { pending: number; pendingTotal: number; approved: number; rejected: number } }) {
+    const tab = (filters?.tab ?? 'all') as 'all' | 'pending' | 'approved' | 'rejected';
+    const setTab = (t: typeof tab) => applyFilters('/admin/academy/refunds', { tab: t });
     const [notice, setNotice] = useState('');
 
-    const pending = refunds.filter((r) => r.status === 'pending');
-    const pendingTotal = pending.reduce((s, r) => s + r.amount, 0);
-    const approvedCount = refunds.filter((r) => r.status === 'approved' || r.status === 'processed').length;
-    const rejectedCount = refunds.filter((r) => r.status === 'rejected').length;
-    const list = refunds.filter((r) => tab === 'all' || r.status === tab || (tab === 'approved' && r.status === 'processed'));
+    const pendingCount = stats?.pending ?? 0;
+    const pendingTotal = stats?.pendingTotal ?? 0;
+    const approvedCount = stats?.approved ?? 0;
+    const rejectedCount = stats?.rejected ?? 0;
+    const list = refunds.data; // tab filters server-side
 
     const approve = (id: number) => {
         router.post(`/admin/academy/refunds/${id}/approve`, {}, { preserveScroll: true, onSuccess: () => setNotice('Refund တောင်းခံမှုကို အတည်ပြုပြီးပါပြီ') });
@@ -56,7 +57,7 @@ export default function Index({ refunds }: { refunds: RefundRow[] }) {
             )}
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
-                <StatCard label="စောင့်ဆိုင်းဆဲ တောင်းခံမှု" value={`${pending.length} ခု`} icon={RotateCcw} tone="amber" />
+                <StatCard label="စောင့်ဆိုင်းဆဲ တောင်းခံမှု" value={`${pendingCount} ခု`} icon={RotateCcw} tone="amber" />
                 <StatCard label="စောင့်ဆိုင်းဆဲ ပမာဏ" value={formatKyat(pendingTotal)} icon={RotateCcw} tone="blue" />
                 <StatCard label="အတည်ပြုပြီး (ဒီလ)" value={`${approvedCount} ခု`} icon={Check} tone="teal" />
                 <StatCard label="ပယ်ချပြီး" value={`${rejectedCount} ခု`} icon={X} tone="rose" />
@@ -116,6 +117,7 @@ export default function Index({ refunds }: { refunds: RefundRow[] }) {
                     ))}
                 </div>
             )}
+            <Pager page={refunds} />
         </LmsShell>
     );
 }

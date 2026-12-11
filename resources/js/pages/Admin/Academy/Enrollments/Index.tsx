@@ -3,7 +3,7 @@ import { Head } from '@inertiajs/react';
 import { Search, UserCheck } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatDate, formatKyat, formatNumber } from '@/lib/format';
-import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, inkCls, inputCls, mutedCls, type Paged } from '@/pages/Admin/Academy/_shared';
+import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, inkCls, inputCls, mutedCls, type Paged, applyFilters, useDebouncedSearch } from '@/pages/Admin/Academy/_shared';
 
 // SAMPLE DATA fallback (prototype style): used until Admin/Academy/EnrollmentController is wired.
 const SAMPLE_ENROLLMENTS = [
@@ -25,16 +25,14 @@ function statusPill(status: string) {
     return <Pill tone="blue">တက်ရောက်နေဆဲ</Pill>;
 }
 
-export default function Index({ enrollments }: { enrollments?: Paged<EnrollmentRow> }) {
+export default function Index({ enrollments, filters }: { enrollments?: Paged<EnrollmentRow>; filters?: { tab?: string; q?: string } }) {
     const list = enrollments?.data ?? SAMPLE_ENROLLMENTS;
-    const [query, setQuery] = useState('');
-    const [tab, setTab] = useState<'all' | 'active' | 'completed' | 'cancelled'>('all');
+    const [query, setQuery] = useState(filters?.q ?? '');
+    const tab = (filters?.tab ?? 'all') as 'all' | 'active' | 'completed' | 'cancelled';
+    const setTab = (t: typeof tab) => applyFilters('/admin/academy/enrollments', { tab: t, q: query });
+    useDebouncedSearch(query, filters?.q ?? '', (q) => applyFilters('/admin/academy/enrollments', { tab, q }));
 
-    const filtered = list.filter((e) => {
-        if (tab !== 'all' && e.status !== tab) return false;
-        if (query && !`${e.student} ${e.course}`.toLowerCase().includes(query.toLowerCase())) return false;
-        return true;
-    });
+    const filtered = list; // tab + search filter server-side
 
     return (
         <LmsShell title="စာရင်းသွင်းမှုများ" nav="admin">

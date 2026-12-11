@@ -3,7 +3,7 @@ import { Head } from '@inertiajs/react';
 import { FileText, Play, Search } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatNumber } from '@/lib/format';
-import { Chip, EmptyBox, LmsCard, PageIntro, Pill, inkCls, inputCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Chip, EmptyBox, LmsCard, PageIntro, Pill, inkCls, inputCls, mutedCls, Pager, applyFilters, useDebouncedSearch, type Paged } from '@/pages/Admin/Academy/_shared';
 
 type LessonRow = { id: number; title: string; course: string; module: string; type: string; duration: number; is_free: boolean };
 
@@ -12,17 +12,14 @@ function typeIcon(type: string) {
     return <FileText className="size-5" />;
 }
 
-export default function Index({ lessons = [] }: { lessons?: LessonRow[] }) {
-    const list = lessons;
-    const [query, setQuery] = useState('');
-    const [type, setType] = useState<'all' | 'video' | 'text' | 'quiz' | 'assignment'>('all');
+export default function Index({ lessons, filters, totalMinutes = 0 }: { lessons?: Paged<LessonRow>; filters?: { type?: string; q?: string }; totalMinutes?: number }) {
+    const list = lessons?.data ?? [];
+    const [query, setQuery] = useState(filters?.q ?? '');
+    const type = (filters?.type ?? 'all') as 'all' | 'video' | 'text' | 'quiz' | 'assignment';
+    const setType = (t: typeof type) => applyFilters('/admin/academy/lessons', { type: t, q: query });
+    useDebouncedSearch(query, filters?.q ?? '', (q) => applyFilters('/admin/academy/lessons', { type, q }));
 
-    const filtered = list.filter((l) => {
-        if (type !== 'all' && l.type !== type) return false;
-        if (query && !`${l.title} ${l.course} ${l.module}`.toLowerCase().includes(query.toLowerCase())) return false;
-        return true;
-    });
-    const totalMinutes = filtered.reduce((s, l) => s + l.duration, 0);
+    const filtered = list; // type + search filter server-side
 
     return (
         <LmsShell title="သင်ခန်းစာ စီမံရန်" nav="admin">
@@ -55,7 +52,7 @@ export default function Index({ lessons = [] }: { lessons?: LessonRow[] }) {
                         Assignment
                     </Chip>
                 </div>
-                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>သင်ခန်းစာ {formatNumber(filtered.length)} ခု</p>
+                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>သင်ခန်းစာ {formatNumber(lessons?.total ?? filtered.length)} ခု</p>
             </div>
 
             {filtered.length === 0 ? (
@@ -81,6 +78,7 @@ export default function Index({ lessons = [] }: { lessons?: LessonRow[] }) {
                     ))}
                 </div>
             )}
+            {lessons && <Pager page={lessons} />}
         </LmsShell>
     );
 }

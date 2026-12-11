@@ -4,7 +4,7 @@ import { Check, Eye, EyeOff, Flag, Send, Star, Trash2 } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { formatNumber } from '@/lib/format';
-import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pill, Stars, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pill, Stars, btnGhostCls, inkCls, mutedCls, Pager, applyFilters, type Paged } from '@/pages/Admin/Academy/_shared';
 
 type ReviewRow = {
     id: number;
@@ -35,13 +35,15 @@ function statusPill(status: string) {
     return <Pill tone="teal">အတည်ပြုပြီး</Pill>;
 }
 
-export default function Index({ reviews = [], reports = [], stats = { average: 0, total: 0 } }: { reviews?: ReviewRow[]; reports?: ReportRow[]; stats?: { average: number; total: number } }) {
-    const [tab, setTab] = useState<'all' | 'pending' | 'reported' | 'approved'>('all');
+export default function Index({ reviews, reports, stats = { average: 0, total: 0 }, filters }: { reviews?: Paged<ReviewRow>; reports?: Paged<ReportRow>; stats?: { average: number; total: number; pending?: number; approved?: number; hidden?: number; reports?: number }; filters?: { tab?: string } }) {
+    const tab = (filters?.tab ?? 'all') as 'all' | 'pending' | 'reported' | 'approved';
+    const setTab = (t: typeof tab) => applyFilters('/admin/academy/reviews', { tab: t });
     const [reply, setReply] = useState<Record<number, string>>({});
     const [notice, setNotice] = useState('');
 
-    const pendingCount = reviews.filter((r) => r.status === 'pending').length;
-    const list = reviews.filter((r) => tab === 'all' || r.status === tab);
+    const pendingCount = stats?.pending ?? 0;
+    const list = reviews?.data ?? []; // tab filters server-side
+    const reportRows = reports?.data ?? [];
 
     const act = (id: number, action: 'approve' | 'hide' | 'unhide', done: string) => {
         router.post(`/admin/academy/reviews/${id}/${action}`, {}, { preserveScroll: true, onSuccess: () => setNotice(done) });
@@ -85,7 +87,7 @@ export default function Index({ reviews = [], reports = [], stats = { average: 0
                 <StatCard label="ပျမ်းမျှ Rating" value={`${stats.average.toFixed(1)} / 5`} icon={Star} tone="amber" />
                 <StatCard label="Review စုစုပေါင်း" value={formatNumber(stats.total)} icon={Star} tone="blue" />
                 <StatCard label="စစ်ဆေးရန် ကျန်ရှိ" value={String(pendingCount)} icon={Flag} tone="rose" />
-                <StatCard label="ဖျောက်ထားသော" value={String(reviews.filter((r) => r.status === 'hidden').length)} icon={EyeOff} tone="purple" />
+                <StatCard label="ဖျောက်ထားသော" value={String(stats?.hidden ?? 0)} icon={EyeOff} tone="purple" />
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
@@ -96,7 +98,7 @@ export default function Index({ reviews = [], reports = [], stats = { average: 0
                     စစ်ဆေးရန်
                 </Chip>
                 <Chip active={tab === 'reported'} onClick={() => setTab('reported')}>
-                    Report လုပ်ထား ({reports.length})
+                    Report လုပ်ထား ({stats?.reports ?? reportRows.length})
                 </Chip>
                 <Chip active={tab === 'approved'} onClick={() => setTab('approved')}>
                     အတည်ပြုပြီး
@@ -104,17 +106,17 @@ export default function Index({ reviews = [], reports = [], stats = { average: 0
             </div>
 
             <p className={`mt-4 text-sm font-semibold ${mutedCls}`}>
-                စစ်ဆေးရန် ကျန်ရှိ {pendingCount} ခု · ပြသနေသော review {reviews.filter((r) => r.status === 'approved').length} ခု · Report စောင့်ဆိုင်းဆဲ {reports.length} ခု
+                စစ်ဆေးရန် ကျန်ရှိ {pendingCount} ခု · ပြသနေသော review {stats?.approved ?? 0} ခု · Report စောင့်ဆိုင်းဆဲ {stats?.reports ?? reportRows.length} ခု
             </p>
 
             {tab === 'reported' ? (
-                reports.length === 0 ? (
+                reportRows.length === 0 ? (
                     <div className="mt-6">
                         <EmptyBox title="Report လုပ်ထားသော review မရှိပါ" description="ကျောင်းသားများ report တင်ရင် ဒီမှာ ပေါ်လာပါမယ်" />
                     </div>
                 ) : (
                     <div className="mt-4 space-y-3.5">
-                        {reports.map((rep) => (
+                        {reportRows.map((rep) => (
                             <LmsCard key={rep.id} className="p-5">
                                 <div className="flex flex-wrap items-start gap-3.5">
                                     <div className="min-w-0 flex-1">
@@ -199,6 +201,7 @@ export default function Index({ reviews = [], reports = [], stats = { average: 0
                     ))}
                 </div>
             )}
+            {tab === 'reported' ? reports && <Pager page={reports} label="Reports" /> : reviews && <Pager page={reviews} label="Reviews" />}
         </LmsShell>
     );
 }

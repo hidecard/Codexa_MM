@@ -22,13 +22,19 @@ class QuizController extends Controller
             ->where(fn ($q) => $q->where('instructor_id', $user->id)->orWhereHas('instructors', fn ($qq) => $qq->whereKey($user->id)))
             ->pluck('id');
 
+        $courseFilter = (int) $request->query('course_id', 0);
+        $q = trim((string) $request->query('q', ''));
+
         $quizzes = Quiz::query()
             ->with(['course:id,title'])
             ->withCount(['questions', 'attempts'])
             ->whereIn('course_id', $courses)
+            ->when($courseFilter > 0, fn ($query) => $query->where('course_id', $courseFilter))
+            ->when($q !== '', fn ($query) => $query->where('title', 'like', '%'.addcslashes($q, '%_\\').'%'))
             ->latest()
-            ->get()
-            ->map(fn (Quiz $q) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (Quiz $q) => [
                 'id' => $q->id,
                 'title' => $q->title,
                 'pass_mark' => $q->pass_mark,
@@ -36,13 +42,14 @@ class QuizController extends Controller
                 'questions_count' => $q->questions_count,
                 'attempts_count' => $q->attempts_count,
                 'course' => $q->course ? ['id' => $q->course->id, 'title' => $q->course->title] : null,
-            ])->values();
+            ]);
 
         $courseOptions = Course::query()->whereIn('id', $courses)->get(['id', 'title']);
 
         return Inertia::render('Instructor/Quizzes/Index', [
             'quizzes' => $quizzes,
             'courses' => $courseOptions,
+            'filters' => ['course_id' => $courseFilter ?: null, 'q' => $q],
         ]);
     }
 

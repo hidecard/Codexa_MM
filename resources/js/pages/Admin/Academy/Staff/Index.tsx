@@ -4,7 +4,7 @@ import { MailPlus, ShieldCheck } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { SectionCard } from '@/components/lms/section-card';
 import { Input } from '@/components/ui/input';
-import { Avatar, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Avatar, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls, Pager, type Paged } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
 
 type StaffRole = 'Super Admin' | 'Admin' | 'Support' | 'Finance' | 'Instructor';
@@ -32,7 +32,7 @@ function rolePill(role: string) {
     return <Pill tone="amber">Support</Pill>;
 }
 
-export default function Index({ staff = [] }: { staff?: StaffRow[] }) {
+export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [role, setRole] = useState<(typeof ROLES)[number]>('Support');
@@ -143,7 +143,7 @@ export default function Index({ staff = [] }: { staff?: StaffRow[] }) {
 
             <SectionCard title="အဖွဲ့ဝင်များ">
                 <div className="space-y-3">
-                    {staff.map((s) => (
+                    {(staff?.data ?? []).map((s) => (
                         <div key={s.id} className="flex flex-wrap items-center gap-3.5 rounded-xl border border-slate-100 p-4 dark:border-[#18264a]">
                             <Avatar init={s.init} color={s.col} />
                             <div className="min-w-0 flex-1">
@@ -164,7 +164,7 @@ export default function Index({ staff = [] }: { staff?: StaffRow[] }) {
                             </button>
                         </div>
                     ))}
-                    {staff.length === 0 && <p className={`py-4 text-center text-sm ${mutedCls}`}>အဖွဲ့ဝင် မရှိသေးပါ</p>}
+                    {(staff?.data.length ?? 0) === 0 && <p className={`py-4 text-center text-sm ${mutedCls}`}>အဖွဲ့ဝင် မရှိသေးပါ</p>}
                 </div>
             </SectionCard>
 
@@ -200,6 +200,7 @@ export default function Index({ staff = [] }: { staff?: StaffRow[] }) {
                     ခွင့်ပြုချက်တွေကို ပြောင်းချင်ရင် အဖွဲ့ဝင်ရဲ့ Role ကို အပေါ်က စာရင်းမှာ ပြောင်းပေးပါ။ Super Admin ကသာ Settings နဲ့ Staff ကို စီမံနိုင်ပါတယ်။
                 </p>
             </SectionCard>
+            {staff && <Pager page={staff} />}
         </LmsShell>
     );
 }

@@ -52,7 +52,7 @@ export function Meta({ children }: { children: ReactNode }) {
 }
 
 export function ActionLink({ href, children }: { href: string; children: ReactNode }) {
-    return <Link href={href} className="text-sm font-bold text-blue-700 hover:text-blue-900">{children}</Link>;
+    return <Link href={href} className="rounded text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">{children}</Link>;
 }
 
 export { CardContent };

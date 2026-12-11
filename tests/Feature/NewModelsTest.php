@@ -96,7 +96,7 @@ test('admin approving an application assigns the instructor role; rejection allo
 
     $this->actingAs($admin)->get('/admin/academy/instructors')
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->has('applications', 1));
+        ->assertInertia(fn (Assert $page) => $page->has('applications.data', 1));
 
     $this->actingAs($admin)->post("/admin/academy/instructor-applications/{$app->id}/approve", ['admin_note' => 'Welcome!'])
         ->assertRedirect();
@@ -174,7 +174,7 @@ test('hidden community posts are excluded from the list and moderatable by admin
 
     $this->actingAs($admin)->get('/admin/academy/moderation')
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->has('posts', 1));
+        ->assertInertia(fn (Assert $page) => $page->has('posts.data', 1));
 
     $this->actingAs($admin)->post("/admin/academy/moderation/posts/{$post->id}/unhide")->assertRedirect();
     expect($post->fresh()->status)->toBe('published');
@@ -214,9 +214,9 @@ test('admin review queue shows reported reviews and resolve hides the review', f
     $this->actingAs($admin)->get('/admin/academy/reviews')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->has('reports', 1)
-            ->where('reports.0.review_id', $review->id)
-            ->where('reviews.0.status', 'reported'));
+            ->has('reports.data', 1)
+            ->where('reports.data.0.review_id', $review->id)
+            ->where('reviews.data.0.status', 'reported'));
 
     $this->actingAs($admin)->post("/admin/academy/review-reports/{$report->id}/resolve")->assertRedirect();
     expect($report->fresh()->status)->toBe('resolved')

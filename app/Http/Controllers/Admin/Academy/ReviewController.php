@@ -15,8 +15,13 @@ class ReviewController extends Controller
 {
     private const COLORS = ['#ec4899', '#0ea892', '#6366f1', '#f59e0b', '#38bdf8', '#22c55e', '#8b5cf6', '#f43f5e', '#eab308', '#14b8a6'];
 
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $tab = in_array($request->query('tab'), ['pending', 'reported', 'approved'], true) ? $request->query('tab') : 'all';
+        $pendingReportReviewIds = ReviewReport::query()
+            ->where('status', ReviewReport::STATUS_PENDING)
+            ->select('course_review_id');
+
         $reportedIds = ReviewReport::query()
             ->where('status', ReviewReport::STATUS_PENDING)
             ->pluck('course_review_id')
@@ -25,17 +30,23 @@ class ReviewController extends Controller
 
         $reviews = CourseReview::query()
             ->with(['student:id,name', 'course:id,title'])
+            // Status derivation mirrors mapReview(): hidden > reported >
+            // approved > pending.
+            ->when($tab === 'reported', fn ($q) => $q->where('is_hidden', false)->whereIn('id', clone $pendingReportReviewIds))
+            ->when($tab === 'approved', fn ($q) => $q->where('is_hidden', false)->where('is_approved', true)->whereNotIn('id', clone $pendingReportReviewIds))
+            ->when($tab === 'pending', fn ($q) => $q->where('is_hidden', false)->where('is_approved', false)->whereNotIn('id', clone $pendingReportReviewIds))
             ->latest()
-            ->get()
-            ->map(fn (CourseReview $r) => $this->mapReview($r, in_array($r->id, $reportedIds, true)))
-            ->values();
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (CourseReview $r) => $this->mapReview($r, in_array($r->id, $reportedIds, true)));
 
         $reports = ReviewReport::query()
             ->with(['reporter:id,name', 'review:id,course_id,student_id,rating,comment', 'review.course:id,title', 'review.student:id,name'])
             ->where('status', ReviewReport::STATUS_PENDING)
             ->latest()
-            ->get()
-            ->map(function (ReviewReport $report) {
+            ->paginate(50, ['*'], 'reports_page')
+            ->withQueryString()
+            ->through(function (ReviewReport $report) {
                 $review = $report->review;
 
                 return [
@@ -51,14 +62,19 @@ class ReviewController extends Controller
                         'text' => $review->comment ?? '',
                     ] : null,
                 ];
-            })->values();
+            });
 
         return Inertia::render('Admin/Academy/Reviews/Index', [
             'reviews' => $reviews,
             'reports' => $reports,
+            'filters' => ['tab' => $tab],
             'stats' => [
                 'average' => round((float) CourseReview::query()->avg('rating'), 1),
                 'total' => CourseReview::query()->count(),
+                'pending' => CourseReview::query()->where('is_hidden', false)->where('is_approved', false)->whereNotIn('id', clone $pendingReportReviewIds)->count(),
+                'approved' => CourseReview::query()->where('is_hidden', false)->where('is_approved', true)->whereNotIn('id', clone $pendingReportReviewIds)->count(),
+                'hidden' => CourseReview::query()->where('is_hidden', true)->count(),
+                'reports' => ReviewReport::query()->where('status', ReviewReport::STATUS_PENDING)->count(),
             ],
         ]);
     }

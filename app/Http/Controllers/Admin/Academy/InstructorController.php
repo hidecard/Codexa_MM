@@ -24,9 +24,10 @@ class InstructorController extends Controller
             ->with(['taughtCourses:id,instructor_id,price'])
             ->withCount('taughtCourses')
             ->latest()
-            ->get();
+            ->paginate(50)
+            ->withQueryString();
 
-        $courseIds = $instructors->flatMap(fn (User $u) => $u->taughtCourses->pluck('id'))->unique()->values();
+        $courseIds = $instructors->getCollection()->flatMap(fn (User $u) => $u->taughtCourses->pluck('id'))->unique()->values();
         $enrollmentCounts = $courseIds->isEmpty()
             ? collect()
             : Enrollment::query()->whereIn('course_id', $courseIds)->selectRaw('course_id, count(*) as c')->groupBy('course_id')->pluck('c', 'course_id');
@@ -34,7 +35,7 @@ class InstructorController extends Controller
             ? collect()
             : CourseReview::query()->whereIn('course_id', $courseIds)->selectRaw('course_id, avg(rating) as r')->groupBy('course_id')->pluck('r', 'course_id');
 
-        $rows = $instructors->map(function (User $u) use ($enrollmentCounts, $ratings) {
+        $rows = $instructors->through(function (User $u) use ($enrollmentCounts, $ratings) {
             $students = 0;
             $revenue = 0.0;
             $ratingSum = 0.0;
@@ -63,14 +64,15 @@ class InstructorController extends Controller
                 'payout' => 'pending', // No payout model yet.
                 'status' => $u->status,
             ];
-        })->values();
+        });
 
         $applications = InstructorApplication::query()
             ->with('user:id,name,email')
             ->orderByRaw("CASE WHEN status = 'pending' THEN 0 ELSE 1 END")
             ->latest()
-            ->get()
-            ->map(function (InstructorApplication $a) {
+            ->paginate(50, ['*'], 'applications_page')
+            ->withQueryString()
+            ->through(function (InstructorApplication $a) {
                 $name = $a->user?->name ?? 'Unknown';
                 $initials = collect(explode(' ', trim($name)))->map(fn ($w) => Str::upper(Str::substr($w, 0, 1)))->take(2)->implode('');
 
@@ -88,11 +90,32 @@ class InstructorController extends Controller
                     'admin_note' => $a->admin_note,
                     'when' => optional($a->created_at)?->toDateString() ?? '',
                 ];
-            })->values();
+            });
+
+        // Whole-dataset stats (were derived from the full list in the page).
+        $courseRatings = CourseReview::query()
+            ->join('courses', 'courses.id', '=', 'course_reviews.course_id')
+            ->whereIn('courses.instructor_id', User::role('instructor')->select('users.id'))
+            ->selectRaw('courses.instructor_id as instructor_id, course_reviews.course_id as course_id, avg(course_reviews.rating) as r')
+            ->groupBy('courses.instructor_id', 'course_reviews.course_id')
+            ->get()
+            ->groupBy('instructor_id')
+            ->map(fn ($rowsForInstructor) => $rowsForInstructor->avg('r'));
+        $instructorTotal = $rows->total();
 
         return Inertia::render('Admin/Academy/Instructors/Index', [
             'instructors' => $rows,
             'applications' => $applications,
+            'stats' => [
+                'total' => $instructorTotal,
+                'suspended' => User::role('instructor')->where('status', 'suspended')->count(),
+                'pendingApps' => InstructorApplication::query()->where('status', 'pending')->count(),
+                'avgRating' => $instructorTotal > 0 ? round($courseRatings->sum() / $instructorTotal, 1) : 0,
+                'monthShare' => (int) round(0.5 * (float) Enrollment::query()
+                    ->join('courses', 'courses.id', '=', 'enrollments.course_id')
+                    ->whereIn('courses.instructor_id', User::role('instructor')->select('users.id'))
+                    ->sum('courses.price')),
+            ],
         ]);
     }
 
@@ -132,7 +155,7 @@ class InstructorController extends Controller
     public function activate(User $instructor): RedirectResponse
     {
         abort_unless($instructor->hasRole('instructor'), 404);
-        $instructor->update(['status' => 'active']);
+        $instructor->forceFill(['status' => 'active'])->save();
 
         return back()->with('success', 'Instructor activated.');
     }
@@ -140,7 +163,7 @@ class InstructorController extends Controller
     public function suspend(User $instructor): RedirectResponse
     {
         abort_unless($instructor->hasRole('instructor'), 404);
-        $instructor->update(['status' => 'suspended']);
+        $instructor->forceFill(['status' => 'suspended'])->save();
 
         return back()->with('success', 'Instructor suspended.');
     }

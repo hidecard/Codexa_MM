@@ -1,10 +1,10 @@
-import { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import { Download, MessageSquare } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { ProgressBar } from '@/components/lms/progress-bar';
 import { formatNumber } from '@/lib/format';
 import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Pager, applyFilters, type Paged } from '@/components/shared/pager';
 
 type StudentRow = {
     id: number;
@@ -20,13 +20,13 @@ type StudentRow = {
 
 type CourseOption = { id: number; title: string };
 
-export default function Index({ students, courses }: { students: StudentRow[]; courses: CourseOption[] }) {
-    const [filter, setFilter] = useState<number | 'all'>('all');
+export default function Index({ students, courses, filters, avgProgress = 0 }: { students: Paged<StudentRow>; courses: CourseOption[]; filters?: { course_id?: number | null }; avgProgress?: number }) {
+    const filter: number | 'all' = filters?.course_id ?? 'all';
+    const setFilter = (f: number | 'all') => applyFilters('/instructor/students', { course_id: f === 'all' ? undefined : f });
     const courseOptions: CourseOption[] = courses;
-    const rows: StudentRow[] = students;
 
-    const list = rows.filter((s) => filter === 'all' || s.courseId === filter);
-    const avg = list.length ? Math.round(list.reduce((s, x) => s + x.progress, 0) / list.length) : 0;
+    const list = students.data; // course filter applies server-side
+    const avg = avgProgress;
 
     return (
         <LmsShell title="ဆရာ၏ ကျောင်းသားများ" nav="instructor">
@@ -54,7 +54,7 @@ export default function Index({ students, courses }: { students: StudentRow[]; c
             </div>
 
             <p className={`mt-4 text-sm font-semibold ${mutedCls}`}>
-                ကျောင်းသား {formatNumber(list.length)} ဦး · ပျမ်းမျှ တိုးတက်မှု {avg}%
+                ကျောင်းသား {formatNumber(students.total)} ဦး · ပျမ်းမျှ တိုးတက်မှု {avg}%
             </p>
 
             {list.length === 0 ? (
@@ -88,6 +88,7 @@ export default function Index({ students, courses }: { students: StudentRow[]; c
                     ))}
                 </div>
             )}
+            <Pager page={students} />
         </LmsShell>
     );
 }

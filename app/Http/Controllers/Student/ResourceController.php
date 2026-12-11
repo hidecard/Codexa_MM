@@ -21,12 +21,46 @@ class ResourceController extends Controller
             ->whereIn('status', ['active', 'completed'])
             ->pluck('course_id');
 
+        $tab = in_array($request->query('tab'), ['slides', 'code', 'cheat', 'worksheet'], true) ? $request->query('tab') : 'all';
+        $q = trim((string) $request->query('q', ''));
+        $like = '%'.addcslashes($q, '%_\\').'%';
+
+        // mapType() precedence pushed into SQL: code (zip) > slides
+        // (presentation/slide) > cheat (name) > worksheet > cheat default.
         $resources = LessonResource::query()
             ->with(['lesson.module.course:id,title'])
             ->whereHas('lesson.module', fn ($q) => $q->whereIn('course_id', $courseIds))
+            ->when($tab === 'code', fn ($query) => $query->where(fn ($w) => $w
+                ->where('file_type', 'like', '%zip%')
+                ->orWhere('original_name', 'like', '%.zip')))
+            ->when($tab === 'slides', fn ($query) => $query
+                ->whereNot(fn ($n) => $n->where('file_type', 'like', '%zip%')->orWhere('original_name', 'like', '%.zip'))
+                ->where(fn ($w) => $w
+                    ->where('file_type', 'like', '%presentation%')
+                    ->orWhere('file_type', 'like', '%powerpoint%')
+                    ->orWhere('original_name', 'like', '%slide%')))
+            ->when($tab === 'worksheet', fn ($query) => $query
+                ->whereNot(fn ($n) => $n->where('file_type', 'like', '%zip%')->orWhere('original_name', 'like', '%.zip'))
+                ->whereNot(fn ($n) => $n->where('file_type', 'like', '%presentation%')->orWhere('file_type', 'like', '%powerpoint%')->orWhere('original_name', 'like', '%slide%'))
+                ->where('original_name', 'not like', '%cheat%')
+                ->where(fn ($w) => $w
+                    ->where('original_name', 'like', '%worksheet%')
+                    ->orWhere('original_name', 'like', '%exercise%')))
+            ->when($tab === 'cheat', fn ($query) => $query
+                ->whereNot(fn ($n) => $n->where('file_type', 'like', '%zip%')->orWhere('original_name', 'like', '%.zip'))
+                ->whereNot(fn ($n) => $n->where('file_type', 'like', '%presentation%')->orWhere('file_type', 'like', '%powerpoint%')->orWhere('original_name', 'like', '%slide%'))
+                ->where(fn ($w) => $w
+                    ->where('original_name', 'like', '%cheat%')
+                    ->orWhere(fn ($d) => $d
+                        ->where('original_name', 'not like', '%worksheet%')
+                        ->where('original_name', 'not like', '%exercise%'))))
+            ->when($q !== '', fn ($query) => $query->where(fn ($w) => $w
+                ->where('original_name', 'like', $like)
+                ->orWhereHas('lesson.module.course', fn ($c) => $c->where('title', 'like', $like))))
             ->latest()
-            ->get()
-            ->map(function (LessonResource $resource) {
+            ->paginate(50)
+            ->withQueryString()
+            ->through(function (LessonResource $resource) {
                 $course = $resource->lesson?->module?->course;
                 $type = $this->mapType($resource->file_type, $resource->original_name);
 
@@ -40,10 +74,11 @@ class ResourceController extends Controller
                     'size' => $this->formatSize((int) $resource->file_size),
                     'meta' => $this->metaLabel($resource->file_type),
                 ];
-            })->values();
+            });
 
         return Inertia::render('Student/Resources/Index', [
             'resources' => $resources,
+            'filters' => ['tab' => $tab, 'q' => $q],
         ]);
     }
 

@@ -3,7 +3,7 @@ import { Head } from '@inertiajs/react';
 import { Award, Download, Search } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatDate, formatNumber } from '@/lib/format';
-import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, inputCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, inputCls, mutedCls, Pager, applyFilters, useDebouncedSearch, type Paged } from '@/pages/Admin/Academy/_shared';
 
 // SAMPLE DATA fallback (prototype style): used until Admin/Academy/CertificateController is wired.
 const SAMPLE_CERTS = [
@@ -16,17 +16,14 @@ const SAMPLE_CERTS = [
 
 type CertRow = (typeof SAMPLE_CERTS)[number];
 
-export default function Index({ certificates }: { certificates?: CertRow[] }) {
-    const list = certificates ?? SAMPLE_CERTS;
-    const [query, setQuery] = useState('');
-    const [tab, setTab] = useState<'all' | 'verified' | 'unverified'>('all');
+export default function Index({ certificates, filters }: { certificates?: Paged<CertRow>; filters?: { tab?: string; q?: string } }) {
+    const list = certificates?.data ?? SAMPLE_CERTS;
+    const [query, setQuery] = useState(filters?.q ?? '');
+    const tab = (filters?.tab ?? 'all') as 'all' | 'verified' | 'unverified';
+    const setTab = (t: typeof tab) => applyFilters('/admin/academy/certificates', { tab: t, q: query });
+    useDebouncedSearch(query, filters?.q ?? '', (q) => applyFilters('/admin/academy/certificates', { tab, q }));
 
-    const filtered = list.filter((c) => {
-        if (tab === 'verified' && !c.verified) return false;
-        if (tab === 'unverified' && c.verified) return false;
-        if (query && !`${c.student} ${c.course} ${c.number}`.toLowerCase().includes(query.toLowerCase())) return false;
-        return true;
-    });
+    const filtered = list; // tab + search filter server-side
 
     return (
         <LmsShell title="လက်မှတ် စီမံခန့်ခွဲမှု" nav="admin">
@@ -53,7 +50,7 @@ export default function Index({ certificates }: { certificates?: CertRow[] }) {
                         မအတည်ပြုရသေး
                     </Chip>
                 </div>
-                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>လက်မှတ် {formatNumber(filtered.length)} စောင်</p>
+                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>လက်မှတ် {formatNumber(certificates?.total ?? filtered.length)} စောင်</p>
             </div>
 
             {filtered.length === 0 ? (
@@ -86,6 +83,7 @@ export default function Index({ certificates }: { certificates?: CertRow[] }) {
                     ))}
                 </div>
             )}
+            {certificates && <Pager page={certificates} />}
         </LmsShell>
     );
 }

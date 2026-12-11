@@ -16,6 +16,13 @@ use Inertia\Response;
 
 class QuizController extends Controller
 {
+    /**
+     * Seconds of slack after the time limit for the submit request
+     * itself (slow connection, click at the buzzer) before an attempt
+     * counts as late.
+     */
+    private const TIME_LIMIT_GRACE_SECONDS = 60;
+
     public function show(Request $request, Quiz $quiz): Response
     {
         $this->authorize('view', $quiz);
@@ -130,7 +137,21 @@ class QuizController extends Controller
         }
 
         $score = $totalPoints > 0 ? round(($earnedPoints / $totalPoints) * 100, 2) : 0;
-        $passed = $score >= $quiz->pass_mark;
+
+        // Server-side time limit (minutes, as labelled in the UI): a
+        // submission after started_at + limit + grace is recorded with
+        // its answers/score for review but can never pass, so it cannot
+        // satisfy quiz/certificate gating. The attempt is finalized
+        // (not left in_progress) so the student can start a fresh one.
+        $timedOut = $quiz->time_limit !== null
+            && $attempt->started_at !== null
+            && now()->greaterThan(
+                $attempt->started_at->copy()
+                    ->addMinutes($quiz->time_limit)
+                    ->addSeconds(self::TIME_LIMIT_GRACE_SECONDS)
+            );
+
+        $passed = ! $timedOut && $score >= $quiz->pass_mark;
 
         $attempt->update([
             'score' => $score,
@@ -146,7 +167,11 @@ class QuizController extends Controller
             app(CertificateService::class)->recalculateEnrollmentCompletion($enrollment);
         }
 
-        return redirect()->route('student.quizzes.results', ['quiz' => $quiz, 'attempt' => $attempt]);
+        $redirect = redirect()->route('student.quizzes.results', ['quiz' => $quiz, 'attempt' => $attempt]);
+
+        return $timedOut
+            ? $redirect->with('error', 'အချိန် ကန့်သတ်ချက် ကျော်လွန်သွားသောကြောင့် ဒီကြိုးစားမှုကို မအောင်မြင်ဟု သတ်မှတ်လိုက်ပါသည်။')
+            : $redirect;
     }
 
     public function results(Request $request, Quiz $quiz, QuizAttempt $attempt): Response

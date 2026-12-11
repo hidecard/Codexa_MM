@@ -64,7 +64,7 @@ export default function Jobs({ jobs: apiJobs }: Props) {
                 <div className="mt-5 space-y-3">
                     {list.map((job) => (
                         <article key={job.id} className="overflow-hidden rounded-2xl bg-white ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
-                            <button type="button" onClick={() => setOpenId(openId === job.id ? null : job.id)} className="flex w-full items-start gap-4 p-5 text-left">
+                            <button type="button" aria-expanded={openId === job.id} onClick={() => setOpenId(openId === job.id ? null : job.id)} className="flex w-full items-start gap-4 p-5 text-left">
                                 <span className="grid size-12 flex-none place-items-center rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-300">
                                     <Briefcase className="size-5" />
                                 </span>
@@ -90,7 +90,7 @@ export default function Jobs({ jobs: apiJobs }: Props) {
                                         ))}
                                     </span>
                                 </span>
-                                <ChevronDown className={`mt-1 size-4 flex-none text-[#8494b3] transition-transform dark:text-[#67779c] ${openId === job.id ? 'rotate-180' : ''}`} />
+                                <ChevronDown className={`mt-1 size-4 flex-none text-[#5a6a8a] transition-transform dark:text-[#8494b3] ${openId === job.id ? 'rotate-180' : ''}`} />
                             </button>
                             {openId === job.id && (
                                 <div className="border-t border-[#e7ecf5] px-5 pb-5 pt-4 dark:border-[#18264a]">
@@ -122,7 +122,7 @@ export default function Jobs({ jobs: apiJobs }: Props) {
                                         >
                                             CV ဖြင့် လျှောက်ထားရန်
                                         </a>
-                                        <span className="text-xs text-[#8494b3] dark:text-[#67779c]">တင်ထားသည့်ရက် · {job.posted}</span>
+                                        <span className="text-xs text-[#5a6a8a] dark:text-[#8494b3]">တင်ထားသည့်ရက် · {job.posted}</span>
                                     </div>
                                 </div>
                             )}

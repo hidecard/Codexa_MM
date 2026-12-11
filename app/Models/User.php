@@ -12,7 +12,10 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Permission\Traits\HasRoles;
 
-#[Fillable(['name', 'email', 'password', 'status', 'locale', 'theme', 'email_verified_at'])]
+// status / email_verified_at are deliberately NOT mass-assignable:
+// account state changes must set them explicitly (forceFill/direct
+// assignment) so a validated-array mass assignment can never flip them.
+#[Fillable(['name', 'email', 'password', 'locale', 'theme'])]
 #[Hidden(['password', 'remember_token', 'invite_token_hash'])]
 class User extends Authenticatable implements HasMedia
 {

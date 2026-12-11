@@ -59,11 +59,11 @@ export default function Show({ post: apiPost, related = [] }: Props) {
             <Head title={post.title} />
             <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
                 <Link href="/blog" className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]">
-                    <ArrowLeft className="size-4" /> နောက်သို့
+                    <ArrowLeft className="size-4" aria-hidden="true" /> နောက်သို့
                 </Link>
 
                 {post.featured_image ? (
-                    <img src={post.featured_image} alt="" className="mt-5 aspect-[21/9] w-full rounded-2xl object-cover" />
+                    <img src={post.featured_image} alt={post.title} className="mt-5 aspect-[21/9] w-full rounded-2xl object-cover" />
                 ) : (
                     <div className="relative mt-5 grid aspect-[21/9] place-items-center overflow-hidden rounded-2xl" style={{ background: meta.grad }}>
                         <span className="font-mono text-5xl font-bold text-white/95" style={{ textShadow: '0 4px 18px rgba(0,0,0,.35)' }}>

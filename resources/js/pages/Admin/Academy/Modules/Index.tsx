@@ -3,21 +3,18 @@ import { Head } from '@inertiajs/react';
 import { BookOpen, Search } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatNumber } from '@/lib/format';
-import { EmptyBox, LmsCard, PageIntro, Pill, inkCls, inputCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { EmptyBox, LmsCard, PageIntro, Pill, inkCls, inputCls, mutedCls, Pager, applyFilters, useDebouncedSearch, type Paged } from '@/pages/Admin/Academy/_shared';
 
 type ModuleRow = { id: number; title: string; course: string; position: number; lessons_count: number; description: string | null };
 
-export default function Index({ modules = [] }: { modules?: ModuleRow[] }) {
-    const list = modules;
-    const [query, setQuery] = useState('');
-    const [course, setCourse] = useState('all');
+export default function Index({ modules, courses = [], filters }: { modules?: Paged<ModuleRow>; courses?: { id: number; title: string }[]; filters?: { course_id?: number | null; q?: string } }) {
+    const list = modules?.data ?? [];
+    const [query, setQuery] = useState(filters?.q ?? '');
+    const course = filters?.course_id ? String(filters.course_id) : 'all';
+    const setCourse = (v: string) => applyFilters('/admin/academy/modules', { course_id: v === 'all' ? undefined : v, q: query });
+    useDebouncedSearch(query, filters?.q ?? '', (q) => applyFilters('/admin/academy/modules', { course_id: course === 'all' ? undefined : course, q }));
 
-    const courseNames = [...new Set(list.map((m) => m.course))];
-    const filtered = list.filter((m) => {
-        if (course !== 'all' && m.course !== course) return false;
-        if (query && !`${m.title} ${m.course}`.toLowerCase().includes(query.toLowerCase())) return false;
-        return true;
-    });
+    const filtered = list; // course + search filter server-side
 
     return (
         <LmsShell title="အခန်း (Module) စီမံရန်" nav="admin">
@@ -35,13 +32,13 @@ export default function Index({ modules = [] }: { modules?: ModuleRow[] }) {
                 </div>
                 <select className={`${inputCls} w-64`} value={course} onChange={(e) => setCourse(e.target.value)}>
                     <option value="all">သင်တန်း အားလုံး</option>
-                    {courseNames.map((c) => (
-                        <option key={c} value={c}>
-                            {c}
+                    {courses.map((c) => (
+                        <option key={c.id} value={c.id}>
+                            {c.title}
                         </option>
                     ))}
                 </select>
-                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>အခန်း {formatNumber(filtered.length)} ခု</p>
+                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>အခန်း {formatNumber(modules?.total ?? filtered.length)} ခု</p>
             </div>
 
             {filtered.length === 0 ? (
@@ -69,6 +66,7 @@ export default function Index({ modules = [] }: { modules?: ModuleRow[] }) {
                     ))}
                 </div>
             )}
+            {modules && <Pager page={modules} />}
         </LmsShell>
     );
 }

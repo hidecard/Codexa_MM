@@ -13,25 +13,37 @@ use Inertia\Response;
 
 class ModuleController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $courseId = (int) $request->query('course_id', 0);
+        $q = trim((string) $request->query('q', ''));
+        $like = '%'.addcslashes($q, '%_\\').'%';
+
         $modules = CourseModule::query()
             ->with(['course:id,title'])
             ->withCount('lessons')
+            ->when($courseId > 0, fn ($query) => $query->where('course_id', $courseId))
+            ->when($q !== '', fn ($query) => $query->where(fn ($w) => $w
+                ->where('title', 'like', $like)
+                ->orWhereHas('course', fn ($c) => $c->where('title', 'like', $like))))
             ->orderBy('course_id')
             ->orderBy('position')
-            ->get()
-            ->map(fn (CourseModule $m) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (CourseModule $m) => [
                 'id' => $m->id,
                 'title' => $m->title,
                 'course' => $m->course?->title ?? '—',
                 'position' => $m->position,
                 'lessons_count' => $m->lessons_count,
                 'description' => $m->description,
-            ])->values();
+            ]);
 
         return Inertia::render('Admin/Academy/Modules/Index', [
             'modules' => $modules,
+            // Lookup for the course filter select (id/title only).
+            'courses' => Course::query()->orderBy('title')->get(['id', 'title']),
+            'filters' => ['course_id' => $courseId ?: null, 'q' => $q],
         ]);
     }
 

@@ -5,7 +5,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { ProgressBar } from '@/components/lms/progress-bar';
 import { formatNumber } from '@/lib/format';
-import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, btnGhostCls, inkCls, inputCls, mutedCls, type Paged } from '@/pages/Admin/Academy/_shared';
+import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, btnGhostCls, inkCls, inputCls, mutedCls, type Paged, applyFilters, useDebouncedSearch } from '@/pages/Admin/Academy/_shared';
 import { SAMPLE_STUDENTS } from '@/pages/Admin/Academy/_sample';
 
 type AdminStudent = {
@@ -25,23 +25,17 @@ type AdminStudent = {
 
 const COLS = ['#ec4899', '#0ea892', '#6366f1', '#f59e0b', '#38bdf8', '#22c55e', '#8b5cf6', '#f43f5e', '#eab308', '#14b8a6'];
 
-export default function Index({ students, total }: { students?: Paged<AdminStudent>; total?: number }) {
+export default function Index({ students, total, filters, proCount = 0 }: { students?: Paged<AdminStudent>; total?: number; filters?: { tab?: string; q?: string }; proCount?: number }) {
     // SAMPLE DATA fallback (prototype): used until Admin/Academy/StudentController is wired.
     const list: AdminStudent[] =
         students?.data ??
         SAMPLE_STUDENTS.map((s, i) => ({ id: i + 1, ...s }));
-    const [query, setQuery] = useState('');
-    const [tab, setTab] = useState<'all' | 'pro' | 'free' | 'inactive'>('all');
+    const [query, setQuery] = useState(filters?.q ?? '');
+    const tab = (filters?.tab ?? 'all') as 'all' | 'pro' | 'free' | 'inactive';
+    const setTab = (t: typeof tab) => applyFilters('/admin/academy/students', { tab: t, q: query });
+    useDebouncedSearch(query, filters?.q ?? '', (q) => applyFilters('/admin/academy/students', { tab, q }));
 
-    const filtered = list.filter((s) => {
-        if (tab === 'pro' && s.plan !== 'pro') return false;
-        if (tab === 'free' && s.plan !== 'free') return false;
-        if (tab === 'inactive' && s.status !== 'inactive') return false;
-        if (query && !s.name.toLowerCase().includes(query.toLowerCase())) return false;
-        return true;
-    });
-
-    const proCount = list.filter((s) => s.plan === 'pro').length;
+    const filtered = list; // tab + search filter server-side
 
     return (
         <LmsShell title="ကျောင်းသား စီမံခန့်ခွဲမှု" nav="admin">
@@ -84,7 +78,7 @@ export default function Index({ students, total }: { students?: Paged<AdminStude
                     </Chip>
                 </div>
                 <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>
-                    ပြသနေသော {filtered.length} ဦး · Pro {proCount} ဦး
+                    ပြသနေသော {total ?? filtered.length} ဦး · Pro {proCount} ဦး
                 </p>
             </div>
 

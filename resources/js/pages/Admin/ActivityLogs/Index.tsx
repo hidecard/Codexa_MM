@@ -1,9 +1,8 @@
-import { useState } from 'react';
 import { Head } from '@inertiajs/react';
 import { Download } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatDate } from '@/lib/format';
-import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pill, btnGhostCls, faintCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, applyFilters, btnGhostCls, faintCls, inkCls, mutedCls, type Paged } from '@/pages/Admin/Academy/_shared';
 
 type AuditEntry = {
     who: string;
@@ -16,7 +15,7 @@ type AuditEntry = {
 };
 
 type Props = {
-    logs: AuditEntry[];
+    logs: Paged<AuditEntry>;
     filterType?: string;
 };
 
@@ -41,13 +40,14 @@ function formatLogTime(iso: string): string {
     return `${formatDate(iso)} · ${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
 }
 
-export default function ActivityLogsIndex({ logs }: Props) {
-    const [tab, setTab] = useState<'all' | AuditEntry['type']>('all');
-    const list = logs.filter((a) => tab === 'all' || a.type === tab);
+export default function ActivityLogsIndex({ logs, filterType }: Props) {
+    const tab = (filterType ?? 'all') as 'all' | AuditEntry['type'];
+    const setTab = (t: typeof tab) => applyFilters('/admin/activity-logs', { type: t });
+    const list = logs.data; // type filters server-side
 
     const download = () => {
         const lines = ['Codexa MM — Audit Log Export', ''];
-        logs.forEach((a) => {
+        list.forEach((a) => {
             lines.push(`${a.time} · ${a.who} · ${a.action} · ${a.target} · ${a.type}`);
         });
         const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
@@ -107,6 +107,7 @@ export default function ActivityLogsIndex({ logs }: Props) {
                     ))}
                 </LmsCard>
             )}
+            <Pager page={logs} />
         </LmsShell>
     );
 }

@@ -44,8 +44,9 @@ class StaffController extends Controller
 
         $staff = User::role(array_values(static::ROLE_MAP))
             ->orderBy('name')
-            ->get()
-            ->map(fn (User $user) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (User $user) => [
                 'id' => $user->id,
                 'name' => $user->name,
                 'init' => static::initials($user->name),
@@ -53,7 +54,7 @@ class StaffController extends Controller
                 'email' => $user->email,
                 'role' => static::displayRole($user),
                 'status' => $user->status ?? 'active',
-            ])->values();
+            ]);
 
         return Inertia::render('Admin/Academy/Staff/Index', [
             'staff' => $staff,
@@ -88,11 +89,12 @@ class StaffController extends Controller
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Str::random(16),
-            'status' => 'active',
         ]);
 
-        // email_verified_at is not mass-assignable on User, so set it
-        // directly: the invited account must pass the 'verified' middleware.
+        // status / email_verified_at are not mass-assignable on User, so
+        // set them directly: the invited account is active and must pass
+        // the 'verified' middleware.
+        $user->status = 'active';
         $user->email_verified_at = now();
         $user->save();
 
@@ -164,7 +166,7 @@ class StaffController extends Controller
             return redirect()->back()->withErrors(['status' => 'You cannot deactivate your own account.']);
         }
 
-        $user->update(['status' => $validated['status']]);
+        $user->forceFill(['status' => $validated['status']])->save();
 
         ActivityLog::record('staff.status_changed', 'Set '.$user->name.' status to '.$validated['status'], $user, level: $validated['status'] === 'inactive' ? 'warning' : 'info');
 

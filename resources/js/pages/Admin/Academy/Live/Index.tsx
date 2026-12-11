@@ -4,7 +4,7 @@ import { CalendarPlus, Pencil, Play, Square, Trash2, Users, Video, XCircle } fro
 import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { SectionCard } from '@/components/lms/section-card';
-import { LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls, Pager, type Paged } from '@/pages/Admin/Academy/_shared';
 
 type SessionRow = {
     id: number;
@@ -43,10 +43,10 @@ type RecordingRow = {
 };
 
 type Props = {
-    sessions?: SessionRow[];
+    sessions?: Paged<SessionRow>;
     instructors?: { id: number; name: string }[];
     courses?: { id: number; title: string }[];
-    recordings?: RecordingRow[];
+    recordings?: Paged<RecordingRow>;
     stats?: { total: number; upcoming: number; live: number; ended: number };
 };
 
@@ -64,7 +64,7 @@ function toLocalInput(iso: string | null): string {
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-export default function Index({ sessions = [], instructors = [], courses = [], recordings = [], stats = { total: 0, upcoming: 0, live: 0, ended: 0 } }: Props) {
+export default function Index({ sessions, instructors = [], courses = [], recordings, stats = { total: 0, upcoming: 0, live: 0, ended: 0 } }: Props) {
     const [notice, setNotice] = useState('');
     const [error, setError] = useState('');
     const [editingId, setEditingId] = useState<number | null>(null);
@@ -86,7 +86,8 @@ export default function Index({ sessions = [], instructors = [], courses = [], r
         duration: '',
     });
 
-    const active = sessions.filter((s) => s.status !== 'cancelled');
+    const sessionRows = sessions?.data ?? [];
+    const recordingRows = recordings?.data ?? [];
 
     const startEdit = (s: SessionRow) => {
         setEditingId(s.id);
@@ -306,12 +307,12 @@ export default function Index({ sessions = [], instructors = [], courses = [], r
                 </form>
             </LmsCard>
 
-            <SectionCard title={`Session များ — ${active.length} ခု`}>
-                {sessions.length === 0 ? (
+            <SectionCard title={`Session များ — ${sessions?.total ?? sessionRows.length} ခု`}>
+                {sessionRows.length === 0 ? (
                     <p className={`text-sm ${mutedCls}`}>စီစဉ်ထားသော session မရှိသေးပါ — အပေါ်က form မှာ session အသစ် စီစဉ်နိုင်ပါတယ်</p>
                 ) : (
                     <div className="space-y-3.5">
-                        {sessions.map((s) => (
+                        {sessionRows.map((s) => (
                             <LmsCard key={s.id} className={`flex flex-col gap-4 p-5 sm:flex-row sm:items-center ${s.status === 'cancelled' ? 'opacity-55' : ''}`}>
                                 <div className="grid size-16 flex-none place-items-center rounded-xl bg-teal-600/10 text-center">
                                     <div>
@@ -371,13 +372,14 @@ export default function Index({ sessions = [], instructors = [], courses = [], r
                 )}
             </SectionCard>
 
-            <SectionCard title={`Session မှတ်တမ်းများ (Recordings) — ${recordings.length} ခု`}>
+            {sessions && <Pager page={sessions} label="Sessions" />}
+            <SectionCard title={`Session မှတ်တမ်းများ (Recordings) — ${recordings?.total ?? recordingRows.length} ခု`}>
                 <form onSubmit={submitRecording} className="grid gap-3 sm:grid-cols-4">
                     <div className="sm:col-span-2">
                         <label className={labelCls}>Session</label>
                         <select className={inputCls} value={recForm.data.live_session_id} onChange={(e) => recForm.setData('live_session_id', e.target.value)} required>
                             <option value="">ရွေးချယ်ပါ</option>
-                            {sessions.map((s) => (
+                            {sessionRows.map((s) => (
                                 <option key={s.id} value={s.id}>
                                     {s.title} — {s.when} {s.time}
                                 </option>
@@ -411,11 +413,11 @@ export default function Index({ sessions = [], instructors = [], courses = [], r
                     </div>
                 </form>
 
-                {recordings.length === 0 ? (
+                {recordingRows.length === 0 ? (
                     <p className={`mt-4 text-sm ${mutedCls}`}>မှတ်တမ်း မရှိသေးပါ — အပေါ်က form မှာ session အတွက် video URL ထည့်နိုင်ပါတယ်။</p>
                 ) : (
                     <div className="mt-4 space-y-3">
-                        {recordings.map((r) => (
+                        {recordingRows.map((r) => (
                             <div key={r.id} className="flex flex-col gap-3 rounded-xl border border-slate-100 p-4 sm:flex-row sm:items-center dark:border-[#18264a]">
                                 <div className="min-w-0 flex-1">
                                     <p className={`text-[.92rem] font-extrabold ${inkCls}`}>{r.title}</p>
@@ -440,6 +442,7 @@ export default function Index({ sessions = [], instructors = [], courses = [], r
                     </div>
                 )}
             </SectionCard>
+            {recordings && <Pager page={recordings} label="Recordings" />}
         </LmsShell>
     );
 }

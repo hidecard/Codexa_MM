@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'courses' => 'Courses',
+    'instructors' => 'Instructors',
+    'blog' => 'Articles',
+    'about' => 'About us',
+    'contact' => 'Contact',
+    'jobs' => 'Jobs',
+    'dashboard' => 'Go to Dashboard',
+    'login' => 'Login',
+    'signup' => 'Signup',
+    'main_navigation' => 'Main navigation',
+    'mobile_navigation' => 'Mobile',
+    'toggle_navigation' => 'Toggle navigation',
+    'skip_to_content' => 'Skip to content',
+    'home' => 'Codexa MM home',
+    'language' => 'Language',
+    'footer_courses' => 'Course areas',
+    'footer_platform' => 'Platform',
+    'footer_help' => 'Help',
+    'footer_services' => 'Services',
+    'privacy' => 'Privacy',
+    'terms' => 'Terms',
+    'faq' => 'FAQ',
+];

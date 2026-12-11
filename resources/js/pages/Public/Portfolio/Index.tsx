@@ -17,8 +17,8 @@ export default function Index({ projects, filters }: { projects: Page<Project>; 
             <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
                 <PageHeader eyebrow="Codexa Solutions" title="Portfolio" description="Selected projects and outcomes delivered for partners and clients." />
                 <form onSubmit={submit} className="mt-8 flex gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-                    <label className="relative flex-1"><span className="sr-only">Search portfolio</span><Search className="absolute left-3 top-3 text-slate-400" size={18} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search projects…" className="w-full rounded-xl border border-slate-200 py-2.5 pl-10 pr-4 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" /></label>
-                    <button className="rounded-xl bg-slate-950 px-5 py-2.5 font-semibold text-white hover:bg-blue-600">Search</button>
+                    <label htmlFor="portfolio-search" className="relative flex-1"><span className="sr-only">Search portfolio</span><Search className="absolute left-3 top-3 text-slate-500" size={18} aria-hidden="true" /><input id="portfolio-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search projects…" className="w-full rounded-xl border border-slate-200 py-2.5 pl-10 pr-4 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" /></label>
+                    <button type="submit" className="rounded-xl bg-slate-950 px-5 py-2.5 font-semibold text-white hover:bg-blue-700">Search</button>
                 </form>
                 {projects.data.length === 0 ? (
                     <div className="mt-10"><EmptyState icon={<FolderKanban className="size-10" />} title="Projects coming soon" description="We are curating case studies and project highlights. Check back shortly." action={<Link href="/contact" className="text-sm font-semibold text-blue-600 hover:text-blue-700">Start a project →</Link>} /></div>

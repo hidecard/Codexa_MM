@@ -3,11 +3,11 @@ import { Head, router } from '@inertiajs/react';
 import { FolderOpen, Pencil, Plus, Trash2 } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatNumber } from '@/lib/format';
-import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, mutedCls, Pager, type Paged } from '@/pages/Admin/Academy/_shared';
 
 type CategoryRow = { id: number; name: string; slug: string; description: string | null; is_active: boolean; courses: number; students: number };
 
-export default function Index({ categories = [] }: { categories?: CategoryRow[] }) {
+export default function Index({ categories }: { categories?: Paged<CategoryRow> }) {
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
     const [editingId, setEditingId] = useState<number | null>(null);
@@ -81,13 +81,13 @@ export default function Index({ categories = [] }: { categories?: CategoryRow[] 
                 <p className={`mt-3 text-[.8rem] ${mutedCls}`}>သင်တန်းတွေ ချိတ်ထားတဲ့ category ကို ဖျက်လို့ မရပါ။ သင်တန်း မရှိတဲ့ category ကိုတော့ ဖျက်နိုင်ပါတယ်။</p>
             </LmsCard>
 
-            {categories.length === 0 ? (
+            {(categories?.data.length ?? 0) === 0 ? (
                 <div className="mt-6">
                     <EmptyBox title="Category မရှိသေးပါ" description="အပေါ်က form မှာ category အသစ် ထည့်နိုင်ပါတယ်" />
                 </div>
             ) : (
                 <div className="mt-6 grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
-                    {categories.map((c) => (
+                    {(categories?.data ?? []).map((c) => (
                         <LmsCard key={c.id} className="flex items-center gap-3.5 p-5">
                             <span className="grid size-11 flex-none place-items-center rounded-xl bg-teal-600/10 text-teal-700 dark:text-teal-300">
                                 <FolderOpen className="size-5" />
@@ -125,6 +125,7 @@ export default function Index({ categories = [] }: { categories?: CategoryRow[] 
                     ))}
                 </div>
             )}
+            {categories && <Pager page={categories} />}
         </LmsShell>
     );
 }

@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ClipboardList, FileText, Download } from 'lucide-react';
 import { formatDate } from '@/lib/format';
+import { Pager, type Paged } from '@/components/shared/pager';
 
 type Submission = {
     id: number;
@@ -30,7 +31,8 @@ function statusVariant(status: string) {
     return 'warning';
 }
 
-export default function Index({ submissions = [] }: { submissions?: Submission[] }) {
+export default function Index({ submissions }: { submissions?: Paged<Submission> }) {
+    const rows = submissions?.data ?? [];
     return (
         <LmsShell title="တင်ပြချက်များ" nav="student">
             <Head title="My Submissions" />
@@ -39,7 +41,7 @@ export default function Index({ submissions = [] }: { submissions?: Submission[]
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သင်ပြချက်များ အားလုံးကို ဒီမှာ ကြည့်နိုင်ပါသည်</p>
             </div>
 
-            {submissions.length === 0 ? (
+            {rows.length === 0 ? (
                 <EmptyState
                     className="mt-8"
                     icon={<ClipboardList className="size-10" />}
@@ -49,7 +51,7 @@ export default function Index({ submissions = [] }: { submissions?: Submission[]
                 />
             ) : (
                 <div className="mt-6 grid gap-4">
-                    {submissions.map((s) => (
+                    {rows.map((s) => (
                         <Link key={s.id} href={s.assignment?.course?.slug ? `/student/courses/${s.assignment.course.slug}/assignments/${s.assignment.id}` : `/student/assignments/${s.assignment?.id}`} className="block">
                             <article className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-teal-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900">
                                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -85,6 +87,7 @@ export default function Index({ submissions = [] }: { submissions?: Submission[]
                     ))}
                 </div>
             )}
+            {submissions && <Pager page={submissions} />}
         </LmsShell>
     );
 }

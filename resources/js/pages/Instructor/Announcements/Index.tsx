@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { formatDate } from '@/lib/format';
 import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Pager, type Paged } from '@/components/shared/pager';
 
 type Announcement = {
     id: number;
@@ -21,12 +22,13 @@ type Announcement = {
 type Course = { id: number; title: string };
 
 type Props = {
-    announcements?: Announcement[];
+    announcements?: Paged<Announcement>;
     courses?: Course[];
     flash?: { success?: string | null };
 };
 
-export default function Index({ announcements = [], courses = [] }: Props) {
+export default function Index({ announcements, courses = [] }: Props) {
+    const rows = announcements?.data ?? [];
     const { flash } = usePage<Props>().props;
     const [courseId, setCourseId] = useState<number | ''>('');
     const [title, setTitle] = useState('');
@@ -86,10 +88,10 @@ export default function Index({ announcements = [], courses = [] }: Props) {
 
             <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_380px]">
                 <div className="space-y-3.5">
-                    {announcements.length === 0 ? (
+                    {rows.length === 0 ? (
                         <EmptyBox title="ကြေညာချက် မရှိသေးပါ" description="ညာဘက် form မှာ ကြေညာချက် အသစ် ရေးနိုင်ပါတယ်" />
                     ) : (
-                        announcements.map((a) => (
+                        rows.map((a) => (
                             <LmsCard key={a.id} className="p-5">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <Megaphone className="size-4 text-teal-700 dark:text-teal-300" />
@@ -164,6 +166,7 @@ export default function Index({ announcements = [], courses = [] }: Props) {
                     </form>
                 </LmsCard>
             </div>
+            {announcements && <Pager page={announcements} />}
         </LmsShell>
     );
 }

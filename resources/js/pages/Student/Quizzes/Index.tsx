@@ -3,6 +3,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Clock, ListChecks, Trophy } from 'lucide-react';
+import { Pager, type Paged } from '@/components/shared/pager';
 
 type Quiz = {
     id: number;
@@ -14,7 +15,8 @@ type Quiz = {
     course?: { id: number; title: string } | null;
 };
 
-export default function Index({ quizzes = [] }: { quizzes?: Quiz[] }) {
+export default function Index({ quizzes }: { quizzes?: Paged<Quiz> }) {
+    const rows = quizzes?.data ?? [];
     return (
         <LmsShell title="Quiz များ" nav="student">
             <Head title="Quizzes" />
@@ -23,7 +25,7 @@ export default function Index({ quizzes = [] }: { quizzes?: Quiz[] }) {
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">စာရင်းသွင်းထားသော သင်တန်းများမှ Quiz များ</p>
             </div>
 
-            {quizzes.length === 0 ? (
+            {rows.length === 0 ? (
                 <EmptyState
                     className="mt-8"
                     icon={<ListChecks className="size-10" />}
@@ -33,7 +35,7 @@ export default function Index({ quizzes = [] }: { quizzes?: Quiz[] }) {
                 />
             ) : (
                 <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {quizzes.map((quiz) => (
+                    {rows.map((quiz) => (
                         <Link key={quiz.id} href={`/student/quizzes/${quiz.id}`} className="group block rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900">
                             <div className="flex items-start justify-between gap-3">
                                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-purple-50 text-purple-600 dark:bg-purple-900/30 dark:text-purple-300"><ListChecks className="size-5" /></span>
@@ -51,6 +53,7 @@ export default function Index({ quizzes = [] }: { quizzes?: Quiz[] }) {
                     ))}
                 </div>
             )}
+            {quizzes && <Pager page={quizzes} />}
         </LmsShell>
     );
 }

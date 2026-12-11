@@ -177,6 +177,10 @@ export const adminNav: LmsNavSection[] = [
         ],
     },
     {
+        label: 'Solutions',
+        items: [{ label: 'Tasks', href: '/admin/solutions/tasks', icon: ClipboardList }],
+    },
+    {
         label: 'ပလက်ဖောင်း',
         items: [
             { label: 'ကြေညာချက် စီမံရန်', href: '/admin/academy/announcements', icon: Megaphone },

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Head, router } from '@inertiajs/react';
 import { Check, Eye, EyeOff, Flag, Trash2 } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
-import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, mutedCls, Pager, applyFilters, type Paged } from '@/pages/Admin/Academy/_shared';
 
 // Moderation covers course reviews (hidden or awaiting approval) and
 // community posts (hide/unhide/delete).
@@ -16,14 +16,16 @@ function statusPill(status: string) {
     return <Pill tone="rose">ဖျက်ပြီး</Pill>;
 }
 
-export default function Index({ reports = [], posts = [] }: { reports?: ReportRow[]; posts?: PostRow[] }) {
+export default function Index({ reports, posts, filters, stats }: { reports?: Paged<ReportRow>; posts?: Paged<PostRow>; filters?: { tab?: string }; stats?: { pending: number; reportsTotal: number; hiddenPosts: number; postsTotal: number } }) {
     const [section, setSection] = useState<'reviews' | 'posts'>('reviews');
-    const [tab, setTab] = useState<'all' | 'pending' | 'hidden' | 'kept'>('all');
+    const tab = (filters?.tab ?? 'all') as 'all' | 'pending' | 'hidden' | 'kept';
+    const setTab = (t: typeof tab) => applyFilters('/admin/academy/moderation', { tab: t });
     const [notice, setNotice] = useState('');
 
-    const pending = reports.filter((r) => r.status === 'pending').length;
-    const list = reports.filter((r) => tab === 'all' || r.status === tab);
-    const hiddenPosts = posts.filter((p) => p.status === 'hidden').length;
+    const pending = stats?.pending ?? 0;
+    const list = reports?.data ?? []; // tab filters server-side
+    const postRows = posts?.data ?? [];
+    const hiddenPosts = stats?.hiddenPosts ?? 0;
 
     const approve = (id: number) => {
         router.post(`/admin/academy/moderation/${id}/approve`, {}, { preserveScroll: true, onSuccess: () => setNotice('Review ကို အတည်ပြုပြီး ထားရှိပါပြီ') });
@@ -65,21 +67,21 @@ export default function Index({ reports = [], posts = [] }: { reports?: ReportRo
 
             <div className="mt-6 flex flex-wrap gap-2">
                 <Chip active={section === 'reviews'} onClick={() => setSection('reviews')}>
-                    Review များ ({reports.length})
+                    Review များ ({stats?.reportsTotal ?? list.length})
                 </Chip>
                 <Chip active={section === 'posts'} onClick={() => setSection('posts')}>
-                    Community ပို့စ်များ ({posts.length})
+                    Community ပို့စ်များ ({stats?.postsTotal ?? postRows.length})
                 </Chip>
             </div>
 
             {section === 'posts' ? (
-                posts.length === 0 ? (
+                postRows.length === 0 ? (
                     <div className="mt-6">
                         <EmptyBox title="Community ပို့စ် မရှိသေးပါ" description="ကျောင်းသားများ ပို့စ် တင်ရင် ဒီမှာ ပေါ်လာပါမယ်" />
                     </div>
                 ) : (
                     <div className="mt-4 space-y-3.5">
-                        {posts.map((p) => (
+                        {postRows.map((p) => (
                             <LmsCard key={p.id} className={`p-5 ${p.status === 'hidden' ? 'opacity-60' : ''}`}>
                                 <div className="flex flex-wrap items-start gap-3.5">
                                     <Avatar init={p.init} color={p.col} />
@@ -178,6 +180,7 @@ export default function Index({ reports = [], posts = [] }: { reports?: ReportRo
             )}
                 </>
             )}
+            {section === 'posts' ? posts && <Pager page={posts} label="Posts" /> : reports && <Pager page={reports} label="Reviews" />}
         </LmsShell>
     );
 }

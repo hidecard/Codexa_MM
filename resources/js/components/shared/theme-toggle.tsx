@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 type Theme = 'light' | 'dark';
@@ -10,6 +11,7 @@ function currentTheme(): Theme {
 }
 
 export function ThemeToggle({ className }: { className?: string }) {
+    const { t } = useTranslation();
     const [theme, setTheme] = useState<Theme>(currentTheme);
 
     useEffect(() => {
@@ -33,14 +35,15 @@ export function ThemeToggle({ className }: { className?: string }) {
         <button
             type="button"
             onClick={toggle}
-            aria-label={theme === 'dark' ? 'အလင်းပုံစံသို့ ပြောင်းရန်' : 'အမှောင်ပုံစံသို့ ပြောင်းရန်'}
+            aria-label={theme === 'dark' ? t('common.switch_to_light') : t('common.switch_to_dark')}
+            aria-pressed={theme === 'dark'}
             title={theme === 'dark' ? 'အလင်းပုံစံ' : 'အမှောင်ပုံစံ'}
             className={cn(
                 'grid size-10 place-items-center rounded-xl border border-lms-line bg-lms-surface text-lms-muted transition hover:border-lms-accent hover:text-lms-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500',
                 className,
             )}
         >
-            {theme === 'dark' ? <Sun className="size-5" /> : <Moon className="size-5" />}
+            {theme === 'dark' ? <Sun className="size-5" aria-hidden="true" /> : <Moon className="size-5" aria-hidden="true" />}
         </button>
     );
 }

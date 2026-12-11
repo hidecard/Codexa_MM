@@ -63,8 +63,9 @@ Route::middleware(['auth', 'verified', 'role:student'])->prefix('student')->name
                 ->where('student_id', $studentId)
                 ->whereIn('status', ['active', 'completed']))
             ->latest()
-            ->get()
-            ->map(fn (Quiz $quiz) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (Quiz $quiz) => [
                 'id' => $quiz->id,
                 'title' => $quiz->title,
                 'description' => $quiz->description,
@@ -75,7 +76,7 @@ Route::middleware(['auth', 'verified', 'role:student'])->prefix('student')->name
                     'id' => $quiz->course->id,
                     'title' => $quiz->course->title,
                 ] : null,
-            ])->values();
+            ]);
 
         return Inertia::render('Student/Quizzes/Index', ['quizzes' => $quizzes]);
     })->name('quizzes.index');

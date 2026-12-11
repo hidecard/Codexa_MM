@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import { BarChart2, Clock, Eye, Plus, Search, Trophy } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Pager, applyFilters, useDebouncedSearch, type Paged } from '@/components/shared/pager';
 
 type Quiz = {
     id: number;
@@ -16,15 +17,13 @@ type Quiz = {
 
 type Course = { id: number; title: string };
 
-export default function Index({ quizzes = [], courses = [] }: { quizzes: Quiz[]; courses: Course[] }) {
-    const [query, setQuery] = useState('');
-    const [courseId, setCourseId] = useState('');
+export default function Index({ quizzes, courses = [], filters }: { quizzes: Paged<Quiz>; courses: Course[]; filters?: { course_id?: number | null; q?: string } }) {
+    const [query, setQuery] = useState(filters?.q ?? '');
+    const courseId = filters?.course_id ? String(filters.course_id) : '';
+    const setCourseId = (v: string) => applyFilters('/instructor/quizzes', { course_id: v || undefined, q: query });
+    useDebouncedSearch(query, filters?.q ?? '', (q) => applyFilters('/instructor/quizzes', { course_id: courseId || undefined, q }));
 
-    const filtered = quizzes.filter((q) => {
-        if (courseId && String(q.course?.id) !== courseId) return false;
-        if (query && !q.title.toLowerCase().includes(query.toLowerCase())) return false;
-        return true;
-    });
+    const filtered = quizzes.data; // course + search filter server-side
 
     return (
         <LmsShell title="Quizzes" nav="instructor">
@@ -102,6 +101,7 @@ export default function Index({ quizzes = [], courses = [] }: { quizzes: Quiz[];
                     ))}
                 </div>
             )}
+            <Pager page={quizzes} />
         </LmsShell>
     );
 }

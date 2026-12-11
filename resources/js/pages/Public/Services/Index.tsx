@@ -6,6 +6,7 @@ import {
     SlidersHorizontal,
 } from "lucide-react";
 import { FormEvent, useState } from "react";
+import { PublicLayout } from "@/components/shared/public-layout";
 
 type Category = { id: number; name: string; slug: string };
 type Service = {
@@ -44,10 +45,10 @@ export default function Index({ services, categories, filters }: Props) {
     };
 
     return (
-        <>
+        <PublicLayout>
             <Head title="Solutions" />
-            <div className="min-h-screen bg-slate-50 text-slate-950">
-                <header className="bg-slate-950 text-white">
+            <div className="bg-slate-50 text-slate-950">
+                <section className="bg-slate-950 text-white">
                     <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
                         <p className="text-sm font-black uppercase tracking-[0.22em] text-blue-300">
                             Codexa Solutions
@@ -61,26 +62,28 @@ export default function Index({ services, categories, filters }: Props) {
                             business forward.
                         </p>
                     </div>
-                </header>
-                <main className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
+                </section>
+                <div className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
                     <form
                         onSubmit={submit}
                         className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:flex-row"
                     >
-                        <label className="relative flex-1">
+                        <label htmlFor="service-search" className="relative flex-1">
                             <span className="sr-only">Search services</span>
                             <Search
                                 className="absolute left-3 top-3.5 text-slate-400"
                                 size={18}
                             />
                             <input
+                                id="service-search"
+                                type="search"
                                 value={q}
                                 onChange={(e) => setQ(e.target.value)}
                                 placeholder="Search solutions…"
                                 className="w-full rounded-xl border border-slate-200 py-3 pl-10 pr-4 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                             />
                         </label>
-                        <label className="flex items-center gap-2 rounded-xl border border-slate-200 px-3">
+                        <label htmlFor="service-category" className="flex items-center gap-2 rounded-xl border border-slate-200 px-3">
                             <SlidersHorizontal
                                 size={17}
                                 className="text-slate-400"
@@ -89,6 +92,7 @@ export default function Index({ services, categories, filters }: Props) {
                                 Filter by service category
                             </span>
                             <select
+                                id="service-category"
                                 value={category}
                                 onChange={(e) => setCategory(e.target.value)}
                                 className="bg-transparent py-3 pr-8 text-sm font-semibold outline-none"
@@ -101,7 +105,7 @@ export default function Index({ services, categories, filters }: Props) {
                                 ))}
                             </select>
                         </label>
-                        <button className="rounded-xl bg-blue-600 px-6 py-3 font-bold text-white transition hover:bg-blue-700">
+                        <button type="submit" className="rounded-xl bg-blue-600 px-6 py-3 font-bold text-white transition hover:bg-blue-700">
                             Search
                         </button>
                     </form>
@@ -197,8 +201,8 @@ export default function Index({ services, categories, filters }: Props) {
                             ),
                         )}
                     </nav>
-                </main>
+                </div>
             </div>
-        </>
+        </PublicLayout>
     );
 }

@@ -3,10 +3,34 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class Setting extends Model
 {
     protected $fillable = ['key', 'value', 'type', 'group'];
+
+    /**
+     * Settings are read on hot paths (homepage, checkout, maintenance
+     * check) and change rarely, so reads are cached forever and busted
+     * on every write through this model. A row inserted directly in the
+     * database, bypassing the model, needs a manual cache clear.
+     */
+    protected static function booted(): void
+    {
+        static::saved(fn (Setting $setting) => static::forgetCached($setting));
+        static::deleted(fn (Setting $setting) => static::forgetCached($setting));
+    }
+
+    protected static function forgetCached(Setting $setting): void
+    {
+        Cache::forget('setting:'.$setting->key);
+        Cache::forget('setting-group:'.$setting->group);
+
+        $originalGroup = $setting->getOriginal('group');
+        if ($originalGroup !== null && $originalGroup !== $setting->group) {
+            Cache::forget('setting-group:'.$originalGroup);
+        }
+    }
 
     /**
      * Read a setting, decoded according to its stored type.
@@ -14,13 +38,17 @@ class Setting extends Model
      */
     public static function getValue(string $key, mixed $default = null): mixed
     {
-        $setting = static::query()->where('key', $key)->first();
+        // Sentinel wrapper: "missing" must be cacheable too, and callers
+        // pass different defaults for the same missing key.
+        $cached = Cache::rememberForever('setting:'.$key, function () use ($key) {
+            $setting = static::query()->where('key', $key)->first();
 
-        if (! $setting) {
-            return $default;
-        }
+            return $setting
+                ? ['exists' => true, 'value' => static::decode($setting->value, $setting->type)]
+                : ['exists' => false, 'value' => null];
+        });
 
-        return static::decode($setting->value, $setting->type);
+        return $cached['exists'] ? $cached['value'] : $default;
     }
 
     /**
@@ -28,7 +56,7 @@ class Setting extends Model
      */
     public static function setValue(string $key, mixed $value, string $group = 'general'): static
     {
-        return static::query()->updateOrCreate(
+        $setting = static::query()->updateOrCreate(
             ['key' => $key],
             [
                 'value' => static::encode($value),
@@ -36,6 +64,13 @@ class Setting extends Model
                 'group' => $group,
             ],
         );
+
+        // The saved event already busts these; forget explicitly as well
+        // so the write path is correct even if model events are muted.
+        Cache::forget('setting:'.$key);
+        Cache::forget('setting-group:'.$group);
+
+        return $setting;
     }
 
     /**
@@ -58,10 +93,11 @@ class Setting extends Model
      */
     public static function valuesForGroup(string $group): array
     {
-        return static::query()->where('group', $group)->get()
+        return Cache::rememberForever('setting-group:'.$group, fn () => static::query()
+            ->where('group', $group)->get()
             ->mapWithKeys(fn (Setting $setting) => [
                 $setting->key => static::decode($setting->value, $setting->type),
-            ])->all();
+            ])->all());
     }
 
     protected static function inferType(mixed $value): string

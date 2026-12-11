@@ -4,7 +4,7 @@ import { Megaphone, Pencil, Pin, Plus, Trash2 } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls, Pager, type Paged } from '@/pages/Admin/Academy/_shared';
 
 type AnnouncementRow = { id: number; title: string; content: string; course_id: number; course_title?: string | null; type: string; type_label?: string; audience: string; audience_label?: string; pinned: boolean; date: string; draft?: boolean };
 type CourseOption = { id: number; title: string };
@@ -23,7 +23,7 @@ const AUDIENCE_OPTIONS = [
     { value: 'instructors', label: 'ဆရာများ (ကျောင်းသား မမြင်ရ)' },
 ];
 
-export default function Index({ announcements = [], courses = [] }: { announcements?: AnnouncementRow[]; courses?: CourseOption[] }) {
+export default function Index({ announcements, courses = [] }: { announcements?: Paged<AnnouncementRow>; courses?: CourseOption[] }) {
     const [title, setTitle] = useState('');
     const [content, setContent] = useState('');
     const [courseId, setCourseId] = useState<number | ''>('');
@@ -93,10 +93,10 @@ export default function Index({ announcements = [], courses = [] }: { announceme
 
             <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_380px]">
                 <div className="space-y-3.5">
-                    {announcements.length === 0 ? (
+                    {(announcements?.data.length ?? 0) === 0 ? (
                         <EmptyBox title="ကြေညာချက် မရှိတော့ပါ" description="အပေါ်က form မှာ ကြေညာချက် အသစ် ရေးနိုင်ပါတယ်" />
                     ) : (
-                        announcements.map((a) => (
+                        (announcements?.data ?? []).map((a) => (
                             <LmsCard key={a.id} className="p-5">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <Megaphone className="size-4 text-teal-700 dark:text-teal-300" />
@@ -206,6 +206,7 @@ export default function Index({ announcements = [], courses = [] }: { announceme
                     </form>
                 </LmsCard>
             </div>
+            {announcements && <Pager page={announcements} />}
         </LmsShell>
     );
 }

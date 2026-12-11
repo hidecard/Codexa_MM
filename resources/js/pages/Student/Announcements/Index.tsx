@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Bell } from 'lucide-react';
+import { Pager, applyFilters, type Paged } from '@/components/shared/pager';
 
 type Announcement = {
     id: number;
@@ -42,11 +42,10 @@ const typeLabel = (t: string) => {
     }
 };
 
-export default function Index({ announcements = [] }: { announcements?: Announcement[] }) {
-    const [filter, setFilter] = useState<Filter>('all');
-    const filtered = announcements.filter(
-        (a) => filter === 'all' || (filter === 'pinned' ? a.pinned : a.category === filter),
-    );
+export default function Index({ announcements, filters }: { announcements?: Paged<Announcement>; filters?: { filter?: string } }) {
+    const filter = (filters?.filter ?? 'all') as Filter;
+    const setFilter = (f: Filter) => applyFilters('/student/announcements', { filter: f });
+    const filtered = announcements?.data ?? []; // filter applies server-side
 
     return (
         <LmsShell title="Announcements" nav="student">
@@ -74,7 +73,7 @@ export default function Index({ announcements = [] }: { announcements?: Announce
                 <EmptyState
                     className="mt-8"
                     icon={<Bell className="size-10" />}
-                    title={announcements.length === 0 ? 'Announcement မရှိသေးပါ' : 'ဤအမျိုးအစား Announcement မရှိပါ'}
+                    title={(announcements?.total ?? 0) === 0 ? 'Announcement မရှိသေးပါ' : 'ဤအမျိုးအစား Announcement မရှိပါ'}
                     description="ဆရာ/သင်တန်းထက်မှ Announcement အသစ်များ ပိုး၍လာပါက ဤနေရာတွင် ပေါ်လာပါမည်။"
                 />
             ) : (
@@ -102,6 +101,7 @@ export default function Index({ announcements = [] }: { announcements?: Announce
                     ))}
                 </ul>
             )}
+            {announcements && <Pager page={announcements} />}
         </LmsShell>
     );
 }

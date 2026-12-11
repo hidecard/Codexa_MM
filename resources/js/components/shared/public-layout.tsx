@@ -3,7 +3,9 @@ import { useState, type ReactNode } from 'react';
 import { Facebook, Linkedin, Mail, MapPin, Menu, Phone, X, Youtube } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { SeoHead } from '@/components/shared/seo-head';
+import { LocaleSwitcher } from '@/components/shared/locale-switcher';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 type SharedProps = {
@@ -11,17 +13,17 @@ type SharedProps = {
     auth?: { user?: { id: number; name: string } | null };
 };
 
-const navItems = [
-    { label: 'သင်တန်းများ', href: '/courses' },
-    { label: 'ဆရာများ', href: '/instructors' },
-    { label: 'ဆောင်းပါးများ', href: '/blog' },
-    { label: 'ကျွန်ုပ်တို့ အကြောင်း', href: '/about' },
-    { label: 'ဆက်သွယ်ရန်', href: '/contact' },
+const navItems: { labelKey: TranslationKey; href: string }[] = [
+    { labelKey: 'nav.courses', href: '/courses' },
+    { labelKey: 'nav.instructors', href: '/instructors' },
+    { labelKey: 'nav.blog', href: '/blog' },
+    { labelKey: 'nav.about', href: '/about' },
+    { labelKey: 'nav.contact', href: '/contact' },
 ];
 
 const footerColumns = [
     {
-        heading: 'သင်တန်း နယ်ပယ်များ',
+        headingKey: 'nav.footer_courses' as TranslationKey,
         links: [
             { label: 'Web Development', href: '/courses?category=web-development' },
             { label: 'Programming', href: '/courses?category=programming' },
@@ -31,7 +33,7 @@ const footerColumns = [
         ],
     },
     {
-        heading: 'Platform',
+        headingKey: 'nav.footer_platform' as TranslationKey,
         links: [
             { label: 'သင်ယူမှု လမ်းကြောင်းများ', href: '/student/paths' },
             { label: 'Live Classes', href: '/student/live-classes' },
@@ -42,7 +44,7 @@ const footerColumns = [
         ],
     },
     {
-        heading: 'အကူအညီ',
+        headingKey: 'nav.footer_help' as TranslationKey,
         links: [
             { label: 'အကူအညီ & FAQ', href: '/faq' },
             { label: 'လက်မှတ် အတည်ပြုရန်', href: '/student/certificates' },
@@ -52,7 +54,7 @@ const footerColumns = [
         ],
     },
     {
-        heading: 'ဝန်ဆောင်မှုများ',
+        headingKey: 'nav.footer_services' as TranslationKey,
         links: [
             { label: 'Our Services', href: '/services' },
             { label: 'Portfolio', href: '/portfolio' },
@@ -65,6 +67,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
     const { url = '', auth } = usePage<SharedProps>().props;
     const [open, setOpen] = useState(false);
     const user = auth?.user ?? null;
+    const { t } = useTranslation();
 
     return (
         <>
@@ -74,18 +77,19 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                     href="#main-content"
                     className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-teal-700 focus:ring-2 focus:ring-teal-500"
                 >
-                    Skip to content
+                    {t('nav.skip_to_content')}
                 </a>
                 <header className="sticky top-0 z-40 border-b border-[#dce3f0] bg-white/90 backdrop-blur dark:border-[#1e2c52] dark:bg-[#0d1730]/90">
                     <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
                         <BrandLogo />
-                        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+                        <nav className="hidden items-center gap-1 lg:flex" aria-label={t('nav.main_navigation')}>
                             {navItems.map((item) => {
                                 const active = url === item.href || url.startsWith(`${item.href}/`) || url.startsWith(`${item.href}?`);
                                 return (
                                     <Link
                                         key={item.href}
                                         href={item.href}
+                                        aria-current={active ? 'page' : undefined}
                                         className={cn(
                                             'rounded-lg px-3 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500',
                                             active
@@ -93,19 +97,20 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                                 : 'text-[#5a6a8a] hover:bg-[#eef3fb] hover:text-[#0d1730] dark:text-[#97a6c6] dark:hover:bg-[#12234a] dark:hover:text-white',
                                         )}
                                     >
-                                        {item.label}
+                                        {t(item.labelKey)}
                                     </Link>
                                 );
                             })}
                         </nav>
                         <div className="flex items-center gap-2 sm:gap-3">
+                            <LocaleSwitcher className="hidden sm:inline-flex" />
                             <ThemeToggle />
                             {user ? (
                                 <Link
                                     href="/dashboard"
-                                    className="hidden rounded-xl bg-teal-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 sm:inline-flex"
+                                    className="hidden rounded-xl bg-teal-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 sm:inline-flex"
                                 >
-                                    Dashboard သို့
+                                    {t('nav.dashboard')}
                                 </Link>
                             ) : (
                                 <div className="hidden items-center gap-2 sm:flex">
@@ -113,13 +118,13 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                         href="/login"
                                         className="rounded-xl px-4 py-2 text-sm font-bold text-[#5a6a8a] hover:bg-[#eef3fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-[#97a6c6] dark:hover:bg-[#12234a]"
                                     >
-                                        Login
+                                        {t('nav.login')}
                                     </Link>
                                     <Link
                                         href="/register"
-                                        className="rounded-xl bg-teal-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                        className="rounded-xl bg-teal-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
-                                        Signup
+                                        {t('nav.signup')}
                                     </Link>
                                 </div>
                             )}
@@ -128,15 +133,15 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                 className="inline-flex items-center justify-center rounded-lg p-2 text-[#5a6a8a] hover:bg-[#eef3fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-[#97a6c6] dark:hover:bg-[#12234a] lg:hidden"
                                 aria-expanded={open}
                                 aria-controls="public-mobile-nav"
-                                aria-label="Toggle navigation"
+                                aria-label={t('nav.toggle_navigation')}
                                 onClick={() => setOpen((v) => !v)}
                             >
-                                {open ? <X className="size-5" /> : <Menu className="size-5" />}
+                                {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
                             </button>
                         </div>
                     </div>
                     {open && (
-                        <nav id="public-mobile-nav" className="border-t border-[#dce3f0] bg-white px-4 py-3 dark:border-[#1e2c52] dark:bg-[#0d1730] lg:hidden" aria-label="Mobile">
+                        <nav id="public-mobile-nav" className="border-t border-[#dce3f0] bg-white px-4 py-3 dark:border-[#1e2c52] dark:bg-[#0d1730] lg:hidden" aria-label={t('nav.mobile_navigation')}>
                             <div className="flex flex-col gap-1">
                                 {navItems.map((item) => (
                                     <Link
@@ -145,7 +150,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                         onClick={() => setOpen(false)}
                                         className="rounded-lg px-3 py-2 text-sm font-semibold text-[#0d1730] hover:bg-[#eef3fb] dark:text-[#e9eefb] dark:hover:bg-[#12234a]"
                                     >
-                                        {item.label}
+                                        {t(item.labelKey)}
                                     </Link>
                                 ))}
                                 <Link
@@ -153,15 +158,18 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                     onClick={() => setOpen(false)}
                                     className="rounded-lg px-3 py-2 text-sm font-semibold text-[#0d1730] hover:bg-[#eef3fb] dark:text-[#e9eefb] dark:hover:bg-[#12234a]"
                                 >
-                                    အလုပ်အခွင့်အလမ်းများ
+                                    {t('nav.jobs')}
                                 </Link>
+                                <div className="mt-2 border-t border-[#e7ecf5] pt-3 dark:border-[#18264a] sm:hidden">
+                                    <LocaleSwitcher />
+                                </div>
                                 <div className="mt-2 flex gap-2 border-t border-[#e7ecf5] pt-3 dark:border-[#18264a]">
                                     {user ? (
                                         <Link
                                             href="/dashboard"
-                                            className="flex-1 rounded-xl bg-teal-600 px-4 py-2 text-center text-sm font-bold text-white"
+                                            className="flex-1 rounded-xl bg-teal-700 px-4 py-2 text-center text-sm font-bold text-white"
                                         >
-                                            Dashboard သို့
+                                            {t('nav.dashboard')}
                                         </Link>
                                     ) : (
                                         <>
@@ -169,13 +177,13 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                                 href="/login"
                                                 className="flex-1 rounded-xl px-4 py-2 text-center text-sm font-bold text-[#0d1730] hover:bg-[#eef3fb] dark:text-white dark:hover:bg-[#12234a]"
                                             >
-                                                Login
+                                                {t('nav.login')}
                                             </Link>
                                             <Link
                                                 href="/register"
-                                                className="flex-1 rounded-xl bg-teal-600 px-4 py-2 text-center text-sm font-bold text-white"
+                                                className="flex-1 rounded-xl bg-teal-700 px-4 py-2 text-center text-sm font-bold text-white"
                                             >
-                                                Signup
+                                                {t('nav.signup')}
                                             </Link>
                                         </>
                                     )}
@@ -225,7 +233,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                         aria-label="Facebook"
                                         className="inline-flex size-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:border-slate-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
-                                        <Facebook className="size-4" />
+                                        <Facebook className="size-4" aria-hidden="true" />
                                     </a>
                                     <a
                                         href="https://www.linkedin.com"
@@ -234,7 +242,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                         aria-label="LinkedIn"
                                         className="inline-flex size-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:border-slate-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
-                                        <Linkedin className="size-4" />
+                                        <Linkedin className="size-4" aria-hidden="true" />
                                     </a>
                                     <a
                                         href="https://www.youtube.com"
@@ -243,14 +251,14 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                         aria-label="YouTube"
                                         className="inline-flex size-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:border-slate-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
-                                        <Youtube className="size-4" />
+                                        <Youtube className="size-4" aria-hidden="true" />
                                     </a>
                                 </div>
                             </div>
 
                             {footerColumns.map((col) => (
-                                <div key={col.heading} className="lg:col-span-2">
-                                    <h2 className="text-sm font-semibold uppercase tracking-wider text-white">{col.heading}</h2>
+                                <div key={col.headingKey} className="lg:col-span-2">
+                                    <h2 className="text-sm font-semibold uppercase tracking-wider text-white">{t(col.headingKey)}</h2>
                                     <ul className="mt-4 space-y-3 text-sm">
                                         {col.links.map((link) => (
                                             <li key={link.href + link.label}>
@@ -268,19 +276,19 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                         </div>
 
                         <div className="mt-12 flex flex-col gap-4 border-t border-slate-800 pt-8 sm:flex-row sm:items-center sm:justify-between">
-                            <p className="text-sm text-slate-500">© {new Date().getFullYear()} Codexa MM · Learn · Code · Grow</p>
+                            <p className="text-sm text-slate-400">© {new Date().getFullYear()} Codexa MM · Learn · Code · Grow</p>
                             <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                                <Link href="/privacy-policy" className="rounded text-slate-500 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
-                                    Privacy
+                                <Link href="/privacy-policy" className="rounded text-slate-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                                    {t('nav.privacy')}
                                 </Link>
-                                <Link href="/terms" className="rounded text-slate-500 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
-                                    Terms
+                                <Link href="/terms" className="rounded text-slate-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                                    {t('nav.terms')}
                                 </Link>
-                                <Link href="/faq" className="rounded text-slate-500 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
-                                    FAQ
+                                <Link href="/faq" className="rounded text-slate-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                                    {t('nav.faq')}
                                 </Link>
-                                <Link href="/contact" className="rounded text-slate-500 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
-                                    Contact
+                                <Link href="/contact" className="rounded text-slate-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                                    {t('nav.contact')}
                                 </Link>
                             </div>
                         </div>

@@ -20,8 +20,9 @@ class ReviewController extends Controller
             ->with('course:id,title,slug')
             ->where('student_id', $request->user()->id)
             ->latest()
-            ->get()
-            ->map(fn (CourseReview $r) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (CourseReview $r) => [
                 'id' => $r->id,
                 'rating' => $r->rating,
                 'comment' => $r->comment,
@@ -32,9 +33,9 @@ class ReviewController extends Controller
                     'title' => $r->course->title,
                     'slug' => $r->course->slug,
                 ] : null,
-            ])->values();
+            ]);
 
-        $enrolledCourses = Enrollment::query()
+        $courses = Enrollment::query()
             ->with('course:id,title,slug')
             ->where('student_id', $request->user()->id)
             ->whereIn('status', ['active', 'completed'])
@@ -42,27 +43,37 @@ class ReviewController extends Controller
             ->map(fn (Enrollment $e) => $e->course)
             ->filter()
             ->unique('id')
-            ->map(function ($course) use ($request) {
-                $existing = CourseReview::query()
-                    ->where('student_id', $request->user()->id)
-                    ->where('course_id', $course->id)
-                    ->first(['id', 'rating', 'comment']);
+            ->values();
 
-                return [
-                    'id' => $course->id,
-                    'title' => $course->title,
-                    'slug' => $course->slug,
-                    'review' => $existing ? [
-                        'id' => $existing->id,
-                        'rating' => $existing->rating,
-                        'comment' => $existing->comment,
-                    ] : null,
-                ];
-            })->values();
+        // One query for all existing reviews (was one query per course).
+        $existingReviews = CourseReview::query()
+            ->where('student_id', $request->user()->id)
+            ->whereIn('course_id', $courses->pluck('id'))
+            ->get(['id', 'course_id', 'rating', 'comment'])
+            ->keyBy('course_id');
+
+        $enrolledCourses = $courses->map(function ($course) use ($existingReviews) {
+            $existing = $existingReviews->get($course->id);
+
+            return [
+                'id' => $course->id,
+                'title' => $course->title,
+                'slug' => $course->slug,
+                'review' => $existing ? [
+                    'id' => $existing->id,
+                    'rating' => $existing->rating,
+                    'comment' => $existing->comment,
+                ] : null,
+            ];
+        })->values();
 
         return Inertia::render('Student/Reviews/Index', [
             'reviews' => $reviews,
             'enrolledCourses' => $enrolledCourses,
+            'stats' => [
+                'total' => $reviews->total(),
+                'average' => round((float) CourseReview::query()->where('student_id', $request->user()->id)->avg('rating'), 1),
+            ],
         ]);
     }
 

@@ -4,6 +4,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { EmptyState } from '@/components/ui/empty-state';
 import { formatDate } from '@/lib/format';
 import { MessageSquareText, Star } from 'lucide-react';
+import { Pager, type Paged } from '@/components/shared/pager';
 
 type Review = {
     id: number;
@@ -22,7 +23,8 @@ type EnrolledCourse = {
 };
 
 type Props = {
-    reviews?: Review[];
+    reviews?: Paged<Review>;
+    stats?: { total: number; average: number };
     enrolledCourses?: EnrolledCourse[];
     flash?: { success?: string | null };
 };
@@ -37,7 +39,8 @@ function Stars({ n }: { n: number }) {
     );
 }
 
-export default function Index({ reviews = [], enrolledCourses = [] }: Props) {
+export default function Index({ reviews, enrolledCourses = [], stats }: Props) {
+    const reviewRows = reviews?.data ?? [];
     const { flash } = usePage<Props>().props;
     const [showForm, setShowForm] = useState(false);
     const { data, setData, post, processing, errors } = useForm({
@@ -46,7 +49,7 @@ export default function Index({ reviews = [], enrolledCourses = [] }: Props) {
         comment: '',
     });
 
-    const avg = reviews.length > 0 ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1) : '0';
+    const avg = stats ? stats.average.toFixed(1) : '0';
 
     // Prefill the form with the existing review for the selected course.
     useEffect(() => {
@@ -77,7 +80,7 @@ export default function Index({ reviews = [], enrolledCourses = [] }: Props) {
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">ကျွန်ုပ်၏ သုံးသပ်ချက်များ</h1>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သုံးသပ်ချက် {reviews.length} ခု · ပျမ်းမျှ အဆင့်သတ်မှတ်ချက် {avg}/5</p>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သုံးသပ်ချက် {stats?.total ?? reviewRows.length} ခု · ပျမ်းမျှ အဆင့်သတ်မှတ်ချက် {avg}/5</p>
                 </div>
                 {enrolledCourses.length > 0 && (
                     <button onClick={() => setShowForm((s) => !s)} className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700">
@@ -137,7 +140,7 @@ export default function Index({ reviews = [], enrolledCourses = [] }: Props) {
                 </form>
             )}
 
-            {reviews.length === 0 ? (
+            {reviewRows.length === 0 ? (
                 <EmptyState
                     className="mt-8"
                     icon={<MessageSquareText className="size-10" />}
@@ -147,7 +150,7 @@ export default function Index({ reviews = [], enrolledCourses = [] }: Props) {
                 />
             ) : (
                 <div className="mt-6 grid gap-4">
-                    {reviews.map((r) => {
+                    {reviewRows.map((r) => {
                         const approved = r.is_approved ?? false;
                         const title = r.course?.title ?? 'သင်တန်း';
                         const slug = r.course?.slug;
@@ -172,6 +175,7 @@ export default function Index({ reviews = [], enrolledCourses = [] }: Props) {
                     })}
                 </div>
             )}
+            {reviews && <Pager page={reviews} />}
         </LmsShell>
     );
 }

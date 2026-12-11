@@ -121,7 +121,7 @@ export default function Curriculum({ course: apiCourse }: Props) {
                                                         <span className="truncate font-semibold">{lesson.title}</span>
                                                     </span>
                                                 </span>
-                                                <span className="flex flex-none items-center gap-2 text-xs font-semibold text-[#8494b3] dark:text-[#67779c]">
+                                                <span className="flex flex-none items-center gap-2 text-xs font-semibold text-[#5a6a8a] dark:text-[#8494b3]">
                                                     {lesson.type === 'assignment' && <span className="rounded-full bg-indigo-500/10 px-2 py-0.5 font-bold text-indigo-600 dark:text-indigo-300">Assignment</span>}
                                                     {lesson.type === 'quiz' && <span className="rounded-full bg-amber-500/10 px-2 py-0.5 font-bold text-amber-700 dark:text-amber-300">Quiz</span>}
                                                     {lesson.is_free ? (

@@ -4,9 +4,10 @@ import { StatCard } from '@/components/lms/stat-card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { formatDate, formatKyat } from '@/lib/format';
 import { Download, Package } from 'lucide-react';
+import { Pager, type Paged } from '@/components/shared/pager';
 
 type Order = { id: string; orderId: number; courseId?: number | null; title: string; items?: string[]; amount: number; method: string; date?: string | null; status: 'pending' | 'paid' | 'cancelled' | string };
-type Props = { orders?: Order[] };
+type Props = { orders?: Paged<Order>; stats?: { total: number; paidTotal: number; pending: number } };
 
 function statusBadge(status: string) {
     if (status === 'paid') return <span className="rounded-full bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-700 dark:bg-teal-900/30 dark:text-teal-300">ပေးချေပြီး</span>;
@@ -14,8 +15,9 @@ function statusBadge(status: string) {
     return <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">အတည်ပြုရန် စောင့်နေဆဲ</span>;
 }
 
-export default function Index({ orders = [] }: Props) {
-    const total = orders.filter((o) => o.status === 'paid').reduce((s, o) => s + o.amount, 0);
+export default function Index({ orders, stats }: Props) {
+    const rows = orders?.data ?? [];
+    const total = stats?.paidTotal ?? 0;
 
     return (
         <LmsShell title="ဝယ်ယူမှု မှတ်တမ်း" nav="student">
@@ -31,12 +33,12 @@ export default function Index({ orders = [] }: Props) {
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-3">
-                <StatCard label="ဝယ်ယူမှု စုစုပေါင်း" value={orders.length} tone="teal" />
+                <StatCard label="ဝယ်ယူမှု စုစုပေါင်း" value={stats?.total ?? rows.length} tone="teal" />
                 <StatCard label="သုံးစွဲငွေ စုစုပေါင်း" value={formatKyat(total)} tone="blue" />
-                <StatCard label="အတည်ပြုရန် စောင့်နေဆဲ" value={orders.filter((o) => o.status === 'pending').length} tone="amber" />
+                <StatCard label="အတည်ပြုရန် စောင့်နေဆဲ" value={stats?.pending ?? 0} tone="amber" />
             </div>
 
-            {orders.length === 0 ? (
+            {rows.length === 0 ? (
                 <EmptyState
                     className="mt-8"
                     icon={<Package className="size-10" />}
@@ -46,7 +48,7 @@ export default function Index({ orders = [] }: Props) {
                 />
             ) : (
                 <div className="mt-6 flex flex-col gap-4">
-                    {orders.map((o) => (
+                    {rows.map((o) => (
                         <article key={o.orderId} className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                             <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-slate-950 font-mono text-lg font-bold text-white dark:bg-slate-800">
                                 {o.title.split(' ').map((w) => w[0]).slice(0, 2).join('')}
@@ -70,6 +72,7 @@ export default function Index({ orders = [] }: Props) {
                     ))}
                 </div>
             )}
+            {orders && <Pager page={orders} />}
         </LmsShell>
     );
 }

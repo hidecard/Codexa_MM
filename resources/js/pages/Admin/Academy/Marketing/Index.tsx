@@ -5,7 +5,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { formatNumber } from '@/lib/format';
-import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls, Pager, type Paged } from '@/pages/Admin/Academy/_shared';
 
 type Campaign = {
     id: number;
@@ -24,12 +24,13 @@ type Campaign = {
 };
 
 type Props = {
-    campaigns?: Campaign[];
+    campaigns?: Paged<Campaign>;
+    stats?: { total: number; totalSent: number };
     audiences?: Record<string, string>;
     mailConfigured?: boolean;
 };
 
-export default function Index({ campaigns = [], audiences = {}, mailConfigured = false }: Props) {
+export default function Index({ campaigns, audiences = {}, mailConfigured = false, stats }: Props) {
     const [notice, setNotice] = useState('');
     const [error, setError] = useState('');
     const [editingId, setEditingId] = useState<number | null>(null);
@@ -38,7 +39,7 @@ export default function Index({ campaigns = [], audiences = {}, mailConfigured =
 
     const form = useForm({ name: '', subject: '', audience: 'all', body: '' });
 
-    const totalSent = campaigns.filter((c) => c.status === 'sent').reduce((s, c) => s + c.sent, 0);
+    const totalSent = stats?.totalSent ?? 0;
 
     const startEdit = (c: Campaign) => {
         setEditingId(c.id);
@@ -115,7 +116,7 @@ export default function Index({ campaigns = [], audiences = {}, mailConfigured =
             <PageIntro
                 eyebrow="ADMIN"
                 title="Email Campaign စီမံရန်"
-                description={`ကျောင်းသားတွေထံ အီးမေးလ် campaign များ ပို့ပြီး ရလဒ်ကို တိုင်းတာပါ — Campaign ${campaigns.length} ခု · ပို့ပြီး email ${formatNumber(totalSent)} စောင်`}
+                description={`ကျောင်းသားတွေထံ အီးမေးလ် campaign များ ပို့ပြီး ရလဒ်ကို တိုင်းတာပါ — Campaign ${stats?.total ?? campaigns?.total ?? 0} ခု · ပို့ပြီး email ${formatNumber(totalSent)} စောင်`}
             />
 
             {!mailConfigured && (
@@ -172,13 +173,13 @@ export default function Index({ campaigns = [], audiences = {}, mailConfigured =
                 </form>
             </LmsCard>
 
-            {campaigns.length === 0 ? (
+            {(campaigns?.data.length ?? 0) === 0 ? (
                 <div className="mt-6">
                     <EmptyBox title="Campaign မရှိသေးပါ" description="အပေါ်က form မှာ ပထမဆုံး campaign ဖန်တီးနိုင်ပါတယ်" />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
-                    {campaigns.map((c) => (
+                    {(campaigns?.data ?? []).map((c) => (
                         <LmsCard key={c.id} className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
                             <span className="grid size-11 flex-none place-items-center rounded-xl bg-teal-600/10 text-teal-700 dark:text-teal-300">
                                 <Mail className="size-5" />
@@ -244,6 +245,7 @@ export default function Index({ campaigns = [], audiences = {}, mailConfigured =
                     ))}
                 </div>
             )}
+            {campaigns && <Pager page={campaigns} />}
         </LmsShell>
     );
 }

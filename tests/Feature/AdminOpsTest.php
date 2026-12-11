@@ -188,10 +188,10 @@ test('admin live index returns sessions with Myanmar display labels and stats', 
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/Academy/Live/Index')
-            ->has('sessions', 1)
-            ->where('sessions.0.when', 'မနက်ဖြန်')
-            ->where('sessions.0.time', 'ညနေ 7:00 – 8:30')
-            ->where('sessions.0.instructor', $instructor->name)
+            ->has('sessions.data', 1)
+            ->where('sessions.data.0.when', 'မနက်ဖြန်')
+            ->where('sessions.data.0.time', 'ညနေ 7:00 – 8:30')
+            ->where('sessions.data.0.instructor', $instructor->name)
             ->where('stats.total', 1)
             ->where('stats.upcoming', 1));
 });
@@ -230,7 +230,7 @@ test('student live index lists scheduled and live sessions and ended recordings'
 
 // ---- API keys ----
 
-test('api key creation flashes the full key once and stores it encrypted', function () {
+test('api key creation flashes the full key once and stores only its hash and last4', function () {
     $admin = makeAdmin();
 
     $response = $this->actingAs($admin)
@@ -243,8 +243,11 @@ test('api key creation flashes the full key once and stores it encrypted', funct
     expect($plain)->toStartWith('cmx_live_');
 
     $key = ApiKey::firstOrFail();
-    expect($key->key_value)->toBe($plain) // decrypted via the cast
-        ->and(DB::table('api_keys')->first()->key_value)->not->toBe($plain) // encrypted at rest
+    expect($key->key_value)->toBe(hash('sha256', $plain)) // hash only, never recoverable
+        ->and(DB::table('api_keys')->first()->key_value)->toBe(hash('sha256', $plain))
+        ->and($key->last4)->toBe(substr($plain, -4))
+        ->and($key->matchesKey($plain))->toBeTrue()
+        ->and($key->matchesKey($plain.'x'))->toBeFalse()
         ->and($key->toArray())->not->toHaveKey('key_value'); // hidden from arrays
 });
 
@@ -267,14 +270,18 @@ test('api key list responses expose only the last 4 characters', function () {
 test('api keys can be regenerated, revoked, reactivated and deleted', function () {
     $admin = makeAdmin();
     $key = ApiKey::create(['name' => 'Old', 'provider' => 'general', 'key_value' => 'cmx_live_oldkeyvalue']);
-    $oldPlain = $key->key_value;
+    $oldPlain = 'cmx_live_oldkeyvalue';
+    expect($key->key_value)->toBe(hash('sha256', $oldPlain))
+        ->and($key->last4)->toBe('alue');
 
     $response = $this->actingAs($admin)
         ->post('/admin/academy/integrations/api-keys/'.$key->id.'/regenerate')
         ->assertRedirect();
     $response->assertSessionHas('new_api_key');
     expect(session('new_api_key'))->not->toBe($oldPlain)
-        ->and($key->fresh()->key_value)->toBe(session('new_api_key'));
+        ->and($key->fresh()->key_value)->toBe(hash('sha256', session('new_api_key')))
+        ->and($key->fresh()->last4)->toBe(substr(session('new_api_key'), -4))
+        ->and($key->fresh()->matchesKey($oldPlain))->toBeFalse();
 
     $this->actingAs($admin)->post('/admin/academy/integrations/api-keys/'.$key->id.'/revoke')->assertRedirect();
     expect($key->fresh()->is_active)->toBeFalse();

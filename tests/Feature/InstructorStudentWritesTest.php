@@ -84,7 +84,7 @@ test('instructor can publish and draft announcements for their own courses', fun
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Instructor/Announcements/Index')
-            ->has('announcements', 2)
+            ->has('announcements.data', 2)
             ->has('courses', 1));
 });
 
@@ -179,7 +179,7 @@ test('instructor can reply to reviews on their own courses', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Instructor/Reviews/Index')
-            ->has('reviews', 1));
+            ->has('reviews.data', 1));
 
     $this->actingAs($instructor)
         ->post("/instructor/reviews/{$review->id}/reply", ['reply' => 'Thank you!'])
@@ -263,7 +263,7 @@ test('student can submit and resubmit a review for an enrolled course', function
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Student/Reviews/Index')
-            ->has('reviews', 1)
+            ->has('reviews.data', 1)
             ->has('enrolledCourses', 1));
 });
 
@@ -298,7 +298,7 @@ test('student can create, update and delete their own notes', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Student/Notes/Index')
-            ->has('notes', 1)
+            ->has('notes.data', 1)
             ->has('courses', 1));
 
     $this->actingAs($student)
@@ -465,8 +465,8 @@ test('checkout creates an order, items and a pending payment with coupon discoun
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Student/Orders/Index')
-            ->has('orders', 1)
-            ->where('orders.0.status', 'pending'));
+            ->has('orders.data', 1)
+            ->where('orders.data.0.status', 'pending'));
 
     // A second order for the same course is blocked while the first is pending.
     $this->actingAs($student)

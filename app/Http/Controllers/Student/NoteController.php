@@ -16,12 +16,22 @@ class NoteController extends Controller
     {
         $user = $request->user();
 
+        $courseFilter = (int) $request->query('course_id', 0);
+        $q = trim((string) $request->query('q', ''));
+        $like = '%'.addcslashes($q, '%_\\').'%';
+
         $notes = StudentNote::query()
             ->with(['course:id,title', 'lesson:id,title'])
             ->where('student_id', $user->id)
+            ->when($courseFilter > 0, fn ($query) => $query->where('course_id', $courseFilter))
+            ->when($q !== '', fn ($query) => $query->where(fn ($w) => $w
+                ->where('title', 'like', $like)
+                ->orWhere('content', 'like', $like)
+                ->orWhereHas('lesson', fn ($l) => $l->where('title', 'like', $like))))
             ->latest()
-            ->get()
-            ->map(fn (StudentNote $n) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (StudentNote $n) => [
                 'id' => $n->id,
                 'courseId' => $n->course_id,
                 'course' => $n->course?->title,
@@ -29,7 +39,7 @@ class NoteController extends Controller
                 'lesson' => $n->title ?? $n->lesson?->title ?? 'မှတ်စု',
                 'body' => $n->content,
                 'date' => optional($n->created_at)?->toDateString(),
-            ])->values();
+            ]);
 
         $courses = Enrollment::query()
             ->with('course:id,title')
@@ -42,9 +52,14 @@ class NoteController extends Controller
             ->map(fn ($c) => ['id' => $c->id, 'title' => $c->title])
             ->values();
 
+        $lastNoteAt = StudentNote::query()->where('student_id', $user->id)->max('created_at');
+
         return Inertia::render('Student/Notes/Index', [
             'notes' => $notes,
             'courses' => $courses,
+            'filters' => ['course_id' => $courseFilter ?: null, 'q' => $q],
+            'courseCount' => StudentNote::query()->where('student_id', $user->id)->distinct()->count('course_id'),
+            'lastDate' => $lastNoteAt ? \Illuminate\Support\Carbon::parse($lastNoteAt)->toDateString() : null,
         ]);
     }
 

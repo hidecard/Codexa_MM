@@ -5,18 +5,19 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { SectionCard } from '@/components/lms/section-card';
 import { formatKyat } from '@/lib/format';
-import { Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, btnGhostCls, inkCls, mutedCls, type Paged } from '@/pages/Admin/Academy/_shared';
+import { Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, btnGhostCls, inkCls, mutedCls, type Paged, applyFilters } from '@/pages/Admin/Academy/_shared';
 import { type SampleTxn } from '@/pages/Admin/Academy/_sample';
 
 type PaymentRow = Omit<SampleTxn, 'status'> & { pid: number; status: 'success' | 'pending' | 'refunded' | 'rejected' };
 type PaymentStats = { todayRevenue: number; todayCount: number; weekRevenue: number; monthRevenue: number; monthCount: number; pendingCount: number };
 type PayMixRow = { name: string; pct: number; amount: string; col: string };
 
-export default function Index({ payments, stats, payMix }: { payments: Paged<PaymentRow>; stats: PaymentStats; payMix: PayMixRow[] }) {
-    const [tab, setTab] = useState<'all' | 'success' | 'pending' | 'refunded'>('all');
+export default function Index({ payments, stats, payMix, filters }: { payments: Paged<PaymentRow>; stats: PaymentStats; payMix: PayMixRow[]; filters?: { tab?: string } }) {
+    const tab = (filters?.tab ?? 'all') as 'all' | 'success' | 'pending' | 'refunded';
+    const setTab = (t: typeof tab) => applyFilters('/admin/academy/payments', { tab: t });
     const [notice, setNotice] = useState('');
 
-    const list = payments.data.filter((t) => tab === 'all' || t.status === tab);
+    const list = payments.data; // tab filters server-side
 
     const approve = (t: PaymentRow) => {
         router.post(

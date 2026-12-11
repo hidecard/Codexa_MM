@@ -70,7 +70,7 @@ export default function NotificationPreferences() {
                     </li>
                 ))}
             </ul>
-            {saved && <p className="mt-3 text-xs font-semibold text-emerald-600">Preferences saved.</p>}
+            {saved && <p role="status" className="mt-3 text-xs font-semibold text-emerald-700 dark:text-emerald-400">Preferences saved.</p>}
         </div>
     );
 }

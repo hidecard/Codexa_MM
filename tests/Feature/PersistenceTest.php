@@ -611,9 +611,9 @@ test('campaign display shows real opened and clicked counts', function () {
     $this->actingAs($admin)->get('/admin/academy/marketing')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->has('campaigns', 1)
-            ->where('campaigns.0.opened', 2)
-            ->where('campaigns.0.clicked', 1));
+            ->has('campaigns.data', 1)
+            ->where('campaigns.data.0.opened', 2)
+            ->where('campaigns.data.0.clicked', 1));
 });
 
 test('attachToCampaign creates one tracking row per audience recipient', function () {

@@ -26,12 +26,21 @@ class StudentController extends Controller
             ->map(fn (Course $course) => ['id' => $course->id, 'title' => $course->title])
             ->values();
 
-        $enrollments = Enrollment::query()
-            ->with(['student:id,name', 'course:id,title'])
+        $courseFilter = (int) $request->query('course_id', 0);
+        if ($courseFilter > 0 && ! in_array($courseFilter, $courseIds)) {
+            $courseFilter = 0;
+        }
+
+        $base = Enrollment::query()
             ->whereIn('course_id', $courseIds)
             ->whereIn('status', ['active', 'completed'])
+            ->when($courseFilter > 0, fn ($q) => $q->where('course_id', $courseFilter));
+
+        $enrollments = (clone $base)
+            ->with(['student:id,name', 'course:id,title'])
             ->latest('enrolled_at')
-            ->get();
+            ->paginate(50)
+            ->withQueryString();
 
         $lessonCounts = Lesson::query()
             ->join('course_modules', 'lessons.module_id', '=', 'course_modules.id')
@@ -41,19 +50,19 @@ class StudentController extends Controller
             ->pluck('total', 'course_id');
 
         $completedCounts = LessonProgress::query()
-            ->whereIn('enrollment_id', $enrollments->pluck('id'))
+            ->whereIn('enrollment_id', $enrollments->getCollection()->pluck('id'))
             ->where('is_completed', true)
             ->selectRaw('enrollment_id, COUNT(*) as total')
             ->groupBy('enrollment_id')
             ->pluck('total', 'enrollment_id');
 
         $lastActivity = LessonProgress::query()
-            ->whereIn('enrollment_id', $enrollments->pluck('id'))
+            ->whereIn('enrollment_id', $enrollments->getCollection()->pluck('id'))
             ->selectRaw('enrollment_id, MAX(updated_at) as last_at')
             ->groupBy('enrollment_id')
             ->pluck('last_at', 'enrollment_id');
 
-        $students = $enrollments->map(function (Enrollment $enrollment) use ($lessonCounts, $completedCounts, $lastActivity) {
+        $students = $enrollments->through(function (Enrollment $enrollment) use ($lessonCounts, $completedCounts, $lastActivity) {
             $total = (int) ($lessonCounts[$enrollment->course_id] ?? 0);
             $completed = (int) ($completedCounts[$enrollment->id] ?? 0);
             $last = $lastActivity[$enrollment->id] ?? $enrollment->enrolled_at;
@@ -70,11 +79,28 @@ class StudentController extends Controller
                 // No XP/gamification records exist yet; 0 is honest.
                 'xp' => 0,
             ];
-        })->values();
+        });
+
+        // Average progress over the whole filtered set (was page-derived):
+        // light id/course rows + grouped completed counts.
+        $allRows = (clone $base)->get(['id', 'course_id']);
+        $allCompleted = LessonProgress::query()
+            ->whereIn('enrollment_id', $allRows->pluck('id'))
+            ->where('is_completed', true)
+            ->selectRaw('enrollment_id, COUNT(*) as total')
+            ->groupBy('enrollment_id')
+            ->pluck('total', 'enrollment_id');
+        $avgProgress = $allRows->isEmpty() ? 0 : (int) round($allRows->avg(function (Enrollment $e) use ($lessonCounts, $allCompleted) {
+            $total = (int) ($lessonCounts[$e->course_id] ?? 0);
+
+            return $total > 0 ? ((int) ($allCompleted[$e->id] ?? 0) / $total) * 100 : 0;
+        }));
 
         return Inertia::render('Instructor/Students/Index', [
             'students' => $students,
             'courses' => $courses,
+            'filters' => ['course_id' => $courseFilter ?: null],
+            'avgProgress' => $avgProgress,
         ]);
     }
 

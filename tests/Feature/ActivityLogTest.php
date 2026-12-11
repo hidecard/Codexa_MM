@@ -283,8 +283,8 @@ test('the activity logs page lists recorded entries', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/ActivityLogs/Index')
-            ->has('logs', 1)
-            ->where('logs.0.action', 'Approved payment '.$payment->displayCode().' (50,000 Ks)')
-            ->where('logs.0.who', 'Admin User')
-            ->where('logs.0.type', 'payment'));
+            ->has('logs.data', 1)
+            ->where('logs.data.0.action', 'Approved payment '.$payment->displayCode().' (50,000 Ks)')
+            ->where('logs.data.0.who', 'Admin User')
+            ->where('logs.data.0.type', 'payment'));
 });

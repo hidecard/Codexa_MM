@@ -19,8 +19,9 @@ class SubmissionController extends Controller
             ->with(['assignment.course:id,title,slug', 'grade:id,submission_id,score,feedback,graded_at', 'files:id,submission_id,original_name,file_type,file_size'])
             ->where('student_id', $user->id)
             ->latest('submitted_at')
-            ->get()
-            ->map(fn (Submission $s) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (Submission $s) => [
                 'id' => $s->id,
                 'content' => $s->content,
                 'status' => $s->status,
@@ -38,7 +39,7 @@ class SubmissionController extends Controller
                     'graded_at' => optional($s->grade->graded_at)?->toDateTimeString(),
                 ] : null,
                 'files' => $s->files->map(fn ($f) => ['id' => $f->id, 'name' => $f->original_name, 'type' => $f->file_type, 'size' => $f->file_size])->values(),
-            ])->values();
+            ]);
 
         return Inertia::render('Student/Submissions/Index', [
             'submissions' => $submissions,

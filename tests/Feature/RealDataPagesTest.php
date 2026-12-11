@@ -226,8 +226,8 @@ test('student resources show only resources of enrolled courses', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Student/Resources/Index')
-            ->has('resources', 1)
-            ->where('resources.0.title', 'Enrolled notes.pdf'));
+            ->has('resources.data', 1)
+            ->where('resources.data.0.title', 'Enrolled notes.pdf'));
 });
 
 // --- Student: messages ---
@@ -345,7 +345,7 @@ test('student wishlist add and remove round-trips', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Student/Wishlist')
-            ->has('courses', 1));
+            ->has('courses.data', 1));
 
     $this->actingAs($student)->delete(route('student.wishlist.destroy', $course))->assertRedirect();
     expect(Wishlist::query()->where('user_id', $student->id)->exists())->toBeFalse();
@@ -385,8 +385,8 @@ test('instructor students list shows enrolled students of own courses only', fun
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Instructor/Students/Index')
-            ->has('students', 1)
-            ->where('students.0.courseId', $mine->id));
+            ->has('students.data', 1)
+            ->where('students.data.0.courseId', $mine->id));
 });
 
 test('instructor earnings show per-course revenue and monthly history', function () {

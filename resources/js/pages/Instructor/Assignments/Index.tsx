@@ -7,11 +7,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { formatDate } from '@/lib/format';
 import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
+import { Pager, type Paged } from '@/components/shared/pager';
 
 type Assignment = { id: number; title: string; due_at?: string | null; max_score: number; submissions_count: number; course?: { id: number; title: string } | null };
 type Course = { id: number; title: string };
 
-export default function Index({ assignments = [], courses = [] }: { assignments: Assignment[]; courses: Course[] }) {
+export default function Index({ assignments, courses = [] }: { assignments: Paged<Assignment>; courses: Course[] }) {
+    const rows = assignments.data;
     const { data, setData, post, processing, errors, reset } = useForm({ course_id: courses[0]?.id ?? '', title: '', instructions: '', max_score: 100, due_at: '', allow_late_submission: false });
     const submit = (e: FormEvent) => {
         e.preventDefault();
@@ -28,10 +30,10 @@ export default function Index({ assignments = [], courses = [] }: { assignments:
 
             <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_380px]">
                 <div className="space-y-3">
-                    {assignments.length === 0 ? (
+                    {rows.length === 0 ? (
                         <EmptyBox title="Assignment မရှိသေးပါ" description="ညာဘက် form ကနေ ပထမဆုံး assignment ဖန်တီးနိုင်ပါတယ်" />
                     ) : (
-                        assignments.map((a) => (
+                        rows.map((a) => (
                             <Link key={a.id} href={`/instructor/assignments/${a.id}`} className="block">
                                 <LmsCard className="p-5 transition hover:border-teal-300 dark:hover:border-teal-700">
                                     <div className="flex items-start justify-between gap-3">
@@ -90,6 +92,7 @@ export default function Index({ assignments = [], courses = [] }: { assignments:
                     </form>
                 </LmsCard>
             </div>
+            <Pager page={assignments} />
         </LmsShell>
     );
 }

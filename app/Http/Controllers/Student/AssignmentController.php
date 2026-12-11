@@ -23,13 +23,24 @@ class AssignmentController extends Controller
             ->whereIn('status', ['active', 'completed'])
             ->pluck('course_id');
 
-        $assignments = Assignment::query()
+        $filter = in_array($request->query('filter'), ['pending', 'submitted', 'graded'], true) ? $request->query('filter') : 'all';
+
+        $base = Assignment::query()
+            ->whereIn('course_id', $courseIds);
+        $pendingCount = (clone $base)
+            ->whereDoesntHave('submissions', fn ($q) => $q->where('student_id', $user->id))
+            ->count();
+
+        $assignments = $base
             ->with(['course:id,title'])
-            ->whereIn('course_id', $courseIds)
             ->with(['submissions' => fn ($q) => $q->where('student_id', $user->id)->with('grade:id,submission_id,score,feedback,graded_at')])
+            ->when($filter === 'pending', fn ($q) => $q->whereDoesntHave('submissions', fn ($s) => $s->where('student_id', $user->id)))
+            ->when($filter === 'graded', fn ($q) => $q->whereHas('submissions', fn ($s) => $s->where('student_id', $user->id)->whereIn('status', ['graded', 'returned'])))
+            ->when($filter === 'submitted', fn ($q) => $q->whereHas('submissions', fn ($s) => $s->where('student_id', $user->id)->whereNotIn('status', ['graded', 'returned'])))
             ->latest('due_at')
-            ->get()
-            ->map(fn (Assignment $a) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (Assignment $a) => [
                 'id' => $a->id,
                 'title' => $a->title,
                 'due_at' => optional($a->due_at)?->toDateTimeString(),
@@ -44,9 +55,13 @@ class AssignmentController extends Controller
                         'feedback' => $a->submissions->first()->grade->feedback,
                     ] : null,
                 ] : null,
-            ])->values();
+            ]);
 
-        return Inertia::render('Student/Assignments/Index', ['assignments' => $assignments]);
+        return Inertia::render('Student/Assignments/Index', [
+            'assignments' => $assignments,
+            'filters' => ['filter' => $filter],
+            'pendingCount' => $pendingCount,
+        ]);
     }
 
     public function show(Request $request, Assignment $assignment): Response

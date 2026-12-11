@@ -25,8 +25,9 @@ class CouponController extends Controller
     {
         $coupons = Coupon::query()
             ->latest()
-            ->get()
-            ->map(fn (Coupon $c) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (Coupon $c) => [
                 'id' => $c->id,
                 'code' => $c->code,
                 // The admin UI creates percent coupons; fixed-value coupons
@@ -40,10 +41,14 @@ class CouponController extends Controller
                     : 'သက်တမ်း မရှိ',
                 'expires_at' => $c->expires_at?->toDateString(),
                 'active' => $c->is_active,
-            ])->values();
+            ]);
 
         return Inertia::render('Admin/Academy/Coupons/Index', [
             'coupons' => $coupons,
+            'stats' => [
+                'active' => Coupon::query()->where('is_active', true)->count(),
+                'totalUsed' => (int) Coupon::query()->sum('used_count'),
+            ],
         ]);
     }
 

@@ -20,13 +20,17 @@ class PayoutController extends Controller
         9 => 'စက်တင်ဘာ', 10 => 'အောက်တိုဘာ', 11 => 'နိုဝင်ဘာ', 12 => 'ဒီဇင်ဘာ',
     ];
 
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $tab = in_array($request->query('tab'), ['pending', 'paid', 'hold'], true) ? $request->query('tab') : 'all';
+
         $payouts = Payout::query()
             ->with(['instructor:id,name'])
+            ->when($tab !== 'all', fn ($query) => $query->where('status', $tab))
             ->latest()
-            ->get()
-            ->map(fn (Payout $p) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (Payout $p) => [
                 'pid' => $p->id,
                 'id' => $p->displayCode(),
                 'name' => $p->instructor?->name ?? 'Unknown',
@@ -34,7 +38,7 @@ class PayoutController extends Controller
                 'method' => $p->method,
                 'date' => self::formatDate($p->created_at),
                 'status' => $p->status,
-            ])->values();
+            ]);
 
         $instructors = User::query()
             ->role('instructor')
@@ -45,6 +49,13 @@ class PayoutController extends Controller
         return Inertia::render('Admin/Academy/Payouts/Index', [
             'payouts' => $payouts,
             'instructors' => $instructors,
+            'filters' => ['tab' => $tab],
+            'stats' => [
+                'pending' => Payout::query()->where('status', 'pending')->count(),
+                'pendingTotal' => (float) Payout::query()->where('status', 'pending')->sum('amount'),
+                'paidTotal' => (float) Payout::query()->where('status', 'paid')->sum('amount'),
+                'total' => Payout::query()->count(),
+            ],
         ]);
     }
 

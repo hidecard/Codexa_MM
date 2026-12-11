@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Head, router } from '@inertiajs/react';
 import { Eye, LifeBuoy, Send, X } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
-import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, mutedCls, Pager, applyFilters, type Paged } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
 
 type TicketRow = { id: number; subject: string; student: string; init: string; col: string; message: string; date: string; status: 'open' | 'in_progress' | 'resolved'; priority: 'low' | 'medium' | 'high' };
@@ -21,13 +21,14 @@ function priorityPill(priority: string) {
     return <Pill tone="slate">သာမန်</Pill>;
 }
 
-export default function Index({ tickets = [], selectedTicket = null }: { tickets?: TicketRow[]; selectedTicket?: SelectedTicket | null }) {
-    const [tab, setTab] = useState<'all' | 'open' | 'in_progress' | 'resolved'>('all');
+export default function Index({ tickets, selectedTicket = null, filters }: { tickets?: Paged<TicketRow>; selectedTicket?: SelectedTicket | null; filters?: { tab?: string } }) {
+    const tab = (filters?.tab ?? 'all') as 'all' | 'open' | 'in_progress' | 'resolved';
+    const setTab = (t: typeof tab) => applyFilters(selectedTicket ? `/admin/academy/tickets/${selectedTicket.id}` : '/admin/academy/tickets', { tab: t });
     const [reply, setReply] = useState<Record<number, string>>({});
     const [internal, setInternal] = useState(false);
     const [notice, setNotice] = useState('');
 
-    const list = tickets.filter((t) => tab === 'all' || t.status === tab);
+    const list = tickets?.data ?? []; // tab filters server-side
 
     const setStatus = (id: number, status: string, done: string) => {
         router.post(`/admin/academy/tickets/${id}/status`, { status }, { preserveScroll: true, onSuccess: () => setNotice(done) });
@@ -177,6 +178,7 @@ export default function Index({ tickets = [], selectedTicket = null }: { tickets
                     ))}
                 </div>
             )}
+            {tickets && <Pager page={tickets} />}
         </LmsShell>
     );
 }

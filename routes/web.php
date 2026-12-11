@@ -3,6 +3,7 @@
 use App\Http\Controllers\CertificateVerificationController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\InstructorApplicationController;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\NotificationPreferenceController;
 use App\Http\Controllers\PublicBlogController;
 use App\Http\Controllers\PublicCourseController;
@@ -16,6 +17,9 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', PublicHomeController::class)->name('home');
+
+// UI language switch (en/my); guests persist to session, users to users.locale.
+Route::post('/locale', [LocaleController::class, 'update'])->name('locale.update');
 
 // Maintenance notice: authenticated non-admin users are redirected here
 // while feature_maintenance is on (EnsureNotUnderMaintenance middleware).
@@ -85,7 +89,9 @@ Route::post('/contact', [ContactController::class, 'store'])->middleware('thrott
 
 Route::get('/faq', PublicFaqController::class)->name('faq');
 
-Route::get('/verify/{code}', CertificateVerificationController::class)->name('certificates.verify');
+Route::get('/verify/{code}', CertificateVerificationController::class)
+    ->middleware('throttle:30,1')
+    ->name('certificates.verify');
 
 Route::get('/privacy-policy', function () {
     return Inertia::render('Public/PrivacyPolicy');

@@ -21,8 +21,9 @@ class CertificateController extends Controller
             ->with(['enrollment.course:id,title,slug', 'verification:id,certificate_id,verification_code'])
             ->whereIn('enrollment_id', $enrollmentIds)
             ->latest('issued_at')
-            ->get()
-            ->map(fn (Certificate $c) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (Certificate $c) => [
                 'id' => $c->id,
                 'certificate_number' => $c->certificate_number,
                 'issued_at' => optional($c->issued_at)?->toDateString(),
@@ -31,7 +32,7 @@ class CertificateController extends Controller
                     'slug' => $c->enrollment->course->slug,
                 ] : null,
                 'verification_code' => $c->verification?->verification_code,
-            ])->values();
+            ]);
 
         return Inertia::render('Student/Certificates/Index', [
             'certificates' => $certificates,

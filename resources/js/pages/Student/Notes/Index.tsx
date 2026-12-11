@@ -4,15 +4,19 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { formatDate } from '@/lib/format';
 import { Download, NotebookPen, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import { Pager, applyFilters, useDebouncedSearch, type Paged } from '@/components/shared/pager';
 
 type Note = { id: number; courseId: number | null; course?: string | null; lesson: string; body: string; date?: string | null };
 type Course = { id: number; title: string };
-type Props = { notes?: Note[]; courses?: Course[]; flash?: { success?: string | null } };
+type Props = { notes?: Paged<Note>; courses?: Course[]; filters?: { course_id?: number | null; q?: string }; courseCount?: number; lastDate?: string | null; flash?: { success?: string | null } };
 
-export default function Index({ notes = [], courses = [] }: Props) {
+export default function Index({ notes, courses = [], filters, courseCount = 0, lastDate }: Props) {
+    const noteRows = notes?.data ?? [];
     const { flash } = usePage<Props>().props;
-    const [query, setQuery] = useState('');
-    const [courseFilter, setCourseFilter] = useState('all');
+    const [query, setQuery] = useState(filters?.q ?? '');
+    const courseFilter = filters?.course_id ? String(filters.course_id) : 'all';
+    const setCourseFilter = (v: string) => applyFilters('/student/notes', { course_id: v === 'all' ? undefined : v, q: query });
+    useDebouncedSearch(query, filters?.q ?? '', (q) => applyFilters('/student/notes', { course_id: courseFilter === 'all' ? undefined : courseFilter, q }));
     const [showForm, setShowForm] = useState(false);
     const [editingId, setEditingId] = useState<number | null>(null);
     const [lesson, setLesson] = useState('');
@@ -21,13 +25,7 @@ export default function Index({ notes = [], courses = [] }: Props) {
     const [processing, setProcessing] = useState(false);
 
     const courseName = (n: Note) => n.course ?? courses.find((c) => c.id === n.courseId)?.title ?? 'သင်တန်း';
-    const filtered = notes.filter((n) => {
-        if (courseFilter !== 'all' && String(n.courseId) !== courseFilter) return false;
-        const q = query.trim().toLowerCase();
-        if (!q) return true;
-        return n.lesson.toLowerCase().includes(q) || n.body.toLowerCase().includes(q);
-    });
-    const courseCount = new Set(notes.map((n) => n.courseId)).size;
+    const filtered = noteRows; // course + search filter server-side
 
     const startEdit = (n: Note) => {
         setEditingId(n.id); setLesson(n.lesson); setBody(n.body); setCourseId(n.courseId ?? ''); setShowForm(true);
@@ -79,9 +77,9 @@ export default function Index({ notes = [], courses = [] }: Props) {
             )}
 
             <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-3">
-                <StatCard label="မှတ်စု စုစုပေါင်း" value={notes.length} tone="teal" />
+                <StatCard label="မှတ်စု စုစုပေါင်း" value={notes?.total ?? noteRows.length} tone="teal" />
                 <StatCard label="သင်တန်း အရေအတွက်" value={courseCount} tone="blue" />
-                <StatCard label="နောက်ဆုံး မှတ်ထားသည်" value={notes.length > 0 ? formatDate(notes[0].date) : '—'} tone="purple" />
+                <StatCard label="နောက်ဆုံး မှတ်ထားသည်" value={lastDate ? formatDate(lastDate) : '—'} tone="purple" />
             </div>
 
             {showForm && (
@@ -132,6 +130,7 @@ export default function Index({ notes = [], courses = [] }: Props) {
                 ))}
                 {filtered.length === 0 && <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">မှတ်စု မတွေ့ပါ။</p>}
             </div>
+            {notes && <Pager page={notes} />}
         </LmsShell>
     );
 }

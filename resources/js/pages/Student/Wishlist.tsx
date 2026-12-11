@@ -3,6 +3,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { CourseCard } from '@/components/lms/course-card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Heart, ShoppingCart } from 'lucide-react';
+import { Pager, type Paged } from '@/components/shared/pager';
 
 type WishlistCourse = {
     id: number;
@@ -18,10 +19,10 @@ type WishlistCourse = {
     image?: string | null;
 };
 
-type Props = { courses: WishlistCourse[] };
+type Props = { courses: Paged<WishlistCourse | null> };
 
 export default function Wishlist({ courses }: Props) {
-    const saved = courses;
+    const saved = courses.data.filter((c): c is WishlistCourse => c !== null);
 
     const remove = (id: number) => router.delete(`/student/wishlist/${id}`, { preserveScroll: true });
     const addToCart = (id: number) => router.post('/student/cart', { course_id: id }, { preserveScroll: true });
@@ -32,7 +33,7 @@ export default function Wishlist({ courses }: Props) {
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">သိမ်းထားသော သင်တန်းများ</h1>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">နောက်မှ ဝယ်ယူရန် သိမ်းထားသော သင်တန်း {saved.length} ခု</p>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">နောက်မှ ဝယ်ယူရန် သိမ်းထားသော သင်တန်း {courses.total} ခု</p>
                 </div>
                 <Link href="/student/cart" className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700">
                     <ShoppingCart className="size-4" /> ခြင်းတောင်း ကြည့်ရန်
@@ -64,6 +65,7 @@ export default function Wishlist({ courses }: Props) {
                     ))}
                 </div>
             )}
+            <Pager page={courses} />
         </LmsShell>
     );
 }

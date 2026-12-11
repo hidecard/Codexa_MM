@@ -3,6 +3,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { EmptyState } from '@/components/ui/empty-state';
 import { formatDate } from '@/lib/format';
 import { Award, ExternalLink, FileBadge } from 'lucide-react';
+import { Pager, type Paged } from '@/components/shared/pager';
 
 type Certificate = {
     id: number;
@@ -12,16 +13,17 @@ type Certificate = {
     verification_code?: string | null;
 };
 
-export default function Index({ certificates = [] }: { certificates?: Certificate[] }) {
+export default function Index({ certificates }: { certificates?: Paged<Certificate> }) {
+    const rows = certificates?.data ?? [];
     return (
         <LmsShell title="လက်မှတ်များ" nav="student">
             <Head title="Certificates" />
             <div>
                 <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">လက်မှတ်များ</h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ပြီးစီးသော သင်တန်းများမှ ရရှိထားသော လက်မှတ်များ · {certificates.length} ခု</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ပြီးစီးသော သင်တန်းများမှ ရရှိထားသော လက်မှတ်များ · {certificates?.total ?? rows.length} ခု</p>
             </div>
 
-            {certificates.length === 0 ? (
+            {rows.length === 0 ? (
                 <EmptyState
                     className="mt-8"
                     icon={<FileBadge className="size-10" />}
@@ -31,7 +33,7 @@ export default function Index({ certificates = [] }: { certificates?: Certificat
                 />
             ) : (
                 <div className="mt-6 grid gap-4 md:grid-cols-2">
-                    {certificates.map((c) => (
+                    {rows.map((c) => (
                         <article key={c.id} className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                             <div className="flex items-start gap-3">
                                 <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300"><Award className="size-6" /></div>
@@ -51,6 +53,7 @@ export default function Index({ certificates = [] }: { certificates?: Certificat
                     ))}
                 </div>
             )}
+            {certificates && <Pager page={certificates} />}
         </LmsShell>
     );
 }

@@ -2,8 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Head } from '@inertiajs/react';
 import { HelpCircle, Plus } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
-import { Chip, EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
-import { SAMPLE_COURSES } from '@/pages/Admin/Academy/_sample';
+import { Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, applyFilters, btnAccentCls, inkCls, inputCls, labelCls, mutedCls, type Paged } from '@/pages/Admin/Academy/_shared';
 
 // SAMPLE DATA fallback (prototype): used until Admin/Academy/QuizController is wired.
 const SAMPLE_QUESTIONS = [
@@ -14,10 +13,14 @@ const SAMPLE_QUESTIONS = [
 
 type QuestionRow = (typeof SAMPLE_QUESTIONS)[number];
 
-export default function Index({ questions }: { questions?: QuestionRow[] }) {
+export default function Index({ questions, courses = [], filters }: { questions?: Paged<QuestionRow>; courses?: { id: number; title: string }[]; filters?: { course_id?: number | null } }) {
     const [tab, setTab] = useState<'quiz' | 'assignments'>('quiz');
-    const [items, setItems] = useState<QuestionRow[]>(questions ?? SAMPLE_QUESTIONS);
-    const [course, setCourse] = useState(SAMPLE_COURSES[0].title);
+    // Locally added questions (no backend endpoint yet) stay on top of the
+    // server page; the course filter itself is server-side.
+    const [added, setAdded] = useState<QuestionRow[]>([]);
+    const courseId = filters?.course_id ? String(filters.course_id) : 'all';
+    const course = courses.find((c) => String(c.id) === courseId)?.title ?? 'သင်တန်း အားလုံး';
+    const setCourse = (v: string) => applyFilters('/admin/academy/quizzes', { course_id: v === 'all' ? undefined : v });
     const [q, setQ] = useState('');
     const [options, setOptions] = useState(['', '', '', '']);
     const [correct, setCorrect] = useState(0);
@@ -26,13 +29,13 @@ export default function Index({ questions }: { questions?: QuestionRow[] }) {
     const submit = (e: FormEvent) => {
         e.preventDefault();
         if (!q.trim() || options.some((o) => !o.trim())) return;
-        setItems([{ id: Date.now(), course, q: q.trim(), options: [...options], correct }, ...items]);
+        setAdded([{ id: Date.now(), course, q: q.trim(), options: [...options], correct }, ...added]);
         setQ('');
         setOptions(['', '', '', '']);
         setNotice('မေးခွန်း ထည့်ပြီးပါပြီ (ဤ page မှာသာ — backend endpoint မရှိသေးပါ)');
     };
 
-    const list = items.filter((x) => x.course === course);
+    const list = [...added.filter((x) => courseId === 'all' || x.course === course), ...(questions?.data ?? SAMPLE_QUESTIONS)];
 
     return (
         <LmsShell title="Quiz & Assignment စီမံခန့်ခွဲမှု" nav="admin">
@@ -79,9 +82,10 @@ export default function Index({ questions }: { questions?: QuestionRow[] }) {
                         <form onSubmit={submit} className="mt-4 grid gap-3">
                             <div>
                                 <label className={labelCls}>သင်တန်း</label>
-                                <select className={inputCls} value={course} onChange={(e) => setCourse(e.target.value)}>
-                                    {SAMPLE_COURSES.map((c) => (
-                                        <option key={c.id} value={c.title}>
+                                <select className={inputCls} value={courseId} onChange={(e) => setCourse(e.target.value)}>
+                                    <option value="all">သင်တန်း အားလုံး</option>
+                                    {courses.map((c) => (
+                                        <option key={c.id} value={c.id}>
                                             {c.title}
                                         </option>
                                     ))}
@@ -140,6 +144,7 @@ export default function Index({ questions }: { questions?: QuestionRow[] }) {
                     )}
                 </>
             )}
+            {questions && <Pager page={questions} />}
         </LmsShell>
     );
 }

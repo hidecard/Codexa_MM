@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\CommunityComment;
 use App\Models\CommunityPost;
 use App\Models\CourseReview;
+use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -17,14 +18,21 @@ class ModerationController extends Controller
 {
     private const COLORS = ['#ec4899', '#0ea892', '#6366f1', '#f59e0b', '#38bdf8', '#22c55e', '#8b5cf6', '#f43f5e', '#eab308', '#14b8a6'];
 
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $tab = in_array($request->query('tab'), ['pending', 'hidden', 'kept'], true) ? $request->query('tab') : 'all';
+
         $reports = CourseReview::query()
             ->with(['student:id,name', 'course:id,title'])
-            ->where(fn ($q) => $q->where('is_hidden', true)->orWhere('is_approved', false))
+            // Queue = hidden or unapproved; 'kept' shows approved+visible.
+            ->when($tab === 'kept', fn ($q) => $q->where('is_hidden', false)->where('is_approved', true))
+            ->when($tab === 'hidden', fn ($q) => $q->where('is_hidden', true))
+            ->when($tab === 'pending', fn ($q) => $q->where('is_hidden', false)->where('is_approved', false))
+            ->when($tab === 'all', fn ($q) => $q->where(fn ($w) => $w->where('is_hidden', true)->orWhere('is_approved', false)))
             ->latest()
-            ->get()
-            ->map(function (CourseReview $r) {
+            ->paginate(50)
+            ->withQueryString()
+            ->through(function (CourseReview $r) {
                 $name = $r->student?->name ?? 'Unknown';
                 $initials = collect(explode(' ', trim($name)))->map(fn ($w) => Str::upper(Str::substr($w, 0, 1)))->take(2)->implode('');
 
@@ -39,15 +47,16 @@ class ModerationController extends Controller
                     'reason' => $r->is_hidden ? 'Admin က ဖျောက်ထားသော review' : 'အတည်ပြုရန် စောင့်ဆိုင်းနေသော review',
                     'reporter' => '—',
                     'date' => optional($r->created_at)?->toDateString() ?? '',
-                    'status' => $r->is_hidden ? 'hidden' : 'pending',
+                    'status' => $r->is_hidden ? 'hidden' : ($r->is_approved ? 'kept' : 'pending'),
                 ];
-            })->values();
+            });
 
         $posts = CommunityPost::query()
             ->with('user:id,name')
             ->latest()
-            ->get()
-            ->map(function (CommunityPost $p) {
+            ->paginate(50, ['*'], 'posts_page')
+            ->withQueryString()
+            ->through(function (CommunityPost $p) {
                 $name = $p->user?->name ?? 'Unknown';
                 $initials = collect(explode(' ', trim($name)))->map(fn ($w) => Str::upper(Str::substr($w, 0, 1)))->take(2)->implode('');
 
@@ -62,11 +71,18 @@ class ModerationController extends Controller
                     'date' => optional($p->created_at)?->toDateString() ?? '',
                     'status' => $p->status,
                 ];
-            })->values();
+            });
 
         return Inertia::render('Admin/Academy/Moderation/Index', [
             'reports' => $reports,
             'posts' => $posts,
+            'filters' => ['tab' => $tab],
+            'stats' => [
+                'pending' => CourseReview::query()->where('is_hidden', false)->where('is_approved', false)->count(),
+                'reportsTotal' => CourseReview::query()->where(fn ($q) => $q->where('is_hidden', true)->orWhere('is_approved', false))->count(),
+                'hiddenPosts' => CommunityPost::query()->where('status', 'hidden')->count(),
+                'postsTotal' => CommunityPost::query()->count(),
+            ],
         ]);
     }
 

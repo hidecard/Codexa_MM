@@ -281,7 +281,7 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                     <span className="size-2.5 rounded-full bg-red-400" />
                                     <span className="size-2.5 rounded-full bg-amber-400" />
                                     <span className="size-2.5 rounded-full bg-emerald-400" />
-                                    <span className="ml-2 truncate font-mono text-xs font-bold text-[#8494b3] dark:text-[#67779c]">codexamm · lesson player</span>
+                                    <span className="ml-2 truncate font-mono text-xs font-bold text-[#5a6a8a] dark:text-[#8494b3]">codexamm · lesson player</span>
                                 </div>
                                 <div
                                     className="relative mt-4 grid aspect-video place-items-center overflow-hidden rounded-xl"
@@ -745,9 +745,9 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                     <div className="mt-5 space-y-3.5">
                         {SAMPLE_FAQS.slice(0, 5).map((f, i) => (
                             <div key={f.q} className="overflow-hidden rounded-2xl bg-white ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
-                                <button type="button" onClick={() => setFaqOpen(faqOpen === i ? null : i)} className="flex w-full items-center gap-3 p-5 text-left">
+                                <button type="button" aria-expanded={faqOpen === i} onClick={() => setFaqOpen(faqOpen === i ? null : i)} className="flex w-full items-center gap-3 p-5 text-left">
                                     <span className="min-w-0 flex-1 font-extrabold leading-snug">{f.q}</span>
-                                    <ChevronDown className={`size-4 flex-none text-[#8494b3] transition-transform dark:text-[#67779c] ${faqOpen === i ? 'rotate-180' : ''}`} />
+                                    <ChevronDown className={`size-4 flex-none text-[#5a6a8a] transition-transform dark:text-[#8494b3] ${faqOpen === i ? 'rotate-180' : ''}`} />
                                 </button>
                                 {faqOpen === i && (
                                     <div className="px-5 pb-5">

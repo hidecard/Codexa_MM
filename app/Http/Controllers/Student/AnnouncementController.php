@@ -13,6 +13,8 @@ class AnnouncementController extends Controller
 {
     public function index(Request $request): Response
     {
+        $filter = in_array($request->query('filter'), ['pinned', 'general', 'schedule', 'assignment', 'exam'], true) ? $request->query('filter') : 'all';
+
         $courseIds = Enrollment::query()
             ->where('student_id', $request->user()->id)
             ->pluck('course_id');
@@ -25,11 +27,14 @@ class AnnouncementController extends Controller
             // Audience: students see 'all' (default) and 'students';
             // 'instructors' announcements are instructor-only.
             ->whereIn('audience', ['all', 'students'])
+            ->when($filter === 'pinned', fn ($q) => $q->where('is_pinned', true))
+            ->when($filter !== 'all' && $filter !== 'pinned', fn ($q) => $q->where('type', $filter))
             ->orderByDesc('is_pinned')
             ->latest('published_at')
             ->latest('created_at')
-            ->get()
-            ->map(fn (CourseAnnouncement $a) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (CourseAnnouncement $a) => [
                 'id' => $a->id,
                 'title' => $a->title,
                 'content' => $a->content,
@@ -42,10 +47,11 @@ class AnnouncementController extends Controller
                     'title' => $a->course->title,
                     'slug' => $a->course->slug,
                 ] : null,
-            ])->values();
+            ]);
 
         return Inertia::render('Student/Announcements/Index', [
             'announcements' => $announcements,
+            'filters' => ['filter' => $filter],
         ]);
     }
 }

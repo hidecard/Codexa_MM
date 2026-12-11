@@ -4,21 +4,22 @@ import { Check, Download, Pause, Plus, Wallet, X } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { formatKyat } from '@/lib/format';
-import { Chip, EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Chip, EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls, Pager, applyFilters, type Paged } from '@/pages/Admin/Academy/_shared';
 import { type SamplePayout } from '@/pages/Admin/Academy/_sample';
 
 type PayoutRow = Omit<SamplePayout, 'status'> & { pid: number; status: 'pending' | 'paid' | 'hold' | 'rejected' };
 type InstructorOption = { id: number; name: string };
 
-export default function Index({ payouts, instructors }: { payouts: PayoutRow[]; instructors: InstructorOption[] }) {
-    const [tab, setTab] = useState<'all' | 'pending' | 'paid' | 'hold'>('all');
+export default function Index({ payouts, instructors, filters, stats }: { payouts: Paged<PayoutRow>; instructors: InstructorOption[]; filters?: { tab?: string }; stats?: { pending: number; pendingTotal: number; paidTotal: number; total: number } }) {
+    const tab = (filters?.tab ?? 'all') as 'all' | 'pending' | 'paid' | 'hold';
+    const setTab = (t: typeof tab) => applyFilters('/admin/academy/payouts', { tab: t });
     const [notice, setNotice] = useState('');
     const form = useForm({ instructor_id: '', amount: '', method: 'KBZPay', period: '', notes: '' });
 
-    const pending = payouts.filter((p) => p.status === 'pending');
-    const pendingTotal = pending.reduce((s, p) => s + p.amount, 0);
-    const paidTotal = payouts.filter((p) => p.status === 'paid').reduce((s, p) => s + p.amount, 0);
-    const list = payouts.filter((p) => tab === 'all' || p.status === tab);
+    const pendingCount = stats?.pending ?? 0;
+    const pendingTotal = stats?.pendingTotal ?? 0;
+    const paidTotal = stats?.paidTotal ?? 0;
+    const list = payouts.data; // tab filters server-side
 
     const approve = (p: PayoutRow) => {
         router.post(`/admin/academy/payouts/${p.pid}/approve`, {}, { preserveScroll: true, onSuccess: () => setNotice(`${p.id} ကို ပေးချေပြီးအဖြစ် မှတ်သားပြီးပါပြီ`) });
@@ -69,9 +70,9 @@ export default function Index({ payouts, instructors }: { payouts: PayoutRow[]; 
             )}
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-3">
-                <StatCard label="စောင့်ဆိုင်းဆဲ Payout" value={`${pending.length} ခု`} sub={formatKyat(pendingTotal)} icon={Wallet} tone="amber" />
+                <StatCard label="စောင့်ဆိုင်းဆဲ Payout" value={`${pendingCount} ခု`} sub={formatKyat(pendingTotal)} icon={Wallet} tone="amber" />
                 <StatCard label="ပေးပြီးသော Payout (စုစုပေါင်း)" value={formatKyat(paidTotal)} icon={Wallet} tone="teal" />
-                <StatCard label="Payout မှတ်တမ်း စုစုပေါင်း" value={`${payouts.length} ခု`} icon={Wallet} tone="blue" />
+                <StatCard label="Payout မှတ်တမ်း စုစုပေါင်း" value={`${stats?.total ?? payouts.total} ခု`} icon={Wallet} tone="blue" />
             </div>
 
             <LmsCard className="mt-6 p-5 sm:p-6">
@@ -171,6 +172,7 @@ export default function Index({ payouts, instructors }: { payouts: PayoutRow[]; 
                     ))}
                 </div>
             )}
+            <Pager page={payouts} />
         </LmsShell>
     );
 }

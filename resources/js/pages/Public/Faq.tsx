@@ -40,20 +40,23 @@ export default function Faq({ faqs, categories = [], filters = {} }: Props) {
                 <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">မကြာခဏ မေးလေ့ရှိတဲ့ မေးခွန်းတွေရဲ့ အဖြေများနဲ့ support ထံ ဆက်သွယ်ရန် နည်းလမ်းများ</p>
 
                 <form onSubmit={submit} className="mt-8 flex flex-col gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:flex-row">
-                    <label className="relative flex-1">
+                    <label htmlFor="faq-search" className="relative flex-1">
                         <span className="sr-only">မေးခွန်း ရှာရန်</span>
-                        <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8494b3] dark:text-[#67779c]" />
+                        <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#5a6a8a] dark:text-[#8494b3]" />
                         <input
+                            id="faq-search"
+                            type="search"
                             value={q}
                             onChange={(e) => setQ(e.target.value)}
                             placeholder="မေးခွန်း ရှာရန်…"
-                            className="w-full rounded-xl bg-white py-2.5 pl-10 pr-4 text-sm ring-1 ring-[#dce3f0] outline-none placeholder:text-[#8494b3] focus:ring-2 focus:ring-teal-500 dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:placeholder:text-[#67779c]"
+                            className="w-full rounded-xl bg-white py-2.5 pl-10 pr-4 text-sm ring-1 ring-[#dce3f0] outline-none placeholder:text-[#5a6a8a] focus:ring-2 focus:ring-teal-500 dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:placeholder:text-[#8494b3]"
                         />
                     </label>
                     {categories.length > 0 && (
-                        <label className="sm:w-44">
+                        <label htmlFor="faq-category" className="sm:w-44">
                             <span className="sr-only">အမျိုးအစား</span>
                             <select
+                                id="faq-category"
                                 value={category}
                                 onChange={(e) => setCategory(e.target.value)}
                                 className="w-full rounded-xl bg-white px-3 py-2.5 text-sm ring-1 ring-[#dce3f0] outline-none focus:ring-2 focus:ring-teal-500 dark:bg-[#0d1730] dark:ring-[#1e2c52]"
@@ -76,9 +79,9 @@ export default function Faq({ faqs, categories = [], filters = {} }: Props) {
                 <div className="mt-4 space-y-3.5">
                     {visible.map((item) => (
                         <div key={item.id ?? item.question} className="overflow-hidden rounded-2xl bg-white ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
-                            <button type="button" onClick={() => setOpenId(openId === item.id ? null : item.id)} className="flex w-full items-center gap-3 p-5 text-left">
+                            <button type="button" aria-expanded={openId === item.id} onClick={() => setOpenId(openId === item.id ? null : item.id)} className="flex w-full items-center gap-3 p-5 text-left">
                                 <span className="min-w-0 flex-1 font-extrabold leading-snug">{item.question}</span>
-                                <ChevronDown className={`size-4 flex-none text-[#8494b3] transition-transform dark:text-[#67779c] ${openId === item.id ? 'rotate-180' : ''}`} />
+                                <ChevronDown className={`size-4 flex-none text-[#5a6a8a] transition-transform dark:text-[#8494b3] ${openId === item.id ? 'rotate-180' : ''}`} />
                             </button>
                             {openId === item.id && (
                                 <div className="px-5 pb-5">
@@ -109,7 +112,7 @@ export default function Faq({ faqs, categories = [], filters = {} }: Props) {
                                     dangerouslySetInnerHTML={{ __html: link.label }}
                                 />
                             ) : (
-                                <span key={i} className="rounded-lg px-3 py-2 text-sm text-[#8494b3]" dangerouslySetInnerHTML={{ __html: link.label }} />
+                                <span key={i} className="rounded-lg px-3 py-2 text-sm text-[#5a6a8a]" dangerouslySetInnerHTML={{ __html: link.label }} />
                             ),
                         )}
                     </nav>

@@ -33,17 +33,25 @@ class PublicHomeController extends Controller
         // unseeded database), so only query instructors when the role exists.
         $hasInstructorRole = Role::query()->where('name', 'instructor')->where('guard_name', 'web')->exists();
 
+        // Published courses taught as primary instructor plus co-taught
+        // courses, counted in the instructor query itself (was one count
+        // query per instructor). The whereColumn keeps a course whose
+        // primary instructor is also in the co-instructor pivot from
+        // being counted twice, matching the old OR query.
         $instructors = $hasInstructorRole
-            ? User::query()->role('instructor')->with('profile')->orderBy('name')->take(6)->get()
+            ? User::query()->role('instructor')->with('profile')
+                ->withCount([
+                    'taughtCourses as taught_courses_count' => fn ($query) => $query->published(),
+                    'instructedCourses as co_taught_courses_count' => fn ($query) => $query->published()
+                        ->whereColumn('courses.instructor_id', '!=', 'course_instructors.instructor_id'),
+                ])
+                ->orderBy('name')->take(6)->get()
             : collect();
 
         $instructors->each(function (User $instructor) {
             $instructor->setAttribute(
                 'courses_count',
-                Course::query()
-                    ->published()
-                    ->where(fn ($q) => $q->where('instructor_id', $instructor->id)->orWhereHas('instructors', fn ($qq) => $qq->whereKey($instructor->id)))
-                    ->count(),
+                (int) $instructor->taught_courses_count + (int) $instructor->co_taught_courses_count,
             );
         });
 

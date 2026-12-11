@@ -5,20 +5,22 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { SectionCard } from '@/components/lms/section-card';
 import { formatKyat, formatNumber } from '@/lib/format';
-import { Avatar, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Avatar, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, mutedCls, Pager, type Paged } from '@/pages/Admin/Academy/_shared';
 import type { SampleInstructor } from '@/pages/Admin/Academy/_sample';
 
 type InstructorRow = SampleInstructor & { id: number; status: string };
 type InstructorApp = { id: number; name: string; init: string; col: string; email: string; field: string; exp: string; note: string; portfolio_links: string[]; status: string; admin_note: string | null; when: string };
 
-export default function Index({ instructors = [], applications = [] }: { instructors?: InstructorRow[]; applications?: InstructorApp[] }) {
+export default function Index({ instructors, applications, stats }: { instructors?: Paged<InstructorRow>; applications?: Paged<InstructorApp>; stats?: { total: number; suspended: number; pendingApps: number; avgRating: number; monthShare: number } }) {
     const [notice, setNotice] = useState('');
     const [appNotes, setAppNotes] = useState<Record<number, string>>({});
 
-    const avgRating = instructors.length ? instructors.reduce((s, i) => s + i.rating, 0) / instructors.length : 0;
-    const monthShare = instructors.reduce((s, i) => s + i.share, 0);
-    const suspendedCount = instructors.filter((i) => i.status === 'suspended').length;
-    const pendingApps = applications.filter((a) => a.status === 'pending');
+    const avgRating = stats?.avgRating ?? 0;
+    const monthShare = stats?.monthShare ?? 0;
+    const suspendedCount = stats?.suspended ?? 0;
+    const pendingAppsCount = stats?.pendingApps ?? 0;
+    const applicationRows = applications?.data ?? [];
+    const instructorRows = instructors?.data ?? [];
 
     const setStatus = (id: number, action: 'activate' | 'suspend', done: string) => {
         router.post(`/admin/academy/instructors/${id}/${action}`, {}, { preserveScroll: true, onSuccess: () => setNotice(done) });
@@ -53,18 +55,18 @@ export default function Index({ instructors = [], applications = [] }: { instruc
             )}
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
-                <StatCard label="Instructor စုစုပေါင်း" value={`${instructors.length} ဦး`} sub={suspendedCount ? `${suspendedCount} ဦး ဆိုင်းငံ့ထားသည်` : 'အားလုံး active ဖြစ်ပါတယ်'} icon={Users} tone="blue" />
-                <StatCard label="လျှောက်လွှာ စောင့်ဆိုင်းဆဲ" value={`${pendingApps.length} ခု`} sub="စစ်ဆေး အတည်ပြုရန် လိုအပ်ပါတယ်" icon={Users} tone="amber" />
+                <StatCard label="Instructor စုစုပေါင်း" value={`${stats?.total ?? instructors?.total ?? 0} ဦး`} sub={suspendedCount ? `${suspendedCount} ဦး ဆိုင်းငံ့ထားသည်` : 'အားလုံး active ဖြစ်ပါတယ်'} icon={Users} tone="blue" />
+                <StatCard label="လျှောက်လွှာ စောင့်ဆိုင်းဆဲ" value={`${pendingAppsCount} ခု`} sub="စစ်ဆေး အတည်ပြုရန် လိုအပ်ပါတယ်" icon={Users} tone="amber" />
                 <StatCard label="ပျမ်းမျှ Rating" value={`${avgRating.toFixed(1)} / 5`} icon={Star} tone="teal" />
                 <StatCard label="ဒီလ Instructor ခွဲဝေငွေ" value={formatKyat(monthShare)} sub="ဝင်ငွေရဲ့ 50% ခွဲဝေမှု" icon={Wallet} tone="purple" />
             </div>
 
-            <SectionCard title={`Instructor လျှောက်လွှာ အသစ်များ — ${pendingApps.length} ခု`}>
-                {applications.length === 0 ? (
+            <SectionCard title={`Instructor လျှောက်လွှာ အသစ်များ — ${pendingAppsCount} ခု`}>
+                {applicationRows.length === 0 ? (
                     <p className={`text-sm ${mutedCls}`}>လျှောက်လွှာ မရှိသေးပါ — /teach စာမျက်နှာကနေ လျှောက်ထားသူများ ဒီမှာ ပေါ်လာပါမယ်</p>
                 ) : (
                     <div className="space-y-3.5">
-                        {applications.map((a) => (
+                        {applicationRows.map((a) => (
                             <LmsCard key={a.id} className={`p-5 ${a.status !== 'pending' ? 'opacity-70' : ''}`}>
                                 <div className="flex flex-wrap items-start gap-3.5">
                                     <Avatar init={a.init} color={a.col} />
@@ -119,7 +121,7 @@ export default function Index({ instructors = [], applications = [] }: { instruc
 
             <SectionCard title="လက်ရှိ Instructor များ">
                 <div className="space-y-3.5">
-                    {instructors.map((ins) => (
+                    {instructorRows.map((ins) => (
                         <LmsCard key={ins.id} className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
                             <Avatar init={ins.init} color={ins.col} size="lg" />
                             <div className="min-w-0 flex-1">
@@ -150,6 +152,8 @@ export default function Index({ instructors = [], applications = [] }: { instruc
                     ))}
                 </div>
             </SectionCard>
+            {applications && <Pager page={applications} label="Applications" />}
+            {instructors && <Pager page={instructors} label="Instructors" />}
         </LmsShell>
     );
 }

@@ -83,7 +83,7 @@ export default function Show({ instructor, courses = [], reviews = [] }: Props) 
                                         ))}
                                     </p>
                                     {review.comment && <p className="mt-2 leading-7 text-[#5a6a8a] dark:text-[#97a6c6]">“{review.comment}”</p>}
-                                    <cite className="mt-2 block text-sm font-semibold not-italic text-[#8494b3] dark:text-[#67779c]">
+                                    <cite className="mt-2 block text-sm font-semibold not-italic text-[#5a6a8a] dark:text-[#8494b3]">
                                         {review.student?.name ?? 'Codexa ကျောင်းသား'}
                                         {review.course ? ` · ${review.course.title}` : ''}
                                     </cite>

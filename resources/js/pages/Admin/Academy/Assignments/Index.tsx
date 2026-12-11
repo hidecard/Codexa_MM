@@ -3,7 +3,7 @@ import { Head } from '@inertiajs/react';
 import { ClipboardList, Search } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatDate, formatNumber } from '@/lib/format';
-import { Chip, EmptyBox, LmsCard, PageIntro, Pill, inkCls, inputCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Chip, EmptyBox, LmsCard, PageIntro, Pill, inkCls, inputCls, mutedCls, Pager, applyFilters, useDebouncedSearch, type Paged } from '@/pages/Admin/Academy/_shared';
 
 // SAMPLE DATA fallback (prototype style): used until Admin/Academy/AssignmentController is wired.
 const SAMPLE_ASSIGNMENTS = [
@@ -16,17 +16,14 @@ const SAMPLE_ASSIGNMENTS = [
 
 type AssignmentRow = (typeof SAMPLE_ASSIGNMENTS)[number];
 
-export default function Index({ assignments }: { assignments?: AssignmentRow[] }) {
-    const list = assignments ?? SAMPLE_ASSIGNMENTS;
-    const [query, setQuery] = useState('');
-    const [tab, setTab] = useState<'all' | 'open' | 'closed'>('all');
+export default function Index({ assignments, filters, pending = 0 }: { assignments?: Paged<AssignmentRow>; filters?: { tab?: string; q?: string }; pending?: number }) {
+    const list = assignments?.data ?? SAMPLE_ASSIGNMENTS;
+    const [query, setQuery] = useState(filters?.q ?? '');
+    const tab = (filters?.tab ?? 'all') as 'all' | 'open' | 'closed';
+    const setTab = (t: typeof tab) => applyFilters('/admin/academy/assignments', { tab: t, q: query });
+    useDebouncedSearch(query, filters?.q ?? '', (q) => applyFilters('/admin/academy/assignments', { tab, q }));
 
-    const filtered = list.filter((a) => {
-        if (tab !== 'all' && a.status !== tab) return false;
-        if (query && !`${a.title} ${a.course}`.toLowerCase().includes(query.toLowerCase())) return false;
-        return true;
-    });
-    const pending = list.reduce((s, a) => s + (a.submissions - a.graded), 0);
+    const filtered = list; // tab + search filter server-side
 
     return (
         <LmsShell title="Assignment စီမံခန့်ခွဲမှု" nav="admin">
@@ -83,6 +80,7 @@ export default function Index({ assignments }: { assignments?: AssignmentRow[] }
                     ))}
                 </div>
             )}
+            {assignments && <Pager page={assignments} />}
         </LmsShell>
     );
 }

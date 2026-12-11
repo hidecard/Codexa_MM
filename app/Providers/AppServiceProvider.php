@@ -37,6 +37,7 @@ use App\Observers\EnrollmentObserver;
 use App\Observers\ProjectTaskObserver;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -58,6 +59,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Surface N+1 regressions during local development only; never
+        // in production (or tests), where a lazy load must not 500.
+        Model::preventLazyLoading($this->app->environment('local'));
+
         Gate::policy(Course::class, CoursePolicy::class);
         Gate::policy(Assignment::class, AssignmentPolicy::class);
         Gate::policy(Submission::class, SubmissionPolicy::class);
