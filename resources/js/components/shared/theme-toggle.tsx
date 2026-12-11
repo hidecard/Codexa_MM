@@ -37,7 +37,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             onClick={toggle}
             aria-label={theme === 'dark' ? t('common.switch_to_light') : t('common.switch_to_dark')}
             aria-pressed={theme === 'dark'}
-            title={theme === 'dark' ? 'အလင်းပုံစံ' : 'အမှောင်ပုံစံ'}
+            title={theme === 'dark' ? t('common.light_mode') : t('common.dark_mode')}
             className={cn(
                 'grid size-10 place-items-center rounded-xl border border-lms-line bg-lms-surface text-lms-muted transition hover:border-lms-accent hover:text-lms-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500',
                 className,

@@ -19,6 +19,7 @@ class CoursePayment extends Model
         'status',
         'reference',
         'coupon_code',
+        'coupon_reserved',
         'reviewed_by',
         'reviewed_at',
         'notes',
@@ -29,6 +30,7 @@ class CoursePayment extends Model
         return [
             'amount' => 'decimal:2',
             'reviewed_at' => 'datetime',
+            'coupon_reserved' => 'boolean',
         ];
     }
 

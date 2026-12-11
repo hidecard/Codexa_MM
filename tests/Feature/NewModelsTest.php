@@ -135,8 +135,8 @@ test('student community CRUD works and ownership is enforced', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Student/Community/Index')
-            ->has('posts', 1)
-            ->where('posts.0.title', 'useEffect question'));
+            ->has('posts.data', 1)
+            ->where('posts.data.0.title', 'useEffect question'));
 
     $this->actingAs($student)->get("/student/community/{$post->id}")
         ->assertOk()
@@ -166,7 +166,7 @@ test('hidden community posts are excluded from the list and moderatable by admin
     // Hidden posts do not appear in the public list.
     $this->actingAs($other)->get('/student/community')
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->has('posts', 0));
+        ->assertInertia(fn (Assert $page) => $page->has('posts.data', 0));
 
     // ... and other students cannot open them, but the author can.
     $this->actingAs($other)->get("/student/community/{$post->id}")->assertNotFound();

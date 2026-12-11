@@ -31,9 +31,9 @@ type Props = {
 
 function Stars({ n }: { n: number }) {
     return (
-        <span className="inline-flex gap-0.5">
+        <span role="img" aria-label={`${n} ကြယ်`} className="inline-flex gap-0.5">
             {[1, 2, 3, 4, 5].map((i) => (
-                <Star key={i} className={`size-4 ${i <= n ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-600'}`} />
+                <Star key={i} aria-hidden="true" className={`size-4 ${i <= n ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-600'}`} />
             ))}
         </span>
     );
@@ -83,7 +83,7 @@ export default function Index({ reviews, enrolledCourses = [], stats }: Props) {
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သုံးသပ်ချက် {stats?.total ?? reviewRows.length} ခု · ပျမ်းမျှ အဆင့်သတ်မှတ်ချက် {avg}/5</p>
                 </div>
                 {enrolledCourses.length > 0 && (
-                    <button onClick={() => setShowForm((s) => !s)} className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700">
+                    <button aria-expanded={showForm} onClick={() => setShowForm((s) => !s)} className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                         <MessageSquareText className="size-4" /> သုံးသပ်ချက် ရေးရန်
                     </button>
                 )}
@@ -109,31 +109,31 @@ export default function Index({ reviews, enrolledCourses = [], stats }: Props) {
                                     </option>
                                 ))}
                             </select>
-                            {errors.course_id && <p className="mt-1 text-xs text-rose-600">{errors.course_id}</p>}
+                            {errors.course_id && <p role="alert" className="mt-1 text-xs text-rose-600">{errors.course_id}</p>}
                         </label>
                         <div>
                             <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">အဆင့်သတ်မှတ်ချက်</span>
-                            <div className="flex gap-1 py-2">
+                            <div role="radiogroup" aria-label="အဆင့်သတ်မှတ်ချက်" className="flex gap-1 py-2">
                                 {[1, 2, 3, 4, 5].map((i) => (
-                                    <button key={i} type="button" onClick={() => setData('rating', i)} aria-label={`${i} ကြယ်`}>
+                                    <button key={i} type="button" role="radio" aria-checked={data.rating === i} onClick={() => setData('rating', i)} aria-label={`${i} ကြယ်`} className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                         <Star className={`size-7 ${i <= data.rating ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-600'}`} />
                                     </button>
                                 ))}
                             </div>
-                            {errors.rating && <p className="mt-1 text-xs text-rose-600">{errors.rating}</p>}
+                            {errors.rating && <p role="alert" className="mt-1 text-xs text-rose-600">{errors.rating}</p>}
                         </div>
                     </div>
                     <label className="mt-3 block">
                         <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">မှတ်ချက်</span>
                         <textarea value={data.comment} onChange={(e) => setData('comment', e.target.value)} rows={3} placeholder="သင်တန်းအကြောင်း ရေးပါ…" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
-                        {errors.comment && <p className="mt-1 text-xs text-rose-600">{errors.comment}</p>}
+                        {errors.comment && <p role="alert" className="mt-1 text-xs text-rose-600">{errors.comment}</p>}
                     </label>
                     {selectedHasReview && <p className="mt-2 text-xs text-amber-600">ဤသင်တန်းအတွက် သုံးသပ်ချက် ရေးပြီးသားဖြစ်သည် — ပြန်တင်လျှင် အသစ်ဖြင့် အစားထိုးပြီး အတည်ပြုရန် ပြန်စောင့်ရမည်။</p>}
                     <div className="mt-4 flex gap-2">
-                        <button type="submit" disabled={processing || !data.course_id} className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50">
+                        <button type="submit" disabled={processing || !data.course_id} className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                             {selectedHasReview ? 'ပြင်ဆင်မှု တင်ပြရန်' : 'သုံးသပ်ချက် တင်ပြရန်'}
                         </button>
-                        <button type="button" onClick={() => setShowForm(false)} className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
+                        <button type="button" onClick={() => setShowForm(false)} className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                             ပယ်ဖျက်ရန်
                         </button>
                     </div>
@@ -146,7 +146,7 @@ export default function Index({ reviews, enrolledCourses = [], stats }: Props) {
                     icon={<MessageSquareText className="size-10" />}
                     title="သုံးသပ်ချက် မရှိသေးပါ"
                     description="သင်တန်း ပြီးစီးပြီးနောက် သုံးသပ်ချက် ရေးနိုင်ပါသည်။"
-                    action={<Link href="/student/my-courses" className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700">သင်တန်းများ ကြည့်ရန်</Link>}
+                    action={<Link href="/student/my-courses" className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သင်တန်းများ ကြည့်ရန်</Link>}
                 />
             ) : (
                 <div className="mt-6 grid gap-4">
@@ -169,7 +169,7 @@ export default function Index({ reviews, enrolledCourses = [], stats }: Props) {
                                     </div>
                                 </div>
                                 {r.comment && <p className="mt-3 leading-7 text-slate-700 dark:text-slate-200">{r.comment}</p>}
-                                {slug && <Link href={`/courses/${slug}`} className="mt-3 inline-block text-sm font-bold text-teal-600 hover:text-teal-700">သင်တန်း ကြည့်ရန် →</Link>}
+                                {slug && <Link href={`/courses/${slug}`} className="mt-3 inline-block text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သင်တန်း ကြည့်ရန် →</Link>}
                             </article>
                         );
                     })}

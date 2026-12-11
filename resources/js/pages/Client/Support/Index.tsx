@@ -63,8 +63,8 @@ export default function Index({ tickets = [], filters = {}, statuses = [], proje
     return (
         <ClientPage title="Support" description="Open a support ticket and follow replies from the Codexa team.">
             <Head title="Client Support" />
-            {flash?.success && <p className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{flash.success}</p>}
-            {flash?.error && <p className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800">{flash.error}</p>}
+            {flash?.success && <p role="status" className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{flash.success}</p>}
+            {flash?.error && <p role="alert" className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800">{flash.error}</p>}
             <div className="mt-8 flex flex-wrap items-end gap-3">
                 <div className="min-w-56 flex-1">
                     <Input label="Search" value={search} onChange={(event) => setSearch(event.target.value)} onKeyDown={(event) => event.key === 'Enter' && applyFilters()} placeholder="Ticket subject…" />
@@ -96,7 +96,7 @@ export default function Index({ tickets = [], filters = {}, statuses = [], proje
                                             <option key={project.id} value={project.id}>{project.title}</option>
                                         ))}
                                     </select>
-                                    {form.errors.project_id && <p className="mt-1.5 text-sm text-rose-600">{form.errors.project_id}</p>}
+                                    {form.errors.project_id && <p role="alert" className="mt-1.5 text-sm text-rose-600">{form.errors.project_id}</p>}
                                 </div>
                                 <div>
                                     <label htmlFor="ticket-priority" className="mb-1.5 block text-sm font-medium text-slate-700">Priority</label>
@@ -106,13 +106,13 @@ export default function Index({ tickets = [], filters = {}, statuses = [], proje
                                         <option value="3">3 — High</option>
                                         <option value="4">4 — Highest</option>
                                     </select>
-                                    {form.errors.priority && <p className="mt-1.5 text-sm text-rose-600">{form.errors.priority}</p>}
+                                    {form.errors.priority && <p role="alert" className="mt-1.5 text-sm text-rose-600">{form.errors.priority}</p>}
                                 </div>
                             </div>
                             <div>
                                 <label htmlFor="ticket-message" className="mb-1.5 block text-sm font-medium text-slate-700">Message</label>
                                 <Textarea id="ticket-message" value={form.data.message} onChange={(event) => form.setData('message', event.target.value)} placeholder="Describe the issue or question…" required />
-                                {form.errors.message && <p className="mt-1.5 text-sm text-rose-600">{form.errors.message}</p>}
+                                {form.errors.message && <p role="alert" className="mt-1.5 text-sm text-rose-600">{form.errors.message}</p>}
                             </div>
                             <div className="flex justify-end gap-3">
                                 <Button type="button" variant="outline" onClick={() => setShowForm(false)}>Cancel</Button>
@@ -133,7 +133,7 @@ export default function Index({ tickets = [], filters = {}, statuses = [], proje
                                 <div className="flex items-center gap-3">
                                     <div className="rounded-xl bg-blue-50 p-3 text-blue-700"><LifeBuoy className="size-5" /></div>
                                     <div>
-                                        <Link href={`/client/support/${ticket.id}`} className="font-black text-slate-950 hover:text-blue-700">{ticket.subject}</Link>
+                                        <Link href={`/client/support/${ticket.id}`} className="font-black text-slate-950 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">{ticket.subject}</Link>
                                         <Meta>
                                             {ticket.project?.title || 'General'} · Priority {ticket.priority} · {ticket.messages?.length ?? 0} messages · Opened {formatDate(ticket.created_at)}
                                         </Meta>
@@ -141,7 +141,7 @@ export default function Index({ tickets = [], filters = {}, statuses = [], proje
                                 </div>
                                 <div className="flex items-center gap-4">
                                     <StatusBadge value={ticket.status} />
-                                    <Link href={`/client/support/${ticket.id}`} className="text-sm font-bold text-blue-700 hover:text-blue-900">View →</Link>
+                                    <Link href={`/client/support/${ticket.id}`} className="text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">View →</Link>
                                 </div>
                             </CardContent>
                         </PortalCard>
@@ -150,9 +150,9 @@ export default function Index({ tickets = [], filters = {}, statuses = [], proje
             )}
             {lastPage > 1 && (
                 <div className="mt-8 flex items-center justify-between text-sm">
-                    {currentPage > 1 ? <Link href={pageHref(currentPage - 1)} className="font-bold text-blue-700 hover:text-blue-900">← Previous</Link> : <span />}
+                    {currentPage > 1 ? <Link href={pageHref(currentPage - 1)} className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">← Previous</Link> : <span />}
                     <span className="text-slate-500">Page {currentPage} of {lastPage}</span>
-                    {currentPage < lastPage ? <Link href={pageHref(currentPage + 1)} className="font-bold text-blue-700 hover:text-blue-900">Next →</Link> : <span />}
+                    {currentPage < lastPage ? <Link href={pageHref(currentPage + 1)} className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">Next →</Link> : <span />}
                 </div>
             )}
         </ClientPage>

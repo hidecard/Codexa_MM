@@ -3,6 +3,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { formatKyat } from '@/lib/format';
+import { Pager, type Paged } from '@/components/shared/pager';
 import { Download, Receipt } from 'lucide-react';
 
 type Payment = {
@@ -17,7 +18,7 @@ type Payment = {
     date?: string | null;
 };
 
-type Props = { payments: Payment[] };
+type Props = { payments: Paged<Payment>; summary?: { total: number; paidCount: number; paidTotal: number } };
 
 function statusBadge(status?: string | null) {
     if (status === 'approved' || status === 'paid' || status === 'completed' || status === 'success') {
@@ -37,9 +38,10 @@ function statusBadge(status?: string | null) {
 
 const isPaid = (status?: string | null) => status === 'approved' || status === 'paid' || status === 'completed' || status === 'success';
 
-export default function Index({ payments }: Props) {
-    const list = payments;
-    const total = list.filter((p) => isPaid(p.status)).reduce((s, p) => s + Number(p.amount), 0);
+export default function Index({ payments, summary }: Props) {
+    const list = payments?.data ?? [];
+    // Whole-history aggregates come from the server; the list is one page.
+    const total = summary?.paidTotal ?? list.filter((p) => isPaid(p.status)).reduce((s, p) => s + Number(p.amount), 0);
 
     return (
         <LmsShell title="ငွေပေးချေမှု မှတ်တမ်း" nav="student">
@@ -49,13 +51,13 @@ export default function Index({ payments }: Props) {
                     <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">ငွေပေးချေမှု မှတ်တမ်း</h1>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ဝယ်ယူခဲ့တဲ့ သင်တန်းတိုင်းရဲ့ ပြေစာနဲ့ ငွေပေးချေမှု အခြေအနေ</p>
                 </div>
-                <Link href="/student/orders" className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">ဝယ်ယူမှု မှတ်တမ်း</Link>
+                <Link href="/student/orders" className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ဝယ်ယူမှု မှတ်တမ်း</Link>
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-3">
-                <StatCard label="ဝယ်ယူမှု စုစုပေါင်း" value={list.length} tone="teal" />
+                <StatCard label="ဝယ်ယူမှု စုစုပေါင်း" value={summary?.total ?? payments?.total ?? list.length} tone="teal" />
                 <StatCard label="သုံးစွဲငွေ စုစုပေါင်း" value={formatKyat(total)} tone="blue" />
-                <StatCard label="ပေးချေပြီး" value={list.filter((p) => isPaid(p.status)).length} tone="green" />
+                <StatCard label="ပေးချေပြီး" value={summary?.paidCount ?? list.filter((p) => isPaid(p.status)).length} tone="green" />
             </div>
 
             {list.length === 0 ? (
@@ -64,7 +66,7 @@ export default function Index({ payments }: Props) {
                     icon={<Receipt className="size-10" />}
                     title="ငွေပေးချေမှု မှတ်တမ်း မရှိသေးပါ"
                     description="ပထမဆုံး သင်တန်း ဝယ်ယူပြီးတာနဲ့ ဒီမှာ ပေါ်လာပါမယ်။"
-                    action={<Link href="/courses" className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700">သင်တန်းများ ကြည့်ရန်</Link>}
+                    action={<Link href="/courses" className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သင်တန်းများ ကြည့်ရန်</Link>}
                 />
             ) : (
                 <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
@@ -83,10 +85,10 @@ export default function Index({ payments }: Props) {
                                 <span className="font-extrabold text-slate-900 dark:text-white">{formatKyat(Number(p.amount))}</span>
                                 <span className="flex items-center gap-2 md:justify-end">
                                     {statusBadge(p.status)}
-                                    <button
+                                    <button aria-label="ပြေစာ ဒေါင်းလုဒ်ရန်"
                                         onClick={() => window.print()}
                                         title="ပြေစာ ဒေါင်းလုဒ်ရန်"
-                                        className="grid size-8 place-items-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                                        className="grid size-8 place-items-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
                                         <Download className="size-4" />
                                     </button>
@@ -96,6 +98,7 @@ export default function Index({ payments }: Props) {
                     </ul>
                 </div>
             )}
+            <Pager page={payments} label="Payments" />
         </LmsShell>
     );
 }

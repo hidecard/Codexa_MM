@@ -41,15 +41,15 @@ export default function Index({ quizzes, courses = [], filters }: { quizzes: Pag
             <LmsCard className="mt-6 p-5">
                 <div className="flex flex-wrap items-end gap-4">
                     <div className="min-w-[200px] flex-1">
-                        <label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-[#97a6c6]">ရှာဖွေရန်</label>
+                        <label htmlFor="instructor-quizzes-1" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-[#97a6c6]">ရှာဖွေရန်</label>
                         <div className="relative">
                             <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
-                            <input className={`${inputCls} pl-9`} placeholder="Quiz ခေါင်းစဉ် ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
+                            <input id="instructor-quizzes-1" className={`${inputCls} pl-9`} placeholder="Quiz ခေါင်းစဉ် ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
                         </div>
                     </div>
                     <div className="min-w-[200px]">
-                        <label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-[#97a6c6]">သင်တန်း</label>
-                        <select className={inputCls} value={courseId} onChange={(e) => setCourseId(e.target.value)}>
+                        <label htmlFor="instructor-quizzes-2" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-[#97a6c6]">သင်တန်း</label>
+                        <select id="instructor-quizzes-2" className={inputCls} value={courseId} onChange={(e) => setCourseId(e.target.value)}>
                             <option value="">သင်တန်း အားလုံး</option>
                             {courses.map((c) => (
                                 <option key={c.id} value={c.id}>
@@ -71,7 +71,7 @@ export default function Index({ quizzes, courses = [], filters }: { quizzes: Pag
                         <LmsCard key={quiz.id} className="p-4 transition hover:border-teal-300 dark:hover:border-teal-700">
                             <div className="flex flex-wrap items-center justify-between gap-4">
                                 <div className="min-w-0 flex-1">
-                                    <h3 className={`truncate font-bold ${inkCls}`}>{quiz.title}</h3>
+                                    <h2 className={`truncate font-bold ${inkCls}`}>{quiz.title}</h2>
                                     <div className="mt-1.5 flex flex-wrap items-center gap-2 text-sm">
                                         {quiz.course && <Pill tone="slate">{quiz.course.title}</Pill>}
                                         <Pill tone="amber">

@@ -14,16 +14,16 @@ export const cardCls =
     'rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-[#1e2c52] dark:bg-[#0d1730]';
 export const inkCls = 'text-slate-900 dark:text-[#e9eefb]';
 export const mutedCls = 'text-slate-500 dark:text-[#97a6c6]';
-export const faintCls = 'text-slate-400 dark:text-[#67779c]';
+export const faintCls = 'text-slate-500 dark:text-[#97a6c6]';
 export const lineCls = 'border-slate-200 dark:border-[#1e2c52]';
 export const btnAccentCls =
-    'inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-800 dark:bg-teal-400 dark:text-teal-950 dark:hover:bg-teal-300';
+    'inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-teal-400 dark:text-teal-950 dark:hover:bg-teal-300';
 export const btnGhostCls =
-    'inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50 dark:border-[#1e2c52] dark:bg-[#0d1730] dark:text-[#e9eefb] dark:hover:bg-[#12234a]';
+    'inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#1e2c52] dark:bg-[#0d1730] dark:text-[#e9eefb] dark:hover:bg-[#12234a]';
 export const btnDangerCls =
-    'inline-flex items-center justify-center gap-2 rounded-xl border border-rose-200 bg-white px-4 py-2.5 text-sm font-bold text-rose-600 transition hover:bg-rose-50 dark:border-rose-900/50 dark:bg-[#0d1730] dark:hover:bg-rose-950/40';
+    'inline-flex items-center justify-center gap-2 rounded-xl border border-rose-200 bg-white px-4 py-2.5 text-sm font-bold text-rose-700 transition hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:border-rose-900/50 dark:bg-[#0d1730] dark:text-rose-400 dark:hover:bg-rose-950/40';
 export const inputCls =
-    'h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb]';
+    'h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-500 dark:placeholder:text-[#97a6c6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb]';
 export const labelCls = 'mb-1.5 block text-sm font-medium text-slate-700 dark:text-[#97a6c6]';
 export const selectCls = inputCls;
 
@@ -66,6 +66,7 @@ export function Avatar({ init, color, size = 'md' }: { init: string; color: stri
     const sz = size === 'sm' ? 'size-8 text-[.68rem]' : size === 'lg' ? 'size-12 text-[.85rem]' : 'size-10 text-[.72rem]';
     return (
         <span
+            aria-hidden="true"
             className={cn('grid flex-none place-items-center rounded-full font-extrabold text-white', sz)}
             style={{ background: color }}
         >
@@ -76,10 +77,11 @@ export function Avatar({ init, color, size = 'md' }: { init: string; color: stri
 
 export function Stars({ value, className }: { value: number; className?: string }) {
     return (
-        <span className={cn('inline-flex items-center gap-0.5', className)}>
+        <span role="img" aria-label={`Rated ${value} out of 5`} className={cn('inline-flex items-center gap-0.5', className)}>
             {[0, 1, 2, 3, 4].map((i) => (
                 <Star
                     key={i}
+                    aria-hidden="true"
                     className={cn('size-3.5', i < value ? 'fill-amber-400 text-amber-400' : 'fill-slate-200 text-slate-200 dark:fill-slate-700 dark:text-slate-700')}
                 />
             ))}
@@ -100,8 +102,9 @@ export function Chip({
         <button
             type="button"
             onClick={onClick}
+            aria-pressed={active ?? false}
             className={cn(
-                'rounded-full border px-3.5 py-1.5 text-[.82rem] font-bold transition',
+                'rounded-full border px-3.5 py-1.5 text-[.82rem] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2',
                 active
                     ? 'border-teal-700 bg-teal-700 text-white dark:border-teal-400 dark:bg-teal-400 dark:text-teal-950'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-[#1e2c52] dark:bg-[#0d1730] dark:text-[#97a6c6] dark:hover:bg-[#12234a]',
@@ -115,7 +118,7 @@ export function Chip({
 export function EmptyBox({ title, description }: { title: string; description?: string }) {
     return (
         <div className={cn(cardCls, 'p-10 text-center')}>
-            <p className={cn('text-[1.05rem] font-extrabold', inkCls)}>{title}</p>
+            <h2 className={cn('text-[1.05rem] font-extrabold', inkCls)}>{title}</h2>
             {description && <p className={cn('mt-1 text-sm', mutedCls)}>{description}</p>}
         </div>
     );
@@ -133,7 +136,7 @@ export function BarChart({
 }) {
     return (
         <div>
-            <div className="mt-6 flex h-[170px] items-end gap-2 sm:gap-3">
+            <div aria-hidden="true" className="mt-6 flex h-[170px] items-end gap-2 sm:gap-3">
                 {data.map((d, i) => (
                     <div key={d.label} className="flex h-full flex-1 flex-col justify-end" title={`${d.value} ${unit}`}>
                         <div

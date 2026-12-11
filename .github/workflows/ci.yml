@@ -27,6 +27,14 @@ jobs:
           cp .env.example .env
           php artisan key:generate
 
+      # Formatting is wired but not yet gating: the existing codebase
+      # has not had a Pint baseline pass, so --test would fail on
+      # pre-existing files. Remove continue-on-error once
+      # `composer format` has been run as its own baseline commit.
+      - name: Pint format check (non-blocking until baseline)
+        continue-on-error: true
+        run: vendor/bin/pint --test
+
       - name: Run tests
         run: php artisan test
 
@@ -44,6 +52,13 @@ jobs:
 
       - name: Install npm dependencies
         run: npm ci
+
+      # Same as Pint above: Prettier is configured (.prettierrc.json)
+      # but 201 of 225 files under resources/ predate it. Remove
+      # continue-on-error after a dedicated `npm run format` baseline.
+      - name: Prettier format check (non-blocking until baseline)
+        continue-on-error: true
+        run: npm run format:check
 
       - name: TypeScript check
         run: npm run typecheck

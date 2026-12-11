@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Check, Play, ShoppingCart, Star, Users } from 'lucide-react';
 import { ProgressBar } from '@/components/lms/progress-bar';
 import { formatKyat, formatNumber } from '@/lib/format';
+import { useTranslation } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 export type LmsCourse = {
@@ -51,6 +52,7 @@ export function CourseCard({ course, href, showAddToCart = false }: CourseCardPr
     const detailHref = href ?? `/courses/${course.slug}`;
     const hasProgress = typeof course.progress === 'number';
     const { auth } = usePage<SharedProps>().props;
+    const { t } = useTranslation();
     const isStudent = auth?.user?.roles?.includes('student') ?? false;
     const [added, setAdded] = useState(false);
     // Sample-data cards carry string ids; only real (numeric id) courses
@@ -87,13 +89,13 @@ export function CourseCard({ course, href, showAddToCart = false }: CourseCardPr
                 <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs font-semibold text-lms-muted">
                     {typeof course.rating === 'number' ? (
                         <span className="inline-flex items-center gap-1">
-                            <Star className="size-3.5 fill-amber-400 text-amber-400" />
+                            <Star aria-hidden="true" className="size-3.5 fill-amber-400 text-amber-400" />
                             {course.rating.toFixed(1)}
                         </span>
                     ) : null}
                     {typeof course.students === 'number' ? (
                         <span className="inline-flex items-center gap-1">
-                            <Users className="size-3.5" />
+                            <Users aria-hidden="true" className="size-3.5" />
                             {formatNumber(course.students)}
                         </span>
                     ) : null}
@@ -102,7 +104,7 @@ export function CourseCard({ course, href, showAddToCart = false }: CourseCardPr
                 {hasProgress ? (
                     <div className="pt-2">
                         <div className="mb-1.5 flex items-center justify-between text-xs font-bold">
-                            <span className="text-lms-muted">ပြီးစီးမှု</span>
+                            <span className="text-lms-muted">{t('common.progress_label')}</span>
                             <span className="text-lms-accent">{course.progress}%</span>
                         </div>
                         <ProgressBar value={course.progress ?? 0} />
@@ -110,8 +112,8 @@ export function CourseCard({ course, href, showAddToCart = false }: CourseCardPr
                             href={`/student/courses/${course.id}/learn`}
                             className="mt-3 flex min-h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-lms-teal to-teal-700 px-4 text-sm font-bold text-white shadow-[0_8px_20px_rgba(14,168,146,0.28)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            <Play className="size-4 fill-current" />
-                            ဆက်လက်သင်ယူရန်
+                            <Play aria-hidden="true" className="size-4 fill-current" />
+                            {t('common.continue_learning')}
                         </Link>
                     </div>
                 ) : (
@@ -119,7 +121,7 @@ export function CourseCard({ course, href, showAddToCart = false }: CourseCardPr
                         <div className="flex items-baseline gap-2 pt-1">
                             {typeof course.price === 'number' ? (
                                 course.price === 0 ? (
-                                    <span className="text-base font-extrabold text-lms-accent">အခမဲ့</span>
+                                    <span className="text-base font-extrabold text-lms-accent">{t('common.free')}</span>
                                 ) : (
                                     <span className="text-base font-extrabold text-lms-ink">{formatKyat(course.price)}</span>
                                 )
@@ -130,16 +132,17 @@ export function CourseCard({ course, href, showAddToCart = false }: CourseCardPr
                         </div>
                         {canAddToCart && (
                             added ? (
-                                <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-teal-300">
-                                    <Check className="size-4" /> ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ
+                                <p role="status" className="mt-2 flex items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-teal-300">
+                                    <Check aria-hidden="true" className="size-4" /> {t('common.added_to_cart')}
                                 </p>
                             ) : (
                                 <button
                                     type="button"
                                     onClick={addToCart}
-                                    className="mt-2 inline-flex items-center gap-1.5 self-start rounded-lg border border-lms-line px-3 py-2 text-xs font-bold text-lms-ink transition hover:border-lms-accent hover:text-lms-accent"
+                                    aria-label={`ခြင်းတောင်းထဲ ထည့်ရန် — ${course.title}`}
+                                    className="mt-2 inline-flex items-center gap-1.5 self-start rounded-lg border border-lms-line px-3 py-2 text-xs font-bold text-lms-ink transition hover:border-lms-accent hover:text-lms-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    <ShoppingCart className="size-4" /> ခြင်းတောင်းထဲ ထည့်ရန်
+                                    <ShoppingCart aria-hidden="true" className="size-4" /> {t('common.add_to_cart')}
                                 </button>
                             )
                         )}

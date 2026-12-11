@@ -29,18 +29,17 @@ export default function AuthLayout({
                 <BrandLogo variant="dark" className="relative z-10" />
                 <div className="relative z-10 max-w-md">
                     <p className="text-sm font-black uppercase tracking-[0.25em] text-blue-300">
-                        Learn. Build. Innovate.
+                        {t("auth.tagline")}
                     </p>
                     <p className="mt-5 text-5xl font-black leading-tight">
-                        Your next chapter in technology starts here.
+                        {t("auth.headline")}
                     </p>
                     <p className="mt-6 leading-7 text-slate-400">
-                        Join a community learning practical skills and building
-                        meaningful digital products for Myanmar and beyond.
+                        {t("auth.subcopy")}
                     </p>
                 </div>
                 <p className="relative z-10 text-sm text-slate-400">
-                    Technology · Education · Innovation
+                    {t("auth.footer_line")}
                 </p>
             </aside>
             <main id="main-content" className="flex min-h-screen flex-col px-6 py-8 sm:px-10 lg:justify-center lg:px-20">

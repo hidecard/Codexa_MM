@@ -7,6 +7,7 @@ import { SectionCard } from '@/components/lms/section-card';
 import { ProgressBar } from '@/components/lms/progress-bar';
 import { formatDate, formatKyat, formatNumber } from '@/lib/format';
 import { PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Pager, type Paged } from '@/components/shared/pager';
 
 type PendingPayout = { id: number; amount: number; method: string; period?: string | null; created_at?: string | null };
 type CourseEarning = { id: number; title: string; price: number; students: number; revenue: number; share: number };
@@ -18,7 +19,7 @@ type Props = {
     stats: { totalRevenue: number; totalShare: number; thisMonthShare: number; totalStudents: number; coursesCount: number };
     courseEarnings: CourseEarning[];
     monthlyHistory: MonthHistory[];
-    payouts: PayoutRow[];
+    payouts: Paged<PayoutRow>;
     flash?: { success?: string | null };
 };
 
@@ -29,7 +30,8 @@ const PAYOUT_METHODS = [
     { key: 'bank', label: 'Bank Transfer' },
 ] as const;
 
-export default function Index({ availableBalance = 0, pendingPayout = null, stats, courseEarnings, monthlyHistory, payouts }: Props) {
+export default function Index({ availableBalance = 0, pendingPayout = null, stats, courseEarnings, monthlyHistory, payouts: payoutsPage }: Props) {
+    const payouts = payoutsPage?.data ?? [];
     const { flash } = usePage<Props>().props;
     const maxRev = Math.max(...courseEarnings.map((c) => c.revenue), 1);
     const months = [...monthlyHistory].reverse();
@@ -56,7 +58,7 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
             />
 
             {flash?.success && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {flash.success}
                 </div>
             )}
@@ -78,7 +80,7 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                                 {courseEarnings.map((c) => (
                                     <div key={c.id}>
                                         <div className="flex flex-wrap items-center justify-between gap-3">
-                                            <Link href={`/instructor/earnings/${c.id}`} className={`text-[.9rem] font-bold hover:underline ${inkCls}`}>
+                                            <Link href={`/instructor/earnings/${c.id}`} className={`text-[.9rem] font-bold hover:underline ${inkCls} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}>
                                                 {c.title}
                                             </Link>
                                             <span className={`text-[.8rem] font-bold ${mutedCls}`}>
@@ -133,6 +135,7 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                                 ))}
                             </div>
                         )}
+                        <Pager page={payoutsPage} label="Payouts" />
                     </SectionCard>
                 </div>
 
@@ -152,8 +155,8 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                         ) : (
                             <form onSubmit={requestPayout} className="mt-4 space-y-3">
                                 <div>
-                                    <label className={`mb-1.5 block text-[.8rem] font-bold ${inkCls}`}>ထုတ်ယူမည့် ငွေ (ကျပ်)</label>
-                                    <input
+                                    <label htmlFor="instructor-earnings-1" className={`mb-1.5 block text-[.8rem] font-bold ${inkCls}`}>ထုတ်ယူမည့် ငွေ (ကျပ်)</label>
+                                    <input id="instructor-earnings-1"
                                         type="number"
                                         min={1}
                                         max={availableBalance}
@@ -161,11 +164,11 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                                         onChange={(e) => setData('amount', Number(e.target.value))}
                                         className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb]"
                                     />
-                                    {errors.amount && <p className="mt-1 text-xs text-rose-600">{errors.amount}</p>}
+                                    {errors.amount && <p role="alert" className="mt-1 text-xs text-rose-600">{errors.amount}</p>}
                                 </div>
                                 <div>
-                                    <label className={`mb-1.5 block text-[.8rem] font-bold ${inkCls}`}>ထုတ်ယူမှု နည်းလမ်း</label>
-                                    <select
+                                    <label htmlFor="instructor-earnings-2" className={`mb-1.5 block text-[.8rem] font-bold ${inkCls}`}>ထုတ်ယူမှု နည်းလမ်း</label>
+                                    <select id="instructor-earnings-2"
                                         value={data.method}
                                         onChange={(e) => setData('method', e.target.value as (typeof PAYOUT_METHODS)[number]['key'])}
                                         className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb]"
@@ -176,7 +179,7 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                                             </option>
                                         ))}
                                     </select>
-                                    {errors.method && <p className="mt-1 text-xs text-rose-600">{errors.method}</p>}
+                                    {errors.method && <p role="alert" className="mt-1 text-xs text-rose-600">{errors.method}</p>}
                                 </div>
                                 <button type="submit" className={`${btnAccentCls} w-full py-3 text-[.95rem]`} disabled={processing || availableBalance <= 0}>
                                     Payout တောင်းဆိုရန်

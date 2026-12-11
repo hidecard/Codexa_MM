@@ -120,7 +120,10 @@ class PaymentController extends Controller
             self::activateEnrollment($coursePayment->student_id, $coursePayment->course_id, $coursePayment->amount);
         }
 
-        if ($coursePayment->coupon_code) {
+        // Orders created after coupon reservation shipped already counted
+        // this use at order time; only legacy pending payments (no
+        // reservation) increment here, so a use is never double-counted.
+        if ($coursePayment->coupon_code && ! $coursePayment->coupon_reserved) {
             Coupon::query()->where('code', $coursePayment->coupon_code)->increment('used_count');
         }
 
@@ -161,6 +164,16 @@ class PaymentController extends Controller
             'reviewed_by' => $request->user()->id,
             'reviewed_at' => now(),
         ]);
+
+        // Release the coupon reservation taken at order time so the use
+        // returns to the pool (guarded so used_count never goes negative).
+        if ($coursePayment->coupon_code && $coursePayment->coupon_reserved) {
+            Coupon::query()
+                ->where('code', $coursePayment->coupon_code)
+                ->where('used_count', '>', 0)
+                ->decrement('used_count');
+            $coursePayment->update(['coupon_reserved' => false]);
+        }
 
         ActivityLog::record('payment.rejected', 'Rejected payment '.$coursePayment->displayCode(), $coursePayment, level: 'warning');
 

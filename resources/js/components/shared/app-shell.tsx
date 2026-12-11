@@ -30,7 +30,7 @@ export function AppShell({ navItems = [], children }: AppShellProps) {
                     <div className="flex items-center gap-6">
                         <BrandLogo />
                         {navItems.length > 0 && (
-                            <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+                            <nav className="hidden items-center gap-1 md:flex" aria-label={t('common.primary_navigation')}>
                                 {navItems.map((item) => {
                                     const active = url === item.href || url.startsWith(`${item.href}/`);
                                     return (
@@ -58,7 +58,7 @@ export function AppShell({ navItems = [], children }: AppShellProps) {
                             {navItems.map((item) => {
                                 const active = url === item.href || url.startsWith(`${item.href}/`);
                                 return (
-                                    <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className={cn('rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500', active ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-100')}>
+                                    <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined} onClick={() => setOpen(false)} className={cn('rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500', active ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-100')}>
                                         {item.label}
                                     </Link>
                                 );

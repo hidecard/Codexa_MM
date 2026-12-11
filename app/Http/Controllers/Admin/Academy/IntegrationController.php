@@ -42,9 +42,9 @@ class IntegrationController extends Controller
     {
         $keys = ApiKey::query()
             ->latest()
-            ->get()
-            ->map(fn (ApiKey $k) => $k->toDisplayArray())
-            ->values();
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (ApiKey $k) => $k->toDisplayArray());
 
         $defaults = self::integrationDefaults();
         Setting::ensureDefaults($defaults);

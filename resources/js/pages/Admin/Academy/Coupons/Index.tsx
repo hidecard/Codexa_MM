@@ -85,7 +85,7 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
             />
 
             {notice && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {notice}
                 </div>
             )}
@@ -96,22 +96,22 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                 </h2>
                 <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-4">
                     <div>
-                        <label className={labelCls}>Coupon Code</label>
-                        <input className={`${inputCls} font-mono uppercase`} value={form.data.code} onChange={(e) => form.setData('code', e.target.value)} placeholder="CODEXA10" required />
-                        {form.errors.code && <p className="mt-1 text-xs font-semibold text-rose-600">{form.errors.code}</p>}
+                        <label htmlFor="admin-academy-coupons-1" className={labelCls}>Coupon Code</label>
+                        <input id="admin-academy-coupons-1" className={`${inputCls} font-mono uppercase`} value={form.data.code} onChange={(e) => form.setData('code', e.target.value)} placeholder="CODEXA10" required />
+                        {form.errors.code && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{form.errors.code}</p>}
                     </div>
                     <div>
-                        <label className={labelCls}>လျှော့ဈေး (%)</label>
-                        <input className={inputCls} type="number" min={1} max={100} value={form.data.discount_value} onChange={(e) => form.setData('discount_value', Number(e.target.value))} />
-                        {form.errors.discount_value && <p className="mt-1 text-xs font-semibold text-rose-600">{form.errors.discount_value}</p>}
+                        <label htmlFor="admin-academy-coupons-2" className={labelCls}>လျှော့ဈေး (%)</label>
+                        <input id="admin-academy-coupons-2" className={inputCls} type="number" min={1} max={100} value={form.data.discount_value} onChange={(e) => form.setData('discount_value', Number(e.target.value))} />
+                        {form.errors.discount_value && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{form.errors.discount_value}</p>}
                     </div>
                     <div>
-                        <label className={labelCls}>အသုံးပြုနိုင်သည့် အများဆုံး အကြိမ်</label>
-                        <input className={inputCls} type="number" min={1} value={form.data.usage_limit} onChange={(e) => form.setData('usage_limit', e.target.value)} placeholder="အကန့်အသတ် မရှိ" />
+                        <label htmlFor="admin-academy-coupons-3" className={labelCls}>အသုံးပြုနိုင်သည့် အများဆုံး အကြိမ်</label>
+                        <input id="admin-academy-coupons-3" className={inputCls} type="number" min={1} value={form.data.usage_limit} onChange={(e) => form.setData('usage_limit', e.target.value)} placeholder="အကန့်အသတ် မရှိ" />
                     </div>
                     <div>
-                        <label className={labelCls}>သက်တမ်းကုန်ဆုံးရက်</label>
-                        <input className={inputCls} type="date" value={form.data.expires_at} onChange={(e) => form.setData('expires_at', e.target.value)} />
+                        <label htmlFor="admin-academy-coupons-4" className={labelCls}>သက်တမ်းကုန်ဆုံးရက်</label>
+                        <input id="admin-academy-coupons-4" className={inputCls} type="date" value={form.data.expires_at} onChange={(e) => form.setData('expires_at', e.target.value)} />
                         <p className={`mt-1 text-xs ${mutedCls}`}>မရွေးချယ်ပါက သက်တမ်း မရှိပါ</p>
                     </div>
                     <div className="sm:col-span-4">
@@ -129,29 +129,29 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                     </h2>
                     <form onSubmit={submitEdit} className="mt-4 grid gap-3 sm:grid-cols-4">
                         <div>
-                            <label className={labelCls}>Coupon Code</label>
-                            <input className={`${inputCls} font-mono uppercase`} value={editForm.data.code} onChange={(e) => editForm.setData('code', e.target.value)} required />
-                            {editForm.errors.code && <p className="mt-1 text-xs font-semibold text-rose-600">{editForm.errors.code}</p>}
+                            <label htmlFor="admin-academy-coupons-5" className={labelCls}>Coupon Code</label>
+                            <input id="admin-academy-coupons-5" className={`${inputCls} font-mono uppercase`} value={editForm.data.code} onChange={(e) => editForm.setData('code', e.target.value)} required />
+                            {editForm.errors.code && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{editForm.errors.code}</p>}
                         </div>
                         <div>
-                            <label className={labelCls}>လျှော့ဈေး အမျိုးအစား</label>
-                            <select className={inputCls} value={editForm.data.discount_type} onChange={(e) => editForm.setData('discount_type', e.target.value as 'percent' | 'fixed')}>
+                            <label htmlFor="admin-academy-coupons-6" className={labelCls}>လျှော့ဈေး အမျိုးအစား</label>
+                            <select id="admin-academy-coupons-6" className={inputCls} value={editForm.data.discount_type} onChange={(e) => editForm.setData('discount_type', e.target.value as 'percent' | 'fixed')}>
                                 <option value="percent">ရာခိုင်နှုန်း (%)</option>
                                 <option value="fixed">ငွေ ပမာဏ (ကျပ်)</option>
                             </select>
                         </div>
                         <div>
-                            <label className={labelCls}>{editForm.data.discount_type === 'percent' ? 'လျှော့ဈေး (%)' : 'လျှော့ဈေး (ကျပ်)'}</label>
-                            <input className={inputCls} type="number" min={0.01} max={editForm.data.discount_type === 'percent' ? 100 : undefined} step="any" value={editForm.data.discount_value} onChange={(e) => editForm.setData('discount_value', Number(e.target.value))} />
-                            {editForm.errors.discount_value && <p className="mt-1 text-xs font-semibold text-rose-600">{editForm.errors.discount_value}</p>}
+                            <label htmlFor="admin-academy-coupons-7" className={labelCls}>{editForm.data.discount_type === 'percent' ? 'လျှော့ဈေး (%)' : 'လျှော့ဈေး (ကျပ်)'}</label>
+                            <input id="admin-academy-coupons-7" className={inputCls} type="number" min={0.01} max={editForm.data.discount_type === 'percent' ? 100 : undefined} step="any" value={editForm.data.discount_value} onChange={(e) => editForm.setData('discount_value', Number(e.target.value))} />
+                            {editForm.errors.discount_value && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{editForm.errors.discount_value}</p>}
                         </div>
                         <div>
-                            <label className={labelCls}>အသုံးပြုနိုင်သည့် အများဆုံး အကြိမ်</label>
-                            <input className={inputCls} type="number" min={1} value={editForm.data.usage_limit} onChange={(e) => editForm.setData('usage_limit', e.target.value)} placeholder="အကန့်အသတ် မရှိ" />
+                            <label htmlFor="admin-academy-coupons-8" className={labelCls}>အသုံးပြုနိုင်သည့် အများဆုံး အကြိမ်</label>
+                            <input id="admin-academy-coupons-8" className={inputCls} type="number" min={1} value={editForm.data.usage_limit} onChange={(e) => editForm.setData('usage_limit', e.target.value)} placeholder="အကန့်အသတ် မရှိ" />
                         </div>
                         <div>
-                            <label className={labelCls}>သက်တမ်းကုန်ဆုံးရက်</label>
-                            <input className={inputCls} type="date" value={editForm.data.expires_at} onChange={(e) => editForm.setData('expires_at', e.target.value)} />
+                            <label htmlFor="admin-academy-coupons-9" className={labelCls}>သက်တမ်းကုန်ဆုံးရက်</label>
+                            <input id="admin-academy-coupons-9" className={inputCls} type="date" value={editForm.data.expires_at} onChange={(e) => editForm.setData('expires_at', e.target.value)} />
                         </div>
                         <div className="flex items-end pb-2">
                             <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">

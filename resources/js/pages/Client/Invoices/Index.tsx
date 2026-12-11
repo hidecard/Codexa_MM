@@ -65,9 +65,9 @@ export default function Index({ invoices = [], filters = {}, statuses = [] }: Pr
                 </div>
                 <Button type="button" onClick={applyFilters}><Search className="size-4" /> Filter</Button>
                 {(filters.search || filters.status) && (
-                    <Link href="/client/invoices" className="pb-2 text-sm font-bold text-slate-600 hover:text-blue-700">Clear</Link>
+                    <Link href="/client/invoices" className="pb-2 text-sm font-bold text-slate-600 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">Clear</Link>
                 )}
-                <Link href="/client/payments" className="ml-auto pb-2 text-sm font-bold text-blue-700 hover:text-blue-900">Payments →</Link>
+                <Link href="/client/payments" className="ml-auto pb-2 text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">Payments →</Link>
             </div>
             <p className="mt-4 text-sm text-slate-500">{total} invoices</p>
             {items.length === 0 ? (
@@ -83,7 +83,7 @@ export default function Index({ invoices = [], filters = {}, statuses = [] }: Pr
                                         <div className="flex gap-3">
                                             <div className="rounded-xl bg-blue-50 p-3 text-blue-700"><Receipt className="size-5" /></div>
                                             <div>
-                                                <Link href={`/client/invoices/${invoice.id}`} className="text-lg font-black text-slate-950 hover:text-blue-700">{invoice.invoice_number}</Link>
+                                                <Link href={`/client/invoices/${invoice.id}`} className="text-lg font-black text-slate-950 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">{invoice.invoice_number}</Link>
                                                 <Meta>Issued {formatDate(invoice.created_at)} · Due {formatDate(invoice.due_date)}</Meta>
                                             </div>
                                         </div>
@@ -96,7 +96,7 @@ export default function Index({ invoices = [], filters = {}, statuses = [] }: Pr
                                     </div>
                                     <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
                                         <span className="text-sm text-slate-500">{invoice.payments?.length ?? 0} payments recorded</span>
-                                        <Link href={`/client/invoices/${invoice.id}`} className="text-sm font-bold text-blue-700 hover:text-blue-900">View invoice →</Link>
+                                        <Link href={`/client/invoices/${invoice.id}`} className="text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">View invoice →</Link>
                                     </div>
                                 </CardContent>
                             </PortalCard>
@@ -106,9 +106,9 @@ export default function Index({ invoices = [], filters = {}, statuses = [] }: Pr
             )}
             {lastPage > 1 && (
                 <div className="mt-8 flex items-center justify-between text-sm">
-                    {currentPage > 1 ? <Link href={pageHref(currentPage - 1)} className="font-bold text-blue-700 hover:text-blue-900">← Previous</Link> : <span />}
+                    {currentPage > 1 ? <Link href={pageHref(currentPage - 1)} className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">← Previous</Link> : <span />}
                     <span className="text-slate-500">Page {currentPage} of {lastPage}</span>
-                    {currentPage < lastPage ? <Link href={pageHref(currentPage + 1)} className="font-bold text-blue-700 hover:text-blue-900">Next →</Link> : <span />}
+                    {currentPage < lastPage ? <Link href={pageHref(currentPage + 1)} className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">Next →</Link> : <span />}
                 </div>
             )}
         </ClientPage>

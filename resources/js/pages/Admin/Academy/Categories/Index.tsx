@@ -67,8 +67,8 @@ export default function Index({ categories }: { categories?: Paged<CategoryRow> 
                     <Plus className="size-5" /> {editingId ? 'Category ပြင်ဆင်ရန်' : 'Category အသစ် ထည့်ရန်'}
                 </h2>
                 <form onSubmit={submit} className="mt-4 flex flex-wrap gap-3">
-                    <input className={`${inputCls} min-w-[220px] flex-1 sm:max-w-sm`} placeholder="Category အမည် (English)" value={name} onChange={(e) => setName(e.target.value)} required />
-                    <input className={`${inputCls} min-w-[220px] flex-1 sm:max-w-sm`} placeholder="ဖော်ပြချက် (မထည့်လည်း ရပါတယ်)" value={description} onChange={(e) => setDescription(e.target.value)} />
+                    <input aria-label="Category အမည် (English)" className={`${inputCls} min-w-[220px] flex-1 sm:max-w-sm`} placeholder="Category အမည် (English)" value={name} onChange={(e) => setName(e.target.value)} required />
+                    <input aria-label="ဖော်ပြချက် (မထည့်လည်း ရပါတယ်)" className={`${inputCls} min-w-[220px] flex-1 sm:max-w-sm`} placeholder="ဖော်ပြချက် (မထည့်လည်း ရပါတယ်)" value={description} onChange={(e) => setDescription(e.target.value)} />
                     <button type="submit" className={btnAccentCls}>
                         {editingId ? 'သိမ်းဆည်းရန်' : 'ထည့်ရန်'}
                     </button>

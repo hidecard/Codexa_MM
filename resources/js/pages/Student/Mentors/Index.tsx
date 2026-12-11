@@ -55,7 +55,7 @@ export default function Index({ mentors, mySessions }: Props) {
                                     <p className="mt-1 text-xs font-semibold text-teal-600">{m.tags}</p>
                                     <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400"><Star className="size-3.5 fill-amber-400 text-amber-400" /> {m.rating} · session {m.sessions} ကြိမ် ပြုလုပ်ပြီး</p>
                                 </div>
-                                <button onClick={() => { setMentor(m.name); setBooked(false); }} className="shrink-0 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-teal-700">Session မှာရန်</button>
+                                <button onClick={() => { setMentor(m.name); setBooked(false); }} className="shrink-0 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Session မှာရန်</button>
                             </article>
                         ))}
                     </div>
@@ -83,7 +83,7 @@ export default function Index({ mentors, mySessions }: Props) {
                                     {TIMES.map((t) => <option key={t} value={t}>{t}</option>)}
                                 </select>
                             </label>
-                            <button onClick={book} className="w-full rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700">Session မှာယူရန် (Pro Plan တွင် လစဉ် 1 ကြိမ် အခမဲ့)</button>
+                            <button onClick={book} className="w-full rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Session မှာယူရန် (Pro Plan တွင် လစဉ် 1 ကြိမ် အခမဲ့)</button>
                             {booked && <p className="rounded-xl bg-emerald-50 p-3 text-sm font-bold text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300">Session ကြိုတင်မှာယူပြီးပါပြီ — Zoom link ကို Messages ထဲ ပို့ထားပါတယ်</p>}
                         </div>
 

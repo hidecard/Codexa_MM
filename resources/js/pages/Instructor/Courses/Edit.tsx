@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { ChevronLeft, ChevronDown, Eye, Plus, Trash2 } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
@@ -28,6 +28,7 @@ type Course = {
 };
 
 function LessonRow({ courseId, moduleId, lesson }: { courseId: number; moduleId: number; lesson: Lesson }) {
+    const uid = useId();
     const [editing, setEditing] = useState(false);
     const form = useForm({ title: lesson.title, content: lesson.content ?? '', duration: lesson.duration, position: lesson.position, type: lesson.type, is_free: lesson.is_free });
     const save = (e: FormEvent) => {
@@ -47,10 +48,10 @@ function LessonRow({ courseId, moduleId, lesson }: { courseId: number; moduleId:
                     <span className={mutedCls}>{lesson.duration} မိနစ်</span>
                 </div>
                 <div className="flex gap-2">
-                    <button type="button" className="font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-300" onClick={() => setEditing(true)}>
+                    <button type="button" className="font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500" onClick={() => setEditing(true)}>
                         ပြင်ရန်
                     </button>
-                    <button type="button" className="font-semibold text-rose-600 hover:text-rose-700" onClick={del}>
+                    <button type="button" className="font-semibold text-rose-600 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500" onClick={del}>
                         ဖျက်ရန်
                     </button>
                 </div>
@@ -62,8 +63,8 @@ function LessonRow({ courseId, moduleId, lesson }: { courseId: number; moduleId:
             <form onSubmit={save} className="grid gap-3 sm:grid-cols-2">
                 <Input label="သင်ခန်းစာ ခေါင်းစဉ်" value={form.data.title} onChange={(e) => form.setData('title', e.target.value)} />
                 <div>
-                    <label className={labelCls}>အမျိုးအစား</label>
-                    <select className={inputCls} value={form.data.type} onChange={(e) => form.setData('type', e.target.value)}>
+                    <label htmlFor={`${uid}-field-1`} className={labelCls}>အမျိုးအစား</label>
+                    <select id={`${uid}-field-1`} className={inputCls} value={form.data.type} onChange={(e) => form.setData('type', e.target.value)}>
                         <option value="video">Video</option>
                         <option value="text">Text</option>
                         <option value="quiz">Quiz</option>
@@ -73,8 +74,8 @@ function LessonRow({ courseId, moduleId, lesson }: { courseId: number; moduleId:
                 <Input label="ကြာချိန် (မိနစ်)" type="number" min={0} value={form.data.duration} onChange={(e) => form.setData('duration', Number(e.target.value))} />
                 <Input label="အစီအစဉ်" type="number" min={1} value={form.data.position} onChange={(e) => form.setData('position', Number(e.target.value))} />
                 <div className="sm:col-span-2">
-                    <label className={labelCls}>အကြောင်းအရာ / Video URL</label>
-                    <Textarea rows={2} value={form.data.content} onChange={(e) => form.setData('content', e.target.value)} />
+                    <label htmlFor={`${uid}-field-2`} className={labelCls}>အကြောင်းအရာ / Video URL</label>
+                    <Textarea id={`${uid}-field-2`} rows={2} value={form.data.content} onChange={(e) => form.setData('content', e.target.value)} />
                 </div>
                 <label className={cn('flex items-center gap-2 text-sm font-medium', mutedCls)}>
                     <input type="checkbox" checked={form.data.is_free} onChange={(e) => form.setData('is_free', e.target.checked)} /> အခမဲ့ ကြည့်ခွင့်
@@ -93,6 +94,7 @@ function LessonRow({ courseId, moduleId, lesson }: { courseId: number; moduleId:
 }
 
 function ModuleBlock({ courseId, module }: { courseId: number; module: Module }) {
+    const uid = useId();
     const [open, setOpen] = useState(true);
     const modForm = useForm({ title: module.title, description: module.description ?? '', position: module.position });
     const lessonForm = useForm({ title: '', content: '', duration: 0, position: (module.lessons.length || 0) + 1, type: 'video', is_free: false });
@@ -110,7 +112,7 @@ function ModuleBlock({ courseId, module }: { courseId: number; module: Module })
     return (
         <LmsCard className="p-5">
             <div className="flex items-center justify-between gap-3">
-                <button type="button" onClick={() => setOpen(!open)} className="flex items-center gap-2 text-left">
+                <button aria-expanded={open} type="button" onClick={() => setOpen(!open)} className="flex items-center gap-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                     <ChevronDown className={cn('size-4 transition', mutedCls, !open && '-rotate-90')} />
                     <span>
                         <span className={`block text-sm font-semibold ${mutedCls}`}>အခန်း {module.position}</span>
@@ -127,8 +129,8 @@ function ModuleBlock({ courseId, module }: { courseId: number; module: Module })
                         <Input label="အခန်း ခေါင်းစဉ်" value={modForm.data.title} onChange={(e) => modForm.setData('title', e.target.value)} error={modForm.errors.title} />
                         <Input label="အစီအစဉ်" type="number" min={1} value={modForm.data.position} onChange={(e) => modForm.setData('position', Number(e.target.value))} />
                         <div className="sm:col-span-2">
-                            <label className={labelCls}>ဖော်ပြချက်</label>
-                            <Textarea rows={2} value={modForm.data.description} onChange={(e) => modForm.setData('description', e.target.value)} />
+                            <label htmlFor={`${uid}-field-3`} className={labelCls}>ဖော်ပြချက်</label>
+                            <Textarea id={`${uid}-field-3`} rows={2} value={modForm.data.description} onChange={(e) => modForm.setData('description', e.target.value)} />
                         </div>
                         <div className="sm:col-span-2">
                             <button type="submit" className={btnAccentCls} disabled={modForm.processing}>
@@ -152,8 +154,8 @@ function ModuleBlock({ courseId, module }: { courseId: number; module: Module })
                             <p className={`text-sm font-bold sm:col-span-2 ${inkCls}`}>သင်ခန်းစာ အသစ် ထည့်ရန်</p>
                             <Input label="ခေါင်းစဉ်" value={lessonForm.data.title} onChange={(e) => lessonForm.setData('title', e.target.value)} error={lessonForm.errors.title} required />
                             <div>
-                                <label className={labelCls}>အမျိုးအစား</label>
-                                <select className={inputCls} value={lessonForm.data.type} onChange={(e) => lessonForm.setData('type', e.target.value)}>
+                                <label htmlFor={`${uid}-field-4`} className={labelCls}>အမျိုးအစား</label>
+                                <select id={`${uid}-field-4`} className={inputCls} value={lessonForm.data.type} onChange={(e) => lessonForm.setData('type', e.target.value)}>
                                     <option value="video">Video</option>
                                     <option value="text">Text</option>
                                     <option value="quiz">Quiz</option>
@@ -163,8 +165,8 @@ function ModuleBlock({ courseId, module }: { courseId: number; module: Module })
                             <Input label="ကြာချိန် (မိနစ်)" type="number" min={0} value={lessonForm.data.duration} onChange={(e) => lessonForm.setData('duration', Number(e.target.value))} />
                             <Input label="အစီအစဉ်" type="number" min={1} value={lessonForm.data.position} onChange={(e) => lessonForm.setData('position', Number(e.target.value))} />
                             <div className="sm:col-span-2">
-                                <label className={labelCls}>အကြောင်းအရာ / Video URL</label>
-                                <Textarea rows={2} value={lessonForm.data.content} onChange={(e) => lessonForm.setData('content', e.target.value)} />
+                                <label htmlFor={`${uid}-field-5`} className={labelCls}>အကြောင်းအရာ / Video URL</label>
+                                <Textarea id={`${uid}-field-5`} rows={2} value={lessonForm.data.content} onChange={(e) => lessonForm.setData('content', e.target.value)} />
                             </div>
                             <label className={cn('flex items-center gap-2 text-sm font-medium', mutedCls)}>
                                 <input type="checkbox" checked={lessonForm.data.is_free} onChange={(e) => lessonForm.setData('is_free', e.target.checked)} /> အခမဲ့ ကြည့်ခွင့်
@@ -244,8 +246,8 @@ export default function Edit({ course, categories = [] }: { course: Course; cate
                         <div className="grid gap-5 sm:grid-cols-2">
                             <Input label="Slug" value={data.slug} onChange={(e) => setData('slug', e.target.value)} error={errors.slug} />
                             <div>
-                                <label className={labelCls}>Category</label>
-                                <select className={inputCls} value={data.category_id} onChange={(e) => setData('category_id', Number(e.target.value))}>
+                                <label htmlFor="instructor-courses-edit-6" className={labelCls}>Category</label>
+                                <select id="instructor-courses-edit-6" className={inputCls} value={data.category_id} onChange={(e) => setData('category_id', Number(e.target.value))}>
                                     {categories.map((c) => (
                                         <option key={c.id} value={c.id}>
                                             {c.name}
@@ -256,13 +258,13 @@ export default function Edit({ course, categories = [] }: { course: Course; cate
                         </div>
                         <Input label="အကျဉ်းချုပ် ဖော်ပြချက်" value={data.short_description} onChange={(e) => setData('short_description', e.target.value)} error={errors.short_description} />
                         <div>
-                            <label className={labelCls}>အသေးစိတ် ဖော်ပြချက်</label>
-                            <Textarea rows={5} value={data.description} onChange={(e) => setData('description', e.target.value)} />
+                            <label htmlFor="instructor-courses-edit-7" className={labelCls}>အသေးစိတ် ဖော်ပြချက်</label>
+                            <Textarea id="instructor-courses-edit-7" rows={5} value={data.description} onChange={(e) => setData('description', e.target.value)} />
                         </div>
                         <div className="grid gap-5 sm:grid-cols-3">
                             <div>
-                                <label className={labelCls}>ဈေးနှုန်း အမျိုးအစား</label>
-                                <select className={inputCls} value={data.pricing_type} onChange={(e) => setData('pricing_type', e.target.value)}>
+                                <label htmlFor="instructor-courses-edit-8" className={labelCls}>ဈေးနှုန်း အမျိုးအစား</label>
+                                <select id="instructor-courses-edit-8" className={inputCls} value={data.pricing_type} onChange={(e) => setData('pricing_type', e.target.value)}>
                                     <option value="free">အခမဲ့ (Free)</option>
                                     <option value="paid">ပေးချေရမည် (Paid)</option>
                                     <option value="package">Package</option>
@@ -270,8 +272,8 @@ export default function Edit({ course, categories = [] }: { course: Course; cate
                             </div>
                             <Input label="ဈေးနှုန်း (ကျပ်)" type="number" min={0} value={data.price} onChange={(e) => setData('price', Number(e.target.value))} error={errors.price} />
                             <div>
-                                <label className={labelCls}>အခြေအနေ</label>
-                                <select className={inputCls} value={data.status} onChange={(e) => setData('status', e.target.value)}>
+                                <label htmlFor="instructor-courses-edit-9" className={labelCls}>အခြေအနေ</label>
+                                <select id="instructor-courses-edit-9" className={inputCls} value={data.status} onChange={(e) => setData('status', e.target.value)}>
                                     <option value="draft">Draft</option>
                                     <option value="published">Published</option>
                                     <option value="archived">Archived</option>
@@ -280,8 +282,8 @@ export default function Edit({ course, categories = [] }: { course: Course; cate
                         </div>
                         <div className="grid gap-5 sm:grid-cols-3">
                             <div>
-                                <label className={labelCls}>အဆင့်</label>
-                                <select className={inputCls} value={data.level} onChange={(e) => setData('level', e.target.value)}>
+                                <label htmlFor="instructor-courses-edit-10" className={labelCls}>အဆင့်</label>
+                                <select id="instructor-courses-edit-10" className={inputCls} value={data.level} onChange={(e) => setData('level', e.target.value)}>
                                     <option value="beginner">Beginner</option>
                                     <option value="intermediate">Intermediate</option>
                                     <option value="advanced">Advanced</option>
@@ -314,8 +316,8 @@ export default function Edit({ course, categories = [] }: { course: Course; cate
                             <Input label="ခေါင်းစဉ်" value={moduleForm.data.title} onChange={(e) => moduleForm.setData('title', e.target.value)} error={moduleForm.errors.title} required />
                             <Input label="အစီအစဉ်" type="number" min={1} value={moduleForm.data.position} onChange={(e) => moduleForm.setData('position', Number(e.target.value))} />
                             <div className="sm:col-span-2">
-                                <label className={labelCls}>ဖော်ပြချက်</label>
-                                <Textarea rows={2} value={moduleForm.data.description} onChange={(e) => moduleForm.setData('description', e.target.value)} />
+                                <label htmlFor="instructor-courses-edit-11" className={labelCls}>ဖော်ပြချက်</label>
+                                <Textarea id="instructor-courses-edit-11" rows={2} value={moduleForm.data.description} onChange={(e) => moduleForm.setData('description', e.target.value)} />
                             </div>
                             <div className="sm:col-span-2">
                                 <button type="submit" className={btnAccentCls} disabled={moduleForm.processing}>

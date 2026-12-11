@@ -22,8 +22,9 @@ class RefundRequestController extends Controller
             ->with('coursePayment.course:id,title')
             ->whereHas('coursePayment', fn ($q) => $q->where('student_id', $user->id))
             ->latest()
-            ->get()
-            ->map(function (Refund $r) {
+            ->paginate(50)
+            ->withQueryString()
+            ->through(function (Refund $r) {
                 [$reason, $detail] = array_pad(explode("\n\n", $r->reason ?? '', 2), 2, null);
 
                 return [
@@ -37,7 +38,7 @@ class RefundRequestController extends Controller
                     'status' => $r->status,
                     'adminNote' => null,
                 ];
-            })->values();
+            });
 
         // Approved payments the student can still ask a refund for (no open
         // or approved refund already filed for that payment).

@@ -31,7 +31,7 @@ export default function Index() {
     const rec = RECOMMENDATIONS[topics[0] ?? ''] ?? RECOMMENDATIONS['Web Development'];
 
     const optionBtn = (selected: boolean) =>
-        `w-full rounded-2xl border p-4 text-left transition ${selected ? 'border-teal-500 bg-teal-50 ring-1 ring-teal-500 dark:bg-teal-900/20' : 'border-slate-200 bg-white hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-teal-600'}`;
+        `w-full rounded-2xl border p-4 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${selected ? 'border-teal-500 bg-teal-50 ring-1 ring-teal-500 dark:bg-teal-900/20' : 'border-slate-200 bg-white hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-teal-600'}`;
 
     if (done) {
         return (
@@ -45,17 +45,17 @@ export default function Index() {
                     </p>
                     <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 text-left dark:border-slate-800 dark:bg-slate-900">
                         <p className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white"><Target className="size-5 text-teal-600" /> သင့်အတွက် အကြံပြုထားသော လမ်းကြောင်း</p>
-                        <Link href={rec.href} className="mt-2 block text-lg font-extrabold text-teal-700 hover:text-teal-800 dark:text-teal-300">{rec.path}</Link>
+                        <Link href={rec.href} className="mt-2 block text-lg font-extrabold text-teal-700 hover:text-teal-800 dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">{rec.path}</Link>
                         <p className="mt-3 text-sm font-bold text-slate-500 dark:text-slate-400">စတင် သင်ယူရန် သင်တန်းများ</p>
                         <ul className="mt-2 space-y-2">
                             {rec.courses.map((c) => (
-                                <li key={c.title}><Link href={c.href} className="text-sm font-bold text-slate-900 hover:text-teal-700 dark:text-white">→ {c.title}</Link></li>
+                                <li key={c.title}><Link href={c.href} className="text-sm font-bold text-slate-900 hover:text-teal-700 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">→ {c.title}</Link></li>
                             ))}
                         </ul>
                     </div>
                     <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
-                        <Link href="/student/dashboard" className="rounded-xl bg-teal-600 px-6 py-3 text-sm font-bold text-white hover:bg-teal-700">Dashboard သို့ သွားရန်</Link>
-                        <Link href={rec.href} className="rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">လမ်းကြောင်း ကြည့်ရန်</Link>
+                        <Link href="/student/dashboard" className="rounded-xl bg-teal-600 px-6 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Dashboard သို့ သွားရန်</Link>
+                        <Link href={rec.href} className="rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">လမ်းကြောင်း ကြည့်ရန်</Link>
                     </div>
                 </div>
             </LmsShell>
@@ -80,7 +80,7 @@ export default function Index() {
                             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ရည်မှန်းချက် တစ်ခုကို ရွေးချယ်ပါ</p>
                             <div className="mt-5 grid gap-3">
                                 {GOALS.map((g) => (
-                                    <button key={g} onClick={() => setGoal(g)} className={optionBtn(goal === g)}>
+                                    <button aria-pressed={goal === g} key={g} onClick={() => setGoal(g)} className={optionBtn(goal === g)}>
                                         <span className="flex items-center justify-between gap-3">
                                             <span className="font-bold text-slate-900 dark:text-white">{g}</span>
                                             {goal === g && <CheckCircle2 className="size-5 shrink-0 text-teal-600" />}
@@ -96,7 +96,7 @@ export default function Index() {
                             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">မှန်ကန်သော အဆင့်ကို ရွေးချယ်ပါ — သင်တန်း အကြံပြုချက်အတွက် အသုံးပြုပါမည်</p>
                             <div className="mt-5 grid gap-3">
                                 {LEVELS.map((l) => (
-                                    <button key={l} onClick={() => setLevel(l)} className={optionBtn(level === l)}>
+                                    <button aria-pressed={level === l} key={l} onClick={() => setLevel(l)} className={optionBtn(level === l)}>
                                         <span className="flex items-center justify-between gap-3">
                                             <span className="font-bold text-slate-900 dark:text-white">{l}</span>
                                             {level === l && <CheckCircle2 className="size-5 shrink-0 text-teal-600" />}
@@ -112,7 +112,7 @@ export default function Index() {
                             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">တစ်ခုထက် ပိုရွေးနိုင်ပါသည်</p>
                             <div className="mt-5 grid grid-cols-2 gap-3">
                                 {TOPICS.map((t) => (
-                                    <button key={t} onClick={() => toggleTopic(t)} className={optionBtn(topics.includes(t))}>
+                                    <button aria-pressed={topics.includes(t)} key={t} onClick={() => toggleTopic(t)} className={optionBtn(topics.includes(t))}>
                                         <span className="flex items-center justify-between gap-3">
                                             <span className="font-bold text-slate-900 dark:text-white">{t}</span>
                                             {topics.includes(t) && <CheckCircle2 className="size-5 shrink-0 text-teal-600" />}
@@ -128,7 +128,7 @@ export default function Index() {
                             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">နေ့စဉ် ရည်မှန်းချက်ကို သတ်မှတ်ပါ — streak ထိန်းရန် အထောက်အကူ ပြုပါမည်</p>
                             <div className="mt-5 grid grid-cols-2 gap-3">
                                 {DAILY.map((d) => (
-                                    <button key={d} onClick={() => setDaily(d)} className={optionBtn(daily === d)}>
+                                    <button aria-pressed={daily === d} key={d} onClick={() => setDaily(d)} className={optionBtn(daily === d)}>
                                         <span className="flex items-center justify-between gap-3">
                                             <span className="font-bold text-slate-900 dark:text-white">{d}</span>
                                             {daily === d && <CheckCircle2 className="size-5 shrink-0 text-teal-600" />}
@@ -141,14 +141,14 @@ export default function Index() {
 
                     <div className="mt-8 flex items-center justify-between">
                         {step > 1 ? (
-                            <button onClick={() => setStep((s) => s - 1)} className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"><ChevronLeft className="size-4" /> ယခင်</button>
+                            <button onClick={() => setStep((s) => s - 1)} className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><ChevronLeft className="size-4" /> ယခင်</button>
                         ) : (
-                            <Link href="/student/dashboard" className="text-sm font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400">နောက်မှ လုပ်ရန်</Link>
+                            <Link href="/student/dashboard" className="text-sm font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">နောက်မှ လုပ်ရန်</Link>
                         )}
                         {step < 4 ? (
-                            <button onClick={() => setStep((s) => s + 1)} disabled={!canNext} className="inline-flex items-center gap-1 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50">ဆက်သွားရန် <ChevronRight className="size-4" /></button>
+                            <button onClick={() => setStep((s) => s + 1)} disabled={!canNext} className="inline-flex items-center gap-1 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ဆက်သွားရန် <ChevronRight className="size-4" /></button>
                         ) : (
-                            <button onClick={() => setDone(true)} disabled={!canNext} className="inline-flex items-center gap-1 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50">ပြီးဆုံးပြီး စတင်ရန် <Rocket className="size-4" /></button>
+                            <button onClick={() => setDone(true)} disabled={!canNext} className="inline-flex items-center gap-1 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ပြီးဆုံးပြီး စတင်ရန် <Rocket className="size-4" /></button>
                         )}
                     </div>
                 </div>

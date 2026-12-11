@@ -18,7 +18,7 @@ export default function Index({ categories }: { categories: Paginated<Category> 
             description={`${categories.total} categories, ordered by position`}
             actions={
                 <>
-                    <Link href="/admin/solutions/services" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50 dark:border-[#1e2c52] dark:bg-[#0d1730] dark:text-[#e9eefb] dark:hover:bg-[#12234a]">
+                    <Link href="/admin/solutions/services" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50 dark:border-[#1e2c52] dark:bg-[#0d1730] dark:text-[#e9eefb] dark:hover:bg-[#12234a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                         ← Services
                     </Link>
                     <CreateLink href="/admin/solutions/services/categories/create" label="New category" />
@@ -44,7 +44,7 @@ export default function Index({ categories }: { categories: Paginated<Category> 
                                 <StatusPill status={category.is_active ? 'active' : 'inactive'} />
                             </td>
                             <td className={`${tdCls} text-right`}>
-                                <Link href={`/admin/solutions/services/categories/${category.id}/edit`} className="text-sm font-bold text-teal-700 hover:underline dark:text-teal-300">
+                                <Link href={`/admin/solutions/services/categories/${category.id}/edit`} className="text-sm font-bold text-teal-700 hover:underline dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                     Edit
                                 </Link>
                             </td>

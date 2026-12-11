@@ -261,10 +261,10 @@ test('api key list responses expose only the last 4 characters', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/Academy/Integrations/Index')
-            ->has('keys', 1)
-            ->missing('keys.0.key_value')
-            ->where('keys.0.last4', substr($plain, -4))
-            ->where('keys.0.provider', 'youtube'));
+            ->has('keys.data', 1)
+            ->missing('keys.data.0.key_value')
+            ->where('keys.data.0.last4', substr($plain, -4))
+            ->where('keys.data.0.provider', 'youtube'));
 });
 
 test('api keys can be regenerated, revoked, reactivated and deleted', function () {

@@ -64,11 +64,11 @@ export default function Show({ course, monthlyShare, courseEarnings, payouts }: 
                         <table className="w-full text-sm">
                             <thead>
                                 <tr className={`border-b border-slate-200 text-left dark:border-[#1e2c52] ${mutedCls}`}>
-                                    <th className="py-2 pr-3 font-semibold">သင်တန်း</th>
-                                    <th className="py-2 pr-3 font-semibold">ဈေးနှုန်း</th>
-                                    <th className="py-2 pr-3 font-semibold">ကျောင်းသား</th>
-                                    <th className="py-2 pr-3 font-semibold">ရောင်းရငွေ</th>
-                                    <th className="py-2 font-semibold">ခွဲဝေငွေ (50%)</th>
+                                    <th scope="col" className="py-2 pr-3 font-semibold">သင်တန်း</th>
+                                    <th scope="col" className="py-2 pr-3 font-semibold">ဈေးနှုန်း</th>
+                                    <th scope="col" className="py-2 pr-3 font-semibold">ကျောင်းသား</th>
+                                    <th scope="col" className="py-2 pr-3 font-semibold">ရောင်းရငွေ</th>
+                                    <th scope="col" className="py-2 font-semibold">ခွဲဝေငွေ (50%)</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100 dark:divide-[#18264a]">

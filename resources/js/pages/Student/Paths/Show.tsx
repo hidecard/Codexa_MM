@@ -17,7 +17,7 @@ export default function Show({ path }: { path: Path }) {
     return (
         <LmsShell title="သင်ယူမှု လမ်းကြောင်း" nav="student">
             <Head title={item.title} />
-            <Link href="/student/paths" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300"><ChevronLeft className="size-4" /> လမ်းကြောင်းများ အားလုံး</Link>
+            <Link href="/student/paths" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><ChevronLeft className="size-4" /> လမ်းကြောင်းများ အားလုံး</Link>
 
             <div className="mt-4 overflow-hidden rounded-3xl text-white" style={{ background: item.grad }}>
                 <div className="flex flex-col gap-5 p-6 sm:flex-row sm:p-8">
@@ -35,10 +35,10 @@ export default function Show({ path }: { path: Path }) {
                             <span className="text-sm font-extrabold">{pct}%</span>
                         </div>
                         <div className="mt-5 flex flex-wrap gap-2.5">
-                            <button onClick={toggleJoin} className={`rounded-xl px-5 py-2.5 text-sm font-bold ${joined ? 'bg-white text-slate-900' : 'bg-teal-600 text-white hover:bg-teal-500'}`}>
+                            <button aria-pressed={joined} onClick={toggleJoin} className={`rounded-xl px-5 py-2.5 text-sm font-bold ${joined ? 'bg-white text-slate-900' : 'bg-teal-600 text-white hover:bg-teal-500'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}>
                                 {joined ? 'လိုက်နာနေဆဲ ✓' : 'လမ်းကြောင်း လိုက်နာရန်'}
                             </button>
-                            {next && <Link href={`/student/courses/${next.id}/learn`} className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10"><PlayCircle className="size-4" /> နောက်သင်တန်း: {next.title}</Link>}
+                            {next && <Link href={`/student/courses/${next.id}/learn`} className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><PlayCircle className="size-4" /> နောက်သင်တန်း: {next.title}</Link>}
                         </div>
                     </div>
                 </div>
@@ -55,15 +55,15 @@ export default function Show({ path }: { path: Path }) {
                                     {i < item.steps.length - 1 && <span className="mt-1 w-0.5 flex-1 bg-slate-200 dark:bg-slate-700" />}
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                    <p className="text-xs font-bold text-slate-400">အဆင့် {i + 1}</p>
-                                    <Link href={`/courses/${st.slug}`} className="font-extrabold text-slate-900 hover:text-teal-700 dark:text-white">{st.title}</Link>
+                                    <p className="text-xs font-bold text-slate-500 dark:text-slate-400">အဆင့် {i + 1}</p>
+                                    <Link href={`/courses/${st.slug}`} className="font-extrabold text-slate-900 hover:text-teal-700 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">{st.title}</Link>
                                     <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{st.lessons} သင်ခန်းစာ · {st.hours} နာရီ</p>
                                     <div className="mt-2 flex items-center gap-3">
                                         <div className="flex-1"><ProgressBar value={st.progress} tone="teal" /></div>
                                         <span className="text-xs font-extrabold text-teal-700 dark:text-teal-300">{st.progress}%</span>
                                     </div>
                                 </div>
-                                <Link href={`/student/courses/${st.id}/learn`} className="shrink-0 self-center rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">ဖွင့်ရန်</Link>
+                                <Link href={`/student/courses/${st.id}/learn`} className="shrink-0 self-center rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ဖွင့်ရန်</Link>
                             </li>
                         ))}
                     </ol>

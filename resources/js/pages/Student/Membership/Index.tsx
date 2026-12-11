@@ -40,24 +40,24 @@ export default function Index({ currentPlan = 'Pro', cycle = 'yearly', renewDate
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                        <button onClick={() => setAutoRenew((v) => !v)} className="rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/20">
+                        <button aria-pressed={autoRenew} onClick={() => setAutoRenew((v) => !v)} className="rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                             {autoRenew ? 'အလိုအလျောက် တိုးခြင်း ပိတ်ရန်' : 'အလိုအလျောက် တိုးခြင်း ဖွင့်ရန်'}
                         </button>
                         {!cancelled ? (
-                            <button onClick={() => setCancelled(true)} className="rounded-xl border border-white/20 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/10">Plan ဖျက်သိမ်းရန်</button>
+                            <button onClick={() => setCancelled(true)} className="rounded-xl border border-white/20 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Plan ဖျက်သိမ်းရန်</button>
                         ) : (
-                            <button onClick={() => setCancelled(false)} className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-500">ဖျက်သိမ်းမှု ပြန်ရုပ်သိမ်းရန်</button>
+                            <button onClick={() => setCancelled(false)} className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ဖျက်သိမ်းမှု ပြန်ရုပ်သိမ်းရန်</button>
                         )}
                     </div>
                 </div>
             </div>
 
             <div className="mt-8 flex items-center justify-center gap-3">
-                <span className={`text-sm font-bold ${billing === 'monthly' ? 'text-slate-900 dark:text-white' : 'text-slate-400'}`}>လစဉ်</span>
-                <button onClick={() => setBilling((b) => (b === 'monthly' ? 'yearly' : 'monthly'))} className="relative h-7 w-13 rounded-full bg-teal-600" aria-label="toggle billing">
+                <span className={`text-sm font-bold ${billing === 'monthly' ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'}`}>လစဉ်</span>
+                <button type="button" role="switch" aria-checked={billing === 'yearly'} onClick={() => setBilling((b) => (b === 'monthly' ? 'yearly' : 'monthly'))} className="relative h-7 w-13 rounded-full bg-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2" aria-label="နှစ်စဉ် ငွေပေးချေမှု">
                     <span className={`absolute top-1 size-5 rounded-full bg-white shadow transition-all ${billing === 'yearly' ? 'left-7' : 'left-1'}`} />
                 </button>
-                <span className={`text-sm font-bold ${billing === 'yearly' ? 'text-slate-900 dark:text-white' : 'text-slate-400'}`}>နှစ်စဉ် <span className="ml-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">2 လ အခမဲ့</span></span>
+                <span className={`text-sm font-bold ${billing === 'yearly' ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'}`}>နှစ်စဉ် <span className="ml-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">2 လ အခမဲ့</span></span>
             </div>
 
             <div className="mt-6 grid gap-4 lg:grid-cols-3">
@@ -80,7 +80,7 @@ export default function Index({ currentPlan = 'Pro', cycle = 'yearly', renewDate
                             <button
                                 onClick={() => { setPlan(p.name); setCancelled(false); }}
                                 disabled={isCurrent}
-                                className={`mt-6 rounded-xl px-5 py-3 text-sm font-bold ${isCurrent ? 'cursor-default bg-slate-100 text-slate-500 dark:bg-slate-800' : p.popular ? 'bg-teal-600 text-white hover:bg-teal-700' : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'}`}
+                                className={`mt-6 rounded-xl px-5 py-3 text-sm font-bold ${isCurrent ? 'cursor-default bg-slate-100 text-slate-500 dark:bg-slate-800' : p.popular ? 'bg-teal-600 text-white hover:bg-teal-700' : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                             >
                                 {isCurrent ? 'လက်ရှိ Plan' : p.name === 'Free' ? 'Free သို့ ပြန်သွားရန်' : `${p.name} သို့ အဆင့်မြှင့်ရန်`}
                             </button>
@@ -90,7 +90,7 @@ export default function Index({ currentPlan = 'Pro', cycle = 'yearly', renewDate
             </div>
 
             <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
-                ငွေပေးချေမှု မှတ်တမ်းကို <Link href="/student/payments" className="font-bold text-teal-600">ငွေပေးချေမှု စာမျက်နှာ</Link> တွင် ကြည့်နိုင်ပါသည်။
+                ငွေပေးချေမှု မှတ်တမ်းကို <Link href="/student/payments" className="font-bold text-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ငွေပေးချေမှု စာမျက်နှာ</Link> တွင် ကြည့်နိုင်ပါသည်။
             </p>
         </LmsShell>
     );

@@ -31,14 +31,14 @@ export default function Learn({ course, modules = [], progress = { completed: 0,
             <LmsShell title="သင်တန်း" nav="student">
                 <Head title="Learn" />
                 <p className="text-slate-500 dark:text-slate-400">သင်တန်း မတွေ့ပါ။</p>
-                <Link href="/student/my-courses" className="mt-4 inline-block text-sm font-bold text-teal-600">သင်တန်းများ သို့ ပြန်သွားရန်</Link>
+                <Link href="/student/my-courses" className="mt-4 inline-block text-sm font-bold text-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သင်တန်းများ သို့ ပြန်သွားရန်</Link>
             </LmsShell>
         );
     }
     return (
         <LmsShell title={course.title} nav="student">
             <Head title={`Learn · ${course.title}`} />
-            <Link href="/student/my-courses" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300"><ChevronLeft className="size-4" /> ကျွန်ုပ်၏ သင်တန်းများ</Link>
+            <Link href="/student/my-courses" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><ChevronLeft className="size-4" /> ကျွန်ုပ်၏ သင်တန်းများ</Link>
             <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{course.title}</h1>
             {course.short_description && <p className="mt-1 max-w-2xl text-sm text-slate-500 dark:text-slate-400">{course.short_description}</p>}
 
@@ -46,7 +46,7 @@ export default function Learn({ course, modules = [], progress = { completed: 0,
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <p className="font-bold text-slate-900 dark:text-white">တိုးတက်မှု: {progress.completed}/{progress.total} သင်ခန်းစာ · {progress.percent}%</p>
                     {nextLessonId ? (
-                        <Link href={`/student/courses/${course.id}/lessons/${nextLessonId}`} className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700">
+                        <Link href={`/student/courses/${course.id}/lessons/${nextLessonId}`} className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                             <PlayCircle className="size-4" /> {progress.completed === 0 ? 'စတင် သင်ယူရန်' : 'ဆက်လက် သင်ယူရန်'}
                         </Link>
                     ) : progress.percent === 100 ? (
@@ -62,20 +62,20 @@ export default function Learn({ course, modules = [], progress = { completed: 0,
                     const isOpen = open[m.id] ?? false;
                     return (
                         <section key={m.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-                            <button onClick={() => setOpen((o) => ({ ...o, [m.id]: !o[m.id] }))} className="flex w-full items-start gap-3 p-5 text-left hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                            <button aria-expanded={isOpen} onClick={() => setOpen((o) => ({ ...o, [m.id]: !o[m.id] }))} className="flex w-full items-start gap-3 p-5 text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                 <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-teal-50 text-sm font-black text-teal-700 dark:bg-teal-900/30 dark:text-teal-300">{m.position}</span>
                                 <span className="flex-1">
                                     <span className="block text-lg font-extrabold text-slate-900 dark:text-white">{m.title}</span>
                                     {m.description && <span className="mt-0.5 block text-sm text-slate-500 dark:text-slate-400">{m.description}</span>}
                                     <span className="mt-1 block text-xs font-semibold text-slate-500 dark:text-slate-400">{done}/{m.lessons.length} သင်ခန်းစာ ပြီးစီး</span>
                                 </span>
-                                <ChevronDown className={`mt-1 size-5 shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                                <ChevronDown className={`mt-1 size-5 shrink-0 text-slate-500 dark:text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                             </button>
                             {isOpen && (
                                 <ul className="divide-y divide-slate-100 border-t border-slate-100 dark:divide-slate-800 dark:border-slate-800">
                                     {m.lessons.map((l) => (
                                         <li key={l.id}>
-                                            <Link href={`/student/courses/${course.id}/lessons/${l.id}`} className="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                                            <Link href={`/student/courses/${course.id}/lessons/${l.id}`} className="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                                 <span className="flex items-center gap-3">
                                                     {l.is_completed ? <CheckCircle2 className="size-5 shrink-0 text-emerald-600" /> : <span className="grid size-5 shrink-0 place-items-center">{typeIcon(l.type)}</span>}
                                                     <span className="font-semibold text-slate-800 hover:text-teal-700 dark:text-slate-100">{l.title}</span>

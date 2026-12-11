@@ -3,10 +3,11 @@ import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatDate, formatKyat } from '@/lib/format';
 import { RotateCcw } from 'lucide-react';
+import { Pager, type Paged } from '@/components/shared/pager';
 
 type Refund = { id: number; course: string; amount: number; method: string; reason: string; detail?: string | null; date?: string | null; status: 'pending' | 'approved' | 'rejected' | 'processed' | string; adminNote?: string | null };
 type Payment = { id: number; course: string; amount: number; method: string; date?: string | null };
-type Props = { refunds?: Refund[]; payments?: Payment[]; flash?: { success?: string | null } };
+type Props = { refunds?: Paged<Refund>; payments?: Payment[]; flash?: { success?: string | null } };
 
 const REASONS = ['မှားယွင်း ဝယ်ယူမိပါတယ်', 'အချိန် မပေးနိုင်တော့ပါ', 'နည်းပညာ ပြဿနာကြောင့် ကြည့်မရပါ', 'သင်တန်း အကြောင်းအရာ မျှော်လင့်ထားသလို မဟုတ်ပါ', 'အခြား'];
 
@@ -16,7 +17,8 @@ function statusBadge(status: string) {
     return <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">စောင့်နေဆဲ</span>;
 }
 
-export default function Index({ refunds = [], payments = [] }: Props) {
+export default function Index({ refunds: refundsPage, payments = [] }: Props) {
+    const refunds = refundsPage?.data ?? [];
     const { flash } = usePage<Props>().props;
     const [showForm, setShowForm] = useState(false);
     const { data, setData, post, processing, errors } = useForm({
@@ -53,7 +55,7 @@ export default function Index({ refunds = [], payments = [] }: Props) {
                     <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl"><RotateCcw className="size-7 text-teal-600" /> ငွေပြန်အမ်းရန် တောင်းဆိုမှု</h1>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သင်တန်း ဝယ်ပြီး 7 ရက်အတွင်း၊ သင်ခန်းစာ 20% ထက် ပိုမကြည့်ရသေးရင် ငွေအပြည့် ပြန်အမ်းပေးပါတယ်</p>
                 </div>
-                <button onClick={() => setShowForm((s) => !s)} disabled={payments.length === 0} className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50" title={payments.length === 0 ? 'ငွေပြန်အမ်းရန် တောင်းဆိုနိုင်သော ငွေပေးချေမှု မရှိသေးပါ' : undefined}>
+                <button aria-expanded={showForm} onClick={() => setShowForm((s) => !s)} disabled={payments.length === 0} className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500" title={payments.length === 0 ? 'ငွေပြန်အမ်းရန် တောင်းဆိုနိုင်သော ငွေပေးချေမှု မရှိသေးပါ' : undefined}>
                     တောင်းဆိုမှု အသစ်
                 </button>
             </div>
@@ -77,28 +79,28 @@ export default function Index({ refunds = [], payments = [] }: Props) {
                                     </option>
                                 ))}
                             </select>
-                            {errors.course_payment_id && <p className="mt-1 text-xs text-rose-600">{errors.course_payment_id}</p>}
+                            {errors.course_payment_id && <p role="alert" className="mt-1 text-xs text-rose-600">{errors.course_payment_id}</p>}
                         </label>
                         <label className="block">
                             <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">အကြောင်းရင်း</span>
                             <select value={data.reason} onChange={(e) => setData('reason', e.target.value)} className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
                                 {REASONS.map((r) => <option key={r} value={r}>{r}</option>)}
                             </select>
-                            {errors.reason && <p className="mt-1 text-xs text-rose-600">{errors.reason}</p>}
+                            {errors.reason && <p role="alert" className="mt-1 text-xs text-rose-600">{errors.reason}</p>}
                         </label>
                     </div>
                     <label className="mt-3 block">
                         <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">တောင်းဆိုငွေ (ကျပ်)</span>
                         <input type="number" min={1} max={selectedPayment?.amount ?? 0} value={data.amount} onChange={(e) => setData('amount', Number(e.target.value))} className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
-                        {selectedPayment && <p className="mt-1 text-xs text-slate-400">ပေးချေခဲ့သော ငွေ: {formatKyat(selectedPayment.amount)}</p>}
-                        {errors.amount && <p className="mt-1 text-xs text-rose-600">{errors.amount}</p>}
+                        {selectedPayment && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">ပေးချေခဲ့သော ငွေ: {formatKyat(selectedPayment.amount)}</p>}
+                        {errors.amount && <p role="alert" className="mt-1 text-xs text-rose-600">{errors.amount}</p>}
                     </label>
                     <label className="mt-3 block">
                         <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">အသေးစိတ် (မဖြစ်မနေ မဟုတ်)</span>
                         <textarea value={data.detail} onChange={(e) => setData('detail', e.target.value)} rows={3} placeholder="အကြောင်းရင်း အသေးစိတ် ရေးပါ…" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
-                        {errors.detail && <p className="mt-1 text-xs text-rose-600">{errors.detail}</p>}
+                        {errors.detail && <p role="alert" className="mt-1 text-xs text-rose-600">{errors.detail}</p>}
                     </label>
-                    <button type="submit" disabled={processing || !data.course_payment_id} className="mt-4 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50">တောင်းဆိုမှု တင်ပြရန်</button>
+                    <button type="submit" disabled={processing || !data.course_payment_id} className="mt-4 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">တောင်းဆိုမှု တင်ပြရန်</button>
                 </form>
             )}
 
@@ -124,9 +126,10 @@ export default function Index({ refunds = [], payments = [] }: Props) {
                 ))}
                 {refunds.length === 0 && <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">ငွေပြန်အမ်းရန် တောင်းဆိုမှု မရှိသေးပါ။</p>}
             </div>
+            <Pager page={refundsPage} label="Refunds" />
 
             <p className="mt-6 text-sm text-slate-500 dark:text-slate-400">
-                မူဝါဒ အပြည့်အစုံကို <Link href="/student/help" className="font-bold text-teal-600">အကူအညီ စာမျက်နှာ</Link> တွင် ဖတ်နိုင်ပါသည်။
+                မူဝါဒ အပြည့်အစုံကို <Link href="/student/help" className="font-bold text-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">အကူအညီ စာမျက်နှာ</Link> တွင် ဖတ်နိုင်ပါသည်။
             </p>
         </LmsShell>
     );

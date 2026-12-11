@@ -59,7 +59,7 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
     return (
         <LmsShell title="Community" nav="student">
             <Head title={post.title} />
-            <Link href="/student/community" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300"><ChevronLeft className="size-4" /> Community သို့ ပြန်သွားရန်</Link>
+            <Link href="/student/community" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><ChevronLeft className="size-4" /> Community သို့ ပြန်သွားရန်</Link>
 
             {notice && (
                 <div className="mt-4 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
@@ -78,10 +78,10 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                     {post.status === 'hidden' && <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">ဖျောက်ထားသည်</span>}
                     {post.mine && (
                         <div className="flex shrink-0 gap-2">
-                            <button onClick={() => setEditing((v) => !v)} title="ပို့စ် ပြင်ရန်" className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 hover:text-teal-700 dark:border-slate-700 dark:text-slate-400">
+                            <button aria-expanded={editing} aria-label="ပို့စ် ပြင်ရန်" onClick={() => setEditing((v) => !v)} title="ပို့စ် ပြင်ရန်" className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 hover:text-teal-700 dark:border-slate-700 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                 <Pencil className="size-4" />
                             </button>
-                            <button onClick={removePost} title="ပို့စ် ဖျက်ရန်" className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:text-slate-400">
+                            <button aria-label="ပို့စ် ဖျက်ရန်" onClick={removePost} title="ပို့စ် ဖျက်ရန်" className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                 <Trash2 className="size-4" />
                             </button>
                         </div>
@@ -90,15 +90,15 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                 {editing ? (
                     <div className="mt-4 grid gap-3">
                         <div className="grid gap-3 sm:grid-cols-[1fr_160px]">
-                            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="ခေါင်းစဉ် ရေးရန်…" className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
-                            <select value={cat} onChange={(e) => setCat(e.target.value)} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+                            <input aria-label="အမျိုးအစား" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="ခေါင်းစဉ် ရေးရန်…" className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                            <select aria-label="အမျိုးအစား" value={cat} onChange={(e) => setCat(e.target.value)} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
                                 {categories.map((c) => <option key={c} value={c}>{c}</option>)}
                             </select>
                         </div>
-                        <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={4} placeholder="အသေးစိတ် ရေးရန်…" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                        <textarea aria-label="အသေးစိတ် ရေးရန်" value={body} onChange={(e) => setBody(e.target.value)} rows={4} placeholder="အသေးစိတ် ရေးရန်…" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
                         <div className="flex gap-2">
-                            <button onClick={saveEdit} disabled={!title.trim()} className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50">သိမ်းရန်</button>
-                            <button onClick={() => { setEditing(false); setTitle(post.title); setBody(post.body); setCat(post.cat); }} className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300">မလုပ်တော့ပါ</button>
+                            <button onClick={saveEdit} disabled={!title.trim()} className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သိမ်းရန်</button>
+                            <button onClick={() => { setEditing(false); setTitle(post.title); setBody(post.body); setCat(post.cat); }} className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">မလုပ်တော့ပါ</button>
                         </div>
                     </div>
                 ) : (
@@ -108,10 +108,10 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                     </>
                 )}
                 <div className="mt-5 flex flex-wrap gap-2.5">
-                    <button onClick={toggleLike} className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold ${post.liked ? 'border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-800 dark:bg-rose-900/20' : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'}`}>
+                    <button aria-pressed={post.liked} onClick={toggleLike} className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold ${post.liked ? 'border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-800 dark:bg-rose-900/20' : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}>
                         <Heart className={`size-4 ${post.liked ? 'fill-rose-500 text-rose-500' : ''}`} /> {post.likes}
                     </button>
-                    <button onClick={() => setSaved((v) => !v)} className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold ${saved ? 'border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-800 dark:bg-teal-900/20' : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'}`}>
+                    <button aria-pressed={saved} onClick={() => setSaved((v) => !v)} className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold ${saved ? 'border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-800 dark:bg-teal-900/20' : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}>
                         <Bookmark className={`size-4 ${saved ? 'fill-teal-600 text-teal-600' : ''}`} /> {saved ? 'သိမ်းထားပြီး' : 'သိမ်းရန်'}
                     </button>
                 </div>
@@ -130,10 +130,10 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                                     <p className="shrink-0 text-xs text-slate-500 dark:text-slate-400">{c.time}</p>
                                     {c.mine && (
                                         <div className="ml-auto flex shrink-0 gap-1.5">
-                                            <button onClick={() => { setEditingCommentId(c.id); setEditingCommentBody(c.body); }} title="မှတ်ချက် ပြင်ရန်" className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-50 hover:text-teal-700 dark:border-slate-700 dark:text-slate-400">
+                                            <button aria-label="မှတ်ချက် ပြင်ရန်" onClick={() => { setEditingCommentId(c.id); setEditingCommentBody(c.body); }} title="မှတ်ချက် ပြင်ရန်" className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-50 hover:text-teal-700 dark:border-slate-700 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                                 <Pencil className="size-3.5" />
                                             </button>
-                                            <button onClick={() => removeComment(c.id)} title="မှတ်ချက် ဖျက်ရန်" className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:text-slate-400">
+                                            <button aria-label="မှတ်ချက် ဖျက်ရန်" onClick={() => removeComment(c.id)} title="မှတ်ချက် ဖျက်ရန်" className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                                 <Trash2 className="size-3.5" />
                                             </button>
                                         </div>
@@ -141,10 +141,10 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                                 </div>
                                 {editingCommentId === c.id ? (
                                     <div className="mt-2 grid gap-2">
-                                        <textarea value={editingCommentBody} onChange={(e) => setEditingCommentBody(e.target.value)} rows={2} className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                                        <textarea aria-label="မှတ်ချက် ပြင်ရန်" value={editingCommentBody} onChange={(e) => setEditingCommentBody(e.target.value)} rows={2} className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
                                         <div className="flex gap-2">
-                                            <button onClick={() => saveCommentEdit(c.id)} disabled={!editingCommentBody.trim()} className="rounded-lg bg-teal-600 px-4 py-2 text-xs font-bold text-white hover:bg-teal-700 disabled:opacity-50">သိမ်းရန်</button>
-                                            <button onClick={() => setEditingCommentId(null)} className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300">မလုပ်တော့ပါ</button>
+                                            <button onClick={() => saveCommentEdit(c.id)} disabled={!editingCommentBody.trim()} className="rounded-lg bg-teal-600 px-4 py-2 text-xs font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သိမ်းရန်</button>
+                                            <button onClick={() => setEditingCommentId(null)} className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">မလုပ်တော့ပါ</button>
                                         </div>
                                     </div>
                                 ) : (
@@ -157,8 +157,8 @@ export default function Show({ post, comments = [], categories = [] }: { post: P
                 </div>
 
                 <div className="mt-5 border-t border-slate-100 pt-4 dark:border-slate-800">
-                    <textarea value={commentBody} onChange={(e) => setCommentBody(e.target.value)} rows={2} placeholder="မှတ်ချက် ရေးရန်…" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
-                    <button onClick={addComment} disabled={!commentBody.trim()} className="mt-2 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50">မှတ်ချက် ရေးရန်</button>
+                    <textarea aria-label="မှတ်ချက် ရေးရန်" value={commentBody} onChange={(e) => setCommentBody(e.target.value)} rows={2} placeholder="မှတ်ချက် ရေးရန်…" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                    <button onClick={addComment} disabled={!commentBody.trim()} className="mt-2 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">မှတ်ချက် ရေးရန်</button>
                 </div>
             </section>
         </LmsShell>

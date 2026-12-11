@@ -53,7 +53,7 @@ export default function Index({ tickets, selectedTicket = null, filters }: { tic
             />
 
             {notice && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {notice}
                 </div>
             )}
@@ -93,8 +93,8 @@ export default function Index({ tickets, selectedTicket = null, filters }: { tic
                         )}
                     </div>
                     <div className="mt-3 flex flex-wrap gap-2">
-                        <input
-                            className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb]"
+                        <input aria-label="အကြောင်းပြန်ရန်"
+                            className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             placeholder="အကြောင်းပြန်ရန်…"
                             value={reply[selectedTicket.id] ?? ''}
                             onChange={(e) => setReply({ ...reply, [selectedTicket.id]: e.target.value })}
@@ -157,8 +157,8 @@ export default function Index({ tickets, selectedTicket = null, filters }: { tic
                                         </button>
                                         {t.status !== 'resolved' && (
                                             <>
-                                                <input
-                                                    className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb]"
+                                                <input aria-label="အကြောင်းပြန်ရန်"
+                                                    className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                                     placeholder="အကြောင်းပြန်ရန်…"
                                                     value={reply[t.id] ?? ''}
                                                     onChange={(e) => setReply({ ...reply, [t.id]: e.target.value })}

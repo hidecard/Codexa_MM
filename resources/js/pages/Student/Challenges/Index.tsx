@@ -56,10 +56,10 @@ export default function Index({ challenges }: Props) {
 
             <div className="mt-6 flex flex-wrap gap-2">
                 {(['All', 'Easy', 'Medium', 'Hard'] as const).map((d) => (
-                    <button
+                    <button aria-pressed={diff === d}
                         key={d}
                         onClick={() => setDiff(d)}
-                        className={`rounded-full px-4 py-2 text-sm font-bold ${diff === d ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'}`}
+                        className={`rounded-full px-4 py-2 text-sm font-bold ${diff === d ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
                         {d === 'All' ? 'အားလုံး' : d}
                     </button>
@@ -76,9 +76,9 @@ export default function Index({ challenges }: Props) {
                                 <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">+{c.xp} XP</span>
                                 {c.solved && <span className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-emerald-600"><CheckCircle2 className="size-4" /> ဖြေပြီးပါပြီ</span>}
                             </div>
-                            <h3 className="mt-3 font-extrabold leading-snug text-slate-900 dark:text-white">{c.title}</h3>
+                            <h2 className="mt-3 font-extrabold leading-snug text-slate-900 dark:text-white">{c.title}</h2>
                             <p className="mt-1.5 text-sm leading-6 text-slate-500 dark:text-slate-400">{c.desc}</p>
-                            <button onClick={() => open(c)} className="mt-4 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700">{c.solved ? 'ပြန်ဖြေကြည့်ရန်' : 'Challenge ဖြေရန်'}</button>
+                            <button onClick={() => open(c)} className="mt-4 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">{c.solved ? 'ပြန်ဖြေကြည့်ရန်' : 'Challenge ဖြေရန်'}</button>
                         </article>
                     ))}
                 </div>
@@ -88,21 +88,21 @@ export default function Index({ challenges }: Props) {
                         <>
                             <h2 className="font-extrabold text-slate-900 dark:text-white">{active.title}</h2>
                             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{active.lang} · {active.diff} · +{active.xp} XP</p>
-                            <textarea value={code} onChange={(e) => { setCode(e.target.value); setResult(null); }} rows={10} spellCheck={false} className="mt-4 w-full rounded-xl bg-slate-950 p-4 font-mono text-sm leading-6 text-emerald-200 outline-none focus:ring-2 focus:ring-teal-500" />
+                            <textarea aria-label="Code ရေးရန်" value={code} onChange={(e) => { setCode(e.target.value); setResult(null); }} rows={10} spellCheck={false} className="mt-4 w-full rounded-xl bg-slate-950 p-4 font-mono text-sm leading-6 text-emerald-200 outline-none focus:ring-2 focus:ring-teal-500" />
                             <div className="mt-3">
                                 <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Test cases</p>
                                 <ul className="mt-2 space-y-1">
                                     {active.tests.map((t) => <li key={t} className="rounded-lg bg-slate-50 px-3 py-2 font-mono text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-200">{t}</li>)}
                                 </ul>
                             </div>
-                            <button onClick={run} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-slate-950 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500"><Play className="size-4" /> Run &amp; စစ်ဆေးရန်</button>
+                            <button onClick={run} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-slate-950 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><Play className="size-4" /> Run &amp; စစ်ဆေးရန်</button>
                             {result === 'pass' && (
                                 <p className="mt-3 flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-sm font-bold text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300"><CheckCircle2 className="size-5" /> အားလုံး မှန်ကန်ပါသည် — +{active.xp} XP ရရှိပါပြီ!</p>
                             )}
                             {result === 'fail' && (
                                 <p className="mt-3 flex items-center gap-2 rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-700 dark:bg-rose-900/20 dark:text-rose-300"><XCircle className="size-5" /> လိုအပ်သော ပုံစံ မပါသေးပါ — function နာမည်နှင့် return ကို စစ်ကြည့်ပါ။</p>
                             )}
-                            <p className="mt-3 text-xs text-slate-400">မှတ်ချက် — စစ်ဆေးမှုသည် ရိုးရှင်းသော ပုံစံ စစ်ဆေးခြင်းသာ ဖြစ်သည် (code runner အစစ်အမှန် မဟုတ်)။</p>
+                            <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">မှတ်ချက် — စစ်ဆေးမှုသည် ရိုးရှင်းသော ပုံစံ စစ်ဆေးခြင်းသာ ဖြစ်သည် (code runner အစစ်အမှန် မဟုတ်)။</p>
                         </>
                     ) : (
                         <div className="py-10 text-center">

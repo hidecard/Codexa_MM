@@ -62,9 +62,9 @@ export default function Results({ quiz, attempt }: Props) {
                                 <div key={answer.question_id} className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4 dark:border-slate-700 dark:bg-slate-800/50">
                                     <div className="flex items-start justify-between gap-4">
                                         <div className="flex-1">
-                                            <h4 className="font-bold text-slate-900 dark:text-white">
+                                            <h3 className="font-bold text-slate-900 dark:text-white">
                                                 မေးခွန်း {index + 1} <span className="font-normal text-slate-500 dark:text-slate-400">({answer.points} မှတ်)</span>
-                                            </h4>
+                                            </h3>
                                             <p className="mt-1 text-slate-700 dark:text-slate-200">{answer.question}</p>
                                         </div>
                                         <Badge variant={answer.is_correct ? 'success' : 'danger'} className="shrink-0 gap-1">
@@ -135,12 +135,12 @@ export default function Results({ quiz, attempt }: Props) {
 
                     <div className="flex flex-col gap-2">
                         {!passed && (
-                            <Link href={`/student/quizzes/${quiz.id}`} className="rounded-xl bg-teal-600 px-4 py-3 text-center text-sm font-bold text-white hover:bg-teal-700">ပြန်လည် ဖြေဆိုရန်</Link>
+                            <Link href={`/student/quizzes/${quiz.id}`} className="rounded-xl bg-teal-600 px-4 py-3 text-center text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ပြန်လည် ဖြေဆိုရန်</Link>
                         )}
-                        <Link href="/student/quizzes" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
+                        <Link href="/student/quizzes" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                             <ArrowLeft className="size-4" /> Quiz အားလုံး သို့ ပြန်သွားရန်
                         </Link>
-                        <Link href="/student/dashboard" className="rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">Dashboard</Link>
+                        <Link href="/student/dashboard" className="rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Dashboard</Link>
                     </div>
                 </div>
             </div>

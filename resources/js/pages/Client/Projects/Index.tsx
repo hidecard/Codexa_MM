@@ -34,7 +34,7 @@ export default function Index({ projects, filters = {} }: Props) {
                     <Search className="size-4" />
                     {search ? `Showing results for “${search}”` : `${total} projects`}
                 </div>
-                <Link href="/client/support" className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700">Contact support</Link>
+                <Link href="/client/support" className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">Contact support</Link>
             </div>
             {items.length === 0 ? (
                 <div className="mt-8"><ClientEmpty title="No projects yet" description="Your active and completed projects will appear here." /></div>
@@ -47,7 +47,7 @@ export default function Index({ projects, filters = {} }: Props) {
                                     <div className="flex gap-3">
                                         <div className="rounded-xl bg-blue-50 p-3 text-blue-700"><FolderKanban className="size-5" /></div>
                                         <div>
-                                            <Link href={`/client/projects/${project.id}`} className="text-lg font-black text-slate-950 hover:text-blue-700">{project.title}</Link>
+                                            <Link href={`/client/projects/${project.id}`} className="text-lg font-black text-slate-950 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">{project.title}</Link>
                                             <Meta>{project.description || 'No project description provided.'}</Meta>
                                         </div>
                                     </div>
@@ -59,7 +59,7 @@ export default function Index({ projects, filters = {} }: Props) {
                                 </div>
                                 <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
                                     <span className="text-sm text-slate-500">{project.milestones?.length ?? 0} milestones loaded</span>
-                                    <Link href={`/client/projects/${project.id}`} className="text-sm font-bold text-blue-700 hover:text-blue-900">View project →</Link>
+                                    <Link href={`/client/projects/${project.id}`} className="text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">View project →</Link>
                                 </div>
                             </CardContent>
                         </PortalCard>

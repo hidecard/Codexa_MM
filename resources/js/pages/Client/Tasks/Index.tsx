@@ -38,7 +38,7 @@ export default function Index({ tasks = [], filters = {} }: Props) {
                                 <div className="flex min-w-0 items-start gap-3">
                                     <div className="rounded-xl bg-blue-50 p-3 text-blue-700"><CheckSquare className="size-5" /></div>
                                     <div className="min-w-0">
-                                        <Link href={`/client/tasks/${task.id}`} className="font-black text-slate-950 hover:text-blue-700">{task.title}</Link>
+                                        <Link href={`/client/tasks/${task.id}`} className="font-black text-slate-950 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">{task.title}</Link>
                                         <Meta>{task.milestone?.project?.title || 'Project'} · {task.milestone?.title || 'Milestone'}{task.assignee ? ` · ${task.assignee.name}` : ''}</Meta>
                                     </div>
                                 </div>

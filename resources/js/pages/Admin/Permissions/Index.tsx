@@ -93,7 +93,7 @@ export default function Index({ groups, roles }: Props) {
 
             <div className="mt-6 flex flex-wrap gap-2">
                 {roles.map((role) => (
-                    <button
+                    <button aria-pressed={role.id === selected?.id}
                         key={role.id}
                         type="button"
                         onClick={() => selectRole(role)}
@@ -101,7 +101,7 @@ export default function Index({ groups, roles }: Props) {
                             role.id === selected?.id
                                 ? 'bg-teal-600 text-white'
                                 : 'bg-slate-100 text-slate-600 dark:bg-[#12234a] dark:text-slate-300'
-                        }`}
+                        } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
                         {ROLE_LABEL[role.name] ?? role.name}
                     </button>
@@ -146,7 +146,7 @@ export default function Index({ groups, roles }: Props) {
                             {processing ? 'သိမ်းဆည်းနေသည်…' : 'သိမ်းဆည်းမည်'}
                         </button>
                         {dirty && <Pill tone="amber">အပြောင်းအလဲ မသိမ်းရသေးပါ</Pill>}
-                        {errors.permissions && <p className="text-sm font-bold text-red-600">{errors.permissions}</p>}
+                        {errors.permissions && <p role="alert" className="text-sm font-bold text-red-600">{errors.permissions}</p>}
                     </div>
                 </>
             )}

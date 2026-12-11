@@ -18,7 +18,7 @@ export default function Index() {
                             </div>
                         </div>
                         <div className="mt-5 border-t border-slate-100 pt-4">
-                            <Link href="/client/invoices" className="text-sm font-bold text-blue-700 hover:text-blue-900">View your invoices →</Link>
+                            <Link href="/client/invoices" className="text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">View your invoices →</Link>
                         </div>
                     </CardContent>
                 </PortalCard>
@@ -32,7 +32,7 @@ export default function Index() {
                             </div>
                         </div>
                         <div className="mt-5 border-t border-slate-100 pt-4">
-                            <Link href="/client/support" className="text-sm font-bold text-blue-700 hover:text-blue-900">Contact support →</Link>
+                            <Link href="/client/support" className="text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">Contact support →</Link>
                         </div>
                     </CardContent>
                 </PortalCard>

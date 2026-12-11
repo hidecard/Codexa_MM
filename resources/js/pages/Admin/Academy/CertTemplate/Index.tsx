@@ -142,11 +142,11 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
                 <div className="mt-3 flex flex-wrap gap-3">
                     {templates.map((t) => (
                         <div key={t.id} className="relative">
-                            <button
+                            <button aria-pressed={active?.id === t.id}
                                 type="button"
                                 onClick={() => pick(t)}
                                 className={cn(
-                                    'flex items-center gap-3 rounded-2xl border p-4 text-left transition',
+                                    'flex items-center gap-3 rounded-2xl border p-4 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500',
                                     active?.id === t.id ? 'border-teal-600 bg-teal-50 dark:border-teal-400 dark:bg-teal-950/30' : 'border-slate-200 bg-white dark:border-[#1e2c52] dark:bg-[#0d1730]',
                                 )}
                             >
@@ -159,7 +159,7 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
                                 </span>
                             </button>
                             {!t.is_default && (
-                                <button type="button" onClick={() => remove(t)} title="ဖျက်ရန်" className="absolute -right-2 -top-2 grid size-6 place-items-center rounded-full bg-white text-rose-600 shadow ring-1 ring-slate-200 hover:bg-rose-50 dark:bg-[#16224a] dark:ring-[#1e2c52]">
+                                <button aria-label="ဖျက်ရန်" type="button" onClick={() => remove(t)} title="ဖျက်ရန်" className="absolute -right-2 -top-2 grid size-6 place-items-center rounded-full bg-white text-rose-600 shadow ring-1 ring-slate-200 hover:bg-rose-50 dark:bg-[#16224a] dark:ring-[#1e2c52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                     <Trash2 className="size-3.5" />
                                 </button>
                             )}
@@ -167,7 +167,7 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
                     ))}
                 </div>
                 <form onSubmit={addTemplate} className="mt-3 flex flex-wrap gap-2">
-                    <input className={`${inputCls} min-w-[200px] flex-1 sm:max-w-xs`} placeholder="ပုံစံ အသစ် အမည်" value={newName} onChange={(e) => setNewName(e.target.value)} required />
+                    <input aria-label="ပုံစံ အသစ် အမည်" className={`${inputCls} min-w-[200px] flex-1 sm:max-w-xs`} placeholder="ပုံစံ အသစ် အမည်" value={newName} onChange={(e) => setNewName(e.target.value)} required />
                     <button type="submit" className={btnGhostCls}>
                         <Plus className="size-4" /> ပုံစံ အသစ် ထည့်ရန်
                     </button>
@@ -185,9 +185,9 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
                             <Input label="လက်မှတ်ထိုးသူ ရာထူး" value={signerRole} onChange={(e) => setSignerRole(e.target.value)} />
                         </div>
                         <div>
-                            <label className={labelCls}>အဓိက အရောင်</label>
+                            <label htmlFor="admin-academy-certtemplate-1" className={labelCls}>အဓိက အရောင်</label>
                             <div className="flex items-center gap-3">
-                                <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="size-10 cursor-pointer rounded-lg border border-slate-300 bg-white" />
+                                <input id="admin-academy-certtemplate-1" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="size-10 cursor-pointer rounded-lg border border-slate-300 bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500" />
                                 <span className={cn('font-mono text-sm font-bold', inkCls)}>{color}</span>
                             </div>
                         </div>
@@ -224,7 +224,7 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
                                 <p className="font-bold text-slate-900">{signer}</p>
                                 <p className="text-[.72rem] text-slate-500">{signerRole}</p>
                             </div>
-                            <p className="font-mono text-[.7rem] text-slate-400">CMM-2026-0182</p>
+                            <p className="font-mono text-[.7rem] text-slate-500 dark:text-slate-400">CMM-2026-0182</p>
                         </div>
                     </div>
                 </div>

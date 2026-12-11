@@ -8,11 +8,11 @@ type EmptyStateProps = {
     action?: ReactNode;
     className?: string;
     /** Heading level for the title; use 2 directly under a page h1. */
-    headingLevel?: 2 | 3;
+    headingLevel?: 1 | 2 | 3;
 };
 
 export function EmptyState({ icon, title, description, action, className, headingLevel = 2 }: EmptyStateProps) {
-    const Heading = headingLevel === 3 ? 'h3' : 'h2';
+    const Heading = headingLevel === 1 ? 'h1' : headingLevel === 3 ? 'h3' : 'h2';
     return (
         <div className={cn('flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center', className)}>
             {icon && <div aria-hidden="true" className="mb-4 text-slate-500">{icon}</div>}

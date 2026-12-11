@@ -35,7 +35,7 @@ export default function Show({ task, activity = [] }: { task: Task; activity?: A
                 <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
                     {priorityLabel[task.priority] || 'Priority'} priority
                 </span>
-                <Link href="/client/tasks" className="text-sm font-bold text-slate-500 hover:text-slate-800">All tasks</Link>
+                <Link href="/client/tasks" className="text-sm font-bold text-slate-500 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">All tasks</Link>
             </div>
             <PortalCard className="mt-6">
                 <CardContent className="p-6">
@@ -46,13 +46,13 @@ export default function Show({ task, activity = [] }: { task: Task; activity?: A
                     {task.milestone && (
                         <Meta>
                             Milestone:{' '}
-                            <Link href={`/client/milestones/${task.milestone.id}`} className="font-bold text-blue-700 hover:text-blue-900">
+                            <Link href={`/client/milestones/${task.milestone.id}`} className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
                                 {task.milestone.title}
                             </Link>
                             {task.milestone.project && (
                                 <>
                                     {' · Project: '}
-                                    <Link href={`/client/projects/${task.milestone.project.id}`} className="font-bold text-blue-700 hover:text-blue-900">
+                                    <Link href={`/client/projects/${task.milestone.project.id}`} className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
                                         {task.milestone.project.title}
                                     </Link>
                                 </>
@@ -111,8 +111,8 @@ export default function Show({ task, activity = [] }: { task: Task; activity?: A
                     className="mt-2 w-full rounded-xl border border-slate-200 p-3 text-sm focus:border-blue-500 focus:outline-none"
                     placeholder="Write a comment…"
                 />
-                {form.errors.body && <p className="mt-1 text-sm text-red-600">{form.errors.body}</p>}
-                <button type="submit" disabled={form.processing} className="mt-3 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-60">
+                {form.errors.body && <p role="alert" className="mt-1 text-sm text-red-600">{form.errors.body}</p>}
+                <button type="submit" disabled={form.processing} className="mt-3 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
                     Post comment
                 </button>
             </form>

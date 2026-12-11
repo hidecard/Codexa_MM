@@ -28,12 +28,12 @@ function GradeForm({ assignmentId, submission, maxScore }: { assignmentId: numbe
         <form onSubmit={submit} className="mt-3 grid gap-3 sm:grid-cols-3">
             <Input label="အမှတ်" type="number" min={0} max={maxScore} step="0.01" value={data.score} onChange={(e) => setData('score', Number(e.target.value))} error={errors.score} />
             <div className="sm:col-span-2">
-                <label className={labelCls}>Feedback</label>
-                <input className={inputCls} value={data.feedback} onChange={(e) => setData('feedback', e.target.value)} />
+                <label htmlFor="instructor-assignments-show-1" className={labelCls}>Feedback</label>
+                <input id="instructor-assignments-show-1" className={inputCls} value={data.feedback} onChange={(e) => setData('feedback', e.target.value)} />
             </div>
             <div>
-                <label className={labelCls}>အခြေအနေ</label>
-                <select className={inputCls} value={data.status} onChange={(e) => setData('status', e.target.value as 'graded' | 'returned')}>
+                <label htmlFor="instructor-assignments-show-2" className={labelCls}>အခြေအနေ</label>
+                <select id="instructor-assignments-show-2" className={inputCls} value={data.status} onChange={(e) => setData('status', e.target.value as 'graded' | 'returned')}>
                     <option value="graded">အမှတ်ပေးပြီး</option>
                     <option value="returned">ပြန်ပေးပြီး</option>
                 </select>

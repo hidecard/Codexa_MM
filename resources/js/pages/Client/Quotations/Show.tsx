@@ -61,12 +61,12 @@ export default function Show({ quotation, flash }: Props) {
         <ClientPage title={quotation.quotation_number} description="Quotation details, line items, and totals.">
             <Head title={quotation.quotation_number} />
             <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-                <Link href="/client/quotations" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-blue-700"><ArrowLeft className="size-4" /> All quotations</Link>
+                <Link href="/client/quotations" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><ArrowLeft className="size-4" /> All quotations</Link>
                 <StatusBadge value={quotation.status} />
             </div>
-            {flash?.success && <p className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{flash.success}</p>}
-            {flash?.error && <p className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800">{flash.error}</p>}
-            {actionError && <p className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800">{actionError}</p>}
+            {flash?.success && <p role="status" className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{flash.success}</p>}
+            {flash?.error && <p role="alert" className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800">{flash.error}</p>}
+            {actionError && <p role="alert" className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800">{actionError}</p>}
             <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
                 <div className="space-y-6">
                     <PortalCard>
@@ -77,10 +77,10 @@ export default function Show({ quotation, flash }: Props) {
                                     <table className="w-full text-left text-sm">
                                         <thead>
                                             <tr className="border-b border-slate-200 text-slate-500">
-                                                <th className="py-2 pr-4 font-semibold">Description</th>
-                                                <th className="py-2 pr-4 text-right font-semibold">Qty</th>
-                                                <th className="py-2 pr-4 text-right font-semibold">Unit price</th>
-                                                <th className="py-2 text-right font-semibold">Total</th>
+                                                <th scope="col" className="py-2 pr-4 font-semibold">Description</th>
+                                                <th scope="col" className="py-2 pr-4 text-right font-semibold">Qty</th>
+                                                <th scope="col" className="py-2 pr-4 text-right font-semibold">Unit price</th>
+                                                <th scope="col" className="py-2 text-right font-semibold">Total</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -123,7 +123,7 @@ export default function Show({ quotation, flash }: Props) {
                                 <div className="rounded-xl bg-slate-50 p-3"><span className="block text-slate-500">Valid until</span><strong>{formatDate(quotation.valid_until)}</strong></div>
                             </div>
                             {quotation.project && (
-                                <Meta>Project: <Link href={`/client/projects/${quotation.project.id}`} className="font-bold text-blue-700 hover:text-blue-900">{quotation.project.title}</Link></Meta>
+                                <Meta>Project: <Link href={`/client/projects/${quotation.project.id}`} className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">{quotation.project.title}</Link></Meta>
                             )}
                         </CardContent>
                     </PortalCard>
@@ -140,7 +140,7 @@ export default function Show({ quotation, flash }: Props) {
                                     <div className="mt-4 rounded-xl bg-slate-50 p-4">
                                         <label htmlFor="rejection-reason" className="mb-1.5 block text-sm font-medium text-slate-700">Reason (optional)</label>
                                         <Textarea id="rejection-reason" value={rejectForm.data.rejection_reason} onChange={(event) => rejectForm.setData('rejection_reason', event.target.value)} placeholder="Tell us why this quotation does not work for you…" />
-                                        {rejectForm.errors.rejection_reason && <p className="mt-1.5 text-sm text-rose-600">{rejectForm.errors.rejection_reason}</p>}
+                                        {rejectForm.errors.rejection_reason && <p role="alert" className="mt-1.5 text-sm text-rose-600">{rejectForm.errors.rejection_reason}</p>}
                                         <div className="mt-3 flex justify-end">
                                             <Button type="button" variant="danger" onClick={reject} disabled={rejectForm.processing}>Confirm rejection</Button>
                                         </div>

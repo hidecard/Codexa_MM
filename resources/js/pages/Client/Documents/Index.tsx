@@ -40,7 +40,7 @@ export default function Index({ documents = [] }: Props) {
                                         <Meta>{document.project?.title || 'Project'} · {document.file_type} · {readableSize(document.file_size)}</Meta>
                                     </div>
                                 </div>
-                                <Link href={`/client/documents/${document.id}/download`} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-700 hover:border-blue-300 hover:text-blue-700">
+                                <Link href={`/client/documents/${document.id}/download`} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-700 hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
                                     <Download className="size-4" /> Download
                                 </Link>
                             </CardContent>

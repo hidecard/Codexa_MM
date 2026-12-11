@@ -78,7 +78,7 @@ export default function Index({ stats, monthlyRevenue, monthlyEnrollments, categ
                                             {c.pct}% · {formatKyat(c.amount)}
                                         </span>
                                     </div>
-                                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-[#12234a]">
+                                    <div aria-hidden="true" className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-[#12234a]">
                                         <div className="h-full rounded-full" style={{ width: `${c.pct}%`, background: c.col }} />
                                     </div>
                                 </div>
@@ -99,7 +99,7 @@ export default function Index({ stats, monthlyRevenue, monthlyEnrollments, categ
                                             {m.pct}% · {formatKyat(m.amount)}
                                         </span>
                                     </div>
-                                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-[#12234a]">
+                                    <div aria-hidden="true" className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-[#12234a]">
                                         <div className="h-full rounded-full" style={{ width: `${m.pct}%`, background: m.col }} />
                                     </div>
                                 </div>
@@ -136,7 +136,7 @@ export default function Index({ stats, monthlyRevenue, monthlyEnrollments, categ
                                     <span className={inkCls}>{f.label}</span>
                                     <span className={mutedCls}>{formatNumber(f.value)}</span>
                                 </div>
-                                <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-[#12234a]">
+                                <div aria-hidden="true" className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-[#12234a]">
                                     <div className="h-full rounded-full bg-teal-600 dark:bg-teal-400" style={{ width: `${Math.round((f.value / maxFunnel) * 100)}%` }} />
                                 </div>
                             </div>

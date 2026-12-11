@@ -155,7 +155,7 @@ export default function Dashboard({ stats, monthlyRevenue, monthlyRevenueTotal, 
                     <SectionCard title="လုပ်ဆောင်ရန် ကျန်နေသည်များ">
                         <div className="space-y-2">
                             {tasks.map((t) => (
-                                <Link key={t.title} href={t.href} className="flex items-center gap-3 rounded-xl bg-slate-50 p-3.5 transition hover:bg-slate-100 dark:bg-[#12234a] dark:hover:bg-[#18264a]">
+                                <Link key={t.title} href={t.href} className="flex items-center gap-3 rounded-xl bg-slate-50 p-3.5 transition hover:bg-slate-100 dark:bg-[#12234a] dark:hover:bg-[#18264a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                     <span className="grid size-8 flex-none place-items-center rounded-full bg-amber-500/15 text-sm font-extrabold text-amber-700 dark:text-amber-300">
                                         {t.count}
                                     </span>
@@ -181,7 +181,7 @@ export default function Dashboard({ stats, monthlyRevenue, monthlyRevenueTotal, 
                                                 {m.pct}% · {formatKyat(m.amount)}
                                             </span>
                                         </div>
-                                        <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-[#12234a]">
+                                        <div aria-hidden="true" className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-[#12234a]">
                                             <div className="h-full rounded-full" style={{ width: `${m.pct}%`, background: m.col }} />
                                         </div>
                                     </div>

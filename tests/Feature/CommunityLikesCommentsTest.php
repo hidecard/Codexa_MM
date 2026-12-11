@@ -42,9 +42,9 @@ test('liking a post toggles it and counts show in list and detail props', functi
     $this->actingAs($student)->get('/student/community')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->has('posts', 1)
-            ->where('posts.0.likes', 1)
-            ->where('posts.0.liked', true));
+            ->has('posts.data', 1)
+            ->where('posts.data.0.likes', 1)
+            ->where('posts.data.0.liked', true));
 
     $this->actingAs($student)->get("/student/community/{$post->id}")
         ->assertOk()
@@ -112,7 +112,7 @@ test('comments can be created and listed on the post page', function () {
 
     $this->actingAs($student)->get('/student/community')
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->where('posts.0.comments', 2));
+        ->assertInertia(fn (Assert $page) => $page->where('posts.data.0.comments', 2));
 
     // Empty comments are rejected.
     $this->actingAs($other)->post("/student/community/{$post->id}/comments", ['body' => ''])

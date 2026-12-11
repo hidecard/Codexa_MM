@@ -31,12 +31,12 @@ export default function Index({ weekDays, agendaByDate, deadlines, liveThisWeek 
 
             <div className="mt-6 grid grid-cols-7 gap-2">
                 {weekDays.map((d, i) => (
-                    <button
+                    <button aria-pressed={i === day}
                         key={d.date}
                         onClick={() => setDay(i)}
-                        className={`rounded-2xl border p-2.5 text-center transition sm:p-3 ${i === day ? 'border-teal-500 bg-teal-50 ring-1 ring-teal-500 dark:bg-teal-900/20' : 'border-slate-200 bg-white hover:border-teal-300 dark:border-slate-800 dark:bg-slate-900'}`}
+                        className={`rounded-2xl border p-2.5 text-center transition sm:p-3 ${i === day ? 'border-teal-500 bg-teal-50 ring-1 ring-teal-500 dark:bg-teal-900/20' : 'border-slate-200 bg-white hover:border-teal-300 dark:border-slate-800 dark:bg-slate-900'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
-                        <p className="text-[11px] font-extrabold text-slate-400">{d.short}</p>
+                        <p className="text-[11px] font-extrabold text-slate-500 dark:text-slate-400">{d.short}</p>
                         <p className="mt-1 text-lg font-extrabold leading-none text-slate-900 dark:text-white sm:text-xl">{d.day}</p>
                         <p className="mt-1 hidden text-[11px] font-semibold text-slate-500 sm:block dark:text-slate-400">{d.today ? 'ယနေ့' : d.name}</p>
                         <span className={`mx-auto mt-1.5 block size-1.5 rounded-full ${d.event ? 'bg-rose-500' : 'bg-transparent'}`} />
@@ -69,7 +69,7 @@ export default function Index({ weekDays, agendaByDate, deadlines, liveThisWeek 
                                         <p className="mt-0.5 font-bold leading-snug text-slate-900 dark:text-white">{a.title}</p>
                                         <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{a.sub}</p>
                                     </div>
-                                    <Link href={a.href} className="h-fit shrink-0 rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">{a.btn}</Link>
+                                    <Link href={a.href} className="h-fit shrink-0 rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">{a.btn}</Link>
                                 </div>
                             ))
                         )}
@@ -88,7 +88,7 @@ export default function Index({ weekDays, agendaByDate, deadlines, liveThisWeek 
                                         <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{d.course}</p>
                                     </div>
                                     <span className="shrink-0 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">{d.due}</span>
-                                    <Link href={`/student/assignments/${d.id}`} className="shrink-0 rounded-lg border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">အသေးစိတ်</Link>
+                                    <Link href={`/student/assignments/${d.id}`} className="shrink-0 rounded-lg border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">အသေးစိတ်</Link>
                                 </div>
                             ))}
                         </div>
@@ -103,14 +103,14 @@ export default function Index({ weekDays, agendaByDate, deadlines, liveThisWeek 
                         ) : (
                             <div className="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
                                 {liveThisWeek.map((s) => (
-                                    <Link key={s.id} href={`/student/live-classes/${s.id}`} className="block py-3">
+                                    <Link key={s.id} href={`/student/live-classes/${s.id}`} className="block py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                         <p className="text-sm font-bold leading-snug text-slate-900 hover:text-teal-700 dark:text-white">{s.title}</p>
                                         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{s.when}</p>
                                     </Link>
                                 ))}
                             </div>
                         )}
-                        <Link href="/student/live-classes" className="mt-3 inline-block text-sm font-bold text-teal-600 hover:text-teal-700">Live Classes အားလုံး →</Link>
+                        <Link href="/student/live-classes" className="mt-3 inline-block text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Live Classes အားလုံး →</Link>
                     </div>
                 </div>
             </div>

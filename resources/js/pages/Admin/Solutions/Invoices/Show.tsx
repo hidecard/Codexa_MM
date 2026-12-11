@@ -90,7 +90,7 @@ export default function Show({ invoice, statuses }: Props) {
             actions={
                 <>
                     <BackLink href="/admin/finance/invoices" label="Invoices" />
-                    <a href={`/admin/finance/invoices/${invoice.id}/print`} target="_blank" rel="noreferrer" className="text-sm font-bold text-blue-700 hover:text-blue-900">Print / PDF</a>
+                    <a href={`/admin/finance/invoices/${invoice.id}/print`} target="_blank" rel="noreferrer" className="text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Print / PDF</a>
                     <DeleteButton href={`/admin/finance/invoices/${invoice.id}`} confirmText={`Delete invoice ${invoice.invoice_number}?`} />
                 </>
             }

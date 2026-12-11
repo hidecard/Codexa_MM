@@ -84,8 +84,8 @@ export default function Index({ content }: { content?: CmsContent }) {
                         <Input label="Promo strip စာသား" value={promo} onChange={(e) => setPromo(e.target.value)} />
                         <Input label="Hero ခေါင်းစဉ်" value={heroTitle} onChange={(e) => setHeroTitle(e.target.value)} />
                         <div>
-                            <label className={labelCls}>Hero မိတ်ဆက်စာ</label>
-                            <Textarea rows={4} value={heroIntro} onChange={(e) => setHeroIntro(e.target.value)} />
+                            <label htmlFor="admin-academy-cms-1" className={labelCls}>Hero မိတ်ဆက်စာ</label>
+                            <Textarea id="admin-academy-cms-1" rows={4} value={heroIntro} onChange={(e) => setHeroIntro(e.target.value)} />
                         </div>
                         <div className="flex flex-wrap gap-2.5">
                             <button type="submit" className={btnAccentCls}>

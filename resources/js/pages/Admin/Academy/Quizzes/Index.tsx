@@ -47,7 +47,7 @@ export default function Index({ questions, courses = [], filters }: { questions?
             />
 
             {notice && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {notice}
                 </div>
             )}
@@ -81,8 +81,8 @@ export default function Index({ questions, courses = [], filters }: { questions?
                         </h2>
                         <form onSubmit={submit} className="mt-4 grid gap-3">
                             <div>
-                                <label className={labelCls}>သင်တန်း</label>
-                                <select className={inputCls} value={courseId} onChange={(e) => setCourse(e.target.value)}>
+                                <label htmlFor="admin-academy-quizzes-1" className={labelCls}>သင်တန်း</label>
+                                <select id="admin-academy-quizzes-1" className={inputCls} value={courseId} onChange={(e) => setCourse(e.target.value)}>
                                     <option value="all">သင်တန်း အားလုံး</option>
                                     {courses.map((c) => (
                                         <option key={c.id} value={c.id}>
@@ -92,15 +92,15 @@ export default function Index({ questions, courses = [], filters }: { questions?
                                 </select>
                             </div>
                             <div>
-                                <label className={labelCls}>မေးခွန်း</label>
-                                <input className={inputCls} value={q} onChange={(e) => setQ(e.target.value)} placeholder="မေးခွန်း ရေးပါ" required />
+                                <label htmlFor="admin-academy-quizzes-2" className={labelCls}>မေးခွန်း</label>
+                                <input id="admin-academy-quizzes-2" className={inputCls} value={q} onChange={(e) => setQ(e.target.value)} placeholder="မေးခွန်း ရေးပါ" required />
                             </div>
                             <div className="grid gap-3 sm:grid-cols-2">
                                 {options.map((o, i) => (
                                     <div key={i} className="flex items-center gap-2">
-                                        <input className={`${inputCls} flex-1`} value={o} onChange={(e) => setOptions(options.map((x, j) => (j === i ? e.target.value : x)))} placeholder={`ရွေးချယ်မှု ${i + 1}`} required />
+                                        <input aria-label={`ရွေးချယ်မှု ${i + 1}`} className={`${inputCls} flex-1`} value={o} onChange={(e) => setOptions(options.map((x, j) => (j === i ? e.target.value : x)))} placeholder={`ရွေးချယ်မှု ${i + 1}`} required />
                                         <label className={`flex flex-none cursor-pointer items-center gap-1.5 text-sm font-medium ${mutedCls}`}>
-                                            <input type="radio" name="correct" checked={correct === i} onChange={() => setCorrect(i)} className="size-4 accent-teal-700" />
+                                            <input aria-label={`ရွေးချယ်မှု ${i + 1} ကို အဖြေမှန်အဖြစ် သတ်မှတ်ရန်`} type="radio" name="correct" checked={correct === i} onChange={() => setCorrect(i)} className="size-4 accent-teal-700" />
                                             အဖြေမှန်
                                         </label>
                                     </div>

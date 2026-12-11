@@ -65,7 +65,7 @@ export default function Index({ quotations = [], filters = {}, statuses = [] }: 
                 </div>
                 <Button type="button" onClick={applyFilters}><Search className="size-4" /> Filter</Button>
                 {(filters.search || filters.status) && (
-                    <Link href="/client/quotations" className="pb-2 text-sm font-bold text-slate-600 hover:text-blue-700">Clear</Link>
+                    <Link href="/client/quotations" className="pb-2 text-sm font-bold text-slate-600 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">Clear</Link>
                 )}
             </div>
             <p className="mt-4 text-sm text-slate-500">{total} quotations</p>
@@ -80,7 +80,7 @@ export default function Index({ quotations = [], filters = {}, statuses = [] }: 
                                     <div className="flex gap-3">
                                         <div className="rounded-xl bg-blue-50 p-3 text-blue-700"><FileText className="size-5" /></div>
                                         <div>
-                                            <Link href={`/client/quotations/${quotation.id}`} className="text-lg font-black text-slate-950 hover:text-blue-700">{quotation.quotation_number}</Link>
+                                            <Link href={`/client/quotations/${quotation.id}`} className="text-lg font-black text-slate-950 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">{quotation.quotation_number}</Link>
                                             <Meta>{quotation.items?.length ?? 0} items · Issued {formatDate(quotation.created_at)}</Meta>
                                         </div>
                                     </div>
@@ -91,7 +91,7 @@ export default function Index({ quotations = [], filters = {}, statuses = [] }: 
                                     <div className="rounded-xl bg-slate-50 p-3"><span className="block text-slate-500">Valid until</span><strong>{formatDate(quotation.valid_until)}</strong></div>
                                 </div>
                                 <div className="mt-5 flex items-center justify-end border-t border-slate-100 pt-4">
-                                    <Link href={`/client/quotations/${quotation.id}`} className="text-sm font-bold text-blue-700 hover:text-blue-900">View quotation →</Link>
+                                    <Link href={`/client/quotations/${quotation.id}`} className="text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">View quotation →</Link>
                                 </div>
                             </CardContent>
                         </PortalCard>
@@ -100,9 +100,9 @@ export default function Index({ quotations = [], filters = {}, statuses = [] }: 
             )}
             {lastPage > 1 && (
                 <div className="mt-8 flex items-center justify-between text-sm">
-                    {currentPage > 1 ? <Link href={pageHref(currentPage - 1)} className="font-bold text-blue-700 hover:text-blue-900">← Previous</Link> : <span />}
+                    {currentPage > 1 ? <Link href={pageHref(currentPage - 1)} className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">← Previous</Link> : <span />}
                     <span className="text-slate-500">Page {currentPage} of {lastPage}</span>
-                    {currentPage < lastPage ? <Link href={pageHref(currentPage + 1)} className="font-bold text-blue-700 hover:text-blue-900">Next →</Link> : <span />}
+                    {currentPage < lastPage ? <Link href={pageHref(currentPage + 1)} className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">Next →</Link> : <span />}
                 </div>
             )}
         </ClientPage>

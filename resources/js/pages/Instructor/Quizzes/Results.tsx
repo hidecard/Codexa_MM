@@ -81,13 +81,13 @@ export default function Results({ quiz, attempts }: { quiz: Quiz; attempts: Atte
                         <table className="w-full text-sm">
                             <thead>
                                 <tr className={`border-b border-slate-200 text-left dark:border-[#1e2c52] ${mutedCls}`}>
-                                    <th className="px-4 py-3 font-semibold">ကျောင်းသား</th>
-                                    <th className="px-4 py-3 font-semibold">အမှတ်</th>
-                                    <th className="px-4 py-3 font-semibold">အခြေအနေ</th>
-                                    <th className="px-4 py-3 font-semibold">စတင်ချိန်</th>
-                                    <th className="px-4 py-3 font-semibold">ပြီးဆုံးချိန်</th>
-                                    <th className="px-4 py-3 font-semibold">အဖြေ</th>
-                                    <th className="px-4 py-3 text-right font-semibold">လုပ်ဆောင်ချက်</th>
+                                    <th scope="col" className="px-4 py-3 font-semibold">ကျောင်းသား</th>
+                                    <th scope="col" className="px-4 py-3 font-semibold">အမှတ်</th>
+                                    <th scope="col" className="px-4 py-3 font-semibold">အခြေအနေ</th>
+                                    <th scope="col" className="px-4 py-3 font-semibold">စတင်ချိန်</th>
+                                    <th scope="col" className="px-4 py-3 font-semibold">ပြီးဆုံးချိန်</th>
+                                    <th scope="col" className="px-4 py-3 font-semibold">အဖြေ</th>
+                                    <th scope="col" className="px-4 py-3 text-right font-semibold">လုပ်ဆောင်ချက်</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100 dark:divide-[#18264a]">

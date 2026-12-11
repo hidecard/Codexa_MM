@@ -329,8 +329,8 @@ test('student payments show only the student own CoursePayment records', functio
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Student/Payments/Index')
-            ->has('payments', 1)
-            ->where('payments.0.status', 'approved'));
+            ->has('payments.data', 1)
+            ->where('payments.data.0.status', 'approved'));
 });
 
 test('student wishlist add and remove round-trips', function () {

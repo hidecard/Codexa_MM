@@ -216,18 +216,19 @@ class PayoutController extends Controller
         })->values()->all();
     }
 
-    private function payoutList(User $user): array
+    private function payoutList(User $user): \Illuminate\Contracts\Pagination\LengthAwarePaginator
     {
         return Payout::query()
             ->where('instructor_id', $user->id)
             ->latest()
-            ->get()
-            ->map(fn (Payout $payout) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (Payout $payout) => [
                 'id' => $payout->displayCode(),
                 'amount' => (float) $payout->amount,
                 'method' => AcademyAnalytics::methodLabel($payout->method),
                 'date' => optional($payout->paid_at ?? $payout->created_at)?->toDateString(),
                 'status' => $payout->status,
-            ])->values()->all();
+            ]);
     }
 }

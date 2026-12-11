@@ -74,7 +74,7 @@ export default function Index({ roles }: Props) {
                                 ))
                             )}
                         </div>
-                        <Link href={`/admin/users?role=${role.name}`} className={`mt-4 inline-block text-sm font-bold text-teal-600 hover:text-teal-700`}>
+                        <Link href={`/admin/users?role=${role.name}`} className={`mt-4 inline-block text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}>
                             ဒီ role ရှိသူ ကြည့်ရန် →
                         </Link>
                     </LmsCard>

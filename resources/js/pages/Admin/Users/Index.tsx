@@ -69,14 +69,14 @@ function RoleEditor({ user, allRoles }: { user: UserRow; allRoles: string[] }) {
 
     if (!open) {
         return (
-            <button type="button" className={btnGhostCls} onClick={() => setOpen(true)}>
+            <button type="button" aria-expanded={open} aria-label={`${user.name} ၏ Role ပြင်ရန်`} className={btnGhostCls} onClick={() => setOpen(true)}>
                 <ShieldCheck className="size-4" /> Role ပြင်ရန်
             </button>
         );
     }
 
     return (
-        <div className="w-full rounded-xl border border-slate-200 p-3 dark:border-[#1e2c52]">
+        <div role="group" aria-label={`${user.name} ၏ Role များ`} className="w-full rounded-xl border border-slate-200 p-3 dark:border-[#1e2c52]">
             <div className="flex flex-wrap gap-2">
                 {allRoles.map((role) => (
                     <label key={role} className="flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-bold dark:border-[#1e2c52]">
@@ -85,7 +85,7 @@ function RoleEditor({ user, allRoles }: { user: UserRow; allRoles: string[] }) {
                     </label>
                 ))}
             </div>
-            {errors.roles && <p className="mt-2 text-xs text-rose-600">{errors.roles}</p>}
+            {errors.roles && <p role="alert" className="mt-2 text-xs text-rose-600">{errors.roles}</p>}
             <div className="mt-3 flex gap-2">
                 <button type="button" className={btnAccentCls} onClick={save} disabled={processing || data.roles.length === 0}>
                     သိမ်းဆည်းရန်
@@ -128,7 +128,7 @@ export default function Index({ users, roles, filters }: Props) {
             />
 
             {flash?.success && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {flash.success}
                 </div>
             )}
@@ -151,8 +151,8 @@ export default function Index({ users, roles, filters }: Props) {
                         applyFilters(query, filters.role);
                     }}
                 >
-                    <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
-                    <input
+                    <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
+                    <input aria-label="အမည် သို့မဟုတ် အီးမေးလ် ရှာရန်" type="search"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="အမည် သို့မဟုတ် အီးမေးလ် ရှာရန်…"

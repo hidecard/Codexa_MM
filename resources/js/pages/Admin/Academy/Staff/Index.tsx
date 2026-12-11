@@ -125,8 +125,8 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
                     <Input label="အမည်" value={name} onChange={(e) => setName(e.target.value)} required />
                     <Input label="အီးမေးလ်" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
                     <div>
-                        <label className={labelCls}>အခန်းကဏ္ဍ (Role)</label>
-                        <select className={inputCls} value={role} onChange={(e) => setRole(e.target.value as (typeof ROLES)[number])}>
+                        <label htmlFor="admin-academy-staff-1" className={labelCls}>အခန်းကဏ္ဍ (Role)</label>
+                        <select id="admin-academy-staff-1" className={inputCls} value={role} onChange={(e) => setRole(e.target.value as (typeof ROLES)[number])}>
                             {ROLES.map((r) => (
                                 <option key={r}>{r}</option>
                             ))}
@@ -154,7 +154,7 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
                                 </div>
                                 <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>{s.email}</p>
                             </div>
-                            <select className={`${inputCls} w-40`} value={s.role} onChange={(e) => changeRole(s.id, e.target.value as StaffRole)}>
+                            <select aria-label={`${s.name} ၏ အခန်းကဏ္ဍ`} className={`${inputCls} w-40`} value={s.role} onChange={(e) => changeRole(s.id, e.target.value as StaffRole)}>
                                 {ROLE_OPTIONS.map((r) => (
                                     <option key={r}>{r}</option>
                                 ))}
@@ -173,9 +173,9 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
                     <table className="w-full text-sm">
                         <thead>
                             <tr className={`border-b border-slate-200 text-left dark:border-[#1e2c52] ${mutedCls}`}>
-                                <th className="py-2 pr-3 font-semibold">လုပ်ဆောင်ချက်</th>
+                                <th scope="col" className="py-2 pr-3 font-semibold">လုပ်ဆောင်ချက်</th>
                                 {ROLES.map((r) => (
-                                    <th key={r} className="px-3 py-2 text-center font-semibold">
+                                    <th scope="col" key={r} className="px-3 py-2 text-center font-semibold">
                                         {r}
                                     </th>
                                 ))}
@@ -184,7 +184,7 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
                         <tbody className="divide-y divide-slate-100 dark:divide-[#18264a]">
                             {PERMISSIONS.map((p) => (
                                 <tr key={p.action}>
-                                    <td className={`py-2.5 pr-3 font-medium ${inkCls}`}>{p.action}</td>
+                                    <th scope="row" className={`py-2.5 pr-3 text-left font-medium ${inkCls}`}>{p.action}</th>
                                     {ROLES.map((r) => (
                                         <td key={r} className={`px-3 py-2.5 text-center ${p.roles[r] === '✓' ? 'font-bold text-teal-700 dark:text-teal-300' : mutedCls}`}>
                                             {p.roles[r]}

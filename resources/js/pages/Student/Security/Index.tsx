@@ -44,16 +44,16 @@ export default function Index() {
         setCurrentPw(''); setNewPw(''); setConfirmPw('');
     };
 
-    const toggle = (on: boolean, set: (v: boolean) => void) => (
-        <button onClick={() => set(!on)} className={`relative h-6 w-11 shrink-0 rounded-full transition ${on ? 'bg-teal-600' : 'bg-slate-300 dark:bg-slate-600'}`} aria-label="toggle">
-            <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-all ${on ? 'left-[22px]' : 'left-0.5'}`} />
+    const toggle = (label: string, on: boolean, set: (v: boolean) => void) => (
+        <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={() => set(!on)} className={`relative h-6 w-11 shrink-0 rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 ${on ? 'bg-teal-600' : 'bg-slate-300 dark:bg-slate-600'}`}>
+            <span aria-hidden="true" className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-all ${on ? 'left-[22px]' : 'left-0.5'}`} />
         </button>
     );
 
     return (
         <LmsShell title="လုံခြုံရေး" nav="student">
             <Head title="Security" />
-            <Link href="/student/profile" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300"><ChevronLeft className="size-4" /> Profile သို့ ပြန်သွားရန်</Link>
+            <Link href="/student/profile" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><ChevronLeft className="size-4" /> Profile သို့ ပြန်သွားရန်</Link>
             <div className="mt-3">
                 <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl"><ShieldCheck className="size-7 text-teal-600" /> လုံခြုံရေး (Security)</h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Two-factor authentication, ဝင်ရောက်ထားသော device များနဲ့ login မှတ်တမ်းကို စီမံပါ</p>
@@ -68,14 +68,14 @@ export default function Index() {
                                 <span className="block font-bold text-slate-900 dark:text-white">Two-factor authentication (2FA)</span>
                                 <span className="mt-0.5 block text-sm text-slate-500 dark:text-slate-400">{twoFa ? 'ဖွင့်ထားပါတယ် — login တိုင်း ဖုန်းထံ ပို့တဲ့ code ထည့်ရပါမယ်' : 'ပိတ်ထားပါတယ် — ဖွင့်ရင် login တိုင်း ဖုန်းထံ ပို့တဲ့ code ထည့်ရပါမယ်'}</span>
                             </span>
-                            {toggle(twoFa, setTwoFa)}
+                            {toggle('Two-factor authentication', twoFa, setTwoFa)}
                         </li>
                         <li className="flex items-start justify-between gap-3">
                             <span>
                                 <span className="block font-bold text-slate-900 dark:text-white">Login သတိပေးချက် email</span>
                                 <span className="mt-0.5 block text-sm text-slate-500 dark:text-slate-400">Device အသစ်ကနေ ဝင်ရင် email ပို့ အသိပေးပါတယ်</span>
                             </span>
-                            {toggle(loginAlerts, setLoginAlerts)}
+                            {toggle('Login alerts', loginAlerts, setLoginAlerts)}
                         </li>
                     </ul>
                     <div className="mt-6 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-800 dark:bg-amber-900/20 dark:text-amber-200">
@@ -87,12 +87,12 @@ export default function Index() {
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                     <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Password ပြောင်းရန်</h2>
                     <div className="mt-4 space-y-3">
-                        <input type="password" value={currentPw} onChange={(e) => setCurrentPw(e.target.value)} placeholder="လက်ရှိ password" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
-                        <input type="password" value={newPw} onChange={(e) => setNewPw(e.target.value)} placeholder="Password အသစ် (အနည်းဆုံး 8 လုံး)" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
-                        <input type="password" value={confirmPw} onChange={(e) => setConfirmPw(e.target.value)} placeholder="Password အသစ် အတည်ပြုရန်" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
-                        {pwError && <p className="text-sm text-rose-600">{pwError}</p>}
+                        <input aria-label="လက်ရှိ password" type="password" value={currentPw} onChange={(e) => setCurrentPw(e.target.value)} placeholder="လက်ရှိ password" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                        <input aria-label="Password အသစ် (အနည်းဆုံး 8 လုံး)" type="password" value={newPw} onChange={(e) => setNewPw(e.target.value)} placeholder="Password အသစ် (အနည်းဆုံး 8 လုံး)" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                        <input aria-label="Password အသစ် အတည်ပြုရန်" type="password" value={confirmPw} onChange={(e) => setConfirmPw(e.target.value)} placeholder="Password အသစ် အတည်ပြုရန်" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                        {pwError && <p role="alert" className="text-sm text-rose-600">{pwError}</p>}
                         {pwMsg && <p className="text-sm font-semibold text-emerald-600">{pwMsg}</p>}
-                        <button onClick={changePassword} className="w-full rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700">Password ပြောင်းရန်</button>
+                        <button onClick={changePassword} className="w-full rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Password ပြောင်းရန်</button>
                     </div>
                 </div>
             </div>
@@ -110,7 +110,7 @@ export default function Index() {
                                 {s.current ? (
                                     <span className="shrink-0 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-700 dark:bg-teal-900/30 dark:text-teal-300">လက်ရှိ device</span>
                                 ) : (
-                                    <button onClick={() => setSessions((l) => l.filter((x) => x.id !== s.id))} className="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-rose-900/20">ထွက်ရန်</button>
+                                    <button onClick={() => setSessions((l) => l.filter((x) => x.id !== s.id))} className="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-rose-900/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ထွက်ရန်</button>
                                 )}
                             </li>
                         ))}

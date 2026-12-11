@@ -27,7 +27,7 @@ export default function Index({ orders, stats }: Props) {
                     <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">ဝယ်ယူမှု မှတ်တမ်း</h1>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ဝယ်ယူခဲ့တဲ့ သင်တန်းတိုင်းရဲ့ ပြေစာနဲ့ ငွေပေးချေမှု အခြေအနေကို ဒီမှာ ပြန်ကြည့်နိုင်ပါတယ်</p>
                 </div>
-                <button onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+                <button onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                     <Download className="size-4" /> မှတ်တမ်း အားလုံး ဒေါင်းလုဒ်ရန်
                 </button>
             </div>
@@ -44,7 +44,7 @@ export default function Index({ orders, stats }: Props) {
                     icon={<Package className="size-10" />}
                     title="ဝယ်ယူမှု မှတ်တမ်း မရှိသေးပါ"
                     description="ပထမဆုံး သင်တန်း ဝယ်ယူပြီးတာနဲ့ ဒီမှာ ပေါ်လာပါမယ်။"
-                    action={<Link href="/courses" className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700">သင်တန်းများ ကြည့်ရန်</Link>}
+                    action={<Link href="/courses" className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သင်တန်းများ ကြည့်ရန်</Link>}
                 />
             ) : (
                 <div className="mt-6 flex flex-col gap-4">
@@ -65,8 +65,8 @@ export default function Index({ orders, stats }: Props) {
                             </div>
                             <span className="shrink-0 font-extrabold text-slate-900 dark:text-white">{formatKyat(o.amount)}</span>
                             <div className="flex shrink-0 gap-2">
-                                {o.courseId && o.status === 'paid' && <Link href={`/student/courses/${o.courseId}/learn`} className="rounded-lg bg-slate-950 px-3 py-2 text-xs font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500">သင်တန်း ဖွင့်ရန်</Link>}
-                                {o.status === 'paid' && <Link href="/student/refunds" className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">ငွေပြန်အမ်းရန်</Link>}
+                                {o.courseId && o.status === 'paid' && <Link href={`/student/courses/${o.courseId}/learn`} className="rounded-lg bg-slate-950 px-3 py-2 text-xs font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သင်တန်း ဖွင့်ရန်</Link>}
+                                {o.status === 'paid' && <Link href="/student/refunds" className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ငွေပြန်အမ်းရန်</Link>}
                             </div>
                         </article>
                     ))}

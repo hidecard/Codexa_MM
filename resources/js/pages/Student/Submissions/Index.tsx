@@ -47,12 +47,12 @@ export default function Index({ submissions }: { submissions?: Paged<Submission>
                     icon={<ClipboardList className="size-10" />}
                     title="တင်ပြချက် မရှိသေးပါ"
                     description="Assignment တင်ပြလာနတ်အောင် ဒီမှာ ပေါ်လာပါမယ်။"
-                    action={<Link href="/student/assignments" className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700">Assignments ကြည့်ရန်</Link>}
+                    action={<Link href="/student/assignments" className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Assignments ကြည့်ရန်</Link>}
                 />
             ) : (
                 <div className="mt-6 grid gap-4">
                     {rows.map((s) => (
-                        <Link key={s.id} href={s.assignment?.course?.slug ? `/student/courses/${s.assignment.course.slug}/assignments/${s.assignment.id}` : `/student/assignments/${s.assignment?.id}`} className="block">
+                        <Link key={s.id} href={s.assignment?.course?.slug ? `/student/courses/${s.assignment.course.slug}/assignments/${s.assignment.id}` : `/student/assignments/${s.assignment?.id}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                             <article className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-teal-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900">
                                 <div className="flex flex-wrap items-start justify-between gap-3">
                                     <div className="flex items-start gap-3">
@@ -60,7 +60,7 @@ export default function Index({ submissions }: { submissions?: Paged<Submission>
                                         <div>
                                             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{s.assignment?.title ?? 'Assignment'}</h2>
                                             <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
-                                                {s.assignment?.course && <Link href={`/courses/${s.assignment.course.slug}`} className="font-semibold text-teal-600 hover:underline">{s.assignment.course.title}</Link>}
+                                                {s.assignment?.course && <Link href={`/courses/${s.assignment.course.slug}`} className="font-semibold text-teal-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">{s.assignment.course.title}</Link>}
                                                 <span>· တင်ပြခဲ့သည်: {s.submitted_at ? formatDate(s.submitted_at) : '—'}</span>
                                                 <span>· အမှတ်အများဆုံး {s.assignment?.max_score ?? '—'}</span>
                                             </p>

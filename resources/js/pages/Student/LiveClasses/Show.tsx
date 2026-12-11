@@ -160,7 +160,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
         return (
             <LmsShell title="Live Class" nav="student">
                 <Head title="Live Class" />
-                <Link href="/student/live-classes" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300"><ChevronLeft className="size-4" /> Live Classes အားလုံး</Link>
+                <Link href="/student/live-classes" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><ChevronLeft className="size-4" /> Live Classes အားလုံး</Link>
                 <p className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">ဤ live class ကို ရှာမတွေ့ပါ။</p>
             </LmsShell>
         );
@@ -171,7 +171,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
     return (
         <LmsShell title="Live Class" nav="student">
             <Head title={item.title} />
-            <Link href="/student/live-classes" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300"><ChevronLeft className="size-4" /> Live Classes အားလုံး</Link>
+            <Link href="/student/live-classes" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><ChevronLeft className="size-4" /> Live Classes အားလုံး</Link>
 
             <div className="mt-4 rounded-3xl bg-slate-950 p-6 text-white dark:bg-slate-800 sm:p-8">
                 <div className="flex flex-wrap items-center gap-2">
@@ -189,20 +189,20 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                 <div className="mt-6 flex flex-wrap gap-3">
                     {item.liveNow ? (
                         joined ? (
-                            <button onClick={leaveClass} className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-rose-700 hover:bg-rose-50">
+                            <button onClick={leaveClass} className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-rose-700 hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                 <Radio className="size-4" /> အတန်းထဲ ရောက်ရှိနေပါပြီ — ထွက်ရန်
                             </button>
                         ) : (
-                            <button onClick={joinClass} className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-3 text-sm font-bold text-white hover:bg-rose-700">
+                            <button onClick={joinClass} className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-3 text-sm font-bold text-white hover:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                 <Radio className="size-4" /> အတန်း ဝင်ရန်
                             </button>
                         )
                     ) : (
-                        <button onClick={() => setReminded((r) => !r)} className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-500">
+                        <button aria-pressed={reminded} onClick={() => setReminded((r) => !r)} className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                             <Bell className="size-4" /> {reminded ? 'သတိပေးချက် ထားပြီးပါပြီ ✓' : 'သတိပေးချက် ထားရန်'}
                         </button>
                     )}
-                    <Link href="/student/schedule" className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">အချိန်ဇယားတွင် ကြည့်ရန်</Link>
+                    <Link href="/student/schedule" className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">အချိန်ဇယားတွင် ကြည့်ရန်</Link>
                 </div>
                 {reminded && !item.liveNow && <p className="mt-3 text-sm text-teal-300">အတန်း မစခင် 30 မိနစ် အလို သတိပေးပါမည်။</p>}
                 {roomError && <p className="mt-3 text-sm font-semibold text-rose-300">{roomError}</p>}
@@ -222,7 +222,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                                         <p className="text-[.78rem] font-bold text-slate-900 dark:text-white">
                                             {m.name}
                                             {m.is_host && <span className="ml-1.5 rounded-full bg-teal-100 px-1.5 py-0.5 text-[10px] font-extrabold text-teal-700 dark:bg-teal-900/40 dark:text-teal-300">HOST</span>}
-                                            <span className="ml-1.5 font-semibold text-slate-400">{m.time}</span>
+                                            <span className="ml-1.5 font-semibold text-slate-500 dark:text-slate-400">{m.time}</span>
                                         </p>
                                         <p className="mt-0.5 text-[.86rem] leading-relaxed text-slate-600 dark:text-slate-300">{m.message}</p>
                                     </div>
@@ -230,8 +230,8 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                             )}
                         </div>
                         <div className="mt-4 flex gap-2">
-                            <input
-                                className="h-10 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                            <input aria-label="စာတို ရေးရန်"
+                                className="h-10 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 placeholder="စာတို ရေးရန်…"
                                 value={chatMsg}
                                 onChange={(e) => setChatMsg(e.target.value)}
@@ -239,7 +239,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                                     if (e.key === 'Enter') sendChat();
                                 }}
                             />
-                            <button type="button" className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-500" onClick={sendChat}>
+                            <button type="button" className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500" onClick={sendChat}>
                                 <Send className="size-4" /> ပို့ရန်
                             </button>
                         </div>
@@ -247,10 +247,10 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                     <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">တက်ရောက်သူများ — {room?.attendance_count ?? 0} ဦး</h2>
-                            <button
+                            <button aria-pressed={room?.my_hand_raised ?? false}
                                 type="button"
                                 onClick={toggleHand}
-                                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold ${room?.my_hand_raised ? 'bg-amber-100 text-amber-800 hover:bg-amber-200 dark:bg-amber-900/40 dark:text-amber-200' : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'}`}
+                                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold ${room?.my_hand_raised ? 'bg-amber-100 text-amber-800 hover:bg-amber-200 dark:bg-amber-900/40 dark:text-amber-200' : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                             >
                                 <Hand className="size-4" /> {room?.my_hand_raised ? 'လက်ချရန်' : 'လက်ထောင်ရန်'}
                             </button>
@@ -305,7 +305,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                     <div className="mt-4 grid gap-4 md:grid-cols-2">
                         {recordings.map((r) => (
                             <div key={r.id} className="rounded-xl border border-slate-100 p-4 dark:border-slate-800">
-                                <a href={r.video_url} target="_blank" rel="noreferrer" onClick={() => trackView(r)} className="grid aspect-video place-items-center rounded-xl bg-slate-950 text-white transition hover:bg-slate-800">
+                                <a aria-label={`${r.title} — မှတ်တမ်း ကြည့်ရန်`} href={r.video_url} target="_blank" rel="noreferrer" onClick={() => trackView(r)} className="grid aspect-video place-items-center rounded-xl bg-slate-950 text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                     <PlayCircle className="size-10 opacity-80" />
                                 </a>
                                 <h3 className="mt-3 font-extrabold leading-snug text-slate-900 dark:text-white">{r.title}</h3>
@@ -314,7 +314,7 @@ export default function Show({ live, recordings = [] }: { live?: LiveClass | nul
                                     <span className="inline-flex items-center gap-1"><Eye className="size-3.5" /> {r.views.toLocaleString()} ကြည့်ရှုမှု</span>
                                     <span>{r.date}</span>
                                 </p>
-                                <a href={r.video_url} target="_blank" rel="noreferrer" onClick={() => trackView(r)} className="mt-2 inline-block text-sm font-bold text-teal-600 hover:text-teal-700">
+                                <a href={r.video_url} target="_blank" rel="noreferrer" onClick={() => trackView(r)} className="mt-2 inline-block text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                     မှတ်တမ်း ကြည့်ရန် →
                                 </a>
                             </div>

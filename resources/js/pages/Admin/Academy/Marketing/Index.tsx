@@ -126,7 +126,7 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
             )}
 
             {notice && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {notice}
                 </div>
             )}
@@ -145,10 +145,10 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
                         <Input label="Campaign အမည် (မဖြည့်ပါက ခေါင်းစဉ်ကို သုံးပါမယ်)" value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
                         <Input label="ခေါင်းစဉ် (Subject)" value={form.data.subject} onChange={(e) => form.setData('subject', e.target.value)} required />
                     </div>
-                    {form.errors.subject && <p className="-mt-1 text-xs font-semibold text-rose-600">{form.errors.subject}</p>}
+                    {form.errors.subject && <p role="alert" className="-mt-1 text-xs font-semibold text-rose-600">{form.errors.subject}</p>}
                     <div>
-                        <label className={labelCls}>လက်ခံမည့်သူများ</label>
-                        <select className={inputCls} value={form.data.audience} onChange={(e) => form.setData('audience', e.target.value)}>
+                        <label htmlFor="admin-academy-marketing-1" className={labelCls}>လက်ခံမည့်သူများ</label>
+                        <select id="admin-academy-marketing-1" className={inputCls} value={form.data.audience} onChange={(e) => form.setData('audience', e.target.value)}>
                             {Object.entries(audiences).map(([key, label]) => (
                                 <option key={key} value={key}>
                                     {label}
@@ -157,8 +157,8 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
                         </select>
                     </div>
                     <div>
-                        <label className={labelCls}>အီးမေးလ် အကြောင်းအရာ</label>
-                        <Textarea rows={4} value={form.data.body} onChange={(e) => form.setData('body', e.target.value)} />
+                        <label htmlFor="admin-academy-marketing-2" className={labelCls}>အီးမေးလ် အကြောင်းအရာ</label>
+                        <Textarea id="admin-academy-marketing-2" rows={4} value={form.data.body} onChange={(e) => form.setData('body', e.target.value)} />
                     </div>
                     <div className="flex flex-wrap gap-2.5">
                         <button type="submit" className={btnAccentCls} disabled={form.processing}>
@@ -201,7 +201,7 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
                                 )}
                                 {scheduleFor === c.id && (
                                     <div className="mt-3 flex flex-wrap items-center gap-2">
-                                        <input className={inputCls} type="datetime-local" value={scheduleAt} onChange={(e) => setScheduleAt(e.target.value)} />
+                                        <input aria-label="ပို့ရန် အချိန်" className={inputCls} type="datetime-local" value={scheduleAt} onChange={(e) => setScheduleAt(e.target.value)} />
                                         <button type="button" className={btnAccentCls} onClick={() => schedule(c)}>
                                             အချိန်သတ်မှတ်ရန်
                                         </button>
@@ -224,7 +224,7 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
                                 ) : (
                                     <>
                                         <Pill tone="slate">မူကြမ်း</Pill>
-                                        <button type="button" className={btnGhostCls} onClick={() => setScheduleFor(c.id)}>
+                                        <button aria-expanded={scheduleFor === c.id} type="button" className={btnGhostCls} onClick={() => setScheduleFor(c.id)}>
                                             <CalendarClock className="size-4" /> အချိန်သတ်ရန်
                                         </button>
                                         <button type="button" className={btnAccentCls} onClick={() => sendNow(c)}>
@@ -237,7 +237,7 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
                                         <Pencil className="size-4" /> ပြင်ရန်
                                     </button>
                                 )}
-                                <button type="button" className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40" onClick={() => remove(c)} title="ဖျက်ရန်">
+                                <button aria-label="ဖျက်ရန်" type="button" className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500" onClick={() => remove(c)} title="ဖျက်ရန်">
                                     <Trash2 className="size-4" />
                                 </button>
                             </div>

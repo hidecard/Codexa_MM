@@ -42,10 +42,10 @@ export default function Index({ entries }: Props) {
                     { key: 'improve', label: 'တိုးတက်' },
                     { key: 'fix', label: 'ပြင်ဆင်' },
                 ] as { key: 'all' | Entry['tag']; label: string }[]).map((f) => (
-                    <button
+                    <button aria-pressed={filter === f.key}
                         key={f.key}
                         onClick={() => setFilter(f.key)}
-                        className={`rounded-full px-4 py-2 text-sm font-bold ${filter === f.key ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'}`}
+                        className={`rounded-full px-4 py-2 text-sm font-bold ${filter === f.key ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
                         {f.label}
                     </button>
@@ -62,9 +62,9 @@ export default function Index({ entries }: Props) {
                                 <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-300">v{w.v}</span>
                                 <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{w.date}</span>
                             </div>
-                            <h3 className="mt-3 font-extrabold text-slate-900 dark:text-white">{w.title}</h3>
+                            <h2 className="mt-3 font-extrabold text-slate-900 dark:text-white">{w.title}</h2>
                             <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{w.body}</p>
-                            <Link href={w.go} className="mt-3 inline-block text-sm font-bold text-teal-600 hover:text-teal-700">{w.goLabel} →</Link>
+                            <Link href={w.go} className="mt-3 inline-block text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">{w.goLabel} →</Link>
                         </article>
                     );
                 })}

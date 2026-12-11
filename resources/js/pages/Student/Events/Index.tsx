@@ -36,10 +36,10 @@ export default function Index({ events }: Props) {
 
             <div className="mt-6 flex flex-wrap gap-2">
                 {TYPES.map((t) => (
-                    <button
+                    <button aria-pressed={type === t}
                         key={t}
                         onClick={() => setType(t)}
-                        className={`rounded-full px-4 py-2 text-sm font-bold ${type === t ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'}`}
+                        className={`rounded-full px-4 py-2 text-sm font-bold ${type === t ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
                         {t === 'All' ? 'အားလုံး' : t}
                     </button>
@@ -55,7 +55,7 @@ export default function Index({ events }: Props) {
                                 <span className="rounded-full bg-teal-50 px-2.5 py-1 text-xs font-bold uppercase text-teal-700 dark:bg-teal-900/30 dark:text-teal-300">{e.type}</span>
                                 <span className="text-xs font-bold text-slate-500 dark:text-slate-400">{e.date} · {e.time}</span>
                             </div>
-                            <h3 className="mt-3 font-extrabold leading-snug text-slate-900 dark:text-white">{e.title}</h3>
+                            <h2 className="mt-3 font-extrabold leading-snug text-slate-900 dark:text-white">{e.title}</h2>
                             <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{e.desc}</p>
                             <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
                                 <span className="inline-flex items-center gap-1"><MapPin className="size-3.5" /> {e.place}</span>
@@ -65,7 +65,7 @@ export default function Index({ events }: Props) {
                                 <div className="flex-1"><ProgressBar value={pct} tone="teal" /></div>
                                 <span className="shrink-0 text-xs font-bold text-slate-500 dark:text-slate-400">နေရာ {e.seats} ခု ကျန်</span>
                             </div>
-                            <button onClick={() => toggleJoin(e.id)} className={`mt-4 w-full rounded-xl py-2.5 text-sm font-bold ${e.joined ? 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800' : 'bg-teal-600 text-white hover:bg-teal-700'}`}>
+                            <button aria-pressed={e.joined} onClick={() => toggleJoin(e.id)} className={`mt-4 w-full rounded-xl py-2.5 text-sm font-bold ${e.joined ? 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800' : 'bg-teal-600 text-white hover:bg-teal-700'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}>
                                 {e.joined ? 'စာရင်းသွင်းပြီး — ပယ်ဖျက်ရန်' : 'စာရင်းသွင်းရန် (အခမဲ့)'}
                             </button>
                         </article>

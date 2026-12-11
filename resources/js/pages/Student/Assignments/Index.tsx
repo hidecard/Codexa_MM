@@ -46,10 +46,10 @@ export default function Index({ assignments, filters, pendingCount = 0 }: { assi
 
             <div className="mt-6 flex flex-wrap gap-2">
                 {FILTERS.map((f) => (
-                    <button
+                    <button aria-pressed={filter === f.key}
                         key={f.key}
                         onClick={() => setFilter(f.key)}
-                        className={`rounded-full px-4 py-2 text-sm font-bold ${filter === f.key ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'}`}
+                        className={`rounded-full px-4 py-2 text-sm font-bold ${filter === f.key ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
                         {f.label}
                     </button>
@@ -62,14 +62,14 @@ export default function Index({ assignments, filters, pendingCount = 0 }: { assi
                     icon={<ClipboardList className="size-10" />}
                     title={(assignments?.total ?? 0) === 0 ? 'Assignment မရှိသေးပါ' : 'ဤအမျိုးအစား Assignment မရှိပါ'}
                     description="သင်တန်းများတွင် Assignment အသစ်များ ရှိလာပါက ဤနေရာတွင် ပေါ်လာပါမည်။"
-                    action={<Link href="/student/my-courses" className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700">သင်တန်းများ ကြည့်ရန်</Link>}
+                    action={<Link href="/student/my-courses" className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သင်တန်းများ ကြည့်ရန်</Link>}
                 />
             ) : (
                 <div className="mt-6 grid gap-4">
                     {filtered.map((a) => {
                         const status = statusOf(a);
                         return (
-                            <Link key={a.id} href={`/student/assignments/${a.id}`} className="block rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                            <Link key={a.id} href={`/student/assignments/${a.id}`} className="block rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                 <div className="flex flex-wrap items-start justify-between gap-3">
                                     <div className="flex items-start gap-3">
                                         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-600 dark:bg-teal-900/30 dark:text-teal-300"><ClipboardList className="size-5" /></span>

@@ -25,7 +25,7 @@ export default function Index({ counts }: { counts: Counts }) {
                         <p className={`text-sm font-bold ${mutedCls}`}>{s.label}</p>
                         <p className={`mt-2 text-3xl font-extrabold ${inkCls}`}>{s.total}</p>
                         <p className={`mt-1 text-sm ${mutedCls}`}>{s.published} published</p>
-                        <Link href={s.href} className="mt-4 inline-block text-sm font-bold text-blue-700 hover:text-blue-900">
+                        <Link href={s.href} className="mt-4 inline-block text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                             View all →
                         </Link>
                     </LmsCard>

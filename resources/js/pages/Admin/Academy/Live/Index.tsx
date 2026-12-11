@@ -217,7 +217,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
             />
 
             {notice && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {notice}
                 </div>
             )}
@@ -240,13 +240,13 @@ export default function Index({ sessions, instructors = [], courses = [], record
                 </h2>
                 <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-4">
                     <div className="sm:col-span-2">
-                        <label className={labelCls}>Session ခေါင်းစဉ်</label>
-                        <input className={inputCls} value={form.data.title} onChange={(e) => form.setData('title', e.target.value)} required />
-                        {form.errors.title && <p className="mt-1 text-xs font-semibold text-rose-600">{form.errors.title}</p>}
+                        <label htmlFor="admin-academy-live-1" className={labelCls}>Session ခေါင်းစဉ်</label>
+                        <input id="admin-academy-live-1" className={inputCls} value={form.data.title} onChange={(e) => form.setData('title', e.target.value)} required />
+                        {form.errors.title && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{form.errors.title}</p>}
                     </div>
                     <div>
-                        <label className={labelCls}>သင်ကြားသူ</label>
-                        <select className={inputCls} value={form.data.instructor_id} onChange={(e) => form.setData('instructor_id', e.target.value)} required>
+                        <label htmlFor="admin-academy-live-2" className={labelCls}>သင်ကြားသူ</label>
+                        <select id="admin-academy-live-2" className={inputCls} value={form.data.instructor_id} onChange={(e) => form.setData('instructor_id', e.target.value)} required>
                             <option value="">ရွေးချယ်ပါ</option>
                             {instructors.map((i) => (
                                 <option key={i.id} value={i.id}>
@@ -254,11 +254,11 @@ export default function Index({ sessions, instructors = [], courses = [], record
                                 </option>
                             ))}
                         </select>
-                        {form.errors.instructor_id && <p className="mt-1 text-xs font-semibold text-rose-600">{form.errors.instructor_id}</p>}
+                        {form.errors.instructor_id && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{form.errors.instructor_id}</p>}
                     </div>
                     <div>
-                        <label className={labelCls}>သင်တန်း (မရွေးချယ်လည်း ရသည်)</label>
-                        <select className={inputCls} value={form.data.course_id} onChange={(e) => form.setData('course_id', e.target.value)}>
+                        <label htmlFor="admin-academy-live-3" className={labelCls}>သင်တန်း (မရွေးချယ်လည်း ရသည်)</label>
+                        <select id="admin-academy-live-3" className={inputCls} value={form.data.course_id} onChange={(e) => form.setData('course_id', e.target.value)}>
                             <option value="">—</option>
                             {courses.map((c) => (
                                 <option key={c.id} value={c.id}>
@@ -268,13 +268,13 @@ export default function Index({ sessions, instructors = [], courses = [], record
                         </select>
                     </div>
                     <div>
-                        <label className={labelCls}>စတင်မည့် ရက်/အချိန်</label>
-                        <input className={inputCls} type="datetime-local" value={form.data.scheduled_at} onChange={(e) => form.setData('scheduled_at', e.target.value)} required />
-                        {form.errors.scheduled_at && <p className="mt-1 text-xs font-semibold text-rose-600">{form.errors.scheduled_at}</p>}
+                        <label htmlFor="admin-academy-live-4" className={labelCls}>စတင်မည့် ရက်/အချိန်</label>
+                        <input id="admin-academy-live-4" className={inputCls} type="datetime-local" value={form.data.scheduled_at} onChange={(e) => form.setData('scheduled_at', e.target.value)} required />
+                        {form.errors.scheduled_at && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{form.errors.scheduled_at}</p>}
                     </div>
                     <div>
-                        <label className={labelCls}>ကြာချိန် (မိနစ်)</label>
-                        <select className={inputCls} value={form.data.duration_minutes} onChange={(e) => form.setData('duration_minutes', Number(e.target.value))}>
+                        <label htmlFor="admin-academy-live-5" className={labelCls}>ကြာချိန် (မိနစ်)</label>
+                        <select id="admin-academy-live-5" className={inputCls} value={form.data.duration_minutes} onChange={(e) => form.setData('duration_minutes', Number(e.target.value))}>
                             <option value={30}>30 မိနစ်</option>
                             <option value={60}>60 မိနစ်</option>
                             <option value={90}>90 မိနစ်</option>
@@ -282,17 +282,17 @@ export default function Index({ sessions, instructors = [], courses = [], record
                         </select>
                     </div>
                     <div>
-                        <label className={labelCls}>အများဆုံး ပါဝင်သူ (မရှိပါက လွတ်ထားပါ)</label>
-                        <input className={inputCls} type="number" min={1} value={form.data.max_participants} onChange={(e) => form.setData('max_participants', e.target.value)} placeholder="ဥပမာ 100" />
+                        <label htmlFor="admin-academy-live-6" className={labelCls}>အများဆုံး ပါဝင်သူ (မရှိပါက လွတ်ထားပါ)</label>
+                        <input id="admin-academy-live-6" className={inputCls} type="number" min={1} value={form.data.max_participants} onChange={(e) => form.setData('max_participants', e.target.value)} placeholder="ဥပမာ 100" />
                     </div>
                     <div>
-                        <label className={labelCls}>Meeting Link (Zoom / Meet)</label>
-                        <input className={inputCls} type="url" value={form.data.meeting_url} onChange={(e) => form.setData('meeting_url', e.target.value)} placeholder="https://…" />
-                        {form.errors.meeting_url && <p className="mt-1 text-xs font-semibold text-rose-600">{form.errors.meeting_url}</p>}
+                        <label htmlFor="admin-academy-live-7" className={labelCls}>Meeting Link (Zoom / Meet)</label>
+                        <input id="admin-academy-live-7" className={inputCls} type="url" value={form.data.meeting_url} onChange={(e) => form.setData('meeting_url', e.target.value)} placeholder="https://…" />
+                        {form.errors.meeting_url && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{form.errors.meeting_url}</p>}
                     </div>
                     <div className="sm:col-span-4">
-                        <label className={labelCls}>ဖော်ပြချက်</label>
-                        <input className={inputCls} value={form.data.description} onChange={(e) => form.setData('description', e.target.value)} placeholder="Session အကြောင်း အကျဉ်းချုပ်" />
+                        <label htmlFor="admin-academy-live-8" className={labelCls}>ဖော်ပြချက်</label>
+                        <input id="admin-academy-live-8" className={inputCls} value={form.data.description} onChange={(e) => form.setData('description', e.target.value)} placeholder="Session အကြောင်း အကျဉ်းချုပ်" />
                     </div>
                     <div className="flex flex-wrap items-end gap-2.5 sm:col-span-4">
                         <button type="submit" className={btnAccentCls} disabled={form.processing}>
@@ -332,7 +332,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                                     </p>
                                     {s.desc && <p className={`mt-1 text-[.84rem] leading-relaxed ${mutedCls}`}>{s.desc}</p>}
                                     {s.meeting_url && (
-                                        <a href={s.meeting_url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-[.8rem] font-bold text-teal-700 hover:underline dark:text-teal-300">
+                                        <a href={s.meeting_url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-[.8rem] font-bold text-teal-700 hover:underline dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                             Meeting link ဖွင့်ရန် →
                                         </a>
                                     )}
@@ -362,7 +362,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                                     <button type="button" className={btnGhostCls} onClick={() => startEdit(s)}>
                                         <Pencil className="size-4" /> ပြင်ရန်
                                     </button>
-                                    <button type="button" className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40" onClick={() => remove(s)} title="ဖျက်ရန်">
+                                    <button aria-label="ဖျက်ရန်" type="button" className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500" onClick={() => remove(s)} title="ဖျက်ရန်">
                                         <Trash2 className="size-4" />
                                     </button>
                                 </div>
@@ -376,8 +376,8 @@ export default function Index({ sessions, instructors = [], courses = [], record
             <SectionCard title={`Session မှတ်တမ်းများ (Recordings) — ${recordings?.total ?? recordingRows.length} ခု`}>
                 <form onSubmit={submitRecording} className="grid gap-3 sm:grid-cols-4">
                     <div className="sm:col-span-2">
-                        <label className={labelCls}>Session</label>
-                        <select className={inputCls} value={recForm.data.live_session_id} onChange={(e) => recForm.setData('live_session_id', e.target.value)} required>
+                        <label htmlFor="admin-academy-live-9" className={labelCls}>Session</label>
+                        <select id="admin-academy-live-9" className={inputCls} value={recForm.data.live_session_id} onChange={(e) => recForm.setData('live_session_id', e.target.value)} required>
                             <option value="">ရွေးချယ်ပါ</option>
                             {sessionRows.map((s) => (
                                 <option key={s.id} value={s.id}>
@@ -385,21 +385,21 @@ export default function Index({ sessions, instructors = [], courses = [], record
                                 </option>
                             ))}
                         </select>
-                        {recForm.errors.live_session_id && <p className="mt-1 text-xs font-semibold text-rose-600">{recForm.errors.live_session_id}</p>}
+                        {recForm.errors.live_session_id && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{recForm.errors.live_session_id}</p>}
                     </div>
                     <div className="sm:col-span-2">
-                        <label className={labelCls}>မှတ်တမ်း ခေါင်းစဉ်</label>
-                        <input className={inputCls} value={recForm.data.title} onChange={(e) => recForm.setData('title', e.target.value)} placeholder="ဥပမာ React Hooks Live — မှတ်တမ်း" required />
-                        {recForm.errors.title && <p className="mt-1 text-xs font-semibold text-rose-600">{recForm.errors.title}</p>}
+                        <label htmlFor="admin-academy-live-10" className={labelCls}>မှတ်တမ်း ခေါင်းစဉ်</label>
+                        <input id="admin-academy-live-10" className={inputCls} value={recForm.data.title} onChange={(e) => recForm.setData('title', e.target.value)} placeholder="ဥပမာ React Hooks Live — မှတ်တမ်း" required />
+                        {recForm.errors.title && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{recForm.errors.title}</p>}
                     </div>
                     <div className="sm:col-span-3">
-                        <label className={labelCls}>Video URL (YouTube / Zoom / Drive)</label>
-                        <input className={inputCls} type="url" value={recForm.data.video_url} onChange={(e) => recForm.setData('video_url', e.target.value)} placeholder="https://…" required />
-                        {recForm.errors.video_url && <p className="mt-1 text-xs font-semibold text-rose-600">{recForm.errors.video_url}</p>}
+                        <label htmlFor="admin-academy-live-11" className={labelCls}>Video URL (YouTube / Zoom / Drive)</label>
+                        <input id="admin-academy-live-11" className={inputCls} type="url" value={recForm.data.video_url} onChange={(e) => recForm.setData('video_url', e.target.value)} placeholder="https://…" required />
+                        {recForm.errors.video_url && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{recForm.errors.video_url}</p>}
                     </div>
                     <div>
-                        <label className={labelCls}>ကြာချိန် (ဥပမာ 1:24:00)</label>
-                        <input className={inputCls} value={recForm.data.duration} onChange={(e) => recForm.setData('duration', e.target.value)} placeholder="1:24:00" />
+                        <label htmlFor="admin-academy-live-12" className={labelCls}>ကြာချိန် (ဥပမာ 1:24:00)</label>
+                        <input id="admin-academy-live-12" className={inputCls} value={recForm.data.duration} onChange={(e) => recForm.setData('duration', e.target.value)} placeholder="1:24:00" />
                     </div>
                     <div className="flex flex-wrap items-end gap-2.5 sm:col-span-4">
                         <button type="submit" className={btnAccentCls} disabled={recForm.processing}>
@@ -425,7 +425,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                                         {r.session_title} · {r.instructor} · {r.date}
                                         {r.dur ? ` · ${r.dur}` : ''} · ကြည့်ရှုမှု {r.views.toLocaleString()} ကြိမ်
                                     </p>
-                                    <a href={r.video_url} target="_blank" rel="noreferrer" className="mt-1 inline-block break-all text-[.8rem] font-bold text-teal-700 hover:underline dark:text-teal-300">
+                                    <a href={r.video_url} target="_blank" rel="noreferrer" className="mt-1 inline-block break-all text-[.8rem] font-bold text-teal-700 hover:underline dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                         Video ဖွင့်ရန် →
                                     </a>
                                 </div>
@@ -433,7 +433,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                                     <button type="button" className={btnGhostCls} onClick={() => startRecordingEdit(r)}>
                                         <Pencil className="size-4" /> ပြင်ရန်
                                     </button>
-                                    <button type="button" className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40" onClick={() => removeRecording(r)} title="ဖျက်ရန်">
+                                    <button aria-label="ဖျက်ရန်" type="button" className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500" onClick={() => removeRecording(r)} title="ဖျက်ရန်">
                                         <Trash2 className="size-4" />
                                     </button>
                                 </div>

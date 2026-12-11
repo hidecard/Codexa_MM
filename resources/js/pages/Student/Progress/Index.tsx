@@ -70,9 +70,9 @@ export default function Index({ weeklyActivity, totalWatchMinutes, courses, quiz
                             <div className="mt-2"><ProgressBar value={quizAverage} tone="purple" /></div>
                         </div>
                         <div className="flex flex-wrap gap-2 pt-1">
-                            <Link href="/student/assignments" className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">Assignment များ</Link>
-                            <Link href="/student/quizzes" className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">Quiz များ</Link>
-                            <Link href="/student/leaderboard" className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">Leaderboard</Link>
+                            <Link href="/student/assignments" className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Assignment များ</Link>
+                            <Link href="/student/quizzes" className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Quiz များ</Link>
+                            <Link href="/student/leaderboard" className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Leaderboard</Link>
                         </div>
                     </div>
                 </div>
@@ -87,7 +87,7 @@ export default function Index({ weeklyActivity, totalWatchMinutes, courses, quiz
                     {list.map((c) => (
                         <li key={c.id}>
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                                <Link href={`/student/courses/${c.id}/learn`} className="font-bold text-slate-900 hover:text-teal-700 dark:text-white">{c.title}</Link>
+                                <Link href={`/student/courses/${c.id}/learn`} className="font-bold text-slate-900 hover:text-teal-700 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">{c.title}</Link>
                                 <span className="text-sm font-bold text-slate-500 dark:text-slate-400">{c.completed}/{c.total} သင်ခန်းစာ · {c.progress}%</span>
                             </div>
                             <div className="mt-2"><ProgressBar value={c.progress} tone={c.progress >= 100 ? 'green' : 'teal'} /></div>

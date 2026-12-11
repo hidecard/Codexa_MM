@@ -60,7 +60,7 @@ export default function Profile({ user, profile, stats, courses = [] }: Props) {
             />
 
             {flash?.success && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {flash.success}
                 </div>
             )}
@@ -89,24 +89,24 @@ export default function Profile({ user, profile, stats, courses = [] }: Props) {
                     <div className="grid gap-5 sm:grid-cols-2">
                         <div>
                             <Input label="အမည်" value={data.name} onChange={(e) => setData('name', e.target.value)} required />
-                            {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name}</p>}
+                            {errors.name && <p role="alert" className="mt-1 text-xs text-rose-600">{errors.name}</p>}
                         </div>
                         <Input label="Email" value={user?.email ?? ''} readOnly />
                     </div>
                     <div className="grid gap-5 sm:grid-cols-2">
                         <div>
                             <Input label="ဖုန်းနံပါတ်" value={data.phone} onChange={(e) => setData('phone', e.target.value)} />
-                            {errors.phone && <p className="mt-1 text-xs text-rose-600">{errors.phone}</p>}
+                            {errors.phone && <p role="alert" className="mt-1 text-xs text-rose-600">{errors.phone}</p>}
                         </div>
                         <div>
                             <Input label="လိပ်စာ" value={data.address} onChange={(e) => setData('address', e.target.value)} />
-                            {errors.address && <p className="mt-1 text-xs text-rose-600">{errors.address}</p>}
+                            {errors.address && <p role="alert" className="mt-1 text-xs text-rose-600">{errors.address}</p>}
                         </div>
                     </div>
                     <div>
-                        <label className={labelCls}>ကိုယ်ရေးအကျဉ်း (Bio)</label>
-                        <Textarea rows={4} value={data.bio} onChange={(e) => setData('bio', e.target.value)} />
-                        {errors.bio && <p className="mt-1 text-xs text-rose-600">{errors.bio}</p>}
+                        <label htmlFor="instructor-profile-1" className={labelCls}>ကိုယ်ရေးအကျဉ်း (Bio)</label>
+                        <Textarea id="instructor-profile-1" rows={4} value={data.bio} onChange={(e) => setData('bio', e.target.value)} />
+                        {errors.bio && <p role="alert" className="mt-1 text-xs text-rose-600">{errors.bio}</p>}
                     </div>
                     <div>
                         <button type="submit" className={btnAccentCls} disabled={processing}>
@@ -124,7 +124,7 @@ export default function Profile({ user, profile, stats, courses = [] }: Props) {
                     <ul className="mt-3 space-y-2">
                         {courses.map((c) => (
                             <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                                <Link href={`/instructor/courses/${c.id}/edit`} className={`font-bold hover:underline ${inkCls}`}>
+                                <Link href={`/instructor/courses/${c.id}/edit`} className={`font-bold hover:underline ${inkCls} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}>
                                     {c.title}
                                 </Link>
                                 <span className={mutedCls}>

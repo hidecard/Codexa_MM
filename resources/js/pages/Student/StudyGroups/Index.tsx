@@ -43,7 +43,7 @@ export default function Index({ groups }: Props) {
                     <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl"><Users className="size-7 text-teal-600" /> လေ့လာမှု အဖွဲ့များ</h1>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">အဖွဲ့ {list.length} ခု · ဝင်ထားတာ {joinedCount} ခု</p>
                 </div>
-                <button onClick={() => setShowForm((s) => !s)} className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700">
+                <button aria-expanded={showForm} onClick={() => setShowForm((s) => !s)} className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                     <Plus className="size-4" /> အဖွဲ့ အသစ် ဖွဲ့ရန်
                 </button>
             </div>
@@ -52,13 +52,13 @@ export default function Index({ groups }: Props) {
                 <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                     <h2 className="font-extrabold text-slate-900 dark:text-white">အဖွဲ့ အသစ် ဖွဲ့ရန်</h2>
                     <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_200px]">
-                        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="အဖွဲ့ အမည်" className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
-                        <select value={topic} onChange={(e) => setTopic(e.target.value)} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+                        <input aria-label="အကြောင်းအရာ" value={name} onChange={(e) => setName(e.target.value)} placeholder="အဖွဲ့ အမည်" className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                        <select aria-label="အကြောင်းအရာ" value={topic} onChange={(e) => setTopic(e.target.value)} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
                             {TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
                         </select>
                     </div>
-                    <textarea value={desc} onChange={(e) => setDesc(e.target.value)} rows={2} placeholder="အဖွဲ့ အကြောင်း အကျဉ်းချုပ် (မဖြစ်မနေ မဟုတ်)" className="mt-3 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
-                    <button onClick={create} disabled={!name.trim()} className="mt-3 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50">အဖွဲ့ ဖွဲ့ရန် (သင်က admin ဖြစ်ပါမည်)</button>
+                    <textarea aria-label="အဖွဲ့ အကြောင်း အကျဉ်းချုပ် (မဖြစ်မနေ မဟုတ်)" value={desc} onChange={(e) => setDesc(e.target.value)} rows={2} placeholder="အဖွဲ့ အကြောင်း အကျဉ်းချုပ် (မဖြစ်မနေ မဟုတ်)" className="mt-3 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                    <button onClick={create} disabled={!name.trim()} className="mt-3 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">အဖွဲ့ ဖွဲ့ရန် (သင်က admin ဖြစ်ပါမည်)</button>
                 </div>
             )}
 
@@ -73,7 +73,7 @@ export default function Index({ groups }: Props) {
                         <h3 className="mt-3 font-extrabold leading-snug text-slate-900 dark:text-white">{g.name}</h3>
                         <p className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{g.desc}</p>
                         <p className="mt-3 text-xs font-semibold text-slate-700 dark:text-slate-200">{g.meet}</p>
-                        <button onClick={() => toggle(g.id)} className={`mt-4 w-full rounded-xl py-2.5 text-sm font-bold ${g.joined ? 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800' : 'bg-teal-600 text-white hover:bg-teal-700'}`}>
+                        <button aria-pressed={g.joined} onClick={() => toggle(g.id)} className={`mt-4 w-full rounded-xl py-2.5 text-sm font-bold ${g.joined ? 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800' : 'bg-teal-600 text-white hover:bg-teal-700'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}>
                             {g.joined ? 'အဖွဲ့မှ ထွက်ရန်' : 'အဖွဲ့ ဝင်ရန်'}
                         </button>
                     </article>

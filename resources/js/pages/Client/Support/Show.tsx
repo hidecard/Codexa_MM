@@ -50,11 +50,11 @@ export default function Show({ ticket, flash }: Props) {
         <ClientPage title={ticket.subject} description="Support ticket conversation with the Codexa team.">
             <Head title={ticket.subject} />
             <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-                <Link href="/client/support" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-blue-700"><ArrowLeft className="size-4" /> All tickets</Link>
+                <Link href="/client/support" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><ArrowLeft className="size-4" /> All tickets</Link>
                 <StatusBadge value={ticket.status} />
             </div>
-            {flash?.success && <p className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{flash.success}</p>}
-            {flash?.error && <p className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800">{flash.error}</p>}
+            {flash?.success && <p role="status" className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{flash.success}</p>}
+            {flash?.error && <p role="alert" className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800">{flash.error}</p>}
             <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
                 <PortalCard>
                     <CardContent className="p-6">
@@ -74,13 +74,13 @@ export default function Show({ ticket, flash }: Props) {
                             <form onSubmit={submit} className="mt-6 border-t border-slate-100 pt-4">
                                 <label htmlFor="reply-message" className="mb-1.5 block text-sm font-medium text-slate-700">Reply</label>
                                 <Textarea id="reply-message" value={form.data.message} onChange={(event) => form.setData('message', event.target.value)} placeholder="Write a reply…" required />
-                                {form.errors.message && <p className="mt-1.5 text-sm text-rose-600">{form.errors.message}</p>}
+                                {form.errors.message && <p role="alert" className="mt-1.5 text-sm text-rose-600">{form.errors.message}</p>}
                                 <div className="mt-3 flex justify-end">
                                     <Button type="submit" disabled={form.processing || !form.data.message.trim()}><Send className="size-4" /> Send reply</Button>
                                 </div>
                             </form>
                         ) : (
-                            <p className="mt-6 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">This ticket is closed, so replies are disabled. <Link href="/client/support" className="font-bold text-blue-700 hover:text-blue-900">Open a new ticket</Link> if you still need help.</p>
+                            <p className="mt-6 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">This ticket is closed, so replies are disabled. <Link href="/client/support" className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">Open a new ticket</Link> if you still need help.</p>
                         )}
                     </CardContent>
                 </PortalCard>
@@ -93,7 +93,7 @@ export default function Show({ ticket, flash }: Props) {
                                 <div className="rounded-xl bg-slate-50 p-3"><span className="block text-slate-500">Priority</span><strong>{ticket.priority}</strong></div>
                             </div>
                             {ticket.project && (
-                                <Meta>Project: <Link href={`/client/projects/${ticket.project.id}`} className="font-bold text-blue-700 hover:text-blue-900">{ticket.project.title}</Link></Meta>
+                                <Meta>Project: <Link href={`/client/projects/${ticket.project.id}`} className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">{ticket.project.title}</Link></Meta>
                             )}
                         </CardContent>
                     </PortalCard>

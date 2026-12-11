@@ -68,7 +68,7 @@ export function OverviewTable<T extends { id: number }>({
                 <thead>
                     <tr className="border-b border-slate-200 dark:border-[#1e2c52]">
                         {head.map((h) => (
-                            <th key={h} className={`px-4 py-3 font-bold ${mutedCls}`}>
+                            <th scope="col" key={h} className={`px-4 py-3 font-bold ${mutedCls}`}>
                                 {h}
                             </th>
                         ))}
@@ -77,23 +77,23 @@ export function OverviewTable<T extends { id: number }>({
                 <tbody className={inkCls}>{items.map((item) => row(item))}</tbody>
             </table>
             {paginator && paginator.last_page > 1 && (
-                <div className={`flex items-center justify-between px-4 py-3 text-sm ${mutedCls}`}>
+                <nav aria-label="Pagination" className={`flex items-center justify-between px-4 py-3 text-sm ${mutedCls}`}>
                     <span>
                         Page {paginator.current_page} of {paginator.last_page} · {paginator.total} records
                     </span>
                     <span className="flex gap-3">
                         {paginator.prev_page_url && (
-                            <Link href={paginator.prev_page_url} className="font-bold text-blue-700 hover:text-blue-900">
+                            <Link href={paginator.prev_page_url} rel="prev" className="rounded font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
                                 ← Previous
                             </Link>
                         )}
                         {paginator.next_page_url && (
-                            <Link href={paginator.next_page_url} className="font-bold text-blue-700 hover:text-blue-900">
+                            <Link href={paginator.next_page_url} rel="next" className="rounded font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
                                 Next →
                             </Link>
                         )}
                     </span>
-                </div>
+                </nav>
             )}
         </LmsCard>
     );

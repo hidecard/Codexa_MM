@@ -60,8 +60,9 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                         key={label}
                         type="button"
                         onClick={() => setStep(i)}
+                        aria-current={i === step ? 'step' : undefined}
                         className={cn(
-                            'flex items-center gap-2 rounded-full border px-3.5 py-2 text-[.82rem] font-bold transition',
+                            'flex items-center gap-2 rounded-full border px-3.5 py-2 text-[.82rem] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2',
                             i === step
                                 ? 'border-teal-700 bg-teal-700 text-white dark:border-teal-400 dark:bg-teal-400 dark:text-teal-950'
                                 : i < step
@@ -90,21 +91,21 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                             <div className="grid gap-5 sm:grid-cols-2">
                                 <Input label="Slug (optional)" value={data.slug} onChange={(e) => setData('slug', e.target.value)} error={errors.slug} />
                                 <div>
-                                    <label className={labelCls}>Category</label>
-                                    <select className={inputCls} value={data.category_id} onChange={(e) => setData('category_id', Number(e.target.value))}>
+                                    <label htmlFor="instructor-courses-create-1" className={labelCls}>Category</label>
+                                    <select id="instructor-courses-create-1" className={inputCls} value={data.category_id} onChange={(e) => setData('category_id', Number(e.target.value))}>
                                         {categories.map((c) => (
                                             <option key={c.id} value={c.id}>
                                                 {c.name}
                                             </option>
                                         ))}
                                     </select>
-                                    {errors.category_id && <p className="mt-1.5 text-sm text-rose-600">{errors.category_id}</p>}
+                                    {errors.category_id && <p role="alert" className="mt-1.5 text-sm text-rose-600">{errors.category_id}</p>}
                                 </div>
                             </div>
                             <div className="grid gap-5 sm:grid-cols-2">
                                 <div>
-                                    <label className={labelCls}>အဆင့်</label>
-                                    <select className={inputCls} value={data.level} onChange={(e) => setData('level', e.target.value)}>
+                                    <label htmlFor="instructor-courses-create-2" className={labelCls}>အဆင့်</label>
+                                    <select id="instructor-courses-create-2" className={inputCls} value={data.level} onChange={(e) => setData('level', e.target.value)}>
                                         <option value="beginner">Beginner</option>
                                         <option value="intermediate">Intermediate</option>
                                         <option value="advanced">Advanced</option>
@@ -124,9 +125,9 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                                 error={errors.short_description}
                             />
                             <div>
-                                <label className={labelCls}>အသေးစိတ် ဖော်ပြချက်</label>
-                                <Textarea rows={6} value={data.description} onChange={(e) => setData('description', e.target.value)} />
-                                {errors.description && <p className="mt-1.5 text-sm text-rose-600">{errors.description}</p>}
+                                <label htmlFor="instructor-courses-create-3" className={labelCls}>အသေးစိတ် ဖော်ပြချက်</label>
+                                <Textarea id="instructor-courses-create-3" rows={6} value={data.description} onChange={(e) => setData('description', e.target.value)} />
+                                {errors.description && <p role="alert" className="mt-1.5 text-sm text-rose-600">{errors.description}</p>}
                             </div>
                         </>
                     )}
@@ -135,8 +136,8 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                         <>
                             <div className="grid gap-5 sm:grid-cols-3">
                                 <div>
-                                    <label className={labelCls}>ဈေးနှုန်း အမျိုးအစား</label>
-                                    <select className={inputCls} value={data.pricing_type} onChange={(e) => setData('pricing_type', e.target.value)}>
+                                    <label htmlFor="instructor-courses-create-4" className={labelCls}>ဈေးနှုန်း အမျိုးအစား</label>
+                                    <select id="instructor-courses-create-4" className={inputCls} value={data.pricing_type} onChange={(e) => setData('pricing_type', e.target.value)}>
                                         <option value="free">အခမဲ့ (Free)</option>
                                         <option value="paid">ပေးချေရမည် (Paid)</option>
                                         <option value="package">Package</option>
@@ -154,8 +155,8 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                             </div>
                             <div className="grid gap-5 sm:grid-cols-3">
                                 <div>
-                                    <label className={labelCls}>အခြေအနေ</label>
-                                    <select className={inputCls} value={data.status} onChange={(e) => setData('status', e.target.value)}>
+                                    <label htmlFor="instructor-courses-create-5" className={labelCls}>အခြေအနေ</label>
+                                    <select id="instructor-courses-create-5" className={inputCls} value={data.status} onChange={(e) => setData('status', e.target.value)}>
                                         <option value="draft">Draft</option>
                                         <option value="published">Published</option>
                                         <option value="archived">Archived</option>

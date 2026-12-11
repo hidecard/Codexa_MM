@@ -221,8 +221,8 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
                         <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>Email Template များ</h2>
                         <div className="mt-4 grid gap-4">
                             <div>
-                                <label className={labelCls}>Template ရွေးရန်</label>
-                                <select className={inputCls} value={template} onChange={(e) => pickTemplate(e.target.value as TemplateKey)}>
+                                <label htmlFor="admin-settings-1" className={labelCls}>Template ရွေးရန်</label>
+                                <select id="admin-settings-1" className={inputCls} value={template} onChange={(e) => pickTemplate(e.target.value as TemplateKey)}>
                                     <option value="welcome">ကြိုဆို အီးမေးလ် (Welcome)</option>
                                     <option value="payment">ပေးချေမှု အောင်မြင် (Payment Success)</option>
                                     <option value="certificate">လက်မှတ် ရရှိ (Certificate Issued)</option>
@@ -231,8 +231,8 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
                             </div>
                             <Input label="ခေါင်းစဉ် (Subject)" value={subject} onChange={(e) => setSubject(e.target.value)} />
                             <div>
-                                <label className={labelCls}>အကြောင်းအရာ</label>
-                                <Textarea rows={6} value={body} onChange={(e) => setBody(e.target.value)} />
+                                <label htmlFor="admin-settings-2" className={labelCls}>အကြောင်းအရာ</label>
+                                <Textarea id="admin-settings-2" rows={6} value={body} onChange={(e) => setBody(e.target.value)} />
                                 <p className={`mt-1.5 text-[.78rem] ${mutedCls}`}>{'{{name}}, {{course}}, {{amount}}'} စတဲ့ placeholder တွေ သုံးနိုင်ပါတယ်</p>
                             </div>
                             <div className="flex flex-wrap gap-2.5">

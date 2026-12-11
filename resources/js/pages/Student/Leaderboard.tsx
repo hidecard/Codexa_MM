@@ -27,10 +27,10 @@ export default function Leaderboard({ week = [], month = [], xpRules = [] }: Pro
                 </div>
                 <div className="flex gap-2">
                     {(['week', 'month'] as const).map((p) => (
-                        <button
+                        <button aria-pressed={period === p}
                             key={p}
                             onClick={() => setPeriod(p)}
-                            className={`rounded-full px-4 py-2 text-sm font-bold ${period === p ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'}`}
+                            className={`rounded-full px-4 py-2 text-sm font-bold ${period === p ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                         >
                             {p === 'week' ? 'ဤအပတ်' : 'ဤလ'}
                         </button>
@@ -60,7 +60,7 @@ export default function Leaderboard({ week = [], month = [], xpRules = [] }: Pro
                     <article key={e.n} className={`rounded-2xl border p-5 text-center dark:border-slate-800 ${i === 0 ? 'border-amber-300 bg-amber-50/60 dark:bg-amber-900/10' : 'border-slate-200 bg-white dark:bg-slate-900'}`}>
                         <span className="mx-auto grid size-16 place-items-center rounded-full text-lg font-extrabold text-white" style={{ background: e.col }}>{e.init}</span>
                         <p className="mt-3 flex items-center justify-center gap-1.5 font-extrabold text-slate-900 dark:text-white">
-                            <Medal className={`size-4 ${i === 0 ? 'text-amber-500' : i === 1 ? 'text-slate-400' : 'text-amber-700'}`} /> #{e.rank} {e.n}
+                            <Medal className={`size-4 ${i === 0 ? 'text-amber-500' : i === 1 ? 'text-slate-500 dark:text-slate-400' : 'text-amber-700'}`} /> #{e.rank} {e.n}
                         </p>
                         {e.you && <span className="mt-1 inline-block rounded-full bg-teal-600 px-2 py-0.5 text-[11px] font-bold text-white">သင်</span>}
                         <p className="mt-1 text-sm font-bold text-teal-700 dark:text-teal-300">{e.xp.toLocaleString()} XP</p>
@@ -74,7 +74,7 @@ export default function Leaderboard({ week = [], month = [], xpRules = [] }: Pro
                 <ul className="divide-y divide-slate-100 dark:divide-slate-800">
                     {rest.map((e) => (
                         <li key={e.n} className={`flex items-center gap-3 px-5 py-3.5 ${e.you ? 'bg-teal-50 dark:bg-teal-900/20' : ''}`}>
-                            <span className="w-8 text-center text-sm font-extrabold text-slate-400">#{e.rank}</span>
+                            <span className="w-8 text-center text-sm font-extrabold text-slate-500 dark:text-slate-400">#{e.rank}</span>
                             <span className="grid size-10 shrink-0 place-items-center rounded-full text-xs font-extrabold text-white" style={{ background: e.col }}>{e.init}</span>
                             <span className="min-w-0 flex-1">
                                 <span className="block truncate font-bold text-slate-900 dark:text-white">{e.n}{e.you && <span className="ml-2 rounded-full bg-teal-600 px-2 py-0.5 text-[11px] font-bold text-white">သင်</span>}</span>
@@ -82,7 +82,7 @@ export default function Leaderboard({ week = [], month = [], xpRules = [] }: Pro
                             </span>
                             {e.ch > 0 ? <span className="inline-flex items-center gap-0.5 text-xs font-bold text-emerald-600"><TrendingUp className="size-3.5" /> {e.ch}</span>
                                 : e.ch < 0 ? <span className="inline-flex items-center gap-0.5 text-xs font-bold text-rose-600"><TrendingDown className="size-3.5" /> {Math.abs(e.ch)}</span>
-                                : <span className="text-xs font-bold text-slate-400">—</span>}
+                                : <span className="text-xs font-bold text-slate-500 dark:text-slate-400">—</span>}
                             <span className="w-20 text-right text-sm font-extrabold text-slate-900 dark:text-white">{e.xp.toLocaleString()} XP</span>
                         </li>
                     ))}

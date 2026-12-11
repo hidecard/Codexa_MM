@@ -67,10 +67,10 @@ export default function Index({ paths }: Props) {
                                         ))}
                                     </div>
                                     <div className="mt-5 flex flex-wrap gap-2.5">
-                                        <Link href={`/student/paths/${p.id}`} className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500">
+                                        <Link href={`/student/paths/${p.id}`} className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                             <Map className="size-4" /> လမ်းကြောင်း ကြည့်ရန်
                                         </Link>
-                                        <button onClick={() => toggleJoin(p.id)} className={`rounded-xl px-4 py-2.5 text-sm font-bold ${p.joined ? 'border border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-800 dark:bg-teal-900/20 dark:text-teal-300' : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'}`}>
+                                        <button aria-pressed={p.joined} onClick={() => toggleJoin(p.id)} className={`rounded-xl px-4 py-2.5 text-sm font-bold ${p.joined ? 'border border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-800 dark:bg-teal-900/20 dark:text-teal-300' : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}>
                                             {p.joined ? 'လိုက်နာနေဆဲ ✓' : 'လမ်းကြောင်း လိုက်နာရန်'}
                                         </button>
                                     </div>

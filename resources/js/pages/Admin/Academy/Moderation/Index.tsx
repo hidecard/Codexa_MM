@@ -60,7 +60,7 @@ export default function Index({ reports, posts, filters, stats }: { reports?: Pa
             />
 
             {notice && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {notice}
                 </div>
             )}
@@ -149,7 +149,7 @@ export default function Index({ reports, posts, filters, stats }: { reports?: Pa
                                         </span>
                                     </div>
                                     <p className={`mt-1.5 text-[.88rem] leading-relaxed ${mutedCls}`}>{r.post}</p>
-                                    <p className="mt-1.5 text-[.8rem] font-bold text-rose-600">Report အကြောင်းရင်း — {r.reason}</p>
+                                    <p role="alert" className="mt-1.5 text-[.8rem] font-bold text-rose-600">Report အကြောင်းရင်း — {r.reason}</p>
                                 </div>
                                 <div className="flex flex-none flex-wrap gap-2">
                                     {r.status === 'pending' && (

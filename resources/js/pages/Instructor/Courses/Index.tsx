@@ -55,7 +55,7 @@ export default function Index({ courses = [] }: { courses: Course[] }) {
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
-                    <input
+                    <input aria-label="သင်တန်း ရှာရန်" type="search"
                         className={`${inputCls} pl-9`}
                         placeholder="သင်တန်း ရှာရန်…"
                         value={query}
@@ -126,7 +126,7 @@ export default function Index({ courses = [] }: { courses: Course[] }) {
                                     <button
                                         type="button"
                                         onClick={() => destroy(course.id)}
-                                        className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-white px-4 py-2.5 text-sm font-bold text-rose-600 transition hover:bg-rose-50 dark:border-rose-900/50 dark:bg-[#0d1730] dark:hover:bg-rose-950/40"
+                                        className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-white px-4 py-2.5 text-sm font-bold text-rose-600 transition hover:bg-rose-50 dark:border-rose-900/50 dark:bg-[#0d1730] dark:hover:bg-rose-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
                                         <Trash2 className="size-4" /> ဖျက်ရန်
                                     </button>

@@ -97,7 +97,7 @@ export default function Index({ preview = null, result = null, history = [] }: P
             />
 
             {notice && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {notice}
                 </div>
             )}
@@ -114,15 +114,15 @@ export default function Index({ preview = null, result = null, history = [] }: P
                     </h2>
                     <form onSubmit={submit} className="mt-4 grid gap-4">
                         <div>
-                            <label className={labelCls}>CSV ဖိုင် (အများဆုံး 2MB)</label>
-                            <input
+                            <label htmlFor="admin-academy-import-1" className={labelCls}>CSV ဖိုင် (အများဆုံး 2MB)</label>
+                            <input id="admin-academy-import-1"
                                 type="file"
                                 accept=".csv,.txt"
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 file:mr-3 file:rounded-lg file:border-0 file:bg-teal-600 file:px-3 file:py-1.5 file:text-sm file:font-bold file:text-white dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb]"
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 file:mr-3 file:rounded-lg file:border-0 file:bg-teal-600 file:px-3 file:py-1.5 file:text-sm file:font-bold file:text-white dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 onChange={(e) => form.setData('file', e.target.files?.[0] ?? null)}
                                 required
                             />
-                            {form.errors.file && <p className="mt-1 text-xs font-semibold text-rose-600">{form.errors.file}</p>}
+                            {form.errors.file && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{form.errors.file}</p>}
                         </div>
                         <div className="flex flex-wrap gap-2.5">
                             <button type="submit" className={btnAccentCls} disabled={form.processing || !form.data.file}>
@@ -151,10 +151,10 @@ export default function Index({ preview = null, result = null, history = [] }: P
                                     <table className="w-full text-left text-[.8rem]">
                                         <thead>
                                             <tr className={mutedCls}>
-                                                <th className="py-1 pr-3 font-bold">ခေါင်းစဉ်</th>
-                                                <th className="py-1 pr-3 font-bold">Category</th>
-                                                <th className="py-1 pr-3 font-bold">ဈေး</th>
-                                                <th className="py-1 font-bold">Level</th>
+                                                <th scope="col" className="py-1 pr-3 font-bold">ခေါင်းစဉ်</th>
+                                                <th scope="col" className="py-1 pr-3 font-bold">Category</th>
+                                                <th scope="col" className="py-1 pr-3 font-bold">ဈေး</th>
+                                                <th scope="col" className="py-1 font-bold">Level</th>
                                             </tr>
                                         </thead>
                                         <tbody>

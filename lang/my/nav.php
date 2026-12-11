@@ -16,4 +16,9 @@ return [
     'footer_courses' => 'သင်တန်း နယ်ပယ်များ',
     'footer_help' => 'အကူအညီ',
     'footer_services' => 'ဝန်ဆောင်မှုများ',
+    'learning_paths' => 'သင်ယူမှု လမ်းကြောင်းများ',
+    'help_faq' => 'အကူအညီ & FAQ',
+    'verify_certificate' => 'လက်မှတ် အတည်ပြုရန်',
+    'terms_privacy' => 'စည်းမျဉ်း & လုံခြုံမှု',
+    'footer_blurb' => 'မြန်မာ ကျောင်းသားများအတွက် မြန်မာဘာသာဖြင့် Programming နဲ့ Design ကို လက်တွေ့ကျကျ သင်ကြားပေးသော online သင်တန်း platform ဖြစ်ပါတယ်။',
 ];

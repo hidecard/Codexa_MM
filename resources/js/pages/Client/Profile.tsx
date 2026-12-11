@@ -48,7 +48,7 @@ export default function Profile() {
                         </div>
                         <p className="mt-6 text-sm text-slate-500">
                             Account details cannot be edited from the client portal yet. If your name or email needs to change,{' '}
-                            <Link href="/client/support" className="font-bold text-blue-700 hover:text-blue-900">contact support</Link> and we will update it for you.
+                            <Link href="/client/support" className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">contact support</Link> and we will update it for you.
                         </p>
                     </CardContent>
                 </PortalCard>
@@ -65,9 +65,9 @@ export default function Profile() {
                         <CardContent className="p-6">
                             <h2 className="text-lg font-black">Quick links</h2>
                             <div className="mt-4 space-y-3 text-sm">
-                                <Link href="/client/projects" className="flex items-center gap-2 font-semibold text-blue-700 hover:text-blue-900"><FolderKanban className="size-4" /> Your projects</Link>
-                                <Link href="/client/invoices" className="flex items-center gap-2 font-semibold text-blue-700 hover:text-blue-900"><Receipt className="size-4" /> Invoices and payments</Link>
-                                <Link href="/client/support" className="flex items-center gap-2 font-semibold text-blue-700 hover:text-blue-900"><LifeBuoy className="size-4" /> Support tickets</Link>
+                                <Link href="/client/projects" className="flex items-center gap-2 font-semibold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><FolderKanban className="size-4" /> Your projects</Link>
+                                <Link href="/client/invoices" className="flex items-center gap-2 font-semibold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><Receipt className="size-4" /> Invoices and payments</Link>
+                                <Link href="/client/support" className="flex items-center gap-2 font-semibold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><LifeBuoy className="size-4" /> Support tickets</Link>
                             </div>
                         </CardContent>
                     </PortalCard>

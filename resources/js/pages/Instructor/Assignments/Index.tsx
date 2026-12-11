@@ -34,7 +34,7 @@ export default function Index({ assignments, courses = [] }: { assignments: Page
                         <EmptyBox title="Assignment မရှိသေးပါ" description="ညာဘက် form ကနေ ပထမဆုံး assignment ဖန်တီးနိုင်ပါတယ်" />
                     ) : (
                         rows.map((a) => (
-                            <Link key={a.id} href={`/instructor/assignments/${a.id}`} className="block">
+                            <Link key={a.id} href={`/instructor/assignments/${a.id}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                 <LmsCard className="p-5 transition hover:border-teal-300 dark:hover:border-teal-700">
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="min-w-0">
@@ -61,21 +61,21 @@ export default function Index({ assignments, courses = [] }: { assignments: Page
                     </h2>
                     <form onSubmit={submit} className="mt-4 space-y-3">
                         <div>
-                            <label className={labelCls}>သင်တန်း</label>
-                            <select className={inputCls} value={data.course_id} onChange={(e) => setData('course_id', Number(e.target.value))}>
+                            <label htmlFor="instructor-assignments-1" className={labelCls}>သင်တန်း</label>
+                            <select id="instructor-assignments-1" className={inputCls} value={data.course_id} onChange={(e) => setData('course_id', Number(e.target.value))}>
                                 {courses.map((c) => (
                                     <option key={c.id} value={c.id}>
                                         {c.title}
                                     </option>
                                 ))}
                             </select>
-                            {errors.course_id && <p className="mt-1 text-sm text-rose-600">{errors.course_id}</p>}
+                            {errors.course_id && <p role="alert" className="mt-1 text-sm text-rose-600">{errors.course_id}</p>}
                         </div>
                         <Input label="ခေါင်းစဉ်" value={data.title} onChange={(e) => setData('title', e.target.value)} error={errors.title} required />
                         <div>
-                            <label className={labelCls}>ညွှန်ကြားချက်</label>
-                            <Textarea rows={4} value={data.instructions} onChange={(e) => setData('instructions', e.target.value)} required />
-                            {errors.instructions && <p className="mt-1 text-sm text-rose-600">{errors.instructions}</p>}
+                            <label htmlFor="instructor-assignments-2" className={labelCls}>ညွှန်ကြားချက်</label>
+                            <Textarea id="instructor-assignments-2" rows={4} value={data.instructions} onChange={(e) => setData('instructions', e.target.value)} required />
+                            {errors.instructions && <p role="alert" className="mt-1 text-sm text-rose-600">{errors.instructions}</p>}
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                             <Input label="အမှတ်ပြည့်" type="number" min={1} value={data.max_score} onChange={(e) => setData('max_score', Number(e.target.value))} error={errors.max_score} />

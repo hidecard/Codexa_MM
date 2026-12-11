@@ -65,8 +65,8 @@ export default function Index({ balance = 20000, sent, received }: Props) {
                 <p className="mt-2 text-4xl font-extrabold">{formatKyat(credit)}</p>
                 <p className="mt-1 text-sm text-slate-300">Checkout တွင် သင်တန်း ဝယ်ယူရာတွင် သုံးနိုင်ပါသည်။</p>
                 <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-                    <input value={code} onChange={(e) => { setCode(e.target.value); setCodeMsg(''); }} placeholder="လက်ဆောင်ကတ် ကုဒ် ထည့်ပါ (ဥပမာ: GIFT-2026)" className="flex-1 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400" />
-                    <button onClick={redeem} disabled={!code.trim()} className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-500 disabled:opacity-50">
+                    <input aria-label="လက်ဆောင်ကတ် ကုဒ် ထည့်ပါ (ဥပမာ: GIFT-2026)" value={code} onChange={(e) => { setCode(e.target.value); setCodeMsg(''); }} placeholder="လက်ဆောင်ကတ် ကုဒ် ထည့်ပါ (ဥပမာ: GIFT-2026)" className="flex-1 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500" />
+                    <button onClick={redeem} disabled={!code.trim()} className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-500 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                         <Ticket className="size-4" /> ကတ် အသုံးပြုရန်
                     </button>
                 </div>
@@ -77,18 +77,18 @@ export default function Index({ balance = 20000, sent, received }: Props) {
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                     <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white"><Send className="size-5 text-teal-600" /> လက်ဆောင်ကတ် ပို့ရန်</h2>
                     <div className="mt-4 space-y-3">
-                        <input value={toEmail} onChange={(e) => { setToEmail(e.target.value); setSendError(''); }} placeholder="လက်ခံသူ၏ email" type="email" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                        <input aria-label="လက်ခံသူ၏ email" value={toEmail} onChange={(e) => { setToEmail(e.target.value); setSendError(''); }} placeholder="လက်ခံသူ၏ email" type="email" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
                         <div className="flex flex-wrap gap-2">
                             {AMOUNTS.map((a) => (
-                                <button key={a} onClick={() => setAmount(a)} className={`rounded-full px-4 py-2 text-sm font-bold ${amount === a ? 'bg-teal-600 text-white' : 'border border-slate-200 text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:text-slate-300'}`}>
+                                <button aria-pressed={amount === a} key={a} onClick={() => setAmount(a)} className={`rounded-full px-4 py-2 text-sm font-bold ${amount === a ? 'bg-teal-600 text-white' : 'border border-slate-200 text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}>
                                     {formatKyat(a)}
                                 </button>
                             ))}
                         </div>
-                        <textarea value={message} onChange={(e) => setMessage(e.target.value)} rows={2} placeholder="လက်ဆောင်စာ ရေးရန် (မဖြစ်မနေ မဟုတ်)" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
-                        {sendError && <p className="text-sm text-rose-600">{sendError}</p>}
+                        <textarea aria-label="လက်ဆောင်စာ ရေးရန် (မဖြစ်မနေ မဟုတ်)" value={message} onChange={(e) => setMessage(e.target.value)} rows={2} placeholder="လက်ဆောင်စာ ရေးရန် (မဖြစ်မနေ မဟုတ်)" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                        {sendError && <p role="alert" className="text-sm text-rose-600">{sendError}</p>}
                         {sendMsg && <p className="text-sm font-bold text-emerald-600">{sendMsg}</p>}
-                        <button onClick={sendGift} className="w-full rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700">လက်ဆောင်ကတ် ပို့ရန် — {formatKyat(amount)}</button>
+                        <button onClick={sendGift} className="w-full rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">လက်ဆောင်ကတ် ပို့ရန် — {formatKyat(amount)}</button>
                     </div>
                 </div>
 

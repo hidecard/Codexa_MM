@@ -94,10 +94,10 @@ export default function Dashboard({
                     <div className="mt-4"><ProgressBar value={continueItem.progress} tone="teal" /></div>
                     <p className="mt-2 text-sm text-slate-300">{continueItem.completed_lessons}/{continueItem.total_lessons} သင်ခန်းစာ · {continueItem.progress}% ပြီးစီး</p>
                     <div className="mt-5 flex flex-wrap gap-3">
-                        <Link href={`/student/courses/${continueItem.course.id}/lessons/${continueItem.continue_lesson.id}`} className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-500">
+                        <Link href={`/student/courses/${continueItem.course.id}/lessons/${continueItem.continue_lesson.id}`} className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                             <PlayCircle className="size-5" /> သင်ခန်းစာ ဆက်လုပ်ရန်
                         </Link>
-                        <Link href={`/student/courses/${continueItem.course.id}/learn`} className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">သင်တန်း ကြည့်ရန်</Link>
+                        <Link href={`/student/courses/${continueItem.course.id}/learn`} className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သင်တန်း ကြည့်ရန်</Link>
                     </div>
                 </section>
             )}
@@ -106,7 +106,7 @@ export default function Dashboard({
                 <div className="lg:col-span-2">
                     <SectionCard
                         title="ဒီအပတ် လေ့လာချိန်"
-                        action={<Link href="/student/progress" className="text-sm font-bold text-teal-600 hover:text-teal-700">အသေးစိတ်</Link>}
+                        action={<Link href="/student/progress" className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">အသေးစိတ်</Link>}
                     >
                         <div className="flex h-36 items-end gap-2 pt-2">
                             {week.map((d) => (
@@ -121,12 +121,12 @@ export default function Dashboard({
                     </SectionCard>
                 </div>
 
-                <SectionCard title="လာမည့် Live Class" action={<Link href="/student/live-classes" className="text-sm font-bold text-teal-600 hover:text-teal-700">အားလုံး</Link>}>
+                <SectionCard title="လာမည့် Live Class" action={<Link href="/student/live-classes" className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">အားလုံး</Link>}>
                     {liveClasses && liveClasses.length > 0 ? (
                         <ul className="space-y-3">
                             {liveClasses.map((live) => (
                                 <li key={live.id}>
-                                    <Link href={`/student/live-classes/${live.id}`} className="flex items-start gap-3 rounded-xl bg-slate-50 p-3 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700">
+                                    <Link href={`/student/live-classes/${live.id}`} className="flex items-start gap-3 rounded-xl bg-slate-50 p-3 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-900/40"><Radio className="size-5" /></span>
                                         <span>
                                             <span className="block font-bold text-slate-900 dark:text-white">{live.title}</span>
@@ -146,14 +146,14 @@ export default function Dashboard({
             <section className="mt-8">
                 <div className="flex items-center justify-between">
                     <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">သင်တန်းများ</h2>
-                    <Link href="/student/my-courses" className="text-sm font-bold text-teal-600 hover:text-teal-700">အားလုံး ကြည့်ရန်</Link>
+                    <Link href="/student/my-courses" className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">အားလုံး ကြည့်ရန်</Link>
                 </div>
                 {enrollments.length === 0 ? (
                     <div className="mt-4 rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-700 dark:bg-slate-900">
                         <BookOpen className="mx-auto size-10 text-slate-300" />
                         <p className="mt-3 font-semibold text-slate-700 dark:text-slate-200">သင်တန်း မရှိသေးပါ။</p>
                         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သင်တန်း ရှာဖွေ စာရင်းသွင်းပြီး စတင် သင်ယူလိုက်ပါ။</p>
-                        <Link href="/courses" className="mt-5 inline-flex rounded-xl bg-slate-950 px-5 py-3 text-sm font-bold text-white hover:bg-teal-600">သင်တန်းများ ရှာဖွေရန်</Link>
+                        <Link href="/courses" className="mt-5 inline-flex rounded-xl bg-slate-950 px-5 py-3 text-sm font-bold text-white hover:bg-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သင်တန်းများ ရှာဖွေရန်</Link>
                     </div>
                 ) : (
                     <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -171,7 +171,7 @@ export default function Dashboard({
                                 <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{e.completed_lessons}/{e.total_lessons} သင်ခန်းစာ · {e.progress}% ပြီးစီး</p>
                                 <div className="mt-4">
                                     {e.status === 'active' || e.status === 'completed' ? (
-                                        <Link href={`/student/courses/${e.course.id}/learn`} className="inline-flex items-center gap-2 rounded-lg bg-slate-950 px-4 py-2 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500"><PlayCircle className="size-4" /> သင်တန်း ဖွင့်ရန်</Link>
+                                        <Link href={`/student/courses/${e.course.id}/learn`} className="inline-flex items-center gap-2 rounded-lg bg-slate-950 px-4 py-2 text-sm font-bold text-white hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><PlayCircle className="size-4" /> သင်တန်း ဖွင့်ရန်</Link>
                                     ) : (
                                         <span className="inline-flex rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-500 dark:bg-slate-800">အတည်ပြုရန် စောင့်နေသည်</span>
                                     )}
@@ -183,7 +183,7 @@ export default function Dashboard({
             </section>
 
             <div className="mt-8 grid gap-6 lg:grid-cols-2">
-                <SectionCard title="ပေးရမည့် Assignment" action={<Link href="/student/assignments" className="text-sm font-bold text-teal-600 hover:text-teal-700">အားလုံး</Link>}>
+                <SectionCard title="ပေးရမည့် Assignment" action={<Link href="/student/assignments" className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">အားလုံး</Link>}>
                     {assignments.length === 0 ? (
                         <p className="text-sm text-slate-500 dark:text-slate-400">Assignment မရှိသေးပါ။</p>
                     ) : (
@@ -194,14 +194,14 @@ export default function Dashboard({
                                         <p className="font-semibold text-slate-900 dark:text-white">{a.title}</p>
                                         <p className="text-xs text-slate-500 dark:text-slate-400">{a.course?.title}{a.due_at ? ` · သတ်မှတ် ${a.due_at}` : ''}</p>
                                     </div>
-                                    <Link href={`/student/assignments/${a.id}`} className="shrink-0 text-sm font-bold text-teal-600 hover:text-teal-700">ဖွင့်ရန်</Link>
+                                    <Link href={`/student/assignments/${a.id}`} className="shrink-0 text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ဖွင့်ရန်</Link>
                                 </li>
                             ))}
                         </ul>
                     )}
                 </SectionCard>
 
-                <SectionCard title="Leaderboard" action={<Link href="/student/leaderboard" className="text-sm font-bold text-teal-600 hover:text-teal-700">အားလုံး</Link>}>
+                <SectionCard title="Leaderboard" action={<Link href="/student/leaderboard" className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">အားလုံး</Link>}>
                     {leaderboard && leaderboard.length > 0 ? (
                         <ul className="space-y-2">
                             {leaderboard.map((l) => (
@@ -238,7 +238,7 @@ export default function Dashboard({
                 <SectionCard title="နောက်ထပ် စာမျက်နှာများ">
                     <div className="grid grid-cols-2 gap-3">
                         {QUICK_LINKS.map((q) => (
-                            <Link key={q.href} href={q.href} className="rounded-xl border border-slate-200 p-4 hover:border-teal-300 hover:bg-teal-50/50 dark:border-slate-700 dark:hover:bg-slate-800">
+                            <Link key={q.href} href={q.href} className="rounded-xl border border-slate-200 p-4 hover:border-teal-300 hover:bg-teal-50/50 dark:border-slate-700 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                 <q.icon className="size-5 text-teal-600" />
                                 <p className="mt-2 text-sm font-extrabold text-slate-900 dark:text-white">{q.label}</p>
                                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{q.sub}</p>

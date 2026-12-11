@@ -21,44 +21,44 @@ const navItems: { labelKey: TranslationKey; href: string }[] = [
     { labelKey: 'nav.contact', href: '/contact' },
 ];
 
-const footerColumns = [
+const footerColumns: { headingKey: TranslationKey; links: { labelKey: TranslationKey; href: string }[] }[] = [
     {
-        headingKey: 'nav.footer_courses' as TranslationKey,
+        headingKey: 'nav.footer_courses',
         links: [
-            { label: 'Web Development', href: '/courses?category=web-development' },
-            { label: 'Programming', href: '/courses?category=programming' },
-            { label: 'Backend', href: '/courses?category=backend' },
-            { label: 'Mobile', href: '/courses?category=mobile' },
-            { label: 'Design', href: '/courses?category=design' },
+            { labelKey: 'nav.web_development', href: '/courses?category=web-development' },
+            { labelKey: 'nav.programming', href: '/courses?category=programming' },
+            { labelKey: 'nav.backend', href: '/courses?category=backend' },
+            { labelKey: 'nav.mobile', href: '/courses?category=mobile' },
+            { labelKey: 'nav.design', href: '/courses?category=design' },
         ],
     },
     {
-        headingKey: 'nav.footer_platform' as TranslationKey,
+        headingKey: 'nav.footer_platform',
         links: [
-            { label: 'သင်ယူမှု လမ်းကြောင်းများ', href: '/student/paths' },
-            { label: 'Live Classes', href: '/student/live-classes' },
-            { label: 'ဆရာ/ဆရာမများ', href: '/instructors' },
-            { label: 'Community', href: '/student/community' },
-            { label: 'ဆောင်းပါးများ', href: '/blog' },
-            { label: 'အလုပ်အခွင့်အလမ်းများ', href: '/jobs' },
+            { labelKey: 'nav.learning_paths', href: '/student/paths' },
+            { labelKey: 'nav.live_classes', href: '/student/live-classes' },
+            { labelKey: 'nav.instructors', href: '/instructors' },
+            { labelKey: 'nav.community', href: '/student/community' },
+            { labelKey: 'nav.blog', href: '/blog' },
+            { labelKey: 'nav.jobs', href: '/jobs' },
         ],
     },
     {
-        headingKey: 'nav.footer_help' as TranslationKey,
+        headingKey: 'nav.footer_help',
         links: [
-            { label: 'အကူအညီ & FAQ', href: '/faq' },
-            { label: 'လက်မှတ် အတည်ပြုရန်', href: '/student/certificates' },
-            { label: 'ကျွန်ုပ်တို့ အကြောင်း', href: '/about' },
-            { label: 'ဆက်သွယ်ရန်', href: '/contact' },
-            { label: 'စည်းမျဉ်း & လုံခြုံမှု', href: '/terms' },
+            { labelKey: 'nav.help_faq', href: '/faq' },
+            { labelKey: 'nav.verify_certificate', href: '/student/certificates' },
+            { labelKey: 'nav.about', href: '/about' },
+            { labelKey: 'nav.contact', href: '/contact' },
+            { labelKey: 'nav.terms_privacy', href: '/terms' },
         ],
     },
     {
-        headingKey: 'nav.footer_services' as TranslationKey,
+        headingKey: 'nav.footer_services',
         links: [
-            { label: 'Our Services', href: '/services' },
-            { label: 'Portfolio', href: '/portfolio' },
-            { label: 'Start a Project', href: '/contact' },
+            { labelKey: 'nav.our_services', href: '/services' },
+            { labelKey: 'nav.portfolio', href: '/portfolio' },
+            { labelKey: 'nav.start_project', href: '/contact' },
         ],
     },
 ];
@@ -199,7 +199,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                             <div className="sm:col-span-2 lg:col-span-4">
                                 <BrandLogo href="/" variant="dark" className="w-44" />
                                 <p className="mt-4 max-w-sm text-sm leading-6 text-slate-400">
-                                    မြန်မာ ကျောင်းသားများအတွက် မြန်မာဘာသာဖြင့် Programming နဲ့ Design ကို လက်တွေ့ကျကျ သင်ကြားပေးသော online သင်တန်း platform ဖြစ်ပါတယ်။
+                                    {t('nav.footer_blurb')}
                                 </p>
                                 <ul className="mt-6 space-y-3 text-sm text-slate-400">
                                     <li className="flex items-start gap-3">
@@ -261,12 +261,12 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                     <h2 className="text-sm font-semibold uppercase tracking-wider text-white">{t(col.headingKey)}</h2>
                                     <ul className="mt-4 space-y-3 text-sm">
                                         {col.links.map((link) => (
-                                            <li key={link.href + link.label}>
+                                            <li key={link.href + link.labelKey}>
                                                 <Link
                                                     href={link.href}
                                                     className="rounded text-slate-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                                 >
-                                                    {link.label}
+                                                    {t(link.labelKey)}
                                                 </Link>
                                             </li>
                                         ))}

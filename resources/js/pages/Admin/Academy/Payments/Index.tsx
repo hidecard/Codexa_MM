@@ -56,7 +56,7 @@ export default function Index({ payments, stats, payMix, filters }: { payments: 
             />
 
             {notice && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {notice}
                 </div>
             )}
@@ -138,7 +138,7 @@ export default function Index({ payments, stats, payMix, filters }: { payments: 
                                         {m.pct}% · {m.amount}
                                     </span>
                                 </div>
-                                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-[#12234a]">
+                                <div aria-hidden="true" className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-[#12234a]">
                                     <div className="h-full rounded-full" style={{ width: `${m.pct}%`, background: m.col }} />
                                 </div>
                             </div>

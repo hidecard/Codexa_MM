@@ -22,9 +22,9 @@ export default function Create({ projects = [], flash }: Props) {
         <ClientPage title="Give feedback" description="Rate a completed project or one that is ready for your review.">
             <Head title="Give Feedback" />
             <div className="mt-8">
-                <Link href="/client/feedback" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-blue-700"><ArrowLeft className="size-4" /> All feedback</Link>
+                <Link href="/client/feedback" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><ArrowLeft className="size-4" /> All feedback</Link>
             </div>
-            {flash?.error && <p className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800">{flash.error}</p>}
+            {flash?.error && <p role="alert" className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800">{flash.error}</p>}
             {projects.length === 0 ? (
                 <div className="mt-8"><ClientEmpty title="No projects ready for feedback" description="Feedback can be given on projects that are completed or in client review. None of your projects are at that stage yet." /></div>
             ) : (
@@ -45,7 +45,7 @@ export default function Create({ projects = [], flash }: Props) {
                                         <option key={project.id} value={project.id}>{project.title}</option>
                                     ))}
                                 </select>
-                                {form.errors.project_id && <p className="mt-1.5 text-sm text-rose-600">{form.errors.project_id}</p>}
+                                {form.errors.project_id && <p role="alert" className="mt-1.5 text-sm text-rose-600">{form.errors.project_id}</p>}
                             </div>
                             <div>
                                 <span className="mb-1.5 block text-sm font-medium text-slate-700">Rating</span>
@@ -65,15 +65,15 @@ export default function Create({ projects = [], flash }: Props) {
                                     ))}
                                     <span className="ml-2 text-sm font-semibold text-slate-600">{form.data.rating} / 5</span>
                                 </div>
-                                {form.errors.rating && <p className="mt-1.5 text-sm text-rose-600">{form.errors.rating}</p>}
+                                {form.errors.rating && <p role="alert" className="mt-1.5 text-sm text-rose-600">{form.errors.rating}</p>}
                             </div>
                             <div>
                                 <label htmlFor="feedback-comment" className="mb-1.5 block text-sm font-medium text-slate-700">Comment (optional)</label>
                                 <Textarea id="feedback-comment" value={form.data.comment} onChange={(event) => form.setData('comment', event.target.value)} placeholder="What went well? What could we improve?" />
-                                {form.errors.comment && <p className="mt-1.5 text-sm text-rose-600">{form.errors.comment}</p>}
+                                {form.errors.comment && <p role="alert" className="mt-1.5 text-sm text-rose-600">{form.errors.comment}</p>}
                             </div>
                             <div className="flex justify-end gap-3">
-                                <Link href="/client/feedback" className="inline-flex h-10 items-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 hover:bg-slate-50">Cancel</Link>
+                                <Link href="/client/feedback" className="inline-flex h-10 items-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">Cancel</Link>
                                 <Button type="submit" disabled={form.processing || !form.data.project_id}><Send className="size-4" /> Submit feedback</Button>
                             </div>
                         </form>

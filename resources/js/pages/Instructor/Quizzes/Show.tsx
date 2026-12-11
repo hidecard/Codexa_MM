@@ -171,8 +171,8 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                         <div className="mt-4 space-y-4">
                             <Input label="Quiz ခေါင်းစဉ် *" value={data.title} onChange={(e) => setData('title', e.target.value)} required />
                             <div>
-                                <label className={labelCls}>ဖော်ပြချက်</label>
-                                <Textarea value={data.description} onChange={(e) => setData('description', e.target.value)} rows={3} />
+                                <label htmlFor="instructor-quizzes-show-1" className={labelCls}>ဖော်ပြချက်</label>
+                                <Textarea id="instructor-quizzes-show-1" value={data.description} onChange={(e) => setData('description', e.target.value)} rows={3} />
                             </div>
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <Input label="အောင်မှတ် (%) *" type="number" min={0} max={100} value={data.pass_mark} onChange={(e) => setData('pass_mark', parseInt(e.target.value) || 0)} required />
@@ -207,24 +207,24 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                     <LmsCard key={question.id} className="overflow-hidden p-5">
                                         <div className="flex items-center justify-between gap-3">
                                             <div className="flex flex-wrap items-center gap-3">
-                                                <GripVertical className="size-5 text-slate-400" />
+                                                <GripVertical className="size-5 text-slate-500 dark:text-slate-400" />
                                                 <span className={`font-medium ${inkCls}`}>မေးခွန်း {qIndex + 1}</span>
                                                 <Pill tone="slate">{question.type.replace('_', ' ')}</Pill>
                                                 <Pill tone="blue">{question.points} မှတ်</Pill>
                                             </div>
-                                            <button type="button" className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40" onClick={() => removeQuestion(question.id)}>
+                                            <button aria-label={`မေးခွန်း ${qIndex + 1} ဖျက်ရန်`} type="button" className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500" onClick={() => removeQuestion(question.id)}>
                                                 <Trash2 className="size-4" />
                                             </button>
                                         </div>
                                         <div className="mt-4 space-y-4">
                                             <div>
-                                                <label className={labelCls}>မေးခွန်း *</label>
-                                                <Textarea value={question.question} onChange={(e) => updateQuestion(qIndex, 'question', e.target.value)} rows={2} required />
+                                                <label htmlFor={`quiz-question-${qIndex}-field-2`} className={labelCls}>မေးခွန်း *</label>
+                                                <Textarea id={`quiz-question-${qIndex}-field-2`} value={question.question} onChange={(e) => updateQuestion(qIndex, 'question', e.target.value)} rows={2} required />
                                             </div>
                                             <div className="grid gap-4 sm:grid-cols-3">
                                                 <div>
-                                                    <label className={labelCls}>အမျိုးအစား</label>
-                                                    <select className={inputCls} value={question.type} onChange={(e) => updateQuestion(qIndex, 'type', e.target.value)}>
+                                                    <label htmlFor={`quiz-question-${qIndex}-field-3`} className={labelCls}>အမျိုးအစား</label>
+                                                    <select id={`quiz-question-${qIndex}-field-3`} className={inputCls} value={question.type} onChange={(e) => updateQuestion(qIndex, 'type', e.target.value)}>
                                                         {questionTypes.map((t) => (
                                                             <option key={t.value} value={t.value}>
                                                                 {t.label}
@@ -234,16 +234,16 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                                 </div>
                                                 <Input label="အမှတ်" type="number" min={1} max={100} value={question.points} onChange={(e) => updateQuestion(qIndex, 'points', parseInt(e.target.value) || 1)} />
                                                 <div>
-                                                    <label className={labelCls}>ရှင်းလင်းချက် (တင်သွင်းပြီးနောက် ပြရန်)</label>
-                                                    <Textarea value={question.explanation} onChange={(e) => updateQuestion(qIndex, 'explanation', e.target.value)} rows={2} />
+                                                    <label htmlFor={`quiz-question-${qIndex}-field-4`} className={labelCls}>ရှင်းလင်းချက် (တင်သွင်းပြီးနောက် ပြရန်)</label>
+                                                    <Textarea id={`quiz-question-${qIndex}-field-4`} value={question.explanation} onChange={(e) => updateQuestion(qIndex, 'explanation', e.target.value)} rows={2} />
                                                 </div>
                                             </div>
                                             <div className="border-t border-slate-100 pt-4 dark:border-[#18264a]">
-                                                <h5 className={`mb-3 font-medium ${inkCls}`}>ရွေးချယ်စရာများ</h5>
+                                                <h3 className={`mb-3 font-medium ${inkCls}`}>ရွေးချယ်စရာများ</h3>
                                                 <div className="space-y-2">
                                                     {question.options.map((option, oIndex) => (
                                                         <div key={option.id} className="flex items-center gap-2">
-                                                            <Input
+                                                            <Input aria-label={`မေးခွန်း ${qIndex + 1} ရွေးချယ်မှု ${oIndex + 1} စာသား`}
                                                                 placeholder="ရွေးချယ်မှု စာသား"
                                                                 value={option.text}
                                                                 onChange={(e) => updateOption(qIndex, oIndex, 'text', e.target.value)}
@@ -252,18 +252,19 @@ export default function Show({ quiz }: { quiz: Quiz }) {
                                                             />
                                                             {question.type === 'single_choice' || question.type === 'true_false' ? (
                                                                 <label className={cn('flex cursor-pointer items-center gap-2 text-sm', mutedCls)}>
-                                                                    <input type="radio" name={`correct_${question.id}`} checked={option.is_correct} onChange={() => markSingleCorrect(qIndex, oIndex)} className="size-4 accent-teal-700" />
+                                                                    <input aria-label={`မေးခွန်း ${qIndex + 1} ရွေးချယ်မှု ${oIndex + 1} ကို အဖြေမှန်အဖြစ် သတ်မှတ်ရန်`} type="radio" name={`correct_${question.id}`} checked={option.is_correct} onChange={() => markSingleCorrect(qIndex, oIndex)} className="size-4 accent-teal-700" />
                                                                     အဖြေမှန်
                                                                 </label>
                                                             ) : (
                                                                 <label className={cn('flex cursor-pointer items-center gap-2 text-sm', mutedCls)}>
-                                                                    <input type="checkbox" checked={option.is_correct} onChange={(e) => updateOption(qIndex, oIndex, 'is_correct', e.target.checked)} className="size-4 accent-teal-700" />
+                                                                    <input aria-label={`မေးခွန်း ${qIndex + 1} ရွေးချယ်မှု ${oIndex + 1} ကို အဖြေမှန်အဖြစ် သတ်မှတ်ရန်`} type="checkbox" checked={option.is_correct} onChange={(e) => updateOption(qIndex, oIndex, 'is_correct', e.target.checked)} className="size-4 accent-teal-700" />
                                                                     အဖြေမှန်
                                                                 </label>
                                                             )}
                                                             <button
+                                                                aria-label={`မေးခွန်း ${qIndex + 1} ရွေးချယ်မှု ${oIndex + 1} ဖျက်ရန်`}
                                                                 type="button"
-                                                                className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 disabled:opacity-40 dark:hover:bg-rose-950/40"
+                                                                className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 disabled:opacity-40 dark:hover:bg-rose-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                                                 onClick={() => removeOption(qIndex, option.id)}
                                                                 disabled={question.options.length <= 1}
                                                             >

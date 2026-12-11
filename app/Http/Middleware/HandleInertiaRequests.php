@@ -62,7 +62,7 @@ class HandleInertiaRequests extends Middleware
     {
         $groups = [];
 
-        foreach (['nav', 'auth', 'common'] as $group) {
+        foreach (['nav', 'auth', 'common', 'portal'] as $group) {
             $base = trans($group, [], 'en');
             $overlay = trans($group, [], app()->getLocale());
             $merged = array_replace_recursive(

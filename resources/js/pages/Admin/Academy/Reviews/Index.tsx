@@ -78,7 +78,7 @@ export default function Index({ reviews, reports, stats = { average: 0, total: 0
             />
 
             {notice && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {notice}
                 </div>
             )}
@@ -129,7 +129,7 @@ export default function Index({ reviews, reports, stats = { average: 0, total: 0
                                             {rep.review?.course ?? '—'} · {rep.date} · Report တင်သူ — {rep.reporter}
                                         </p>
                                         {rep.review?.text && <p className={`mt-1.5 text-[.88rem] leading-relaxed ${mutedCls}`}>{rep.review.text}</p>}
-                                        <p className="mt-1.5 text-[.8rem] font-bold text-rose-600">Report အကြောင်းရင်း — {rep.reason}</p>
+                                        <p role="alert" className="mt-1.5 text-[.8rem] font-bold text-rose-600">Report အကြောင်းရင်း — {rep.reason}</p>
                                     </div>
                                     <div className="flex flex-none flex-wrap gap-2">
                                         <button type="button" className={btnGhostCls} onClick={() => resolveReport(rep.id)}>
@@ -166,8 +166,8 @@ export default function Index({ reviews, reports, stats = { average: 0, total: 0
                                     <p className={`mt-1.5 text-[.88rem] leading-relaxed ${mutedCls}`}>{r.text}</p>
                                     {r.reply && <p className="mt-1.5 text-[.8rem] font-bold text-teal-700 dark:text-teal-300">Admin အကြောင်းပြန်ချက် — {r.reply}</p>}
                                     <div className="mt-3 flex flex-wrap gap-2">
-                                        <input
-                                            className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb]"
+                                        <input aria-label="အကြောင်းပြန်ရန်"
+                                            className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             placeholder="အကြောင်းပြန်ရန်…"
                                             value={reply[r.id] ?? ''}
                                             onChange={(e) => setReply({ ...reply, [r.id]: e.target.value })}

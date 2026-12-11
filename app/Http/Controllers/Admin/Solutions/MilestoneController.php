@@ -7,6 +7,7 @@ use App\Models\MilestoneAttachment;
 use App\Models\ProjectMilestone;
 use App\Notifications\MilestoneAssigned;
 use App\Support\ActivityLog;
+use App\Support\DownloadName;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -52,7 +53,7 @@ class MilestoneController extends Controller
         $milestone->attachments()->create([
             'uploaded_by' => $request->user()->id,
             'file_path' => $path,
-            'original_name' => $file->getClientOriginalName(),
+            'original_name' => DownloadName::sanitize($file->getClientOriginalName()),
             'file_type' => $file->getClientMimeType(),
             'file_size' => $file->getSize(),
         ]);
@@ -68,7 +69,7 @@ class MilestoneController extends Controller
 
         return Storage::disk('local')->download(
             $attachment->file_path,
-            $attachment->original_name ?: basename($attachment->file_path),
+            DownloadName::sanitize($attachment->original_name, basename($attachment->file_path)),
         );
     }
 

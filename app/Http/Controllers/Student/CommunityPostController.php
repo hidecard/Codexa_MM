@@ -27,9 +27,9 @@ class CommunityPostController extends Controller
             ->withExists(['likes as liked' => fn ($q) => $q->where('user_id', $request->user()->id)])
             ->when(in_array($category, CommunityPost::CATEGORIES, true), fn ($q) => $q->where('category', $category))
             ->latest()
-            ->get()
-            ->map(fn (CommunityPost $p) => $this->mapPost($p, $request->user()->id))
-            ->values();
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (CommunityPost $p) => $this->mapPost($p, $request->user()->id));
 
         return Inertia::render('Student/Community/Index', [
             'posts' => $posts,

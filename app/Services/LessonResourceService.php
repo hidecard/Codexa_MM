@@ -6,6 +6,7 @@ use App\Models\CourseModule;
 use App\Models\Lesson;
 use App\Models\LessonResource;
 use Illuminate\Http\UploadedFile;
+use App\Support\DownloadName;
 use Illuminate\Support\Facades\Storage;
 
 /**
@@ -23,7 +24,7 @@ class LessonResourceService
             'lesson_id' => $lesson->id,
             'file_path' => $path,
             'file_type' => $file->getMimeType() ?: $file->getClientMimeType() ?: 'application/octet-stream',
-            'original_name' => $file->getClientOriginalName(),
+            'original_name' => DownloadName::sanitize($file->getClientOriginalName()),
             'file_size' => $file->getSize(),
         ]);
     }

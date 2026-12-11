@@ -138,9 +138,9 @@ test('instructor can answer questions on their own courses', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Instructor/QA/Index')
-            ->has('questions', 1)
-            ->where('questions.0.q', 'Why?')
-            ->where('questions.0.is_answered', false));
+            ->has('questions.data', 1)
+            ->where('questions.data.0.q', 'Why?')
+            ->where('questions.data.0.is_answered', false));
 
     $this->actingAs($instructor)
         ->post("/instructor/qa/{$question->id}/answer", ['answer' => 'Because.'])
@@ -336,7 +336,7 @@ test('student can request a refund for their own approved payment', function () 
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Student/Refunds/Index')
-            ->has('refunds', 0)
+            ->has('refunds.data', 0)
             ->has('payments', 1));
 
     $this->actingAs($student)
@@ -351,7 +351,7 @@ test('student can request a refund for their own approved payment', function () 
     // The payment no longer shows as refundable while the request is open.
     $this->actingAs($student)->get('/student/refunds')
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->has('refunds', 1)->has('payments', 0));
+        ->assertInertia(fn (Assert $page) => $page->has('refunds.data', 1)->has('payments', 0));
 });
 
 test('refund requests enforce ownership, amount, payment status and duplicates', function () {

@@ -5,6 +5,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { SectionCard } from '@/components/lms/section-card';
 import { Input } from '@/components/ui/input';
 import { LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Pager, type Paged } from '@/components/shared/pager';
 
 const SERVICES = [
     { key: 'kbzpay', name: 'KBZPay', desc: 'ငွေပေးချေမှု gateway · QR / App', connected: true },
@@ -18,14 +19,15 @@ const SERVICES = [
 type ApiKeyRow = { id: number; name: string; provider: string; last4: string; is_active: boolean; last_used_at: string | null; created: string };
 
 type Props = {
-    keys?: ApiKeyRow[];
+    keys?: Paged<ApiKeyRow>;
     providers?: string[];
     integrations?: { webhook_url: string; services: Record<string, boolean> };
     newKey?: string | null;
     newKeyName?: string | null;
 };
 
-export default function Index({ keys = [], providers = ['general'], integrations, newKey = null, newKeyName = null }: Props) {
+export default function Index({ keys: keysPage, providers = ['general'], integrations, newKey = null, newKeyName = null }: Props) {
+    const keys = keysPage?.data ?? [];
     const [connected, setConnected] = useState<Record<string, boolean>>(
         Object.fromEntries(SERVICES.map((s) => [s.key, integrations?.services?.[s.key] ?? s.connected])),
     );
@@ -138,12 +140,12 @@ export default function Index({ keys = [], providers = ['general'], integrations
             />
 
             {notice && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {notice}
                 </div>
             )}
             {error && (
-                <div className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200">
+                <div role="alert" className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200">
                     {error}
                 </div>
             )}
@@ -173,8 +175,8 @@ export default function Index({ keys = [], providers = ['general'], integrations
                         <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>Webhook</h2>
                         <form onSubmit={saveWebhook} className="mt-4 grid gap-3">
                             <div>
-                                <label className={labelCls}>Webhook URL (ငွေပေးချေမှု အတည်ပြုချက် လက်ခံရန်)</label>
-                                <Input value={webhook} onChange={(e) => setWebhook(e.target.value)} />
+                                <label htmlFor="admin-academy-integrations-1" className={labelCls}>Webhook URL (ငွေပေးချေမှု အတည်ပြုချက် လက်ခံရန်)</label>
+                                <Input id="admin-academy-integrations-1" value={webhook} onChange={(e) => setWebhook(e.target.value)} />
                             </div>
                             <div className="flex flex-wrap gap-2.5">
                                 <button type="submit" className={btnAccentCls}>
@@ -209,8 +211,8 @@ export default function Index({ keys = [], providers = ['general'], integrations
                                     <div key={k.id} className="rounded-xl border border-slate-100 p-3.5 dark:border-[#18264a]">
                                         {editingId === k.id ? (
                                             <div className="flex flex-wrap items-center gap-2">
-                                                <input className={`${inputCls} min-w-[140px] flex-1`} value={editName} onChange={(e) => setEditName(e.target.value)} />
-                                                <select className={inputCls} value={editProvider} onChange={(e) => setEditProvider(e.target.value)}>
+                                                <input aria-label="Key အမည် ပြင်ရန်" className={`${inputCls} min-w-[140px] flex-1`} value={editName} onChange={(e) => setEditName(e.target.value)} />
+                                                <select aria-label="Provider ပြင်ရန်" className={inputCls} value={editProvider} onChange={(e) => setEditProvider(e.target.value)}>
                                                     {providers.map((p) => (
                                                         <option key={p} value={p}>
                                                             {p}
@@ -237,16 +239,16 @@ export default function Index({ keys = [], providers = ['general'], integrations
                                                     </p>
                                                 </div>
                                                 <div className="flex flex-none items-center gap-1">
-                                                    <button type="button" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => regenerate(k)} title="Key အသစ် ထုတ်ရန်">
+                                                    <button type="button" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => regenerate(k)} title="Key အသစ် ထုတ်ရန်" aria-label="Key အသစ် ထုတ်ရန်">
                                                         <RefreshCw className="size-4" />
                                                     </button>
-                                                    <button type="button" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => startEdit(k)} title="ပြင်ရန်">
+                                                    <button type="button" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => startEdit(k)} title="ပြင်ရန်" aria-label="ပြင်ရန်">
                                                         <Pencil className="size-4" />
                                                     </button>
                                                     <button type="button" className={btnGhostCls} onClick={() => toggleActive(k)}>
                                                         {k.is_active ? 'ပိတ်သိမ်းရန်' : 'ပြန်ဖွင့်ရန်'}
                                                     </button>
-                                                    <button type="button" className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40" onClick={() => remove(k)} title="ဖျက်ရန်">
+                                                    <button type="button" className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40" onClick={() => remove(k)} title="ဖျက်ရန်" aria-label="ဖျက်ရန်">
                                                         <Trash2 className="size-4" />
                                                     </button>
                                                 </div>
@@ -256,9 +258,10 @@ export default function Index({ keys = [], providers = ['general'], integrations
                                 ))
                             )}
                         </div>
+                        <Pager page={keysPage} label="API keys" />
                         <form onSubmit={createKey} className="mt-4 flex flex-wrap gap-2">
-                            <input className={`${inputCls} min-w-[160px] flex-1`} placeholder="Key အမည်" value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} required />
-                            <select className={inputCls} value={form.data.provider} onChange={(e) => form.setData('provider', e.target.value)}>
+                            <input aria-label="Key အမည်" className={`${inputCls} min-w-[160px] flex-1`} placeholder="Key အမည်" value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} required />
+                            <select aria-label="Provider" className={inputCls} value={form.data.provider} onChange={(e) => form.setData('provider', e.target.value)}>
                                 {providers.map((p) => (
                                     <option key={p} value={p}>
                                         {p}
@@ -269,8 +272,8 @@ export default function Index({ keys = [], providers = ['general'], integrations
                                 <Plus className="size-4" /> Key အသစ် ထုတ်ရန်
                             </button>
                         </form>
-                        {form.errors.name && <p className="mt-2 text-xs font-semibold text-rose-600">{form.errors.name}</p>}
-                        {form.errors.provider && <p className="mt-1 text-xs font-semibold text-rose-600">{form.errors.provider}</p>}
+                        {form.errors.name && <p role="alert" className="mt-2 text-xs font-semibold text-rose-600">{form.errors.name}</p>}
+                        {form.errors.provider && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{form.errors.provider}</p>}
                     </LmsCard>
                 </div>
             </div>

@@ -32,14 +32,14 @@ export default function Index({ milestones = [] }: Props) {
                                 <div className="flex items-start justify-between gap-3">
                                     <div>
                                         <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-600">{milestone.project?.title || 'Project'}</p>
-                                        <Link href={`/client/milestones/${milestone.id}`} className="mt-1 block text-lg font-black text-slate-950 hover:text-blue-700">{milestone.title}</Link>
+                                        <Link href={`/client/milestones/${milestone.id}`} className="mt-1 block text-lg font-black text-slate-950 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">{milestone.title}</Link>
                                         <Meta>{milestone.description || 'No milestone description provided.'}</Meta>
                                     </div>
                                     <StatusBadge value={milestone.status} />
                                 </div>
                                 <div className="mt-5">
                                     <div className="mb-2 flex justify-between text-sm"><span className="font-semibold text-slate-700">Progress</span><span className="text-slate-500">{milestone.completion_percentage}%</span></div>
-                                    <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-blue-600" style={{ width: `${milestone.completion_percentage}%` }} /></div>
+                                    <div className="h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label={`${milestone.title} progress`} aria-valuenow={milestone.completion_percentage} aria-valuemin={0} aria-valuemax={100}><div className="h-full rounded-full bg-blue-600" style={{ width: `${milestone.completion_percentage}%` }} /></div>
                                 </div>
                                 <div className="mt-5 flex flex-wrap gap-4 text-sm text-slate-500">
                                     <span className="inline-flex items-center gap-1.5"><CalendarDays className="size-4" />Due {milestone.due_date || 'Not set'}</span>

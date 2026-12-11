@@ -28,9 +28,9 @@ export default function Index({ modules, courses = [], filters }: { modules?: Pa
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
-                    <input className={`${inputCls} pl-9`} placeholder="အခန်း ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
+                    <input aria-label="သင်တန်း အလိုက် စစ်ထုတ်ရန်" className={`${inputCls} pl-9`} placeholder="အခန်း ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
                 </div>
-                <select className={`${inputCls} w-64`} value={course} onChange={(e) => setCourse(e.target.value)}>
+                <select aria-label="သင်တန်း အလိုက် စစ်ထုတ်ရန်" className={`${inputCls} w-64`} value={course} onChange={(e) => setCourse(e.target.value)}>
                     <option value="all">သင်တန်း အားလုံး</option>
                     {courses.map((c) => (
                         <option key={c.id} value={c.id}>

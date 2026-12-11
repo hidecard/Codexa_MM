@@ -61,7 +61,7 @@ export default function Index({ students, total, filters, proCount = 0 }: { stud
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
-                    <input className={`${inputCls} pl-9`} placeholder="ကျောင်းသား ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
+                    <input aria-label="ကျောင်းသား ရှာရန်" type="search" className={`${inputCls} pl-9`} placeholder="ကျောင်းသား ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Chip active={tab === 'all'} onClick={() => setTab('all')}>

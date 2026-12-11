@@ -58,13 +58,13 @@ export default function Index({ projects, clients, filters, statuses }: Props) {
             actions={<CreateLink href="/admin/solutions/projects/create" label="New project" />}
         >
             <FilterBar search={search} onSearchChange={setSearch} onSubmit={apply}>
-                <Select
+                <Select aria-label="Filter by status"
                     value={status}
                     onChange={setStatus}
                     className="w-48"
                     options={[{ value: 'all', label: 'All statuses' }, ...statuses.map((s) => ({ value: s, label: statusLabel(s) }))]}
                 />
-                <Select
+                <Select aria-label="Filter by client"
                     value={clientId}
                     onChange={setClientId}
                     className="w-52"

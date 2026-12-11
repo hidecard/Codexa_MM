@@ -212,7 +212,7 @@ export default function Show({ project, users, statuses }: Props) {
                                         {milestone.completion_percentage}% · due {formatDate(milestone.due_date)} · {milestone.assignee?.name ?? 'Unassigned'}
                                     </span>
                                     {(milestone.attachments ?? []).map((attachment) => (
-                                        <a key={attachment.id} href={`/admin/solutions/milestones/${milestone.id}/attachments/${attachment.id}/download`} className="text-xs font-bold text-blue-700 hover:text-blue-900">
+                                        <a key={attachment.id} href={`/admin/solutions/milestones/${milestone.id}/attachments/${attachment.id}/download`} className="text-xs font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                             {attachment.original_name || 'Attachment'}
                                         </a>
                                     ))}

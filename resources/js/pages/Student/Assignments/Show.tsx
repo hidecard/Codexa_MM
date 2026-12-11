@@ -18,7 +18,7 @@ export default function Show({ assignment, submission = null }: { assignment: As
     return (
         <LmsShell title="Assignment" nav="student">
             <Head title={assignment.title} />
-            <Link href="/student/assignments" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300"><ChevronLeft className="size-4" /> Assignment အားလုံး</Link>
+            <Link href="/student/assignments" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><ChevronLeft className="size-4" /> Assignment အားလုံး</Link>
             <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-600">{assignment.course?.title}</p>
@@ -54,7 +54,7 @@ export default function Show({ assignment, submission = null }: { assignment: As
                 <Card className="mt-4">
                     <CardContent className="p-6">
                         <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white"><Award className="size-5 text-amber-500" /> ရရှိသော အမှတ်</h2>
-                        <p className="mt-2 text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">{submission.grade.score}<span className="text-lg text-slate-400">/{assignment.max_score}</span></p>
+                        <p className="mt-2 text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">{submission.grade.score}<span className="text-lg text-slate-500 dark:text-slate-400">/{assignment.max_score}</span></p>
                         {submission.grade.feedback && (
                             <div className="mt-3 rounded-xl bg-slate-50 p-4 dark:bg-slate-800">
                                 <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">ဆရာ့ မှတ်ချက်</p>
@@ -74,16 +74,16 @@ export default function Show({ assignment, submission = null }: { assignment: As
                     ) : (
                         <form onSubmit={submit} className="mt-4 space-y-4">
                             <div>
-                                <label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">အဖြေ / တင်ပြချက်</label>
-                                <textarea
+                                <label htmlFor="student-assignments-show-1" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">အဖြေ / တင်ပြချက်</label>
+                                <textarea id="student-assignments-show-1"
                                     className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                     rows={8}
                                     value={data.content}
                                     onChange={(e) => setData('content', e.target.value)}
                                     placeholder="သင်၏ အဖြေကို ဤနေရာတွင် ရေးပါ…"
                                 />
-                                {errs.content && <p className="mt-1.5 text-sm text-rose-600">{errs.content}</p>}
-                                {errs.submission && <p className="mt-1.5 text-sm text-rose-600">{errs.submission}</p>}
+                                {errs.content && <p role="alert" className="mt-1.5 text-sm text-rose-600">{errs.content}</p>}
+                                {errs.submission && <p role="alert" className="mt-1.5 text-sm text-rose-600">{errs.submission}</p>}
                             </div>
                             <Button type="submit" disabled={processing} className="bg-teal-600 hover:bg-teal-700">{submission ? 'ပြန်လည် တင်ပြရန်' : 'Assignment တင်ပြရန်'}</Button>
                         </form>

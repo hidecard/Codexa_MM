@@ -48,9 +48,9 @@ export default function Show({ invoice, paymentsEnabled = false }: Props) {
         <ClientPage title={invoice.invoice_number} description="Invoice details, line items, and payments recorded against it.">
             <Head title={invoice.invoice_number} />
             <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-                <Link href="/client/invoices" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-blue-700"><ArrowLeft className="size-4" /> All invoices</Link>
+                <Link href="/client/invoices" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><ArrowLeft className="size-4" /> All invoices</Link>
                 <div className="flex items-center gap-3">
-                    <a href={`/client/invoices/${invoice.id}/print`} target="_blank" rel="noreferrer" className="text-sm font-bold text-blue-700 hover:text-blue-900">Print / PDF</a>
+                    <a href={`/client/invoices/${invoice.id}/print`} target="_blank" rel="noreferrer" className="text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">Print / PDF</a>
                     <StatusBadge value={invoice.status} />
                 </div>
             </div>
@@ -79,11 +79,11 @@ export default function Show({ invoice, paymentsEnabled = false }: Props) {
                                     placeholder={String(balance)}
                                 />
                             </div>
-                            <button type="submit" disabled={payForm.processing} className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-60">
+                            <button type="submit" disabled={payForm.processing} className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
                                 Pay now
                             </button>
                         </form>
-                        {payForm.errors.amount && <p className="mt-2 text-sm text-red-600">{payForm.errors.amount}</p>}
+                        {payForm.errors.amount && <p role="alert" className="mt-2 text-sm text-red-600">{payForm.errors.amount}</p>}
                     </CardContent>
                 </PortalCard>
             )}
@@ -97,10 +97,10 @@ export default function Show({ invoice, paymentsEnabled = false }: Props) {
                                     <table className="w-full text-left text-sm">
                                         <thead>
                                             <tr className="border-b border-slate-200 text-slate-500">
-                                                <th className="py-2 pr-4 font-semibold">Description</th>
-                                                <th className="py-2 pr-4 text-right font-semibold">Qty</th>
-                                                <th className="py-2 pr-4 text-right font-semibold">Unit price</th>
-                                                <th className="py-2 text-right font-semibold">Total</th>
+                                                <th scope="col" className="py-2 pr-4 font-semibold">Description</th>
+                                                <th scope="col" className="py-2 pr-4 text-right font-semibold">Qty</th>
+                                                <th scope="col" className="py-2 pr-4 text-right font-semibold">Unit price</th>
+                                                <th scope="col" className="py-2 text-right font-semibold">Total</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -143,7 +143,7 @@ export default function Show({ invoice, paymentsEnabled = false }: Props) {
                                     ))}
                                 </div>
                             ) : (
-                                <p className="mt-4 text-sm text-slate-500">No payments recorded against this invoice yet. If you have already paid, please <Link href="/client/support" className="font-bold text-blue-700 hover:text-blue-900">contact support</Link> so we can record it.</p>
+                                <p className="mt-4 text-sm text-slate-500">No payments recorded against this invoice yet. If you have already paid, please <Link href="/client/support" className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">contact support</Link> so we can record it.</p>
                             )}
                         </CardContent>
                     </PortalCard>
@@ -165,10 +165,10 @@ export default function Show({ invoice, paymentsEnabled = false }: Props) {
                                 <div className="rounded-xl bg-slate-50 p-3"><span className="block text-slate-500">Due date</span><strong>{formatDate(invoice.due_date)}</strong></div>
                             </div>
                             {invoice.project && (
-                                <Meta>Project: <Link href={`/client/projects/${invoice.project.id}`} className="font-bold text-blue-700 hover:text-blue-900">{invoice.project.title}</Link></Meta>
+                                <Meta>Project: <Link href={`/client/projects/${invoice.project.id}`} className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">{invoice.project.title}</Link></Meta>
                             )}
                             {invoice.quotation && (
-                                <Meta>Quotation: <Link href={`/client/quotations/${invoice.quotation.id}`} className="font-bold text-blue-700 hover:text-blue-900">{invoice.quotation.quotation_number}</Link></Meta>
+                                <Meta>Quotation: <Link href={`/client/quotations/${invoice.quotation.id}`} className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">{invoice.quotation.quotation_number}</Link></Meta>
                             )}
                         </CardContent>
                     </PortalCard>

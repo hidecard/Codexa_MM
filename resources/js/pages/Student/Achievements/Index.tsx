@@ -51,10 +51,10 @@ export default function Index({ achievements = [], xpHistory = [], totalXp = 0 }
                     { key: 'earned', label: 'ရရှိပြီးသား' },
                     { key: 'locked', label: 'မရသေးသော' },
                 ] as { key: 'all' | 'earned' | 'locked'; label: string }[]).map((f) => (
-                    <button
+                    <button aria-pressed={filter === f.key}
                         key={f.key}
                         onClick={() => setFilter(f.key)}
-                        className={`rounded-full px-4 py-2 text-sm font-bold ${filter === f.key ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'}`}
+                        className={`rounded-full px-4 py-2 text-sm font-bold ${filter === f.key ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
                         {f.label}
                     </button>
@@ -74,9 +74,9 @@ export default function Index({ achievements = [], xpHistory = [], totalXp = 0 }
                     return (
                         <article key={a.name} className={`rounded-2xl border p-5 dark:border-slate-800 ${a.earned ? 'border-slate-200 bg-white dark:bg-slate-900' : 'border-slate-200 bg-white/60 opacity-80 dark:bg-slate-900/60'}`}>
                             <div className="flex items-start gap-3">
-                                <span className={`grid size-12 shrink-0 place-items-center rounded-2xl ${a.earned ? 'bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300' : 'bg-slate-100 text-slate-400 dark:bg-slate-800'}`}><Icon className="size-6" /></span>
+                                <span className={`grid size-12 shrink-0 place-items-center rounded-2xl ${a.earned ? 'bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300' : 'bg-slate-100 text-slate-500 dark:text-slate-400 dark:bg-slate-800'}`}><Icon className="size-6" /></span>
                                 <div>
-                                    <h3 className="font-extrabold leading-snug text-slate-900 dark:text-white">{a.name}</h3>
+                                    <h2 className="font-extrabold leading-snug text-slate-900 dark:text-white">{a.name}</h2>
                                     <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{a.desc}</p>
                                 </div>
                             </div>

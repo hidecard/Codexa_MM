@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Student;
 use App\Http\Controllers\Controller;
 use App\Models\Enrollment;
 use App\Models\LessonResource;
+use App\Support\DownloadName;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
@@ -103,7 +104,7 @@ class ResourceController extends Controller
             return back()->withErrors(['download' => 'ဖိုင် မတွေ့ပါ — ဆရာထံ မေးမြန်းပါ။']);
         }
 
-        return Storage::disk('local')->download($resource->file_path, $resource->original_name);
+        return Storage::disk('local')->download($resource->file_path, DownloadName::sanitize($resource->original_name, basename($resource->file_path)));
     }
 
     /** LessonResource has only a MIME type, so map it onto the UI's 4 tabs. */

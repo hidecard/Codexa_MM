@@ -48,10 +48,10 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
                     { key: 'upcoming', label: 'လာမည့် အတန်းများ' },
                     { key: 'recorded', label: 'မှတ်တမ်းများ' },
                 ] as { key: 'all' | 'upcoming' | 'recorded'; label: string }[]).map((t) => (
-                    <button
+                    <button aria-pressed={tab === t.key}
                         key={t.key}
                         onClick={() => setTab(t.key)}
-                        className={`rounded-full px-4 py-2 text-sm font-bold ${tab === t.key ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'}`}
+                        className={`rounded-full px-4 py-2 text-sm font-bold ${tab === t.key ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
                         {t.label}
                     </button>
@@ -84,13 +84,13 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
                                 </div>
                                 <div className="flex shrink-0 flex-col gap-2 sm:w-44">
                                     {s.liveNow ? (
-                                        <Link href={`/student/live-classes/${s.id}`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-rose-700"><Radio className="size-4" /> အတန်း ဝင်ရန်</Link>
+                                        <Link href={`/student/live-classes/${s.id}`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><Radio className="size-4" /> အတန်း ဝင်ရန်</Link>
                                     ) : (
-                                        <button onClick={() => toggleRemind(s.id)} className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold ${reminded.includes(s.id) ? 'bg-teal-50 text-teal-700 ring-1 ring-teal-200 dark:bg-teal-900/20 dark:text-teal-300' : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'}`}>
+                                        <button aria-pressed={reminded.includes(s.id)} onClick={() => toggleRemind(s.id)} className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold ${reminded.includes(s.id) ? 'bg-teal-50 text-teal-700 ring-1 ring-teal-200 dark:bg-teal-900/20 dark:text-teal-300' : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}>
                                             <Bell className="size-4" /> {reminded.includes(s.id) ? 'သတိပေးချက် ထားပြီးပါပြီ' : 'သတိပေးချက် ထားရန်'}
                                         </button>
                                     )}
-                                    <Link href={`/student/live-classes/${s.id}`} className="rounded-xl border border-slate-200 px-4 py-2.5 text-center text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">အသေးစိတ်</Link>
+                                    <Link href={`/student/live-classes/${s.id}`} className="rounded-xl border border-slate-200 px-4 py-2.5 text-center text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">အသေးစိတ်</Link>
                                 </div>
                             </article>
                         ))}
@@ -109,7 +109,7 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
                         {recs.map((r) => (
                             <article key={r.id > 0 ? `rec-${r.id}` : `sess-${r.live_session_id}`} className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                                 {r.video_url ? (
-                                    <a href={r.video_url} target="_blank" rel="noreferrer" onClick={() => trackView(r)} className="grid aspect-video place-items-center rounded-xl bg-slate-950 text-white transition hover:bg-slate-800">
+                                    <a aria-label={`${r.title} — မှတ်တမ်း ကြည့်ရန်`} href={r.video_url} target="_blank" rel="noreferrer" onClick={() => trackView(r)} className="grid aspect-video place-items-center rounded-xl bg-slate-950 text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                         <PlayCircle className="size-10 opacity-80" />
                                     </a>
                                 ) : (
@@ -123,12 +123,12 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
                                 </p>
                                 <div className="mt-3 flex flex-wrap gap-3">
                                     {r.video_url ? (
-                                        <a href={r.video_url} target="_blank" rel="noreferrer" onClick={() => trackView(r)} className="text-sm font-bold text-teal-600 hover:text-teal-700">မှတ်တမ်း ကြည့်ရန် →</a>
+                                        <a href={r.video_url} target="_blank" rel="noreferrer" onClick={() => trackView(r)} className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">မှတ်တမ်း ကြည့်ရန် →</a>
                                     ) : (
-                                        <span className="text-sm font-semibold text-slate-400 dark:text-slate-500">မှတ်တမ်း မရှိသေးပါ</span>
+                                        <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">မှတ်တမ်း မရှိသေးပါ</span>
                                     )}
                                     {r.course > 0 && (
-                                        <Link href={`/student/courses/${r.course}/learn`} className="text-sm font-bold text-teal-600 hover:text-teal-700">သင်တန်း ဖွင့်ရန် →</Link>
+                                        <Link href={`/student/courses/${r.course}/learn`} className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သင်တန်း ဖွင့်ရန် →</Link>
                                     )}
                                 </div>
                             </article>

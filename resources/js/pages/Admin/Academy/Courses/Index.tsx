@@ -65,14 +65,14 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                 title="သင်တန်း စီမံခန့်ခွဲမှု"
                 description="သင်တန်းအားလုံးကို publish / draft စီမံရန်၊ အသစ် ထည့်ရန်နဲ့ ဝင်ငွေ ကြည့်ရန်"
                 actions={
-                    <button type="button" className={btnAccentCls} onClick={() => setShowForm(!showForm)}>
+                    <button aria-expanded={showForm} type="button" className={btnAccentCls} onClick={() => setShowForm(!showForm)}>
                         <Plus className="size-4" /> သင်တန်း အသစ် ထည့်ရန်
                     </button>
                 }
             />
 
             {notice && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {notice}
                 </div>
             )}
@@ -82,8 +82,8 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                     <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>သင်တန်း အသစ် ထည့်ရန်</h2>
                     <p className={`mt-1 text-sm ${mutedCls}`}>အခြေခံ အချက်အလက်တွေ ဖြည့်ပြီး စာရင်းထဲ ထည့်နိုင်ပါတယ် — အသေးစိတ် သင်ရိုးကို နောက်မှ ဆက်ဖြည့်နိုင်ပါတယ်</p>
                     <div className="mt-4 grid gap-3 sm:grid-cols-4">
-                        <input className={inputCls} placeholder="သင်တန်း အမည်" />
-                        <select className={inputCls}>
+                        <input aria-label="သင်ကြားသူ" className={inputCls} placeholder="သင်တန်း အမည်" />
+                        <select aria-label="သင်ကြားသူ" className={inputCls}>
                             <option>Thura Aung</option>
                             <option>May Thazin</option>
                             <option>Kaung Htet Oo</option>
@@ -91,7 +91,7 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                             <option>Su Myat Noe</option>
                             <option>Nilar Win</option>
                         </select>
-                        <select className={inputCls}>
+                        <select aria-label="အမျိုးအစား" className={inputCls}>
                             <option>Web Development</option>
                             <option>Programming</option>
                             <option>Backend</option>
@@ -99,7 +99,7 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                             <option>Design</option>
                             <option>Tools</option>
                         </select>
-                        <input className={inputCls} type="number" placeholder="ဈေးနှုန်း (ကျပ်)" />
+                        <input aria-label="ဈေးနှုန်း (ကျပ်)" className={inputCls} type="number" placeholder="ဈေးနှုန်း (ကျပ်)" />
                     </div>
                     <button type="button" className={`${btnAccentCls} mt-4`} onClick={() => setNotice('သင်တန်း ထည့်ခြင်း — admin course store endpoint မရှိသေးပါ။ Instructor ဘက်က ဖန်တီးတဲ့ သင်တန်းတွေကို ဒီမှာ စီမံနိုင်ပါတယ်။')}>
                         Draft အဖြစ် ထည့်ရန်
@@ -110,7 +110,7 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
-                    <input className={`${inputCls} pl-9`} placeholder="သင်တန်း ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
+                    <input aria-label="သင်တန်း ရှာရန်" type="search" className={`${inputCls} pl-9`} placeholder="သင်တန်း ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Chip active={tab === 'all'} onClick={() => setTab('all')}>

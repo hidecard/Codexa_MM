@@ -19,12 +19,23 @@ class PaymentController extends Controller
      */
     public function index(Request $request): Response
     {
-        $payments = CoursePayment::query()
+        $base = CoursePayment::query()->where('student_id', $request->user()->id);
+        $paidStatuses = ['approved', 'paid', 'completed', 'success'];
+
+        // Aggregates over the whole history (the page list is paginated,
+        // so these can no longer be computed client-side from the rows).
+        $summary = [
+            'total' => (clone $base)->count(),
+            'paidCount' => (clone $base)->whereIn('status', $paidStatuses)->count(),
+            'paidTotal' => (float) (clone $base)->whereIn('status', $paidStatuses)->sum('amount'),
+        ];
+
+        $payments = (clone $base)
             ->with(['course:id,title,slug', 'order:id'])
-            ->where('student_id', $request->user()->id)
             ->latest()
-            ->get()
-            ->map(fn (CoursePayment $payment) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (CoursePayment $payment) => [
                 'id' => $payment->id,
                 'order_id' => $payment->displayCode(),
                 'title' => $payment->course?->title ?? ($payment->order_id ? 'Order #'.$payment->order_id : 'သင်တန်း'),
@@ -34,10 +45,11 @@ class PaymentController extends Controller
                 'status' => $payment->status,
                 'paid_at' => optional($payment->reviewed_at ?? $payment->created_at)?->toDateString(),
                 'date' => $this->myanmarDate($payment->created_at),
-            ])->values();
+            ]);
 
         return Inertia::render('Student/Payments/Index', [
             'payments' => $payments,
+            'summary' => $summary,
         ]);
     }
 

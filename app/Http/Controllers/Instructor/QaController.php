@@ -21,12 +21,24 @@ class QaController extends Controller
             ->where(fn (Builder $q) => $q->where('instructor_id', $user->id)->orWhereHas('instructors', fn (Builder $qq) => $qq->whereKey($user->id)))
             ->pluck('id');
 
-        $questions = CourseQuestion::query()
+        $tab = $request->string('tab')->value();
+        $tab = in_array($tab, ['all', 'open', 'answered'], true) ? $tab : 'all';
+
+        $base = CourseQuestion::query()->whereIn('course_id', $courseIds);
+        $counts = [
+            'all' => (clone $base)->count(),
+            'open' => (clone $base)->where('is_answered', false)->count(),
+        ];
+        $counts['answered'] = $counts['all'] - $counts['open'];
+
+        $questions = (clone $base)
             ->with(['student:id,name', 'course:id,title', 'lesson:id,title'])
-            ->whereIn('course_id', $courseIds)
+            ->when($tab === 'open', fn ($q) => $q->where('is_answered', false))
+            ->when($tab === 'answered', fn ($q) => $q->where('is_answered', true))
             ->latest()
-            ->get()
-            ->map(fn (CourseQuestion $q) => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (CourseQuestion $q) => [
                 'id' => $q->id,
                 'student' => $q->student?->name ?? 'ကျောင်းသား',
                 'courseId' => $q->course_id,
@@ -36,10 +48,12 @@ class QaController extends Controller
                 'time' => optional($q->created_at)?->toDateString(),
                 'answer' => $q->answer ?? '',
                 'is_answered' => (bool) $q->is_answered,
-            ])->values();
+            ]);
 
         return Inertia::render('Instructor/QA/Index', [
             'questions' => $questions,
+            'tab' => $tab,
+            'counts' => $counts,
         ]);
     }
 

@@ -64,7 +64,7 @@ export default function Index({ payouts, instructors, filters, stats }: { payout
             />
 
             {notice && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {notice}
                 </div>
             )}
@@ -81,8 +81,8 @@ export default function Index({ payouts, instructors, filters, stats }: { payout
                 </h2>
                 <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-4">
                     <div>
-                        <label className={labelCls}>ဆရာ</label>
-                        <select className={inputCls} value={form.data.instructor_id} onChange={(e) => form.setData('instructor_id', e.target.value)} required>
+                        <label htmlFor="admin-academy-payouts-1" className={labelCls}>ဆရာ</label>
+                        <select id="admin-academy-payouts-1" className={inputCls} value={form.data.instructor_id} onChange={(e) => form.setData('instructor_id', e.target.value)} required>
                             <option value="">ဆရာ ရွေးပါ</option>
                             {instructors.map((i) => (
                                 <option key={i.id} value={i.id}>
@@ -90,16 +90,16 @@ export default function Index({ payouts, instructors, filters, stats }: { payout
                                 </option>
                             ))}
                         </select>
-                        {form.errors.instructor_id && <p className="mt-1 text-xs font-semibold text-rose-600">{form.errors.instructor_id}</p>}
+                        {form.errors.instructor_id && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{form.errors.instructor_id}</p>}
                     </div>
                     <div>
-                        <label className={labelCls}>ပမာဏ (ကျပ်)</label>
-                        <input className={inputCls} type="number" min={1} value={form.data.amount} onChange={(e) => form.setData('amount', e.target.value)} placeholder="100000" required />
-                        {form.errors.amount && <p className="mt-1 text-xs font-semibold text-rose-600">{form.errors.amount}</p>}
+                        <label htmlFor="admin-academy-payouts-2" className={labelCls}>ပမာဏ (ကျပ်)</label>
+                        <input id="admin-academy-payouts-2" className={inputCls} type="number" min={1} value={form.data.amount} onChange={(e) => form.setData('amount', e.target.value)} placeholder="100000" required />
+                        {form.errors.amount && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{form.errors.amount}</p>}
                     </div>
                     <div>
-                        <label className={labelCls}>ပေးချေမှု နည်းလမ်း</label>
-                        <select className={inputCls} value={form.data.method} onChange={(e) => form.setData('method', e.target.value)}>
+                        <label htmlFor="admin-academy-payouts-3" className={labelCls}>ပေးချေမှု နည်းလမ်း</label>
+                        <select id="admin-academy-payouts-3" className={inputCls} value={form.data.method} onChange={(e) => form.setData('method', e.target.value)}>
                             <option>KBZPay</option>
                             <option>WavePay</option>
                             <option>CB Pay</option>
@@ -107,8 +107,8 @@ export default function Index({ payouts, instructors, filters, stats }: { payout
                         </select>
                     </div>
                     <div>
-                        <label className={labelCls}>ကာလ (ဥပမာ 2026-11)</label>
-                        <input className={inputCls} value={form.data.period} onChange={(e) => form.setData('period', e.target.value)} placeholder="2026-11" />
+                        <label htmlFor="admin-academy-payouts-4" className={labelCls}>ကာလ (ဥပမာ 2026-11)</label>
+                        <input id="admin-academy-payouts-4" className={inputCls} value={form.data.period} onChange={(e) => form.setData('period', e.target.value)} placeholder="2026-11" />
                     </div>
                     <div className="sm:col-span-4">
                         <button type="submit" className={btnAccentCls} disabled={form.processing}>

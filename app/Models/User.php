@@ -21,6 +21,22 @@ class User extends Authenticatable implements HasMedia
 {
     use HasApiTokens, HasFactory, HasRoles, InteractsWithMedia, Notifiable;
 
+    protected static function booted(): void
+    {
+        // Suspension/deactivation revokes API tokens immediately
+        // (security review M3): EnsureAccountIsActive already blocks
+        // requests per-request, but a token issued before suspension
+        // must not become usable again if the account is reactivated
+        // months later — the user signs in again instead. Covers every
+        // status-change path (instructor suspend, staff deactivate, …)
+        // because they all save through this model.
+        static::updated(function (User $user) {
+            if ($user->wasChanged('status') && $user->status !== 'active') {
+                $user->tokens()->delete();
+            }
+        });
+    }
+
     protected function casts(): array
     {
         return [

@@ -96,7 +96,7 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
     return (
         <LmsShell title="Quiz" nav="student">
             <Head title={quiz.title} />
-            <Link href="/student/quizzes" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300"><ChevronLeft className="size-4" /> Quiz အားလုံး</Link>
+            <Link href="/student/quizzes" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><ChevronLeft className="size-4" /> Quiz အားလုံး</Link>
             <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
                 <div>
                     {quiz.course && <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-600">{quiz.course.title}</p>}
@@ -134,7 +134,7 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                             <span>ဖြေပြီးသား {answeredCount}/{quiz.questions.length} ခု</span>
                             <Badge variant="secondary">ဖြေဆိုနေဆဲ</Badge>
                         </div>
-                        <div className="h-2 w-40 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                        <div aria-hidden="true" className="h-2 w-40 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                             <div className="h-full rounded-full bg-teal-600" style={{ width: `${quiz.questions.length > 0 ? (answeredCount / quiz.questions.length) * 100 : 0}%` }} />
                         </div>
                     </div>
@@ -145,9 +145,9 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                                 <div key={question.id} className="space-y-4">
                                     <div className="flex items-start justify-between gap-4">
                                         <div className="flex-1">
-                                            <h4 className="font-bold text-slate-900 dark:text-white">
+                                            <h3 className="font-bold text-slate-900 dark:text-white">
                                                 မေးခွန်း {index + 1} <span className="font-normal text-slate-500 dark:text-slate-400">({question.points} မှတ်)</span>
-                                            </h4>
+                                            </h3>
                                             <p className="mt-1 text-slate-700 dark:text-slate-200">{question.question}</p>
                                         </div>
                                         <Badge variant={isAnswered(question.id) ? 'default' : 'outline'} className="shrink-0">
@@ -203,7 +203,7 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                                                 );
                                             })
                                         ) : question.type === 'short_answer' ? (
-                                            <input
+                                            <input aria-label="သင်၏ အဖြေကို ရေးပါ"
                                                 type="text"
                                                 value={(data.answers.find((a) => a.question_id === question.id)?.answer as string) || ''}
                                                 onChange={(e) => handleShortAnswerChange(question.id, e.target.value)}
@@ -220,7 +220,7 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                     </div>
 
                     <div className="flex items-center justify-end gap-3">
-                        <Link href="/student/quizzes" className="text-sm font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300">
+                        <Link href="/student/quizzes" className="text-sm font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                             နောက်မှ ဖြေရန်
                         </Link>
                         <Button type="submit" disabled={processing || answeredCount === 0} className="bg-teal-600 hover:bg-teal-700">

@@ -49,7 +49,7 @@ export default function Index({ instructors, applications, stats }: { instructor
             />
 
             {notice && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {notice}
                 </div>
             )}
@@ -87,7 +87,7 @@ export default function Index({ instructors, applications, stats }: { instructor
                                                 {a.portfolio_links.map((link, i) => (
                                                     <span key={link}>
                                                         {i > 0 && ' · '}
-                                                        <a href={link} target="_blank" rel="noreferrer" className="font-bold text-teal-700 underline dark:text-teal-300">
+                                                        <a href={link} target="_blank" rel="noreferrer" className="font-bold text-teal-700 underline dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                                             {link}
                                                         </a>
                                                     </span>
@@ -97,8 +97,8 @@ export default function Index({ instructors, applications, stats }: { instructor
                                         {a.admin_note && <p className="mt-1.5 text-[.8rem] font-bold text-teal-700 dark:text-teal-300">Admin မှတ်ချက် — {a.admin_note}</p>}
                                         {a.status === 'pending' && (
                                             <div className="mt-3 flex flex-wrap gap-2">
-                                                <input
-                                                    className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb]"
+                                                <input aria-label="Admin မှတ်ချက် (မဖြစ်မနေ မဟုတ်)"
+                                                    className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                                     placeholder="Admin မှတ်ချက် (မဖြစ်မနေ မဟုတ်)…"
                                                     value={appNotes[a.id] ?? ''}
                                                     onChange={(e) => setAppNotes({ ...appNotes, [a.id]: e.target.value })}

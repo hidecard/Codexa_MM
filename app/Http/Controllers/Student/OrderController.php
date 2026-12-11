@@ -186,6 +186,30 @@ class OrderController extends Controller
         $total = max(0, round($subtotal - $discount, 2));
 
         $order = DB::transaction(function () use ($userId, $total, $couponCode, $courseIds, $prices, $validated) {
+            if ($couponCode !== null) {
+                // Reserve the coupon use at order time, atomically
+                // (security review M7): previously used_count only moved
+                // on admin approval, so a usage-limited coupon could be
+                // attached to unlimited pending orders. The conditional
+                // increment re-checks active/expiry/limit under the row
+                // lock the UPDATE takes, closing the race between the
+                // isUsable() check above and order creation. Approval
+                // therefore no longer increments (see PaymentController),
+                // and rejection releases the reservation.
+                $reserved = Coupon::query()
+                    ->where('code', $couponCode)
+                    ->where('is_active', true)
+                    ->where(fn ($q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now()))
+                    ->where(fn ($q) => $q->whereNull('usage_limit')->orWhereColumn('used_count', '<', 'usage_limit'))
+                    ->increment('used_count');
+
+                if ($reserved === 0) {
+                    throw ValidationException::withMessages([
+                        'coupon_code' => 'ကူပွန် ကုဒ် မမှန်ကန်ပါ။',
+                    ]);
+                }
+            }
+
             $order = Order::create([
                 'student_id' => $userId,
                 'total' => $total,
@@ -211,6 +235,7 @@ class OrderController extends Controller
                 'status' => 'pending',
                 'reference' => $validated['reference'] ?? null,
                 'coupon_code' => $couponCode,
+                'coupon_reserved' => $couponCode !== null,
                 'notes' => 'Order #'.$order->id,
             ]);
 

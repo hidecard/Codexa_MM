@@ -49,9 +49,9 @@ export default function Index({ faqs, supportId }: Props) {
                         <div className="mt-4 flex flex-col gap-3">
                         {list.map((f, i) => (
                             <div key={f.q} className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-                                <button onClick={() => setOpen((o) => (o === i ? null : i))} className="flex w-full items-center gap-3 p-5 text-left">
+                                <button aria-expanded={open === i} onClick={() => setOpen((o) => (o === i ? null : i))} className="flex w-full items-center gap-3 p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                     <span className="min-w-0 flex-1 font-extrabold leading-snug text-slate-900 dark:text-white">{f.q}</span>
-                                    <ChevronDown className={`size-5 shrink-0 text-slate-400 transition-transform ${open === i ? 'rotate-180' : ''}`} />
+                                    <ChevronDown className={`size-5 shrink-0 text-slate-500 dark:text-slate-400 transition-transform ${open === i ? 'rotate-180' : ''}`} />
                                 </button>
                                 {open === i && <div className="px-5 pb-5"><p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">{f.a}</p></div>}
                             </div>
@@ -67,7 +67,7 @@ export default function Index({ faqs, supportId }: Props) {
                             <div className="mt-4 rounded-xl bg-emerald-50 p-4 text-sm leading-6 text-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-200">
                                 <p className="font-extrabold">တောင်းဆိုချက် လက်ခံရရှိပါပြီ</p>
                                 <p className="mt-1">Support အဖွဲ့က 24 နာရီ အတွင်း ပြန်လည် ဆက်သွယ်ပါမည်။ တုံ့ပြန်ချက်ကို မက်ဆေ့ချ်များတွင် ကြည့်နိုင်ပါသည်။</p>
-                                <Link href="/student/messages" className="mt-3 inline-flex items-center gap-2 font-bold text-teal-700 dark:text-teal-300"><MessageCircle className="size-4" /> မက်ဆေ့ချ်များ သို့ သွားရန်</Link>
+                                <Link href="/student/messages" className="mt-3 inline-flex items-center gap-2 font-bold text-teal-700 dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><MessageCircle className="size-4" /> မက်ဆေ့ချ်များ သို့ သွားရန်</Link>
                             </div>
                         ) : (
                             <div className="mt-4 space-y-3">
@@ -85,11 +85,11 @@ export default function Index({ faqs, supportId }: Props) {
                                     <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">ပြဿနာ အသေးစိတ်</span>
                                     <textarea value={msg} onChange={(e) => setMsg(e.target.value)} rows={5} placeholder="ဖြစ်နေသော ပြဿနာကို အသေးစိတ် ရေးပါ…" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
                                 </label>
-                                <button onClick={submitTicket} disabled={!msg.trim() || !supportId || sending} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50">
+                                <button onClick={submitTicket} disabled={!msg.trim() || !supportId || sending} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                                     <Send className="size-4" /> {sending ? 'ပို့နေပါသည်…' : 'တောင်းဆိုချက် ပို့ရန်'}
                                 </button>
                                 {!supportId && <p className="text-xs text-rose-500">Support အကောင့် မရှိသေးသဖြင့် လောလောဆယ် ပို့၍ မရပါ။</p>}
-                                <p className="text-xs text-slate-400">တုံ့ပြန်ချိန် — များသောအားဖြင့် 24 နာရီ အတွင်း</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">တုံ့ပြန်ချိန် — များသောအားဖြင့် 24 နာရီ အတွင်း</p>
                             </div>
                         )}
                     </div>

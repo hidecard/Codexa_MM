@@ -30,7 +30,7 @@ export function StatCard({ label, value, sub, icon: Icon, tone = 'teal' }: StatC
                     {sub ? <p className="mt-1 text-xs font-medium text-lms-faint">{sub}</p> : null}
                 </div>
                 {Icon ? (
-                    <span className={cn('grid size-11 flex-none place-items-center rounded-xl', tones[tone])}>
+                    <span aria-hidden="true" className={cn('grid size-11 flex-none place-items-center rounded-xl', tones[tone])}>
                         <Icon className="size-5" />
                     </span>
                 ) : null}

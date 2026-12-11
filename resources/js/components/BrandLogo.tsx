@@ -30,7 +30,7 @@ export function BrandLogo({
     );
 
     return href ? (
-        <Link href={href} aria-label={t("nav.home")} className="inline-block rounded">
+        <Link href={href} aria-label={t("nav.home")} className="inline-block rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
             {image}
         </Link>
     ) : (

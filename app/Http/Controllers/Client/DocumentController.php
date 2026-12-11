@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
 use App\Models\ProjectDocument;
+use App\Support\DownloadName;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
@@ -40,7 +41,7 @@ class DocumentController extends Controller
 
         return Storage::disk('local')->download(
             $document->file_path,
-            $document->original_name ?: basename($document->file_path),
+            DownloadName::sanitize($document->original_name, basename($document->file_path)),
         );
     }
 }

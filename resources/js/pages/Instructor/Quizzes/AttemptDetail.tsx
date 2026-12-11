@@ -72,9 +72,9 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
                                 <div key={answer.question_id} className="space-y-4 rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-[#1e2c52] dark:bg-[#12234a]">
                                     <div className="flex items-start justify-between gap-4">
                                         <div className="flex-1">
-                                            <h4 className={`font-medium ${inkCls}`}>
+                                            <h3 className={`font-medium ${inkCls}`}>
                                                 မေးခွန်း {index + 1} <span className={cn('font-normal', mutedCls)}>({answer.points} မှတ်)</span>
-                                            </h4>
+                                            </h3>
                                             <p className={`mt-1 ${inkCls}`}>{answer.question}</p>
                                         </div>
                                         {answer.is_correct ? (

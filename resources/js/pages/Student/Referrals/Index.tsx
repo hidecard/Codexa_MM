@@ -70,14 +70,14 @@ export default function Index({ referrals, refCode = 'KAUNGHTET10' }: Props) {
                     </div>
                 </div>
                 <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-                    <input readOnly value={link} className="flex-1 rounded-xl border border-white/20 bg-white/10 px-4 py-3 font-mono text-sm text-white outline-none" />
-                    <button onClick={copyLink} className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-500">
+                    <input aria-label="ညွှန်းဆို link" readOnly value={link} className="flex-1 rounded-xl border border-white/20 bg-white/10 px-4 py-3 font-mono text-sm text-white outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500" />
+                    <button onClick={copyLink} className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                         <Copy className="size-4" /> {copied ? 'ကူးယူပြီးပါပြီ ✓' : 'Link ကူးယူရန်'}
                     </button>
                 </div>
                 <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-                    <input value={email} onChange={(e) => { setEmail(e.target.value); setEmailError(''); }} placeholder="သူငယ်ချင်း၏ email" type="email" className="flex-1 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400" />
-                    <button onClick={sendInvite} className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">
+                    <input aria-label="သူငယ်ချင်း၏ email" value={email} onChange={(e) => { setEmail(e.target.value); setEmailError(''); }} placeholder="သူငယ်ချင်း၏ email" type="email" className="flex-1 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500" />
+                    <button onClick={sendInvite} className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                         <Send className="size-4" /> ဖိတ်ခေါ်စာ ပို့ရန်
                     </button>
                 </div>
@@ -112,11 +112,11 @@ export default function Index({ referrals, refCode = 'KAUNGHTET10' }: Props) {
                 <div className="h-fit rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-2">
                     <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Credit ထုတ်ယူရန်</h2>
                     <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">Credit ကို နောက် သင်တန်း ဝယ်ယူရာတွင် လျှော့ဈေး အဖြစ် သုံးနိုင်ပါသည်။ လက်ကျန် {formatKyat(balance)} ရှိပါသည်။</p>
-                    <button onClick={() => setClaimed(earned)} disabled={balance <= 0} className="mt-4 w-full rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50">
+                    <button onClick={() => setClaimed(earned)} disabled={balance <= 0} className="mt-4 w-full rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                         {balance > 0 ? `${formatKyat(balance)} ကို checkout တွင် သုံးရန်` : 'ထုတ်ယူရန် credit မရှိပါ'}
                     </button>
                     {claimed > 0 && <p className="mt-3 text-sm font-bold text-emerald-600">Credit {formatKyat(claimed)} ကို သင့် အကောင့်တွင် ထည့်သွင်းပြီးပါပြီ။</p>}
-                    <Link href="/student/cart" className="mt-3 block text-center text-sm font-bold text-teal-600 hover:text-teal-700">ခြင်းတောင်း သို့ သွားရန် →</Link>
+                    <Link href="/student/cart" className="mt-3 block text-center text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ခြင်းတောင်း သို့ သွားရန် →</Link>
                 </div>
             </div>
         </LmsShell>

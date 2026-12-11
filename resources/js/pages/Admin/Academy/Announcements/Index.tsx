@@ -86,7 +86,7 @@ export default function Index({ announcements, courses = [] }: { announcements?:
             />
 
             {notice && (
-                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {notice}
                 </div>
             )}
@@ -150,12 +150,12 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                     <form className="mt-4 space-y-3" onSubmit={(e) => submit(e, false)}>
                         <Input label="ခေါင်းစဉ်" value={title} onChange={(e) => setTitle(e.target.value)} required />
                         <div>
-                            <label className={labelCls}>အကြောင်းအရာ</label>
-                            <Textarea rows={4} value={content} onChange={(e) => setContent(e.target.value)} />
+                            <label htmlFor="admin-academy-announcements-1" className={labelCls}>အကြောင်းအရာ</label>
+                            <Textarea id="admin-academy-announcements-1" rows={4} value={content} onChange={(e) => setContent(e.target.value)} />
                         </div>
                         <div>
-                            <label className={labelCls}>သင်တန်း (ကြေညာချက်က သင်တန်း တစ်ခုချင်းစီအတွက်ပါ)</label>
-                            <select className={inputCls} value={courseId} onChange={(e) => setCourseId(e.target.value ? Number(e.target.value) : '')} required>
+                            <label htmlFor="admin-academy-announcements-2" className={labelCls}>သင်တန်း (ကြေညာချက်က သင်တန်း တစ်ခုချင်းစီအတွက်ပါ)</label>
+                            <select id="admin-academy-announcements-2" className={inputCls} value={courseId} onChange={(e) => setCourseId(e.target.value ? Number(e.target.value) : '')} required>
                                 <option value="">သင်တန်း ရွေးပါ</option>
                                 {courses.map((c) => (
                                     <option key={c.id} value={c.id}>
@@ -166,8 +166,8 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                             <div>
-                                <label className={labelCls}>အမျိုးအစား</label>
-                                <select className={inputCls} value={type} onChange={(e) => setType(e.target.value)}>
+                                <label htmlFor="admin-academy-announcements-3" className={labelCls}>အမျိုးအစား</label>
+                                <select id="admin-academy-announcements-3" className={inputCls} value={type} onChange={(e) => setType(e.target.value)}>
                                     {TYPE_OPTIONS.map((o) => (
                                         <option key={o.value} value={o.value}>
                                             {o.label}
@@ -176,8 +176,8 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                                 </select>
                             </div>
                             <div>
-                                <label className={labelCls}>ပရိသတ်</label>
-                                <select className={inputCls} value={audience} onChange={(e) => setAudience(e.target.value)}>
+                                <label htmlFor="admin-academy-announcements-4" className={labelCls}>ပရိသတ်</label>
+                                <select id="admin-academy-announcements-4" className={inputCls} value={audience} onChange={(e) => setAudience(e.target.value)}>
                                     {AUDIENCE_OPTIONS.map((o) => (
                                         <option key={o.value} value={o.value}>
                                             {o.label}
