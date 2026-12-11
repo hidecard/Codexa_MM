@@ -14,7 +14,9 @@ class MyCoursesController extends Controller
     public function index(Request $request): Response
     {
         $enrollments = Enrollment::query()
-            ->with(['course.category', 'course.instructor:id,name', 'course.modules.lessons'])
+            ->with([
+                'course' => fn ($q) => $q->select(['id', 'title', 'slug', 'thumbnail', 'category_id', 'instructor_id'])->with(['category:id,name', 'instructor:id,name'])->withCount('lessons'),
+            ])
             ->where('student_id', $request->user()->id)
             ->latest('enrolled_at')
             ->get();
@@ -29,7 +31,7 @@ class MyCoursesController extends Controller
             ->pluck('aggregate', 'enrollment_id');
 
         $courses = $enrollments->map(function (Enrollment $enrollment) use ($completedLessonCounts) {
-            $totalLessons = $enrollment->course->modules->sum(fn ($m) => $m->lessons->count());
+            $totalLessons = (int) $enrollment->course->lessons_count;
             $completed = (int) ($completedLessonCounts[$enrollment->id] ?? 0);
             $progress = $totalLessons > 0 ? (int) round(($completed / $totalLessons) * 100) : 0;
 

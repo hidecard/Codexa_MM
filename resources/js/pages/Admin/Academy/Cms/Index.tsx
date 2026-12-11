@@ -35,11 +35,11 @@ export default function Index({ content }: { content?: CmsContent }) {
                 preserveScroll: true,
                 onSuccess: () => {
                     setNoticeError(false);
-                    setNotice('သိမ်းပြီးပါပြီ');
+                    setNotice(tp('page.saved_notice'));
                 },
                 onError: (errors) => {
                     setNoticeError(true);
-                    setNotice(Object.values(errors)[0] ?? 'သိမ်းရာတွင် အမှား ဖြစ်သွားပါတယ် — ပြန်စမ်းကြည့်ပါ');
+                    setNotice(Object.values(errors)[0] ?? tp('page.save_error_retry'));
                 },
             },
         );
@@ -50,7 +50,7 @@ export default function Index({ content }: { content?: CmsContent }) {
         setHeroTitle(DEFAULTS.heroTitle);
         setHeroIntro(DEFAULTS.heroIntro);
         setNoticeError(false);
-        setNotice('မူရင်း စာသားသို့ ပြန်ထားပြီးပါပြီ');
+        setNotice(tp('page.restored_default_notice'));
     };
 
     return (
@@ -59,10 +59,10 @@ export default function Index({ content }: { content?: CmsContent }) {
             <PageIntro
                 eyebrow="ADMIN"
                 title="Landing Page CMS"
-                description="Homepage ရဲ့ promo စာသား၊ hero ခေါင်းစဉ်နဲ့ မိတ်ဆက်စာကို ပြင်ပါ — သိမ်းရင် Landing page မှာ ချက်ချင်း ပြောင်းပါတယ်"
+                description={tp('page.admin_cms_intro')}
                 actions={
                     <Link href="/" className={btnGhostCls}>
-                        <Eye className="size-4" /> Landing Page ကြည့်ရန်
+                        <Eye className="size-4" /> {tp('page.view_landing_page')}
                     </Link>
                 }
             />
@@ -82,22 +82,22 @@ export default function Index({ content }: { content?: CmsContent }) {
 
             <div className="mt-6 grid items-start gap-5 xl:grid-cols-2">
                 <LmsCard className="p-5 sm:p-6">
-                    <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>စာသား ပြင်ဆင်ရန်</h2>
+                    <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>{tp('page.edit_text')}</h2>
                     <form onSubmit={save} className="mt-4 grid gap-4">
-                        <Input label="Promo strip စာသား" value={promo} onChange={(e) => setPromo(e.target.value)} />
-                        <Input label="Hero ခေါင်းစဉ်" value={heroTitle} onChange={(e) => setHeroTitle(e.target.value)} />
+                        <Input label={tp('page.promo_strip_text')} value={promo} onChange={(e) => setPromo(e.target.value)} />
+                        <Input label={tp('page.hero_title_label')} value={heroTitle} onChange={(e) => setHeroTitle(e.target.value)} />
                         <div>
                             <label htmlFor="admin-academy-cms-1" className={labelCls}>
-                                Hero မိတ်ဆက်စာ
+                                {tp('page.hero_intro_label')}
                             </label>
                             <Textarea id="admin-academy-cms-1" rows={4} value={heroIntro} onChange={(e) => setHeroIntro(e.target.value)} />
                         </div>
                         <div className="flex flex-wrap gap-2.5">
                             <button type="submit" className={btnAccentCls}>
-                                <Save className="size-4" /> သိမ်းပြီး ထုတ်ပြန်ရန်
+                                <Save className="size-4" /> {tp('page.save_and_publish')}
                             </button>
                             <button type="button" className={btnGhostCls} onClick={reset}>
-                                <RotateCcw className="size-4" /> မူရင်း ပြန်ထားရန်
+                                <RotateCcw className="size-4" /> {tp('page.restore_default')}
                             </button>
                         </div>
                     </form>
@@ -105,7 +105,7 @@ export default function Index({ content }: { content?: CmsContent }) {
 
                 <LmsCard className="overflow-hidden">
                     <div className="border-b border-slate-100 px-5 py-3 dark:border-[#18264a]">
-                        <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>အစမ်း မြင်ကွင်း (Preview)</h2>
+                        <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>{tp('page.preview_view')}</h2>
                     </div>
                     <div className="bg-gradient-to-br from-teal-700 to-blue-800 px-5 py-3 text-center text-[.82rem] font-bold text-white">{promo}</div>
                     <div className="p-6">
@@ -113,12 +113,10 @@ export default function Index({ content }: { content?: CmsContent }) {
                         <p className={`mt-3 leading-relaxed ${mutedCls}`}>{heroIntro}</p>
                         <div className="mt-5 flex flex-wrap gap-2.5">
                             <span className={btnAccentCls}>{tp('page.view_courses')}</span>
-                            <span className={btnGhostCls}>အခမဲ့ စတင်ရန်</span>
+                            <span className={btnGhostCls}>{tp('page.start_free')}</span>
                         </div>
                     </div>
-                    <p className={`border-t border-slate-100 px-5 py-3 text-[.78rem] dark:border-[#18264a] ${mutedCls}`}>
-                        စာရိုက်နေစဉ် preview က အလိုအလျောက် ပြောင်းပါတယ်။ သိမ်းမှသာ Landing page အစစ်မှာ ပြောင်းပါမယ်။
-                    </p>
+                    <p className={`border-t border-slate-100 px-5 py-3 text-[.78rem] dark:border-[#18264a] ${mutedCls}`}>{tp('page.cms_preview_hint')}</p>
                 </LmsCard>
             </div>
         </LmsShell>

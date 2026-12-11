@@ -64,15 +64,15 @@ export default function Index({
     };
 
     return (
-        <LmsShell title="ဆရာ/ဆရာမ စီမံခန့်ခွဲမှု" nav="admin">
-            <Head title="ဆရာ/ဆရာမ စီမံခန့်ခွဲမှု" />
+        <LmsShell title={tp('page.manage_instructors_heading')} nav="admin">
+            <Head title={tp('page.manage_instructors_heading')} />
             <PageIntro
                 eyebrow="ADMIN"
-                title="ဆရာ/ဆရာမ စီမံခန့်ခွဲမှု"
-                description="Instructor များရဲ့ သင်တန်း၊ ကျောင်းသားနဲ့ ဝင်ငွေ ခွဲဝေမှုကို စီမံရန် · လျှောက်လွှာ အသစ်များ စစ်ဆေးရန်"
+                title={tp('page.manage_instructors_heading')}
+                description={tp('page.admin_instructors_intro')}
                 actions={
                     <button type="button" className={btnGhostCls}>
-                        <Download className="size-4" /> Instructor အစီရင်ခံစာ ဒေါင်းလုဒ်ရန်
+                        <Download className="size-4" /> {tp('page.download_instructor_report')}
                     </button>
                 }
             />
@@ -88,20 +88,32 @@ export default function Index({
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
                 <StatCard
-                    label="Instructor စုစုပေါင်း"
-                    value={`${stats?.total ?? instructors?.total ?? 0} ဦး`}
-                    sub={suspendedCount ? `${suspendedCount} ဦး ဆိုင်းငံ့ထားသည်` : 'အားလုံး active ဖြစ်ပါတယ်'}
+                    label={tp('page.total_instructors')}
+                    value={tp('page.people_count_label', { count: stats?.total ?? instructors?.total ?? 0 })}
+                    sub={suspendedCount ? tp('page.suspended_count_label', { count: suspendedCount }) : tp('page.all_active')}
                     icon={Users}
                     tone="blue"
                 />
-                <StatCard label="လျှောက်လွှာ စောင့်ဆိုင်းဆဲ" value={`${pendingAppsCount} ခု`} sub="စစ်ဆေး အတည်ပြုရန် လိုအပ်ပါတယ်" icon={Users} tone="amber" />
+                <StatCard
+                    label={tp('page.pending_applications')}
+                    value={tp('page.items_count_label', { count: pendingAppsCount })}
+                    sub={tp('page.needs_review_approval')}
+                    icon={Users}
+                    tone="amber"
+                />
                 <StatCard label={tp('page.average_rating')} value={`${avgRating.toFixed(1)} / 5`} icon={Star} tone="teal" />
-                <StatCard label="ဒီလ Instructor ခွဲဝေငွေ" value={formatKyat(monthShare)} sub="ဝင်ငွေရဲ့ 50% ခွဲဝေမှု" icon={Wallet} tone="purple" />
+                <StatCard
+                    label={tp('page.instructor_share_this_month')}
+                    value={formatKyat(monthShare)}
+                    sub={tp('page.revenue_share_50')}
+                    icon={Wallet}
+                    tone="purple"
+                />
             </div>
 
-            <SectionCard title={`Instructor လျှောက်လွှာ အသစ်များ — ${pendingAppsCount} ခု`}>
+            <SectionCard title={tp('page.new_instructor_applications', { count: pendingAppsCount })}>
                 {applicationRows.length === 0 ? (
-                    <p className={`text-sm ${mutedCls}`}>လျှောက်လွှာ မရှိသေးပါ — /teach စာမျက်နှာကနေ လျှောက်ထားသူများ ဒီမှာ ပေါ်လာပါမယ်</p>
+                    <p className={`text-sm ${mutedCls}`}>{tp('page.no_applications_yet')}</p>
                 ) : (
                     <div className="space-y-3.5">
                         {applicationRows.map((a) => (
@@ -138,30 +150,32 @@ export default function Index({
                                             </p>
                                         )}
                                         {a.admin_note && (
-                                            <p className="mt-1.5 text-[.8rem] font-bold text-teal-700 dark:text-teal-300">Admin မှတ်ချက် — {a.admin_note}</p>
+                                            <p className="mt-1.5 text-[.8rem] font-bold text-teal-700 dark:text-teal-300">
+                                                {tp('page.admin_note_label', { note: a.admin_note })}
+                                            </p>
                                         )}
                                         {a.status === 'pending' && (
                                             <div className="mt-3 flex flex-wrap gap-2">
                                                 <input
-                                                    aria-label="Admin မှတ်ချက် (မဖြစ်မနေ မဟုတ်)"
+                                                    aria-label={tp('page.admin_note_optional')}
                                                     className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-                                                    placeholder="Admin မှတ်ချက် (မဖြစ်မနေ မဟုတ်)…"
+                                                    placeholder={tp('page.admin_note_optional_placeholder')}
                                                     value={appNotes[a.id] ?? ''}
                                                     onChange={(e) => setAppNotes({ ...appNotes, [a.id]: e.target.value })}
                                                 />
                                                 <button
                                                     type="button"
                                                     className={btnGhostCls}
-                                                    onClick={() => reviewApp(a.id, 'approve', `${a.name} ကို Instructor အဖြစ် အတည်ပြုပြီးပါပြီ`)}
+                                                    onClick={() => reviewApp(a.id, 'approve', tp('page.approved_as_instructor_notice', { name: a.name }))}
                                                 >
                                                     <Check className="size-4" /> {tp('page.approve')}
                                                 </button>
                                                 <button
                                                     type="button"
                                                     className={btnGhostCls}
-                                                    onClick={() => reviewApp(a.id, 'reject', `${a.name} ရဲ့ လျှောက်လွှာကို ပယ်ချပြီးပါပြီ`)}
+                                                    onClick={() => reviewApp(a.id, 'reject', tp('page.application_rejected_notice', { name: a.name }))}
                                                 >
-                                                    <X className="size-4" /> ပယ်ချရန်
+                                                    <X className="size-4" /> {tp('page.reject_action')}
                                                 </button>
                                             </div>
                                         )}
@@ -173,7 +187,7 @@ export default function Index({
                 )}
             </SectionCard>
 
-            <SectionCard title="လက်ရှိ Instructor များ">
+            <SectionCard title={tp('page.current_instructors')}>
                 <div className="space-y-3.5">
                     {instructorRows.map((ins) => (
                         <LmsCard key={ins.id} className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
@@ -181,24 +195,37 @@ export default function Index({
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold ${inkCls}`}>{ins.name}</p>
-                                    {ins.payout === 'paid' ? <Pill tone="teal">Payout ပေးပြီး</Pill> : <Pill tone="amber">Payout စောင့်ဆိုင်းဆဲ</Pill>}
-                                    {ins.status === 'suspended' ? <Pill tone="rose">ဆိုင်းငံ့ထား</Pill> : <Pill tone="teal">Active</Pill>}
+                                    {ins.payout === 'paid' ? (
+                                        <Pill tone="teal">{tp('page.payout_paid')}</Pill>
+                                    ) : (
+                                        <Pill tone="amber">{tp('page.payout_pending')}</Pill>
+                                    )}
+                                    {ins.status === 'suspended' ? <Pill tone="rose">{tp('page.suspended_status')}</Pill> : <Pill tone="teal">Active</Pill>}
                                 </div>
                                 <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
-                                    {ins.field} · သင်တန်း {ins.courses} ခု · ကျောင်းသား {formatNumber(ins.students)} ဦး · Rating {ins.rating}
+                                    {ins.field} ·{' '}
+                                    {tp('page.instructor_meta', { courses: ins.courses, students: formatNumber(ins.students), rating: ins.rating })}
                                 </p>
                                 <p className={`mt-1 text-[.84rem] font-bold ${inkCls}`}>
-                                    ဒီလ ခွဲဝေငွေ <span className="text-teal-700 dark:text-teal-300">{formatKyat(ins.share)}</span>
+                                    {tp('page.share_this_month_label')} <span className="text-teal-700 dark:text-teal-300">{formatKyat(ins.share)}</span>
                                 </p>
                             </div>
                             <div className="flex flex-none flex-wrap gap-2">
                                 {ins.status === 'suspended' ? (
-                                    <button type="button" className={btnGhostCls} onClick={() => setStatus(ins.id, 'activate', `${ins.name} ကို ပြန်ဖွင့်ပြီးပါပြီ`)}>
-                                        ပြန်ဖွင့်ရန်
+                                    <button
+                                        type="button"
+                                        className={btnGhostCls}
+                                        onClick={() => setStatus(ins.id, 'activate', tp('page.reactivated_notice', { name: ins.name }))}
+                                    >
+                                        {tp('page.reopen_action')}
                                     </button>
                                 ) : (
-                                    <button type="button" className={btnGhostCls} onClick={() => setStatus(ins.id, 'suspend', `${ins.name} ကို ဆိုင်းငံ့ထားပြီးပါပြီ`)}>
-                                        <UserX className="size-4" /> ဆိုင်းငံ့ရန်
+                                    <button
+                                        type="button"
+                                        className={btnGhostCls}
+                                        onClick={() => setStatus(ins.id, 'suspend', tp('page.suspended_notice', { name: ins.name }))}
+                                    >
+                                        <UserX className="size-4" /> {tp('page.suspend_action')}
                                     </button>
                                 )}
                             </div>

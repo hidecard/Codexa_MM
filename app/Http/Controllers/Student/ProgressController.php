@@ -19,7 +19,7 @@ class ProgressController extends Controller
         $user = $request->user();
 
         $enrollments = Enrollment::query()
-            ->with(['course.modules.lessons:id,module_id'])
+            ->with(['course' => fn ($q) => $q->select(['id', 'title'])->withCount('lessons')])
             ->where('student_id', $user->id)
             ->whereIn('status', ['active', 'completed'])
             ->latest('enrolled_at')
@@ -36,7 +36,7 @@ class ProgressController extends Controller
             ->pluck('aggregate', 'enrollment_id');
 
         $courses = $enrollments->map(function (Enrollment $enrollment) use ($completedLessonCounts) {
-            $totalLessons = $enrollment->course->modules->sum(fn ($m) => $m->lessons->count());
+            $totalLessons = (int) $enrollment->course->lessons_count;
             $completed = (int) ($completedLessonCounts[$enrollment->id] ?? 0);
 
             return [

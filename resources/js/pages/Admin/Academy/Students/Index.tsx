@@ -63,34 +63,52 @@ export default function Index({
     const filtered = list; // tab + search filter server-side
 
     return (
-        <LmsShell title="ကျောင်းသား စီမံခန့်ခွဲမှု" nav="admin">
-            <Head title="ကျောင်းသား စီမံခန့်ခွဲမှု" />
+        <LmsShell title={tp('page.manage_students_heading')} nav="admin">
+            <Head title={tp('page.manage_students_heading')} />
             <PageIntro
                 eyebrow="ADMIN"
-                title="ကျောင်းသား စီမံခန့်ခွဲမှု"
-                description={`ကျောင်းသား ${formatNumber(total ?? 4280)} ဦးရဲ့ စာရင်းသွင်းမှု၊ တိုးတက်မှုနဲ့ plan အခြေအနေကို ကြည့်ရှုရန်`}
+                title={tp('page.manage_students_heading')}
+                description={tp('page.admin_students_intro', { count: formatNumber(total ?? 4280) })}
                 actions={
                     <button type="button" className={btnGhostCls}>
-                        <Download className="size-4" /> ကျောင်းသားစာရင်း ဒေါင်းလုဒ်ရန်
+                        <Download className="size-4" /> {tp('page.download_student_list')}
                     </button>
                 }
             />
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
-                <StatCard label={tp('page.total_students')} value={formatNumber(total ?? 4280)} sub="ဒီလ အသစ် 386 ဦး တိုးလာ" icon={Users} tone="blue" />
-                <StatCard label="Pro Plan အသုံးပြုသူ" value={formatNumber(1140)} sub="စုစုပေါင်းရဲ့ 27%" icon={Award} tone="purple" />
-                <StatCard label="ယနေ့ Active" value="312" sub="လွန်ခဲ့သော 24 နာရီအတွင်း ဝင်ရောက်သူ" icon={Users} tone="teal" />
-                <StatCard label="လက်မှတ် ထုတ်ပေးပြီး" value={formatNumber(1862)} sub="ဒီလ အသစ် 96 စောင်" icon={Award} tone="amber" />
+                <StatCard
+                    label={tp('page.total_students')}
+                    value={formatNumber(total ?? 4280)}
+                    sub={tp('page.new_this_month_count', { count: 386 })}
+                    icon={Users}
+                    tone="blue"
+                />
+                <StatCard
+                    label={tp('page.pro_plan_users')}
+                    value={formatNumber(1140)}
+                    sub={tp('page.percent_of_total', { percent: 27 })}
+                    icon={Award}
+                    tone="purple"
+                />
+                <StatCard label={tp('page.active_today')} value="312" sub={tp('page.visited_last_24h')} icon={Users} tone="teal" />
+                <StatCard
+                    label={tp('page.certificates_issued')}
+                    value={formatNumber(1862)}
+                    sub={tp('page.new_certificates_this_month', { count: 96 })}
+                    icon={Award}
+                    tone="amber"
+                />
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
                     <input
-                        aria-label="ကျောင်းသား ရှာရန်"
+                        aria-label={tp('page.search_students')}
                         type="search"
                         className={`${inputCls} pl-9`}
-                        placeholder="ကျောင်းသား ရှာရန်…"
+                        placeholder={tp('page.search_students_placeholder')}
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                     />
@@ -106,17 +124,17 @@ export default function Index({
                         Free
                     </Chip>
                     <Chip active={tab === 'inactive'} onClick={() => setTab('inactive')}>
-                        မလှုပ်ရှားတော့
+                        {tp('page.inactive_status')}
                     </Chip>
                 </div>
                 <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>
-                    ပြသနေသော {total ?? filtered.length} ဦး · Pro {proCount} ဦး
+                    {tp('page.showing_students_pro', { total: total ?? filtered.length, pro: proCount })}
                 </p>
             </div>
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ကိုက်ညီတဲ့ ကျောင်းသား မတွေ့ပါ" description="တခြား အမည်ဖြင့် ပြန်ရှာကြည့်ပါ" />
+                    <EmptyBox title={tp('page.no_matching_student')} description={tp('page.search_different_name_hint')} />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
@@ -127,10 +145,10 @@ export default function Index({
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold ${inkCls}`}>{s.name}</p>
                                     {s.plan === 'pro' ? <Pill tone="violet">PRO</Pill> : <Pill tone="slate">FREE</Pill>}
-                                    {s.status === 'inactive' && <Pill tone="amber">မလှုပ်ရှားတော့</Pill>}
+                                    {s.status === 'inactive' && <Pill tone="amber">{tp('page.inactive_status')}</Pill>}
                                 </div>
                                 <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
-                                    {s.city} · သင်တန်း {s.courses} ခု · {formatNumber(s.xp)} XP · နောက်ဆုံး ဝင်ရောက်မှု {s.active}
+                                    {s.city} · {tp('page.student_meta', { courses: s.courses, xp: formatNumber(s.xp), active: s.active })}
                                     {s.email ? ` · ${s.email}` : ''}
                                 </p>
                                 <div className="mt-2 flex items-center gap-3">

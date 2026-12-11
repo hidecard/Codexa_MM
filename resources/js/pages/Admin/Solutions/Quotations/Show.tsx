@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useForm } from '@inertiajs/react';
+import { useTranslation } from '@/lib/i18n';
 import {
     BackLink,
     DeleteButton,
@@ -49,6 +50,7 @@ type Quotation = {
 type Props = { quotation: Quotation; statuses: string[] };
 
 export default function Show({ quotation, statuses }: Props) {
+    const { t: tp } = useTranslation();
     const [editingItems, setEditingItems] = useState(false);
     const itemsForm = useForm<{ items: LineItem[] }>({
         items: (quotation.items ?? []).map((i) => ({ ...i, quantity: num(i.quantity), unit_price: num(i.unit_price), total: num(i.total) })),
@@ -198,7 +200,7 @@ export default function Show({ quotation, statuses }: Props) {
                     <Field label="Valid until" error={edit.errors.valid_until}>
                         <input type="date" value={edit.data.valid_until} onChange={(e) => edit.setData('valid_until', e.target.value)} className={inputCls} />
                     </Field>
-                    <Field label="Subtotal (ကျပ်)" error={edit.errors.subtotal} hint={`Currently ${money(quotation.subtotal)}`}>
+                    <Field label={tp('page.subtotal_kyat')} error={edit.errors.subtotal} hint={`Currently ${money(quotation.subtotal)}`}>
                         <input
                             type="number"
                             min={0}
@@ -208,7 +210,7 @@ export default function Show({ quotation, statuses }: Props) {
                             className={inputCls}
                         />
                     </Field>
-                    <Field label="Tax amount (ကျပ်)" error={edit.errors.tax_amount}>
+                    <Field label={tp('page.tax_amount_kyat')} error={edit.errors.tax_amount}>
                         <input
                             type="number"
                             min={0}
@@ -218,7 +220,7 @@ export default function Show({ quotation, statuses }: Props) {
                             className={inputCls}
                         />
                     </Field>
-                    <Field label="Total (ကျပ်)" error={edit.errors.total}>
+                    <Field label={tp('page.total_kyat')} error={edit.errors.total}>
                         <input
                             type="number"
                             min={0}

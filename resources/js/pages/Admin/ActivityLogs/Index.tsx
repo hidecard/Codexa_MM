@@ -2,6 +2,7 @@ import { Head } from '@inertiajs/react';
 import { Download } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatDate } from '@/lib/format';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 import {
     Avatar,
     Chip,
@@ -33,12 +34,12 @@ type Props = {
     filterType?: string;
 };
 
-const AUDIT_TYPES: { key: 'all' | AuditEntry['type']; label: string }[] = [
-    { key: 'all', label: 'အားလုံး' },
-    { key: 'course', label: 'သင်တန်း' },
-    { key: 'payment', label: 'ငွေပေးချေမှု' },
-    { key: 'user', label: 'အသုံးပြုသူ' },
-    { key: 'system', label: 'စနစ်' },
+const AUDIT_TYPES: { key: 'all' | AuditEntry['type']; labelKey: TranslationKey }[] = [
+    { key: 'all', labelKey: 'page.all' },
+    { key: 'course', labelKey: 'page.course' },
+    { key: 'payment', labelKey: 'page.payment' },
+    { key: 'user', labelKey: 'page.user_label' },
+    { key: 'system', labelKey: 'page.system_label' },
 ];
 
 const TYPE_TONE: Record<AuditEntry['type'], 'blue' | 'teal' | 'violet' | 'slate'> = {
@@ -55,6 +56,7 @@ function formatLogTime(iso: string): string {
 }
 
 export default function ActivityLogsIndex({ logs, filterType }: Props) {
+    const { t: tp } = useTranslation();
     const tab = (filterType ?? 'all') as 'all' | AuditEntry['type'];
     const setTab = (t: typeof tab) => applyFilters('/admin/activity-logs', { type: t });
     const list = logs.data; // type filters server-side
@@ -74,16 +76,16 @@ export default function ActivityLogsIndex({ logs, filterType }: Props) {
     };
 
     return (
-        <LmsShell title="လုပ်ဆောင်ချက် မှတ်တမ်း" nav="admin">
-            <Head title="လုပ်ဆောင်ချက် မှတ်တမ်း" />
+        <LmsShell title={tp('portal.activity_log')} nav="admin">
+            <Head title={tp('portal.activity_log')} />
             <PageIntro
                 eyebrow="ADMIN"
-                title="လုပ်ဆောင်ချက် မှတ်တမ်း"
-                description="Admin နဲ့ staff တွေရဲ့ platform ပေါ် လုပ်ဆောင်ချက်တိုင်းကို လုံခြုံရေး အတွက် မှတ်တမ်း တင်ထားပါတယ်"
+                title={tp('portal.activity_log')}
+                description={tp('page.admin_activity_intro')}
                 actions={
                     <button type="button" className={btnGhostCls} onClick={download}>
                         <Download className="size-4" />
-                        မှတ်တမ်း ဒေါင်းလုဒ်ရန်
+                        {tp('page.download_log')}
                     </button>
                 }
             />
@@ -91,14 +93,14 @@ export default function ActivityLogsIndex({ logs, filterType }: Props) {
             <div className="mt-5 flex flex-wrap gap-2">
                 {AUDIT_TYPES.map((t) => (
                     <Chip key={t.key} active={tab === t.key} onClick={() => setTab(t.key)}>
-                        {t.label}
+                        {tp(t.labelKey)}
                     </Chip>
                 ))}
             </div>
 
             {list.length === 0 ? (
                 <div className="mt-5">
-                    <EmptyBox title="ဒီ အမျိုးအစားမှာ မှတ်တမ်း မရှိပါ" />
+                    <EmptyBox title={tp('page.no_logs_in_category')} />
                 </div>
             ) : (
                 <LmsCard className="mt-5 divide-y divide-slate-200 dark:divide-[#1e2c52]">
@@ -112,7 +114,12 @@ export default function ActivityLogsIndex({ logs, filterType }: Props) {
                                 <p className={`mt-0.5 text-[.78rem] ${mutedCls}`}>{a.target}</p>
                             </div>
                             <div className="flex flex-none flex-col items-end gap-1.5">
-                                <Pill tone={TYPE_TONE[a.type]}>{AUDIT_TYPES.find((t) => t.key === a.type)?.label ?? a.type}</Pill>
+                                <Pill tone={TYPE_TONE[a.type]}>
+                                    {(() => {
+                                        const found = AUDIT_TYPES.find((t) => t.key === a.type);
+                                        return found ? tp(found.labelKey) : a.type;
+                                    })()}
+                                </Pill>
                                 <span className={`text-[.74rem] font-semibold ${faintCls}`}>{formatLogTime(a.time)}</span>
                             </div>
                         </div>

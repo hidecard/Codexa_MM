@@ -88,18 +88,18 @@ export default function Index({ certificates, filters }: { certificates?: Paged<
     const filtered = list; // tab + search filter server-side
 
     return (
-        <LmsShell title="လက်မှတ် စီမံခန့်ခွဲမှု" nav="admin">
-            <Head title="လက်မှတ် စီမံခန့်ခွဲမှု" />
-            <PageIntro eyebrow="ADMIN" title="လက်မှတ် စီမံခန့်ခွဲမှု" description="ထုတ်ပေးထားတဲ့ လက်မှတ်များ — အတည်ပြုကုဒ်နဲ့ စစ်ဆေးနိုင်ပါတယ်" />
+        <LmsShell title={tp('page.manage_certificates_heading')} nav="admin">
+            <Head title={tp('page.manage_certificates_heading')} />
+            <PageIntro eyebrow="ADMIN" title={tp('page.manage_certificates_heading')} description={tp('page.admin_certificates_intro')} />
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
                     <input
-                        aria-label="ကျောင်းသား / သင်တန်း / နံပါတ် ရှာရန်"
+                        aria-label={tp('page.search_student_course_number')}
                         type="search"
                         className={`${inputCls} pl-9`}
-                        placeholder="ကျောင်းသား / သင်တန်း / နံပါတ် ရှာရန်…"
+                        placeholder={tp('page.search_student_course_number_placeholder')}
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                     />
@@ -112,15 +112,17 @@ export default function Index({ certificates, filters }: { certificates?: Paged<
                         {tp('page.approved')}
                     </Chip>
                     <Chip active={tab === 'unverified'} onClick={() => setTab('unverified')}>
-                        မအတည်ပြုရသေး
+                        {tp('page.not_verified_yet')}
                     </Chip>
                 </div>
-                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>လက်မှတ် {formatNumber(certificates?.total ?? filtered.length)} စောင်</p>
+                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>
+                    {tp('page.certificates_count', { count: formatNumber(certificates?.total ?? filtered.length) })}
+                </p>
             </div>
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ကိုက်ညီတဲ့ လက်မှတ် မတွေ့ပါ" description={tp('page.filter_hint')} />
+                    <EmptyBox title={tp('page.no_matching_certificate')} description={tp('page.filter_hint')} />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
@@ -130,10 +132,10 @@ export default function Index({ certificates, filters }: { certificates?: Paged<
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold ${inkCls}`}>{c.student}</p>
-                                    {c.verified ? <Pill tone="teal">{tp('page.approved')}</Pill> : <Pill tone="amber">မအတည်ပြုရသေး</Pill>}
+                                    {c.verified ? <Pill tone="teal">{tp('page.approved')}</Pill> : <Pill tone="amber">{tp('page.not_verified_yet')}</Pill>}
                                 </div>
                                 <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
-                                    {c.course} · {c.number} · ထုတ်ပေးရက် {formatDate(c.issued_at)}
+                                    {c.course} · {c.number} · {tp('page.issued_date', { date: formatDate(c.issued_at) })}
                                 </p>
                             </div>
                             <div className="flex flex-none flex-wrap gap-2">
@@ -141,7 +143,7 @@ export default function Index({ certificates, filters }: { certificates?: Paged<
                                     <Award className="size-4" /> {tp('page.approve')}
                                 </a>
                                 <button type="button" className={btnGhostCls}>
-                                    <Download className="size-4" /> ဒေါင်းလုဒ်
+                                    <Download className="size-4" /> {tp('page.download')}
                                 </button>
                             </div>
                         </LmsCard>

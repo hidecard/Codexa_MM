@@ -25,15 +25,28 @@ class DashboardController extends Controller
         $prevMonthStart = $now->copy()->subMonth()->startOfMonth();
         $prevMonthEnd = $now->copy()->subMonth()->endOfMonth();
 
-        $approved = CoursePayment::query()->where('status', 'approved');
-        $monthRevenue = (float) (clone $approved)->where('created_at', '>=', $monthStart)->sum('amount');
-        $prevRevenue = (float) (clone $approved)->whereBetween('created_at', [$prevMonthStart, $prevMonthEnd])->sum('amount');
+        // Month / previous-month / 6-month revenue in one conditional
+        // aggregate (was three separate sums over course_payments).
+        $revenue = CoursePayment::query()
+            ->where('status', 'approved')
+            ->selectRaw(
+                'SUM(CASE WHEN created_at >= ? THEN amount ELSE 0 END) as month_revenue, '.
+                'SUM(CASE WHEN created_at >= ? AND created_at <= ? THEN amount ELSE 0 END) as prev_revenue, '.
+                'SUM(CASE WHEN created_at >= ? THEN amount ELSE 0 END) as six_month_revenue',
+                [$monthStart, $prevMonthStart, $prevMonthEnd, $now->copy()->subMonths(5)->startOfMonth()],
+            )
+            ->first();
+        $monthRevenue = (float) ($revenue->month_revenue ?? 0);
+        $prevRevenue = (float) ($revenue->prev_revenue ?? 0);
         $monthChange = $prevRevenue > 0 ? round((($monthRevenue - $prevRevenue) / $prevRevenue) * 100, 1) : null;
 
         $monthlyRevenue = AcademyAnalytics::monthlyRevenue(6);
 
-        $totalStudents = User::role('student')->count();
-        $newStudentsWeek = User::role('student')->where('created_at', '>=', $now->copy()->subDays(7))->count();
+        $studentStats = User::role('student')
+            ->selectRaw('COUNT(*) as total, SUM(CASE WHEN created_at >= ? THEN 1 ELSE 0 END) as new_week', [$now->copy()->subDays(7)])
+            ->first();
+        $totalStudents = (int) ($studentStats->total ?? 0);
+        $newStudentsWeek = (int) ($studentStats->new_week ?? 0);
 
         $courseStats = Course::query()
             ->selectRaw("COUNT(*) as total, SUM(CASE WHEN status = 'published' THEN 1 ELSE 0 END) as published, SUM(CASE WHEN status = 'draft' THEN 1 ELSE 0 END) as draft, SUM(CASE WHEN status = 'review' THEN 1 ELSE 0 END) as review")
@@ -118,7 +131,7 @@ class DashboardController extends Controller
                 'activeToday' => $activeToday,
             ],
             'monthlyRevenue' => $monthlyRevenue,
-            'monthlyRevenueTotal' => (float) (clone $approved)->where('created_at', '>=', $now->copy()->subMonths(5)->startOfMonth())->sum('amount'),
+            'monthlyRevenueTotal' => (float) ($revenue->six_month_revenue ?? 0),
             'topCourses' => AcademyAnalytics::topCourses(null, 5),
             'recentPayments' => $recentPayments,
             'paymentMix' => AcademyAnalytics::paymentMix(),
@@ -137,35 +150,45 @@ class DashboardController extends Controller
     /** Average lesson-completion % across active/completed enrollments. */
     private function averageCompletion(): int
     {
-        $enrollments = Enrollment::query()
-            ->with('course:id')
+        // Grouped by course so no enrollment rows are loaded: the mean
+        // over enrollments of completed/total equals, per course,
+        // (sum of completed progress / lessons in course) summed over
+        // courses, divided by the enrollment count.
+        $enrollmentsPerCourse = Enrollment::query()
             ->whereIn('status', ['active', 'completed'])
-            ->get(['id', 'course_id']);
+            ->selectRaw('course_id, COUNT(*) as total')
+            ->groupBy('course_id')
+            ->pluck('total', 'course_id');
 
-        if ($enrollments->isEmpty()) {
+        $enrollmentCount = (int) $enrollmentsPerCourse->sum();
+        if ($enrollmentCount === 0) {
             return 0;
         }
 
         $lessonCounts = Lesson::query()
             ->join('course_modules', 'lessons.module_id', '=', 'course_modules.id')
+            ->whereIn('course_modules.course_id', $enrollmentsPerCourse->keys())
             ->selectRaw('course_modules.course_id as course_id, COUNT(*) as total')
             ->groupBy('course_modules.course_id')
             ->pluck('total', 'course_id');
 
-        $completedCounts = LessonProgress::query()
-            ->whereIn('enrollment_id', $enrollments->pluck('id'))
-            ->where('is_completed', true)
-            ->selectRaw('enrollment_id, COUNT(*) as total')
-            ->groupBy('enrollment_id')
-            ->pluck('total', 'enrollment_id');
+        $completedPerCourse = LessonProgress::query()
+            ->join('enrollments', 'lesson_progress.enrollment_id', '=', 'enrollments.id')
+            ->whereIn('enrollments.status', ['active', 'completed'])
+            ->where('lesson_progress.is_completed', true)
+            ->selectRaw('enrollments.course_id as course_id, COUNT(*) as total')
+            ->groupBy('enrollments.course_id')
+            ->pluck('total', 'course_id');
 
-        $sum = 0;
-        foreach ($enrollments as $enrollment) {
-            $total = (int) ($lessonCounts[$enrollment->course_id] ?? 0);
-            $sum += $total > 0 ? ((int) ($completedCounts[$enrollment->id] ?? 0) / $total) * 100 : 0;
+        $sum = 0.0;
+        foreach ($enrollmentsPerCourse->keys() as $courseId) {
+            $total = (int) ($lessonCounts[$courseId] ?? 0);
+            if ($total > 0) {
+                $sum += ((int) ($completedPerCourse[$courseId] ?? 0) / $total) * 100;
+            }
         }
 
-        return (int) round($sum / $enrollments->count());
+        return (int) round($sum / $enrollmentCount);
     }
 
     private function myanmarDateTime($date): string

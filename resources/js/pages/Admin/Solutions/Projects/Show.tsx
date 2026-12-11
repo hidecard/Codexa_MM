@@ -1,4 +1,5 @@
 import { router, useForm } from '@inertiajs/react';
+import { useTranslation } from '@/lib/i18n';
 import { Trash2 } from 'lucide-react';
 import {
     BackLink,
@@ -77,6 +78,7 @@ type Project = {
 type Props = { project: Project; users: UserRef[]; statuses: string[] };
 
 export default function Show({ project, users, statuses }: Props) {
+    const { t: tp } = useTranslation();
     const allowed = TRANSITIONS[project.status] ?? [];
     const transition = useForm({ status: allowed[0] ?? '' });
     const member = useForm({ user_id: '', role: 'member' });
@@ -397,7 +399,7 @@ export default function Show({ project, users, statuses }: Props) {
                             options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))}
                         />
                     </Field>
-                    <Field label="Budget (ကျပ်)" error={edit.errors.budget}>
+                    <Field label={tp('page.budget_kyat')} error={edit.errors.budget}>
                         <input
                             type="number"
                             min={0}

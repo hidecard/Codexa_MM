@@ -32,13 +32,25 @@ export default function Index({
     const list = payments.data; // tab filters server-side
 
     const approve = (t: PaymentRow) => {
-        router.post(`/admin/academy/payments/${t.pid}/approve`, {}, { preserveScroll: true, onSuccess: () => setNotice(`${t.id} ကို အတည်ပြုပြီးပါပြီ`) });
+        router.post(
+            `/admin/academy/payments/${t.pid}/approve`,
+            {},
+            { preserveScroll: true, onSuccess: () => setNotice(tp('page.named_approved_notice', { id: t.id })) },
+        );
     };
     const reject = (t: PaymentRow) => {
-        router.post(`/admin/academy/payments/${t.pid}/reject`, {}, { preserveScroll: true, onSuccess: () => setNotice(`${t.id} ကို ပယ်ချပြီးပါပြီ`) });
+        router.post(
+            `/admin/academy/payments/${t.pid}/reject`,
+            {},
+            { preserveScroll: true, onSuccess: () => setNotice(tp('page.named_rejected_notice', { id: t.id })) },
+        );
     };
     const refund = (t: PaymentRow) => {
-        router.post(`/admin/academy/payments/${t.pid}/refund`, {}, { preserveScroll: true, onSuccess: () => setNotice(`${t.id} ကို ငွေပြန်အမ်းအဖြစ် မှတ်သားပြီးပါပြီ`) });
+        router.post(
+            `/admin/academy/payments/${t.pid}/refund`,
+            {},
+            { preserveScroll: true, onSuccess: () => setNotice(tp('page.named_marked_refunded_notice', { id: t.id })) },
+        );
     };
 
     return (
@@ -47,10 +59,10 @@ export default function Index({
             <PageIntro
                 eyebrow="ADMIN"
                 title={tp('page.payments')}
-                description="သင်တန်းကြေးနဲ့ Pro Plan ပေးချေမှုအားလုံးကို စစ်ဆေး အတည်ပြုရန်"
+                description={tp('page.admin_payments_intro')}
                 actions={
                     <button type="button" className={btnGhostCls}>
-                        <Download className="size-4" /> လစဉ် အစီရင်ခံစာ ဒေါင်းလုဒ်ရန်
+                        <Download className="size-4" /> {tp('page.download_monthly_report')}
                     </button>
                 }
             />
@@ -65,10 +77,34 @@ export default function Index({
             )}
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
-                <StatCard label="ယနေ့ ဝင်ငွေ" value={formatKyat(stats.todayRevenue)} sub={`ပေးချေမှု ${stats.todayCount} ခု အောင်မြင်`} icon={Wallet} tone="teal" />
-                <StatCard label="ဒီအပတ် ဝင်ငွေ" value={formatKyat(stats.weekRevenue)} sub="ဒီအပတ် အောင်မြင်သော ပေးချေမှုများ" icon={Wallet} tone="blue" />
-                <StatCard label="ဒီလ ဝင်ငွေ" value={formatKyat(stats.monthRevenue)} sub={`ပေးချေမှု စုစုပေါင်း ${stats.monthCount} ခု`} icon={Wallet} tone="purple" />
-                <StatCard label="အတည်ပြုရန် ကျန်ရှိ" value={`${stats.pendingCount} ခု`} sub="Bank transfer များ — စစ်ဆေးရန် လိုအပ်" icon={Wallet} tone="amber" />
+                <StatCard
+                    label={tp('page.revenue_today')}
+                    value={formatKyat(stats.todayRevenue)}
+                    sub={tp('page.payments_succeeded_count', { count: stats.todayCount })}
+                    icon={Wallet}
+                    tone="teal"
+                />
+                <StatCard
+                    label={tp('page.revenue_this_week')}
+                    value={formatKyat(stats.weekRevenue)}
+                    sub={tp('page.successful_payments_this_week')}
+                    icon={Wallet}
+                    tone="blue"
+                />
+                <StatCard
+                    label={tp('page.revenue_this_month_label')}
+                    value={formatKyat(stats.monthRevenue)}
+                    sub={tp('page.payments_total_count', { count: stats.monthCount })}
+                    icon={Wallet}
+                    tone="purple"
+                />
+                <StatCard
+                    label={tp('page.awaiting_approval')}
+                    value={tp('page.items_count_label', { count: stats.pendingCount })}
+                    sub={tp('page.bank_transfers_need_review')}
+                    icon={Wallet}
+                    tone="amber"
+                />
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
@@ -76,19 +112,19 @@ export default function Index({
                     {tp('page.all')}
                 </Chip>
                 <Chip active={tab === 'success'} onClick={() => setTab('success')}>
-                    အောင်မြင်
+                    {tp('page.succeeded_status')}
                 </Chip>
                 <Chip active={tab === 'pending'} onClick={() => setTab('pending')}>
                     {tp('page.pending')}
                 </Chip>
                 <Chip active={tab === 'refunded'} onClick={() => setTab('refunded')}>
-                    ငွေပြန်အမ်း
+                    {tp('page.refund_status')}
                 </Chip>
             </div>
 
             {list.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ဒီ filter မှာ ပေးချေမှု မရှိပါ" description={tp('page.try_different_filter')} />
+                    <EmptyBox title={tp('page.no_payments_in_filter')} description={tp('page.try_different_filter')} />
                 </div>
             ) : (
                 <div className="mt-4 space-y-3.5">
@@ -119,7 +155,7 @@ export default function Index({
                                             <Check className="size-4" /> {tp('page.approve')}
                                         </button>
                                         <button type="button" className={btnGhostCls} onClick={() => reject(t)}>
-                                            <X className="size-4" /> ပယ်ချရန်
+                                            <X className="size-4" /> {tp('page.reject_action')}
                                         </button>
                                     </>
                                 )}
@@ -136,9 +172,9 @@ export default function Index({
 
             <Pager page={payments} />
 
-            <SectionCard title="နည်းလမ်းအလိုက် အနှစ်ချုပ် · ဒီလ">
+            <SectionCard title={tp('page.summary_by_method_month')}>
                 {payMix.length === 0 ? (
-                    <p className={`text-sm ${mutedCls}`}>ဒီလ အတည်ပြုပြီး ပေးချေမှု မရှိသေးပါ</p>
+                    <p className={`text-sm ${mutedCls}`}>{tp('page.no_approved_payments_this_month')}</p>
                 ) : (
                     <div className="space-y-3">
                         {payMix.map((m) => (

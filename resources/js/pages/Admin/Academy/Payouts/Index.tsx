@@ -52,14 +52,22 @@ export default function Index({
         router.post(
             `/admin/academy/payouts/${p.pid}/approve`,
             {},
-            { preserveScroll: true, onSuccess: () => setNotice(`${p.id} ကို ပေးချေပြီးအဖြစ် မှတ်သားပြီးပါပြီ`) },
+            { preserveScroll: true, onSuccess: () => setNotice(tp('page.named_marked_paid_notice', { id: p.id })) },
         );
     };
     const hold = (p: PayoutRow) => {
-        router.post(`/admin/academy/payouts/${p.pid}/hold`, {}, { preserveScroll: true, onSuccess: () => setNotice(`${p.id} ကို ဆိုင်းငံ့ထားပြီးပါပြီ`) });
+        router.post(
+            `/admin/academy/payouts/${p.pid}/hold`,
+            {},
+            { preserveScroll: true, onSuccess: () => setNotice(tp('page.named_suspended_notice', { id: p.id })) },
+        );
     };
     const reject = (p: PayoutRow) => {
-        router.post(`/admin/academy/payouts/${p.pid}/reject`, {}, { preserveScroll: true, onSuccess: () => setNotice(`${p.id} ကို ပယ်ချပြီးပါပြီ`) });
+        router.post(
+            `/admin/academy/payouts/${p.pid}/reject`,
+            {},
+            { preserveScroll: true, onSuccess: () => setNotice(tp('page.named_rejected_notice', { id: p.id })) },
+        );
     };
 
     const submit = (e: FormEvent) => {
@@ -75,21 +83,21 @@ export default function Index({
             preserveScroll: true,
             onSuccess: () => {
                 form.reset();
-                setNotice('Payout မှတ်တမ်း ဖန်တီးပြီးပါပြီ');
+                setNotice(tp('page.payout_record_created_notice'));
             },
         });
     };
 
     return (
-        <LmsShell title="ဆရာ Payout စီမံရန်" nav="admin">
-            <Head title="ဆရာ Payout စီမံရန်" />
+        <LmsShell title={tp('page.manage_payouts_label')} nav="admin">
+            <Head title={tp('page.manage_payouts_label')} />
             <PageIntro
                 eyebrow="ADMIN"
-                title="ဆရာ Payout စီမံရန်"
-                description="ဆရာတွေရဲ့ ခွဲဝေငွေ (ဝင်ငွေ 50%) ပေးချေမှုများ — Instructor ဘက်က တောင်းဆိုမှုတွေလည်း ဒီမှာ ဝင်လာပါတယ်"
+                title={tp('page.manage_payouts_label')}
+                description={tp('page.admin_payouts_intro')}
                 actions={
                     <button type="button" className={btnGhostCls}>
-                        <Download className="size-4" /> Payout အစီရင်ခံစာ ဒေါင်းလုဒ်ရန်
+                        <Download className="size-4" /> {tp('page.download_payout_report')}
                     </button>
                 }
             />
@@ -104,14 +112,25 @@ export default function Index({
             )}
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-3">
-                <StatCard label="စောင့်ဆိုင်းဆဲ Payout" value={`${pendingCount} ခု`} sub={formatKyat(pendingTotal)} icon={Wallet} tone="amber" />
-                <StatCard label="ပေးပြီးသော Payout (စုစုပေါင်း)" value={formatKyat(paidTotal)} icon={Wallet} tone="teal" />
-                <StatCard label="Payout မှတ်တမ်း စုစုပေါင်း" value={`${stats?.total ?? payouts.total} ခု`} icon={Wallet} tone="blue" />
+                <StatCard
+                    label={tp('page.pending_payouts')}
+                    value={tp('page.items_count_label', { count: pendingCount })}
+                    sub={formatKyat(pendingTotal)}
+                    icon={Wallet}
+                    tone="amber"
+                />
+                <StatCard label={tp('page.paid_payouts_total')} value={formatKyat(paidTotal)} icon={Wallet} tone="teal" />
+                <StatCard
+                    label={tp('page.total_payout_records')}
+                    value={tp('page.items_count_label', { count: stats?.total ?? payouts.total })}
+                    icon={Wallet}
+                    tone="blue"
+                />
             </div>
 
             <LmsCard className="mt-6 p-5 sm:p-6">
                 <h2 className={`flex items-center gap-2 text-[1.05rem] font-extrabold ${inkCls}`}>
-                    <Plus className="size-5" /> Payout အသစ် ဖန်တီးရန်
+                    <Plus className="size-5" /> {tp('page.create_new_payout')}
                 </h2>
                 <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-4">
                     <div>
@@ -125,7 +144,7 @@ export default function Index({
                             onChange={(e) => form.setData('instructor_id', e.target.value)}
                             required
                         >
-                            <option value="">ဆရာ ရွေးပါ</option>
+                            <option value="">{tp('page.select_instructor')}</option>
                             {instructors.map((i) => (
                                 <option key={i.id} value={i.id}>
                                     {i.name}
@@ -140,7 +159,7 @@ export default function Index({
                     </div>
                     <div>
                         <label htmlFor="admin-academy-payouts-2" className={labelCls}>
-                            ပမာဏ (ကျပ်)
+                            {tp('page.amount_kyat')}
                         </label>
                         <input
                             id="admin-academy-payouts-2"
@@ -160,7 +179,7 @@ export default function Index({
                     </div>
                     <div>
                         <label htmlFor="admin-academy-payouts-3" className={labelCls}>
-                            ပေးချေမှု နည်းလမ်း
+                            {tp('page.payment_method_label')}
                         </label>
                         <select
                             id="admin-academy-payouts-3"
@@ -176,7 +195,7 @@ export default function Index({
                     </div>
                     <div>
                         <label htmlFor="admin-academy-payouts-4" className={labelCls}>
-                            ကာလ (ဥပမာ 2026-11)
+                            {tp('page.period_example')}
                         </label>
                         <input
                             id="admin-academy-payouts-4"
@@ -188,7 +207,7 @@ export default function Index({
                     </div>
                     <div className="sm:col-span-4">
                         <button type="submit" className={btnAccentCls} disabled={form.processing}>
-                            Payout ဖန်တီးရန်
+                            {tp('page.create_payout')}
                         </button>
                     </div>
                 </form>
@@ -202,16 +221,16 @@ export default function Index({
                     {tp('page.pending')}
                 </Chip>
                 <Chip active={tab === 'paid'} onClick={() => setTab('paid')}>
-                    ပေးပြီး
+                    {tp('page.paid_status')}
                 </Chip>
                 <Chip active={tab === 'hold'} onClick={() => setTab('hold')}>
-                    ဆိုင်းငံ့ထား
+                    {tp('page.suspended_status')}
                 </Chip>
             </div>
 
             {list.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="Payout မှတ်တမ်း မရှိသေးပါ" description="Payout တောင်းဆိုမှု အသစ် ဝင်ရင် ဒီမှာ ပေါ်လာပါမယ်" />
+                    <EmptyBox title={tp('page.no_payout_records_yet')} description={tp('page.payout_requests_appear_here')} />
                 </div>
             ) : (
                 <div className="mt-4 space-y-3.5">
@@ -221,9 +240,9 @@ export default function Index({
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold ${inkCls}`}>{p.name}</p>
                                     {p.status === 'paid' ? (
-                                        <Pill tone="teal">ပေးပြီး</Pill>
+                                        <Pill tone="teal">{tp('page.paid_status')}</Pill>
                                     ) : p.status === 'hold' ? (
-                                        <Pill tone="rose">ဆိုင်းငံ့ထား</Pill>
+                                        <Pill tone="rose">{tp('page.suspended_status')}</Pill>
                                     ) : p.status === 'rejected' ? (
                                         <Pill tone="rose">{tp('page.rejected')}</Pill>
                                     ) : (
@@ -238,16 +257,16 @@ export default function Index({
                             <div className="flex flex-none flex-wrap gap-2">
                                 {p.status !== 'paid' && p.status !== 'rejected' && (
                                     <button type="button" className={btnGhostCls} onClick={() => approve(p)}>
-                                        <Check className="size-4" /> ပေးချေပြီး မှတ်ရန်
+                                        <Check className="size-4" /> {tp('page.mark_as_paid')}
                                     </button>
                                 )}
                                 {p.status === 'pending' && (
                                     <>
                                         <button type="button" className={btnGhostCls} onClick={() => hold(p)}>
-                                            <Pause className="size-4" /> ဆိုင်းငံ့ရန်
+                                            <Pause className="size-4" /> {tp('page.hold_action')}
                                         </button>
                                         <button type="button" className={btnGhostCls} onClick={() => reject(p)}>
-                                            <X className="size-4" /> ပယ်ချရန်
+                                            <X className="size-4" /> {tp('page.reject_action')}
                                         </button>
                                     </>
                                 )}

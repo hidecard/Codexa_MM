@@ -47,8 +47,8 @@ type PostRow = {
 function statusPill(status: string, tp: (key: TranslationKey) => string) {
     if (status === 'pending') return <Pill tone="amber">{tp('page.check')}</Pill>;
     if (status === 'hidden') return <Pill tone="slate">{tp('page.hidden')}</Pill>;
-    if (status === 'kept') return <Pill tone="teal">ထားရှိပြီး</Pill>;
-    return <Pill tone="rose">ဖျက်ပြီး</Pill>;
+    if (status === 'kept') return <Pill tone="teal">{tp('page.kept_status')}</Pill>;
+    return <Pill tone="rose">{tp('page.deleted_status')}</Pill>;
 }
 
 export default function Index({
@@ -74,36 +74,36 @@ export default function Index({
     const hiddenPosts = stats?.hiddenPosts ?? 0;
 
     const approve = (id: number) => {
-        router.post(`/admin/academy/moderation/${id}/approve`, {}, { preserveScroll: true, onSuccess: () => setNotice('Review ကို အတည်ပြုပြီး ထားရှိပါပြီ') });
+        router.post(
+            `/admin/academy/moderation/${id}/approve`,
+            {},
+            { preserveScroll: true, onSuccess: () => setNotice(tp('page.review_approved_kept_notice')) },
+        );
     };
     const hide = (id: number) => {
-        router.post(`/admin/academy/moderation/${id}/hide`, {}, { preserveScroll: true, onSuccess: () => setNotice('Review ကို ဖျောက်ထားပြီးပါပြီ') });
+        router.post(`/admin/academy/moderation/${id}/hide`, {}, { preserveScroll: true, onSuccess: () => setNotice(tp('page.review_hidden_notice')) });
     };
     const remove = (id: number) => {
-        if (confirm('ဒီ review ကို ဖျက်မှာ သေချာပါသလား?')) {
-            router.delete(`/admin/academy/moderation/${id}`, { preserveScroll: true, onSuccess: () => setNotice('Review ကို ဖျက်ပြီးပါပြီ') });
+        if (confirm(tp('page.delete_review_confirm'))) {
+            router.delete(`/admin/academy/moderation/${id}`, { preserveScroll: true, onSuccess: () => setNotice(tp('page.review_deleted_notice')) });
         }
     };
     const hidePost = (id: number) => {
-        router.post(`/admin/academy/moderation/posts/${id}/hide`, {}, { preserveScroll: true, onSuccess: () => setNotice('ပို့စ်ကို ဖျောက်ထားပြီးပါပြီ') });
+        router.post(`/admin/academy/moderation/posts/${id}/hide`, {}, { preserveScroll: true, onSuccess: () => setNotice(tp('page.post_hidden_notice')) });
     };
     const unhidePost = (id: number) => {
-        router.post(`/admin/academy/moderation/posts/${id}/unhide`, {}, { preserveScroll: true, onSuccess: () => setNotice('ပို့စ်ကို ပြန်ပြပြီးပါပြီ') });
+        router.post(`/admin/academy/moderation/posts/${id}/unhide`, {}, { preserveScroll: true, onSuccess: () => setNotice(tp('page.post_shown_notice')) });
     };
     const removePost = (id: number) => {
-        if (confirm('ဒီ ပို့စ်ကို ဖျက်မှာ သေချာပါသလား?')) {
-            router.delete(`/admin/academy/moderation/posts/${id}`, { preserveScroll: true, onSuccess: () => setNotice('ပို့စ်ကို ဖျက်ပြီးပါပြီ') });
+        if (confirm(tp('page.delete_post_confirm'))) {
+            router.delete(`/admin/academy/moderation/posts/${id}`, { preserveScroll: true, onSuccess: () => setNotice(tp('page.post_deleted_notice')) });
         }
     };
 
     return (
         <LmsShell title="Community Moderation" nav="admin">
             <Head title="Community Moderation" />
-            <PageIntro
-                eyebrow="ADMIN"
-                title="Community Moderation"
-                description={`စစ်ဆေးရန် လိုတဲ့ review တွေကို ကြည့်ပါ — ဖျောက်ရင် သင်တန်းမှာ ချက်ချင်း ပျောက်သွားပါတယ် · စစ်ဆေးရန် ကျန်ရှိ ${pending} ခု · ဖျောက်ထားသော ပို့စ် ${hiddenPosts} ခု`}
-            />
+            <PageIntro eyebrow="ADMIN" title="Community Moderation" description={tp('page.admin_moderation_intro', { pending, hidden: hiddenPosts })} />
 
             {notice && (
                 <div
@@ -116,17 +116,17 @@ export default function Index({
 
             <div className="mt-6 flex flex-wrap gap-2">
                 <Chip active={section === 'reviews'} onClick={() => setSection('reviews')}>
-                    Review များ ({stats?.reportsTotal ?? list.length})
+                    {tp('page.reviews_tab_count', { count: stats?.reportsTotal ?? list.length })}
                 </Chip>
                 <Chip active={section === 'posts'} onClick={() => setSection('posts')}>
-                    Community ပို့စ်များ ({stats?.postsTotal ?? postRows.length})
+                    {tp('page.community_posts_tab_count', { count: stats?.postsTotal ?? postRows.length })}
                 </Chip>
             </div>
 
             {section === 'posts' ? (
                 postRows.length === 0 ? (
                     <div className="mt-6">
-                        <EmptyBox title="Community ပို့စ် မရှိသေးပါ" description="ကျောင်းသားများ ပို့စ် တင်ရင် ဒီမှာ ပေါ်လာပါမယ်" />
+                        <EmptyBox title={tp('page.no_community_posts_yet')} description={tp('page.posts_appear_here')} />
                     </div>
                 ) : (
                     <div className="mt-4 space-y-3.5">
@@ -137,7 +137,11 @@ export default function Index({
                                     <div className="min-w-0 flex-1">
                                         <div className="flex flex-wrap items-center gap-2">
                                             <p className={`text-[.93rem] font-extrabold ${inkCls}`}>{p.author}</p>
-                                            {p.status === 'hidden' ? <Pill tone="slate">{tp('page.hidden')}</Pill> : <Pill tone="teal">ပြသနေသည်</Pill>}
+                                            {p.status === 'hidden' ? (
+                                                <Pill tone="slate">{tp('page.hidden')}</Pill>
+                                            ) : (
+                                                <Pill tone="teal">{tp('page.visible_status')}</Pill>
+                                            )}
                                             <span className={`text-[.74rem] font-semibold ${mutedCls}`}>
                                                 {p.cat} · {p.date}
                                             </span>
@@ -148,11 +152,11 @@ export default function Index({
                                     <div className="flex flex-none flex-wrap gap-2">
                                         {p.status !== 'hidden' ? (
                                             <button type="button" className={btnGhostCls} onClick={() => hidePost(p.id)}>
-                                                <EyeOff className="size-4" /> ဖျောက်ရန်
+                                                <EyeOff className="size-4" /> {tp('page.hide_action')}
                                             </button>
                                         ) : (
                                             <button type="button" className={btnGhostCls} onClick={() => unhidePost(p.id)}>
-                                                <Eye className="size-4" /> ပြန်ပြရန်
+                                                <Eye className="size-4" /> {tp('page.show_again_action')}
                                             </button>
                                         )}
                                         <button type="button" className={btnGhostCls} onClick={() => removePost(p.id)}>
@@ -177,13 +181,13 @@ export default function Index({
                             {tp('page.hidden')}
                         </Chip>
                         <Chip active={tab === 'kept'} onClick={() => setTab('kept')}>
-                            ထားရှိပြီး
+                            {tp('page.kept_status')}
                         </Chip>
                     </div>
 
                     {list.length === 0 ? (
                         <div className="mt-6">
-                            <EmptyBox title="ဒီ အခြေအနေမှာ report မရှိပါ" description="Report အသစ် ဝင်ရင် ဒီမှာ ပေါ်လာပါမယ်" />
+                            <EmptyBox title={tp('page.no_reports_in_status')} description={tp('page.new_reports_appear_here')} />
                         </div>
                     ) : (
                         <div className="mt-4 space-y-3.5">
@@ -201,23 +205,23 @@ export default function Index({
                                             </div>
                                             <p className={`mt-1.5 text-[.88rem] leading-relaxed ${mutedCls}`}>{r.post}</p>
                                             <p role="alert" className="mt-1.5 text-[.8rem] font-bold text-rose-600">
-                                                Report အကြောင်းရင်း — {r.reason}
+                                                {tp('page.report_reason_label', { reason: r.reason })}
                                             </p>
                                         </div>
                                         <div className="flex flex-none flex-wrap gap-2">
                                             {r.status === 'pending' && (
                                                 <>
                                                     <button type="button" className={btnGhostCls} onClick={() => approve(r.id)}>
-                                                        <Check className="size-4" /> ပြဿနာ မရှိ
+                                                        <Check className="size-4" /> {tp('page.no_problem_action')}
                                                     </button>
                                                     <button type="button" className={btnGhostCls} onClick={() => hide(r.id)}>
-                                                        <EyeOff className="size-4" /> ဖျောက်ရန်
+                                                        <EyeOff className="size-4" /> {tp('page.hide_action')}
                                                     </button>
                                                 </>
                                             )}
                                             {r.status === 'hidden' && (
                                                 <button type="button" className={btnGhostCls} onClick={() => approve(r.id)}>
-                                                    <Eye className="size-4" /> ပြန်ပြရန်
+                                                    <Eye className="size-4" /> {tp('page.show_again_action')}
                                                 </button>
                                             )}
                                             {r.status !== 'removed' && (

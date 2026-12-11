@@ -170,7 +170,8 @@ class QuizController extends Controller
         $this->authorize('viewResults', $quiz);
 
         $attempts = QuizAttempt::query()
-            ->with(['student:id,name,email', 'answers'])
+            ->with(['student:id,name,email'])
+            ->withCount('answers')
             ->where('quiz_id', $quiz->id)
             ->latest('completed_at')
             ->paginate(20)

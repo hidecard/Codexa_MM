@@ -45,25 +45,29 @@ export default function Index({
     const list = refunds.data; // tab filters server-side
 
     const approve = (id: number) => {
-        router.post(`/admin/academy/refunds/${id}/approve`, {}, { preserveScroll: true, onSuccess: () => setNotice('Refund တောင်းခံမှုကို အတည်ပြုပြီးပါပြီ') });
+        router.post(
+            `/admin/academy/refunds/${id}/approve`,
+            {},
+            { preserveScroll: true, onSuccess: () => setNotice(tp('page.refund_request_approved_notice')) },
+        );
     };
     const reject = (id: number) => {
-        router.post(`/admin/academy/refunds/${id}/reject`, {}, { preserveScroll: true, onSuccess: () => setNotice('Refund တောင်းခံမှုကို ပယ်ချပြီးပါပြီ') });
+        router.post(`/admin/academy/refunds/${id}/reject`, {}, { preserveScroll: true, onSuccess: () => setNotice(tp('page.refund_request_rejected_notice')) });
     };
     const process = (id: number) => {
-        router.post(`/admin/academy/refunds/${id}/process`, {}, { preserveScroll: true, onSuccess: () => setNotice('Refund ငွေပြန်အမ်းပြီးအဖြစ် မှတ်သားပြီးပါပြီ') });
+        router.post(`/admin/academy/refunds/${id}/process`, {}, { preserveScroll: true, onSuccess: () => setNotice(tp('page.refund_marked_refunded_notice')) });
     };
 
     return (
-        <LmsShell title="Refund စီမံခန့်ခွဲမှု" nav="admin">
-            <Head title="Refund စီမံခန့်ခွဲမှု" />
+        <LmsShell title={tp('page.manage_refunds_heading')} nav="admin">
+            <Head title={tp('page.manage_refunds_heading')} />
             <PageIntro
                 eyebrow="ADMIN"
-                title="Refund စီမံခန့်ခွဲမှု"
-                description="ကျောင်းသားတွေ တောင်းခံတဲ့ refund များကို မူဝါဒနဲ့ ကိုက်ညီမှု စစ်ဆေးပြီး အတည်ပြု / ပယ်ချရန်"
+                title={tp('page.manage_refunds_heading')}
+                description={tp('page.admin_refunds_intro')}
                 actions={
                     <button type="button" className={btnGhostCls}>
-                        <Download className="size-4" /> Refund အစီရင်ခံစာ ဒေါင်းလုဒ်ရန်
+                        <Download className="size-4" /> {tp('page.download_refund_report')}
                     </button>
                 }
             />
@@ -78,10 +82,10 @@ export default function Index({
             )}
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
-                <StatCard label="စောင့်ဆိုင်းဆဲ တောင်းခံမှု" value={`${pendingCount} ခု`} icon={RotateCcw} tone="amber" />
-                <StatCard label="စောင့်ဆိုင်းဆဲ ပမာဏ" value={formatKyat(pendingTotal)} icon={RotateCcw} tone="blue" />
-                <StatCard label="အတည်ပြုပြီး (ဒီလ)" value={`${approvedCount} ခု`} icon={Check} tone="teal" />
-                <StatCard label={tp('page.rejected')} value={`${rejectedCount} ခု`} icon={X} tone="rose" />
+                <StatCard label={tp('page.pending_requests')} value={tp('page.items_count_label', { count: pendingCount })} icon={RotateCcw} tone="amber" />
+                <StatCard label={tp('page.pending_amount')} value={formatKyat(pendingTotal)} icon={RotateCcw} tone="blue" />
+                <StatCard label={tp('page.approved_this_month')} value={tp('page.items_count_label', { count: approvedCount })} icon={Check} tone="teal" />
+                <StatCard label={tp('page.rejected')} value={tp('page.items_count_label', { count: rejectedCount })} icon={X} tone="rose" />
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
@@ -101,7 +105,7 @@ export default function Index({
 
             {list.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ဒီ အခြေအနေမှာ တောင်းခံမှု မရှိပါ" description="တောင်းခံမှု အသစ် ဝင်ရင် ဒီမှာ ပေါ်လာပါမယ်" />
+                    <EmptyBox title={tp('page.no_requests_in_status')} description={tp('page.new_requests_appear_here')} />
                 </div>
             ) : (
                 <div className="mt-4 space-y-3.5">
@@ -124,13 +128,13 @@ export default function Index({
                                             <Check className="size-4" /> {tp('page.approve')}
                                         </button>
                                         <button type="button" className={btnGhostCls} onClick={() => reject(r.id)}>
-                                            <X className="size-4" /> ပယ်ချရန်
+                                            <X className="size-4" /> {tp('page.reject_action')}
                                         </button>
                                     </div>
                                 )}
                                 {r.status === 'approved' && (
                                     <button type="button" className={btnGhostCls} onClick={() => process(r.id)}>
-                                        <RotateCcw className="size-4" /> ငွေပြန်အမ်းပြီး မှတ်ရန်
+                                        <RotateCcw className="size-4" /> {tp('page.mark_as_refunded')}
                                     </button>
                                 )}
                             </div>

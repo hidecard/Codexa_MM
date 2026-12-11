@@ -38,15 +38,15 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
                 preserveScroll: true,
                 onSuccess: () => {
                     setNewModule('');
-                    setNotice('အခန်း ထည့်ပြီးပါပြီ');
+                    setNotice(tp('page.module_added_notice'));
                 },
             },
         );
     };
 
     const removeModule = (id: number) => {
-        if (confirm('ဒီ အခန်းနဲ့ သင်ခန်းစာတွေကို ဖျက်မှာ သေချာပါသလား?')) {
-            router.delete(`/admin/academy/modules/${id}`, { preserveScroll: true, onSuccess: () => setNotice('အခန်း ဖျက်ပြီးပါပြီ') });
+        if (confirm(tp('page.delete_module_confirm'))) {
+            router.delete(`/admin/academy/modules/${id}`, { preserveScroll: true, onSuccess: () => setNotice(tp('page.module_deleted_notice')) });
         }
     };
 
@@ -72,26 +72,22 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
                     setLessonVideo('');
                     setLessonFree(false);
                     setLessonForm(null);
-                    setNotice('သင်ခန်းစာ ထည့်ပြီးပါပြီ');
+                    setNotice(tp('page.lesson_added_notice'));
                 },
             },
         );
     };
 
     const removeLesson = (id: number) => {
-        if (confirm('ဒီ သင်ခန်းစာကို ဖျက်မှာ သေချာပါသလား?')) {
-            router.delete(`/admin/academy/lessons/${id}`, { preserveScroll: true, onSuccess: () => setNotice('သင်ခန်းစာ ဖျက်ပြီးပါပြီ') });
+        if (confirm(tp('page.delete_lesson_confirm'))) {
+            router.delete(`/admin/academy/lessons/${id}`, { preserveScroll: true, onSuccess: () => setNotice(tp('page.lesson_deleted_notice')) });
         }
     };
 
     return (
-        <LmsShell title="သင်ရိုး တည်ဆောက်ရန်" nav="admin">
-            <Head title="သင်ရိုး တည်ဆောက်ရန်" />
-            <PageIntro
-                eyebrow="ADMIN"
-                title="သင်ရိုး တည်ဆောက်ရန်"
-                description="သင်တန်း တစ်ခုချင်းရဲ့ အခန်း (Module) နဲ့ သင်ခန်းစာတွေကို စီမံရန် — သင်ခန်းစာတိုင်းမှာ YouTube link ချိတ်နိုင်ပြီး Player က embed နဲ့ တိုက်ရိုက် ဖွင့်ပေးပါတယ်။ ပြောင်းလဲမှုတွေက Player မှာ တိုက်ရိုက် သက်ရောက်ပါတယ်"
-            />
+        <LmsShell title={tp('page.build_curriculum_label')} nav="admin">
+            <Head title={tp('page.build_curriculum_label')} />
+            <PageIntro eyebrow="ADMIN" title={tp('page.build_curriculum_label')} description={tp('page.admin_curriculum_intro')} />
 
             {notice && (
                 <div
@@ -105,7 +101,7 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <div>
                     <label htmlFor="admin-academy-curriculum-1" className={labelCls}>
-                        သင်တန်း ရွေးရန်
+                        {tp('page.select_course')}
                     </label>
                     <select id="admin-academy-curriculum-1" className={inputCls} value={courseId} onChange={(e) => pickCourse(Number(e.target.value))}>
                         {courses.length === 0 && <option value={0}>{tp('page.no_courses_short')}</option>}
@@ -119,14 +115,14 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
                 <form onSubmit={addModule} className="flex items-end gap-2">
                     <div className="flex-1">
                         <label htmlFor="admin-academy-curriculum-2" className={labelCls}>
-                            အခန်း (Module) အသစ် ထည့်ရန်
+                            {tp('page.add_new_module')}
                         </label>
                         <input
                             id="admin-academy-curriculum-2"
                             className={inputCls}
                             value={newModule}
                             onChange={(e) => setNewModule(e.target.value)}
-                            placeholder="အခန်း အမည်"
+                            placeholder={tp('page.module_name')}
                         />
                     </div>
                     <button type="submit" className={btnAccentCls}>
@@ -136,12 +132,12 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
             </div>
 
             <p className={`mt-4 text-sm font-semibold ${mutedCls}`}>
-                {course?.title} · အခန်း {modules.length} ခု · သင်ခန်းစာ {modules.reduce((s, m) => s + m.lessons.length, 0)} ခု
+                {course?.title} · {tp('page.modules_lessons_count', { modules: modules.length, lessons: modules.reduce((s, m) => s + m.lessons.length, 0) })}
             </p>
 
             {modules.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="အခန်း မရှိသေးပါ" description="အပေါ်မှာ အခန်း အမည် ရိုက်ပြီး ပထမဆုံး အခန်း ထည့်ပါ" />
+                    <EmptyBox title={tp('page.no_modules_yet')} description={tp('page.add_first_module_hint')} />
                 </div>
             ) : (
                 <div className="mt-4 space-y-4">
@@ -156,10 +152,12 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
                                 >
                                     <ChevronDown className={cn('size-4 flex-none transition', mutedCls, !(open[m.id] ?? true) && '-rotate-90')} />
                                     <span className={`truncate text-[1.02rem] font-extrabold ${inkCls}`}>{m.title}</span>
-                                    <span className={`ml-auto flex-none text-[.8rem] font-semibold ${mutedCls}`}>{m.lessons.length} သင်ခန်းစာ</span>
+                                    <span className={`ml-auto flex-none text-[.8rem] font-semibold ${mutedCls}`}>
+                                        {tp('page.lessons_count_label', { count: m.lessons.length })}
+                                    </span>
                                 </button>
                                 <button
-                                    aria-label="အခန်း ဖျက်ရန်"
+                                    aria-label={tp('page.delete_module')}
                                     type="button"
                                     className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     onClick={() => removeModule(m.id)}
@@ -171,7 +169,7 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
                                 <>
                                     <ul className="mt-3 space-y-2">
                                         {m.lessons.length === 0 ? (
-                                            <li className={`text-sm ${mutedCls}`}>သင်ခန်းစာ မရှိသေးပါ။</li>
+                                            <li className={`text-sm ${mutedCls}`}>{tp('page.no_lessons_yet')}</li>
                                         ) : (
                                             m.lessons.map((l) => (
                                                 <li
@@ -181,14 +179,14 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
                                                     <Play className="size-4 text-teal-700 dark:text-teal-300" />
                                                     <span className={`flex-1 font-semibold ${inkCls}`}>{l.title}</span>
                                                     <Pill tone="slate">{l.type}</Pill>
-                                                    <span className={mutedCls}>{l.duration} မိနစ်</span>
+                                                    <span className={mutedCls}>{tp('page.minutes_count', { count: l.duration })}</span>
                                                     {l.video && (
                                                         <a href={l.video} target="_blank" rel="noreferrer" className={btnGhostCls}>
                                                             YouTube <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
                                                         </a>
                                                     )}
                                                     <button
-                                                        aria-label="သင်ခန်းစာ ဖျက်ရန်"
+                                                        aria-label={tp('page.delete_lesson')}
                                                         type="button"
                                                         className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                                         onClick={() => removeLesson(l.id)}
@@ -205,15 +203,15 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
                                             className="mt-3 flex flex-wrap gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-[#1e2c52] dark:bg-[#0d1730]"
                                         >
                                             <input
-                                                aria-label="သင်ခန်းစာ အမျိုးအစား"
+                                                aria-label={tp('page.lesson_type')}
                                                 className={`${inputCls} min-w-[180px] flex-1`}
-                                                placeholder="သင်ခန်းစာ အမည်"
+                                                placeholder={tp('page.lesson_name')}
                                                 value={lessonTitle}
                                                 onChange={(e) => setLessonTitle(e.target.value)}
                                                 required
                                             />
                                             <select
-                                                aria-label="သင်ခန်းစာ အမျိုးအစား"
+                                                aria-label={tp('page.lesson_type')}
                                                 className={`${inputCls} w-32`}
                                                 value={lessonType}
                                                 onChange={(e) => setLessonType(e.target.value)}
@@ -224,18 +222,18 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
                                                 <option value="assignment">Assignment</option>
                                             </select>
                                             <input
-                                                aria-label="မိနစ်"
+                                                aria-label={tp('page.minutes_label')}
                                                 className={`${inputCls} w-28`}
-                                                placeholder="မိနစ်"
+                                                placeholder={tp('page.minutes_label')}
                                                 type="number"
                                                 min={0}
                                                 value={lessonDuration}
                                                 onChange={(e) => setLessonDuration(e.target.value)}
                                             />
                                             <input
-                                                aria-label="YouTube link (မထည့်လည်း ရပါတယ်)"
+                                                aria-label={tp('page.youtube_link_optional')}
                                                 className={`${inputCls} min-w-[200px] flex-1`}
-                                                placeholder="YouTube link (မထည့်လည်း ရပါတယ်)"
+                                                placeholder={tp('page.youtube_link_optional')}
                                                 value={lessonVideo}
                                                 onChange={(e) => setLessonVideo(e.target.value)}
                                             />
@@ -246,7 +244,7 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
                                                     onChange={(e) => setLessonFree(e.target.checked)}
                                                     className="size-4 accent-teal-700"
                                                 />
-                                                အခမဲ့
+                                                {tp('common.free')}
                                             </label>
                                             <button type="submit" className={btnAccentCls}>
                                                 <Plus className="size-4" /> {tp('page.add')}
@@ -262,7 +260,7 @@ export default function Index({ courses = [], courseId = 0, modules = [] }: { co
                                             className={`${btnGhostCls} mt-3`}
                                             onClick={() => setLessonForm(m.id)}
                                         >
-                                            <Plus className="size-4" /> သင်ခန်းစာ ထည့်ရန်
+                                            <Plus className="size-4" /> {tp('page.add_lesson')}
                                         </button>
                                     )}
                                 </>

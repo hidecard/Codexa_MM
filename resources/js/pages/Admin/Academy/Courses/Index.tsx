@@ -20,7 +20,7 @@ import {
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
 import { SAMPLE_COURSES } from '@/pages/Admin/Academy/_sample';
-import { useTranslation } from '@/lib/i18n';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type AdminCourse = {
     id: number;
@@ -38,9 +38,9 @@ type AdminCourse = {
     rating?: number;
 };
 
-function statusPill(status: string) {
+function statusPill(status: string, tp: (key: TranslationKey) => string) {
     if (status === 'published') return <Pill tone="teal">PUBLISHED</Pill>;
-    if (status === 'review') return <Pill tone="violet">REVIEW လိုအပ်</Pill>;
+    if (status === 'review') return <Pill tone="violet">{tp('page.review_needed')}</Pill>;
     if (status === 'archived') return <Pill tone="slate">ARCHIVED</Pill>;
     return <Pill tone="amber">DRAFT</Pill>;
 }
@@ -75,15 +75,15 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
     const filtered = list; // tab + search filter server-side
 
     return (
-        <LmsShell title="သင်တန်း စီမံခန့်ခွဲမှု" nav="admin">
-            <Head title="သင်တန်း စီမံခန့်ခွဲမှု" />
+        <LmsShell title={tp('page.manage_courses_heading')} nav="admin">
+            <Head title={tp('page.manage_courses_heading')} />
             <PageIntro
                 eyebrow="ADMIN"
-                title="သင်တန်း စီမံခန့်ခွဲမှု"
-                description="သင်တန်းအားလုံးကို publish / draft စီမံရန်၊ အသစ် ထည့်ရန်နဲ့ ဝင်ငွေ ကြည့်ရန်"
+                title={tp('page.manage_courses_heading')}
+                description={tp('page.admin_courses_intro')}
                 actions={
                     <button aria-expanded={showForm} type="button" className={btnAccentCls} onClick={() => setShowForm(!showForm)}>
-                        <Plus className="size-4" /> သင်တန်း အသစ် ထည့်ရန်
+                        <Plus className="size-4" /> {tp('page.add_new_course')}
                     </button>
                 }
             />
@@ -99,10 +99,10 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
 
             {showForm && (
                 <LmsCard className="mt-6 p-5">
-                    <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>သင်တန်း အသစ် ထည့်ရန်</h2>
-                    <p className={`mt-1 text-sm ${mutedCls}`}>အခြေခံ အချက်အလက်တွေ ဖြည့်ပြီး စာရင်းထဲ ထည့်နိုင်ပါတယ် — အသေးစိတ် သင်ရိုးကို နောက်မှ ဆက်ဖြည့်နိုင်ပါတယ်</p>
+                    <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>{tp('page.add_new_course')}</h2>
+                    <p className={`mt-1 text-sm ${mutedCls}`}>{tp('page.add_course_hint')}</p>
                     <div className="mt-4 grid gap-3 sm:grid-cols-4">
-                        <input aria-label={tp('page.teacher')} className={inputCls} placeholder="သင်တန်း အမည်" />
+                        <input aria-label={tp('page.teacher')} className={inputCls} placeholder={tp('page.course_name')} />
                         <select aria-label={tp('page.teacher')} className={inputCls}>
                             <option>Thura Aung</option>
                             <option>May Thazin</option>
@@ -121,12 +121,8 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                         </select>
                         <input aria-label={tp('page.price_kyat')} className={inputCls} type="number" placeholder={tp('page.price_kyat')} />
                     </div>
-                    <button
-                        type="button"
-                        className={`${btnAccentCls} mt-4`}
-                        onClick={() => setNotice('သင်တန်း ထည့်ခြင်း — admin course store endpoint မရှိသေးပါ။ Instructor ဘက်က ဖန်တီးတဲ့ သင်တန်းတွေကို ဒီမှာ စီမံနိုင်ပါတယ်။')}
-                    >
-                        Draft အဖြစ် ထည့်ရန်
+                    <button type="button" className={`${btnAccentCls} mt-4`} onClick={() => setNotice(tp('page.add_course_no_endpoint_notice'))}>
+                        {tp('page.add_as_draft')}
                     </button>
                 </LmsCard>
             )}
@@ -138,7 +134,7 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                         aria-label={tp('page.search_course_short')}
                         type="search"
                         className={`${inputCls} pl-9`}
-                        placeholder="သင်တန်း ရှာရန်…"
+                        placeholder={tp('page.search_course_placeholder')}
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                     />
@@ -154,15 +150,15 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                         Draft
                     </Chip>
                     <Chip active={tab === 'review'} onClick={() => setTab('review')}>
-                        Review လိုအပ်
+                        {tp('page.review_needed_chip')}
                     </Chip>
                 </div>
-                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>သင်တန်း {formatNumber(filtered.length)} ခု</p>
+                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>{tp('page.courses_count_label', { count: formatNumber(filtered.length) })}</p>
             </div>
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ကိုက်ညီတဲ့ သင်တန်း မတွေ့ပါ" description={tp('page.filter_hint')} />
+                    <EmptyBox title={tp('page.no_matching_course')} description={tp('page.filter_hint')} />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
@@ -174,23 +170,24 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold leading-snug ${inkCls}`}>{c.title}</p>
-                                    {statusPill(c.status)}
+                                    {statusPill(c.status, tp)}
                                 </div>
                                 <p className={`mt-1 text-[.8rem] ${mutedCls}`}>
-                                    {c.category ?? ''} · {c.level} · {c.instructor ?? ''} · သင်ခန်းစာ {c.lessons_count ?? 0} ခု · ကျောင်းသား{' '}
-                                    {formatNumber(c.enrollments_count ?? 0)} ဦး
+                                    {c.category ?? ''} · {c.level} · {c.instructor ?? ''} ·{' '}
+                                    {tp('page.lessons_students_count', { lessons: c.lessons_count ?? 0, students: formatNumber(c.enrollments_count ?? 0) })}
                                     {c.rating ? ` · Rating ${c.rating}` : ''}
                                 </p>
                                 <p className={`mt-1 text-[.84rem] font-bold ${inkCls}`}>
-                                    {c.pricing_type === 'free' ? 'အခမဲ့' : formatKyat(c.price)} · ဝင်ငွေ {formatKyat(c.price * (c.enrollments_count ?? 0))}
+                                    {c.pricing_type === 'free' ? tp('common.free') : formatKyat(c.price)} ·{' '}
+                                    {tp('page.revenue_label', { value: formatKyat(c.price * (c.enrollments_count ?? 0)) })}
                                 </p>
                             </div>
                             <div className="flex flex-none flex-wrap gap-2">
                                 <Link href={`/courses/${c.slug}`} className={btnGhostCls}>
-                                    <Eye className="size-4" /> ကြည့်ရန်
+                                    <Eye className="size-4" /> {tp('page.view')}
                                 </Link>
                                 <Link href="/admin/academy/curriculum" className={btnGhostCls}>
-                                    <Pencil className="size-4" /> သင်ရိုး
+                                    <Pencil className="size-4" /> {tp('page.curriculum_label')}
                                 </Link>
                             </div>
                         </LmsCard>

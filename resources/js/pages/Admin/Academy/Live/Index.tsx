@@ -5,7 +5,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { SectionCard } from '@/components/lms/section-card';
 import { LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls, Pager, type Paged } from '@/pages/Admin/Academy/_shared';
-import { useTranslation } from '@/lib/i18n';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type SessionRow = {
     id: number;
@@ -51,11 +51,11 @@ type Props = {
     stats?: { total: number; upcoming: number; live: number; ended: number };
 };
 
-const STATUS_PILL: Record<SessionRow['status'], { tone: 'teal' | 'rose' | 'slate' | 'amber'; label: string }> = {
-    scheduled: { tone: 'teal', label: 'စီစဉ်ထား' },
+const STATUS_PILL: Record<SessionRow['status'], { tone: 'teal' | 'rose' | 'slate' | 'amber'; labelKey?: TranslationKey; label?: string }> = {
+    scheduled: { tone: 'teal', labelKey: 'page.scheduled_status' },
     live: { tone: 'rose', label: 'LIVE NOW' },
-    ended: { tone: 'slate', label: 'ပြီးဆုံးပြီး' },
-    cancelled: { tone: 'amber', label: 'ဖျက်သိမ်းထား' },
+    ended: { tone: 'slate', labelKey: 'page.ended_status' },
+    cancelled: { tone: 'amber', labelKey: 'page.cancelled_status' },
 };
 
 function toLocalInput(iso: string | null): string {
@@ -128,11 +128,11 @@ export default function Index({ sessions, instructors = [], courses = [], record
         const opts = {
             preserveScroll: true,
             onSuccess: () => {
-                setNotice(editingId ? 'Session ပြင်ဆင်ပြီးပါပြီ' : 'Session စီစဉ်ပြီးပါပြီ');
+                setNotice(editingId ? tp('page.session_updated_notice') : tp('page.session_scheduled_notice'));
                 setEditingId(null);
                 form.reset();
             },
-            onError: () => setError('သိမ်းဆည်းခြင်း မအောင်မြင်ပါ — အချက်အလက်များ စစ်ဆေးပါ'),
+            onError: () => setError(tp('page.save_failed_check')),
         };
         if (editingId) {
             form.put(`/admin/academy/live-classes/${editingId}`, opts);
@@ -156,7 +156,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
     const remove = (s: SessionRow) => {
         router.delete(`/admin/academy/live-classes/${s.id}`, {
             preserveScroll: true,
-            onSuccess: () => setNotice(`"${s.title}" ဖျက်ပြီးပါပြီ`),
+            onSuccess: () => setNotice(tp('page.titled_deleted_notice', { title: s.title })),
         });
     };
 
@@ -183,11 +183,11 @@ export default function Index({ sessions, instructors = [], courses = [], record
         const opts = {
             preserveScroll: true,
             onSuccess: () => {
-                setNotice(editingRecordingId ? 'မှတ်တမ်း ပြင်ဆင်ပြီးပါပြီ' : 'မှတ်တမ်း ထည့်ပြီးပါပြီ');
+                setNotice(editingRecordingId ? tp('page.recording_updated_notice') : tp('page.recording_added_notice'));
                 setEditingRecordingId(null);
                 recForm.reset();
             },
-            onError: () => setError('သိမ်းဆည်းခြင်း မအောင်မြင်ပါ — အချက်အလက်များ စစ်ဆေးပါ'),
+            onError: () => setError(tp('page.save_failed_check')),
         };
         recForm.transform((data) => ({
             live_session_id: Number(data.live_session_id),
@@ -205,14 +205,14 @@ export default function Index({ sessions, instructors = [], courses = [], record
     const removeRecording = (r: RecordingRow) => {
         router.delete(`/admin/academy/live-classes/recordings/${r.id}`, {
             preserveScroll: true,
-            onSuccess: () => setNotice(`"${r.title}" မှတ်တမ်း ဖျက်ပြီးပါပြီ`),
+            onSuccess: () => setNotice(tp('page.titled_recording_deleted_notice', { title: r.title })),
         });
     };
 
     return (
-        <LmsShell title="Live Class စီမံခန့်ခွဲမှု" nav="admin">
-            <Head title="Live Class စီမံခန့်ခွဲမှု" />
-            <PageIntro eyebrow="ADMIN" title="Live Class စီမံခန့်ခွဲမှု" description="Live session အသစ် စီစဉ်ရန်၊ စာရင်းပေးထားသူ ကြည့်ရန်နဲ့ session ဖျက်သိမ်းရန်" />
+        <LmsShell title={tp('page.manage_live_classes_heading')} nav="admin">
+            <Head title={tp('page.manage_live_classes_heading')} />
+            <PageIntro eyebrow="ADMIN" title={tp('page.manage_live_classes_heading')} description={tp('page.admin_live_intro')} />
 
             {notice && (
                 <div
@@ -229,20 +229,20 @@ export default function Index({ sessions, instructors = [], courses = [], record
             )}
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
-                <StatCard label="Session စုစုပေါင်း" value={`${stats.total} ခု`} icon={Video} tone="teal" />
-                <StatCard label="လာမည့် Session" value={`${stats.upcoming} ခု`} icon={CalendarPlus} tone="blue" />
-                <StatCard label="တိုက်ရိုက် ထုတ်လွှင့်နေဆဲ" value={`${stats.live} ခု`} icon={Users} tone="rose" />
-                <StatCard label="ပြီးဆုံးပြီး Session" value={`${stats.ended} ခု`} icon={Video} tone="purple" />
+                <StatCard label={tp('page.total_sessions')} value={tp('page.items_count_label', { count: stats.total })} icon={Video} tone="teal" />
+                <StatCard label={tp('page.upcoming_session')} value={tp('page.items_count_label', { count: stats.upcoming })} icon={CalendarPlus} tone="blue" />
+                <StatCard label={tp('page.live_now_status')} value={tp('page.items_count_label', { count: stats.live })} icon={Users} tone="rose" />
+                <StatCard label={tp('page.ended_sessions')} value={tp('page.items_count_label', { count: stats.ended })} icon={Video} tone="purple" />
             </div>
 
             <LmsCard className="mt-6 p-5 sm:p-6">
                 <h2 className={`flex items-center gap-2 text-[1.05rem] font-extrabold ${inkCls}`}>
-                    <CalendarPlus className="size-5" /> {editingId ? 'Live Session ပြင်ဆင်ရန်' : 'Live Session အသစ် စီစဉ်ရန်'}
+                    <CalendarPlus className="size-5" /> {editingId ? tp('page.edit_live_session') : tp('page.schedule_new_live_session')}
                 </h2>
                 <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-4">
                     <div className="sm:col-span-2">
                         <label htmlFor="admin-academy-live-1" className={labelCls}>
-                            Session ခေါင်းစဉ်
+                            {tp('page.session_title')}
                         </label>
                         <input
                             id="admin-academy-live-1"
@@ -283,7 +283,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                     </div>
                     <div>
                         <label htmlFor="admin-academy-live-3" className={labelCls}>
-                            သင်တန်း (မရွေးချယ်လည်း ရသည်)
+                            {tp('page.course_optional_select')}
                         </label>
                         <select
                             id="admin-academy-live-3"
@@ -301,7 +301,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                     </div>
                     <div>
                         <label htmlFor="admin-academy-live-4" className={labelCls}>
-                            စတင်မည့် ရက်/အချိန်
+                            {tp('page.start_datetime')}
                         </label>
                         <input
                             id="admin-academy-live-4"
@@ -327,15 +327,15 @@ export default function Index({ sessions, instructors = [], courses = [], record
                             value={form.data.duration_minutes}
                             onChange={(e) => form.setData('duration_minutes', Number(e.target.value))}
                         >
-                            <option value={30}>30 မိနစ်</option>
-                            <option value={60}>60 မိနစ်</option>
-                            <option value={90}>90 မိနစ်</option>
-                            <option value={120}>120 မိနစ်</option>
+                            <option value={30}>{tp('page.minutes_option', { count: 30 })}</option>
+                            <option value={60}>{tp('page.minutes_option', { count: 60 })}</option>
+                            <option value={90}>{tp('page.minutes_option', { count: 90 })}</option>
+                            <option value={120}>{tp('page.minutes_option', { count: 120 })}</option>
                         </select>
                     </div>
                     <div>
                         <label htmlFor="admin-academy-live-6" className={labelCls}>
-                            အများဆုံး ပါဝင်သူ (မရှိပါက လွတ်ထားပါ)
+                            {tp('page.max_participants_optional')}
                         </label>
                         <input
                             id="admin-academy-live-6"
@@ -344,7 +344,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                             min={1}
                             value={form.data.max_participants}
                             onChange={(e) => form.setData('max_participants', e.target.value)}
-                            placeholder="ဥပမာ 100"
+                            placeholder={tp('page.example_100')}
                         />
                     </div>
                     <div>
@@ -374,25 +374,25 @@ export default function Index({ sessions, instructors = [], courses = [], record
                             className={inputCls}
                             value={form.data.description}
                             onChange={(e) => form.setData('description', e.target.value)}
-                            placeholder="Session အကြောင်း အကျဉ်းချုပ်"
+                            placeholder={tp('page.session_summary_placeholder')}
                         />
                     </div>
                     <div className="flex flex-wrap items-end gap-2.5 sm:col-span-4">
                         <button type="submit" className={btnAccentCls} disabled={form.processing}>
-                            {editingId ? 'ပြင်ဆင်မှု သိမ်းရန်' : 'Session စီစဉ်ရန်'}
+                            {editingId ? tp('page.save_changes') : tp('page.schedule_session')}
                         </button>
                         {editingId && (
                             <button type="button" className={btnGhostCls} onClick={cancelEdit}>
-                                ပြင်ဆင်မှု ပယ်ဖျက်ရန်
+                                {tp('page.cancel_edit')}
                             </button>
                         )}
                     </div>
                 </form>
             </LmsCard>
 
-            <SectionCard title={`Session များ — ${sessions?.total ?? sessionRows.length} ခု`}>
+            <SectionCard title={tp('page.sessions_count_title', { count: sessions?.total ?? sessionRows.length })}>
                 {sessionRows.length === 0 ? (
-                    <p className={`text-sm ${mutedCls}`}>စီစဉ်ထားသော session မရှိသေးပါ — အပေါ်က form မှာ session အသစ် စီစဉ်နိုင်ပါတယ်</p>
+                    <p className={`text-sm ${mutedCls}`}>{tp('page.no_scheduled_sessions_yet')}</p>
                 ) : (
                     <div className="space-y-3.5">
                         {sessionRows.map((s) => (
@@ -409,12 +409,16 @@ export default function Index({ sessions, instructors = [], courses = [], record
                                 <div className="min-w-0 flex-1">
                                     <div className="flex flex-wrap items-center gap-2">
                                         <p className={`text-[.95rem] font-extrabold leading-snug ${inkCls}`}>{s.title}</p>
-                                        <Pill tone={STATUS_PILL[s.status].tone}>{STATUS_PILL[s.status].label}</Pill>
+                                        <Pill tone={STATUS_PILL[s.status].tone}>
+                                            {STATUS_PILL[s.status].labelKey
+                                                ? tp(STATUS_PILL[s.status].labelKey as TranslationKey)
+                                                : STATUS_PILL[s.status].label}
+                                        </Pill>
                                     </div>
                                     <p className={`mt-1 text-[.8rem] ${mutedCls}`}>
                                         {s.instructor} · {s.when} · {s.time}
                                         {s.courseTitle ? ` · ${s.courseTitle}` : ''}
-                                        {s.max_participants ? ` · အများဆုံး ${s.max_participants} ဦး` : ''}
+                                        {s.max_participants ? ` · ${tp('page.max_people_label', { count: s.max_participants })}` : ''}
                                     </p>
                                     {s.desc && <p className={`mt-1 text-[.84rem] leading-relaxed ${mutedCls}`}>{s.desc}</p>}
                                     {s.meeting_url && (
@@ -424,29 +428,29 @@ export default function Index({ sessions, instructors = [], courses = [], record
                                             rel="noreferrer"
                                             className="mt-1 inline-block text-[.8rem] font-bold text-teal-700 hover:underline dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                         >
-                                            Meeting link ဖွင့်ရန် → <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
+                                            {tp('page.open_meeting_link')} <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
                                         </a>
                                     )}
                                 </div>
                                 <div className="flex flex-none flex-wrap items-center gap-2">
                                     {s.status === 'scheduled' && (
-                                        <button type="button" className={btnAccentCls} onClick={() => act(s, 'start', 'စတင်ပါပြီ')}>
-                                            <Play className="size-4" /> စတင်ရန်
+                                        <button type="button" className={btnAccentCls} onClick={() => act(s, 'start', tp('page.started_notice'))}>
+                                            <Play className="size-4" /> {tp('page.start_action')}
                                         </button>
                                     )}
                                     {s.status === 'live' && (
-                                        <button type="button" className={btnAccentCls} onClick={() => act(s, 'end', 'ပြီးဆုံးပါပြီ')}>
-                                            <Square className="size-4" /> ပြီးဆုံးရန်
+                                        <button type="button" className={btnAccentCls} onClick={() => act(s, 'end', tp('page.ended_notice'))}>
+                                            <Square className="size-4" /> {tp('page.end_action')}
                                         </button>
                                     )}
                                     {s.status === 'cancelled' ? (
-                                        <button type="button" className={btnGhostCls} onClick={() => act(s, 'restore', 'ပြန်ဖွင့်ပြီးပါပြီ')}>
-                                            ပြန်ဖွင့်ရန်
+                                        <button type="button" className={btnGhostCls} onClick={() => act(s, 'restore', tp('page.reopened_notice'))}>
+                                            {tp('page.reopen_action')}
                                         </button>
                                     ) : (
                                         s.status !== 'ended' && (
-                                            <button type="button" className={btnGhostCls} onClick={() => act(s, 'cancel', 'ဖျက်သိမ်းပြီးပါပြီ')}>
-                                                <XCircle className="size-4" /> ဖျက်သိမ်းရန်
+                                            <button type="button" className={btnGhostCls} onClick={() => act(s, 'cancel', tp('page.cancelled_notice'))}>
+                                                <XCircle className="size-4" /> {tp('page.cancel_session_action')}
                                             </button>
                                         )
                                     )}
@@ -470,7 +474,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
             </SectionCard>
 
             {sessions && <Pager page={sessions} label="Sessions" />}
-            <SectionCard title={`Session မှတ်တမ်းများ (Recordings) — ${recordings?.total ?? recordingRows.length} ခု`}>
+            <SectionCard title={tp('page.session_recordings_count', { count: recordings?.total ?? recordingRows.length })}>
                 <form onSubmit={submitRecording} className="grid gap-3 sm:grid-cols-4">
                     <div className="sm:col-span-2">
                         <label htmlFor="admin-academy-live-9" className={labelCls}>
@@ -498,14 +502,14 @@ export default function Index({ sessions, instructors = [], courses = [], record
                     </div>
                     <div className="sm:col-span-2">
                         <label htmlFor="admin-academy-live-10" className={labelCls}>
-                            မှတ်တမ်း ခေါင်းစဉ်
+                            {tp('page.recording_title')}
                         </label>
                         <input
                             id="admin-academy-live-10"
                             className={inputCls}
                             value={recForm.data.title}
                             onChange={(e) => recForm.setData('title', e.target.value)}
-                            placeholder="ဥပမာ React Hooks Live — မှတ်တမ်း"
+                            placeholder={tp('page.recording_title_placeholder')}
                             required
                         />
                         {recForm.errors.title && (
@@ -535,7 +539,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                     </div>
                     <div>
                         <label htmlFor="admin-academy-live-12" className={labelCls}>
-                            ကြာချိန် (ဥပမာ 1:24:00)
+                            {tp('page.duration_example')}
                         </label>
                         <input
                             id="admin-academy-live-12"
@@ -547,18 +551,18 @@ export default function Index({ sessions, instructors = [], courses = [], record
                     </div>
                     <div className="flex flex-wrap items-end gap-2.5 sm:col-span-4">
                         <button type="submit" className={btnAccentCls} disabled={recForm.processing}>
-                            <Video className="size-4" /> {editingRecordingId ? 'မှတ်တမ်း ပြင်ဆင်မှု သိမ်းရန်' : 'မှတ်တမ်း ထည့်ရန်'}
+                            <Video className="size-4" /> {editingRecordingId ? tp('page.save_recording_changes') : tp('page.add_recording')}
                         </button>
                         {editingRecordingId && (
                             <button type="button" className={btnGhostCls} onClick={cancelRecordingEdit}>
-                                ပြင်ဆင်မှု ပယ်ဖျက်ရန်
+                                {tp('page.cancel_edit')}
                             </button>
                         )}
                     </div>
                 </form>
 
                 {recordingRows.length === 0 ? (
-                    <p className={`mt-4 text-sm ${mutedCls}`}>မှတ်တမ်း မရှိသေးပါ — အပေါ်က form မှာ session အတွက် video URL ထည့်နိုင်ပါတယ်။</p>
+                    <p className={`mt-4 text-sm ${mutedCls}`}>{tp('page.no_recordings_admin_yet')}</p>
                 ) : (
                     <div className="mt-4 space-y-3">
                         {recordingRows.map((r) => (
@@ -570,7 +574,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                                     <p className={`text-[.92rem] font-extrabold ${inkCls}`}>{r.title}</p>
                                     <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
                                         {r.session_title} · {r.instructor} · {r.date}
-                                        {r.dur ? ` · ${r.dur}` : ''} · ကြည့်ရှုမှု {r.views.toLocaleString()} ကြိမ်
+                                        {r.dur ? ` · ${r.dur}` : ''} · {tp('page.views_times_count', { count: r.views.toLocaleString() })}
                                     </p>
                                     <a
                                         href={r.video_url}
@@ -578,7 +582,7 @@ export default function Index({ sessions, instructors = [], courses = [], record
                                         rel="noreferrer"
                                         className="mt-1 inline-block break-all text-[.8rem] font-bold text-teal-700 hover:underline dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     >
-                                        Video ဖွင့်ရန် → <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
+                                        {tp('page.open_video')} <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
                                     </a>
                                 </div>
                                 <div className="flex flex-none items-center gap-2">

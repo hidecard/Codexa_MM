@@ -46,8 +46,8 @@ Every feature must pass all of these gates before its phase is marked complete:
 - [ ] Backend validation and safe error handling are implemented.
 - [ ] Authentication, authorization, and ownership rules are enforced server-side.
 - [ ] Database relationships, indexes, constraints, and soft deletes are verified.
-- [ ] Feature and policy tests are added.
-- [ ] TypeScript check, Vite build, Laravel tests, and formatting checks pass.
+- [x] Feature and policy tests are added.
+- [x] TypeScript check, Vite build, Laravel tests, and formatting checks pass.
 - [ ] Accessibility basics pass: labels, focus states, keyboard navigation, contrast, and semantic landmarks.
 - [ ] English and Myanmar copy can be localized without changing component structure.
 - [x] Documentation and seed data are updated.
@@ -149,7 +149,7 @@ Every feature must pass all of these gates before its phase is marked complete:
 
 ### Phase 9 — Quality, security, performance, and launch
 
-- [ ] Feature, unit, policy, authorization, and API tests with realistic factories.
+- [x] Feature, unit, policy, authorization, and API tests with realistic factories.
 - [ ] Security review: CSRF, XSS, SQL injection, rate limiting, session cookies, file validation, secret handling, audit logs, and ownership checks.
 - [ ] Performance review: indexes, eager loading, query counts, pagination, caching, queue throughput, asset compression, and CDN strategy.
 - [ ] Daily database backup, off-site file backup, retention rules, and scheduled restore test.
@@ -157,6 +157,8 @@ Every feature must pass all of these gates before its phase is marked complete:
 - [x] GitHub Actions: install, lint, TypeScript, build, migrations, tests, and deployment artifact checks.
 - [x] Ubuntu + Nginx + PHP-FPM + PostgreSQL + Redis + SSL deployment documentation.
 - [ ] Launch checklist, rollback plan, monitoring, error reporting, and post-launch review.
+
+> Evidence (2026-12-12, staging): Laravel suite 432 passed / 4,109 assertions (incl. authorization spot-tests + hot-page query-budget test); TypeScript, Vite build, Pint (492 files), and Prettier all pass. `composer audit` clean after framework 13.42→13.46, guzzle 8.5→8.7, laravel/mcp, webauthn, symfony/serializer updates (62 advisories → 0). npm audit endpoint blocked in VM (403); axios/form-data lock bumps applied for known advisories, full npm audit still owed in CI/real checkout. Queue sanity (database driver, SQLite, 1 worker): 300 trivial jobs dispatched in 0.14s, drained in 3.91s incl. worker startup (~77 jobs/s) — production Redis throughput not measured. Bundle entry 422→395 kB (gzip 133→125 kB) via lazy toaster + font links. Security/performance review items above stay open: CDN strategy, production throughput, and full review sign-off remain; backup/environments/launch are owner items.
 
 ## 4. Database implementation order
 

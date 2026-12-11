@@ -18,7 +18,7 @@ import {
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
-import { useTranslation } from '@/lib/i18n';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type TicketRow = {
     id: number;
@@ -34,16 +34,16 @@ type TicketRow = {
 type TicketMessage = { id: number; author: string; is_admin: boolean; is_internal: boolean; message: string; date: string };
 type SelectedTicket = Omit<TicketRow, 'message'> & { messages: TicketMessage[] };
 
-function statusPill(status: string) {
+function statusPill(status: string, tp: (key: TranslationKey) => string) {
     if (status === 'open') return <Pill tone="rose">Open</Pill>;
-    if (status === 'in_progress') return <Pill tone="amber">လုပ်ဆောင်ဆဲ</Pill>;
-    return <Pill tone="teal">ဖြေရှင်းပြီး</Pill>;
+    if (status === 'in_progress') return <Pill tone="amber">{tp('page.in_progress_status')}</Pill>;
+    return <Pill tone="teal">{tp('page.resolved_status')}</Pill>;
 }
 
-function priorityPill(priority: string) {
-    if (priority === 'high') return <Pill tone="rose">အရေးကြီး</Pill>;
-    if (priority === 'medium') return <Pill tone="amber">အလယ်အလတ်</Pill>;
-    return <Pill tone="slate">သာမန်</Pill>;
+function priorityPill(priority: string, tp: (key: TranslationKey) => string) {
+    if (priority === 'high') return <Pill tone="rose">{tp('page.priority_high')}</Pill>;
+    if (priority === 'medium') return <Pill tone="amber">{tp('page.priority_medium')}</Pill>;
+    return <Pill tone="slate">{tp('page.priority_normal')}</Pill>;
 }
 
 export default function Index({
@@ -78,7 +78,7 @@ export default function Index({
                 onSuccess: () => {
                     setReply({ ...reply, [id]: '' });
                     setInternal(false);
-                    setNotice('အကြောင်းပြန်ချက် ပို့ပြီးပါပြီ');
+                    setNotice(tp('page.reply_sent_notice'));
                 },
             },
         );
@@ -87,7 +87,7 @@ export default function Index({
     return (
         <LmsShell title="Support Tickets" nav="admin">
             <Head title="Support Tickets" />
-            <PageIntro eyebrow="ADMIN" title="Support Tickets" description="ကျောင်းသားတွေ Help page ကနေ တင်တဲ့ ticket များကို ဖြေကြား၊ အခြေအနေ စီမံရန်" />
+            <PageIntro eyebrow="ADMIN" title="Support Tickets" description={tp('page.admin_tickets_intro')} />
 
             {notice && (
                 <div
@@ -106,8 +106,8 @@ export default function Index({
                             <div className="flex flex-wrap items-center gap-2">
                                 <LifeBuoy className="size-4 text-teal-700 dark:text-teal-300" />
                                 <p className={`text-[.95rem] font-extrabold leading-snug ${inkCls}`}>{selectedTicket.subject}</p>
-                                {statusPill(selectedTicket.status)}
-                                {priorityPill(selectedTicket.priority)}
+                                {statusPill(selectedTicket.status, tp)}
+                                {priorityPill(selectedTicket.priority, tp)}
                             </div>
                             <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
                                 {selectedTicket.student} · {selectedTicket.date}
@@ -119,7 +119,7 @@ export default function Index({
                     </div>
                     <div className="mt-4 space-y-2.5 border-t border-slate-200 pt-4 dark:border-[#1e2c52]">
                         {selectedTicket.messages.length === 0 ? (
-                            <p className={`text-sm ${mutedCls}`}>မက်ဆေ့ချ် မရှိသေးပါ။</p>
+                            <p className={`text-sm ${mutedCls}`}>{tp('page.no_messages_yet')}</p>
                         ) : (
                             selectedTicket.messages.map((m) => (
                                 <div
@@ -128,7 +128,7 @@ export default function Index({
                                 >
                                     <p className={`text-[.78rem] font-bold ${inkCls}`}>
                                         {m.author} {m.is_admin && '· Admin'} · {m.date}
-                                        {m.is_internal && <span className="ml-2 text-amber-600">အတွင်းမှတ်စု (ကျောင်းသား မမြင်ရပါ)</span>}
+                                        {m.is_internal && <span className="ml-2 text-amber-600">{tp('page.internal_note_hidden')}</span>}
                                     </p>
                                     <p className={`mt-1 leading-relaxed ${mutedCls}`}>{m.message}</p>
                                 </div>
@@ -139,24 +139,24 @@ export default function Index({
                         <input
                             aria-label={tp('page.reply')}
                             className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-                            placeholder="အကြောင်းပြန်ရန်…"
+                            placeholder={tp('page.reply_placeholder')}
                             value={reply[selectedTicket.id] ?? ''}
                             onChange={(e) => setReply({ ...reply, [selectedTicket.id]: e.target.value })}
                         />
                         <button type="button" className={btnAccentCls} onClick={() => sendReply(selectedTicket.id, internal)}>
-                            <Send className="size-4" /> ပို့ရန်
+                            <Send className="size-4" /> {tp('page.send_action')}
                         </button>
                         <label className={cn('flex items-center gap-2 text-sm font-medium', mutedCls)}>
                             <input type="checkbox" checked={internal} onChange={(e) => setInternal(e.target.checked)} className="size-4 accent-teal-700" />
-                            အတွင်းမှတ်စု အဖြစ်
+                            {tp('page.as_internal_note')}
                         </label>
                         {selectedTicket.status !== 'resolved' && (
                             <button
                                 type="button"
                                 className={btnGhostCls}
-                                onClick={() => setStatus(selectedTicket.id, 'resolved', 'Ticket ကို ဖြေရှင်းပြီးအဖြစ် မှတ်ပြီးပါပြီ')}
+                                onClick={() => setStatus(selectedTicket.id, 'resolved', tp('page.ticket_marked_resolved_notice'))}
                             >
-                                ဖြေရှင်းပြီး မှတ်ရန်
+                                {tp('page.mark_resolved')}
                             </button>
                         )}
                     </div>
@@ -171,16 +171,16 @@ export default function Index({
                     Open
                 </Chip>
                 <Chip active={tab === 'in_progress'} onClick={() => setTab('in_progress')}>
-                    လုပ်ဆောင်ဆဲ
+                    {tp('page.in_progress_status')}
                 </Chip>
                 <Chip active={tab === 'resolved'} onClick={() => setTab('resolved')}>
-                    ဖြေရှင်းပြီး
+                    {tp('page.resolved_status')}
                 </Chip>
             </div>
 
             {list.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ဒီ အခြေအနေမှာ ticket မရှိပါ" description="Ticket အသစ် ဝင်ရင် ဒီမှာ ပေါ်လာပါမယ်" />
+                    <EmptyBox title={tp('page.no_tickets_in_status')} description={tp('page.new_tickets_appear_here')} />
                 </div>
             ) : (
                 <div className="mt-4 space-y-3.5">
@@ -192,8 +192,8 @@ export default function Index({
                                     <div className="flex flex-wrap items-center gap-2">
                                         <LifeBuoy className="size-4 text-teal-700 dark:text-teal-300" />
                                         <p className={`text-[.95rem] font-extrabold leading-snug ${inkCls}`}>{t.subject}</p>
-                                        {statusPill(t.status)}
-                                        {priorityPill(t.priority)}
+                                        {statusPill(t.status, tp)}
+                                        {priorityPill(t.priority, tp)}
                                     </div>
                                     <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
                                         {t.student} · {t.date}
@@ -205,26 +205,26 @@ export default function Index({
                                             className={btnGhostCls}
                                             onClick={() => router.get(`/admin/academy/tickets/${t.id}`, {}, { preserveScroll: true })}
                                         >
-                                            <Eye className="size-4" /> ကြည့်ရန်
+                                            <Eye className="size-4" /> {tp('page.view')}
                                         </button>
                                         {t.status !== 'resolved' && (
                                             <>
                                                 <input
                                                     aria-label={tp('page.reply')}
                                                     className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-                                                    placeholder="အကြောင်းပြန်ရန်…"
+                                                    placeholder={tp('page.reply_placeholder')}
                                                     value={reply[t.id] ?? ''}
                                                     onChange={(e) => setReply({ ...reply, [t.id]: e.target.value })}
                                                 />
                                                 <button type="button" className={btnAccentCls} onClick={() => sendReply(t.id)}>
-                                                    <Send className="size-4" /> ပို့ရန်
+                                                    <Send className="size-4" /> {tp('page.send_action')}
                                                 </button>
                                                 <button
                                                     type="button"
                                                     className={btnGhostCls}
-                                                    onClick={() => setStatus(t.id, 'resolved', 'Ticket ကို ဖြေရှင်းပြီးအဖြစ် မှတ်ပြီးပါပြီ')}
+                                                    onClick={() => setStatus(t.id, 'resolved', tp('page.ticket_marked_resolved_notice'))}
                                                 >
-                                                    ဖြေရှင်းပြီး မှတ်ရန်
+                                                    {tp('page.mark_resolved')}
                                                 </button>
                                             </>
                                         )}

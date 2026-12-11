@@ -33,7 +33,8 @@ export default function Index({ stats, monthlyRevenue, monthlyEnrollments, categ
     const maxFunnel = Math.max(1, ...funnel.map((f) => f.value));
     const revenueMax = Math.max(1, ...monthlyRevenue.map((m) => m.value));
     const enrollMax = Math.max(1, ...monthlyEnrollments.map((m) => m.value));
-    const changeLabel = (v: number | null) => (v === null ? 'ယခင် ကာလ အချက်အလက် မရှိ' : `${v >= 0 ? '▲' : '▼'} ${Math.abs(v)}% · ပြီးခဲ့တဲ့ ကာလနဲ့ ယှဉ်`);
+    const changeLabel = (v: number | null) =>
+        v === null ? tp('page.no_previous_period_data') : tp('page.compared_to_previous_period', { arrow: v >= 0 ? '▲' : '▼', percent: Math.abs(v) });
     const completionRate = funnel.length > 0 && funnel[0].value > 0 ? ((funnel[funnel.length - 2]?.value ?? 0) / funnel[0].value) * 100 : 0;
 
     return (
@@ -42,52 +43,58 @@ export default function Index({ stats, monthlyRevenue, monthlyEnrollments, categ
             <PageIntro
                 eyebrow="ADMIN"
                 title="Reports & Analytics"
-                description="ဝင်ငွေ၊ စာရင်းသွင်းမှုနဲ့ သင်ယူမှု တိုးတက်မှုကို အသေးစိတ် ခွဲခြမ်းစိတ်ဖြာရန် — နောက်ဆုံး 6 လ အချက်အလက်"
+                description={tp('page.admin_reports_intro')}
                 actions={
                     <button type="button" className={btnGhostCls}>
-                        <Download className="size-4" /> CSV ဒေါင်းလုဒ်ရန်
+                        <Download className="size-4" /> {tp('page.download_csv')}
                     </button>
                 }
             />
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
                 <StatCard
-                    label="စုစုပေါင်း ဝင်ငွေ (6 လ)"
+                    label={tp('page.total_revenue_6_months')}
                     value={formatKyat(stats.totalRevenue)}
                     sub={changeLabel(stats.revenueChange)}
                     icon={TrendingUp}
                     tone="teal"
                 />
                 <StatCard
-                    label="စာရင်းသွင်းမှု အသစ် (6 လ)"
+                    label={tp('page.new_enrollments_6_months')}
                     value={formatNumber(stats.totalEnrollments)}
                     sub={changeLabel(stats.enrollChange)}
                     icon={Users}
                     tone="blue"
                 />
                 <StatCard
-                    label="တက်ကြွသော ကျောင်းသား"
+                    label={tp('page.active_students_label')}
                     value={`${formatNumber(stats.activeStudents)} / ${formatNumber(stats.totalStudents)}`}
-                    sub={stats.totalStudents > 0 ? `${Math.round((stats.activeStudents / stats.totalStudents) * 100)}% active` : 'ကျောင်းသား မရှိသေးပါ'}
+                    sub={stats.totalStudents > 0 ? `${Math.round((stats.activeStudents / stats.totalStudents) * 100)}% active` : tp('page.no_students_yet')}
                     icon={Users}
                     tone="purple"
                 />
-                <StatCard label="ပျမ်းမျှ ပြီးစီးနှုန်း" value={`${stats.avgCompletion}%`} sub="သင်ခန်းစာ ပြီးစီးမှုအပေါ် တွက်ချက်ထားသည်" icon={BookOpen} tone="amber" />
+                <StatCard
+                    label={tp('page.average_completion_rate')}
+                    value={`${stats.avgCompletion}%`}
+                    sub={tp('page.based_on_lesson_completion')}
+                    icon={BookOpen}
+                    tone="amber"
+                />
             </div>
 
             <div className="mt-6 grid items-start gap-5 xl:grid-cols-2">
-                <SectionCard title="လစဉ် ဝင်ငွေ (သိန်းကျပ်)">
+                <SectionCard title={tp('page.monthly_revenue_lakh_kyat')}>
                     <BarChart data={monthlyRevenue} max={Math.ceil(revenueMax)} />
                 </SectionCard>
-                <SectionCard title="စာရင်းသွင်းမှု Trend (လစဉ် အရေအတွက်)">
-                    <BarChart data={monthlyEnrollments} max={Math.ceil(enrollMax)} unit="ဦး" />
+                <SectionCard title={tp('page.enrollment_trend_monthly')}>
+                    <BarChart data={monthlyEnrollments} max={Math.ceil(enrollMax)} unit={tp('page.people_unit')} />
                 </SectionCard>
             </div>
 
             <div className="mt-6 grid items-start gap-5 xl:grid-cols-2">
-                <SectionCard title="Category အလိုက် ဝင်ငွေ ဝေစု">
+                <SectionCard title={tp('page.revenue_share_by_category')}>
                     {categoryShare.length === 0 ? (
-                        <p className={`text-sm ${mutedCls}`}>အတည်ပြုပြီး ဝင်ငွေ မရှိသေးပါ။</p>
+                        <p className={`text-sm ${mutedCls}`}>{tp('page.no_approved_revenue')}</p>
                     ) : (
                         <div className="space-y-3">
                             {categoryShare.map((c) => (
@@ -106,9 +113,9 @@ export default function Index({ stats, monthlyRevenue, monthlyEnrollments, categ
                         </div>
                     )}
                 </SectionCard>
-                <SectionCard title="ပေးချေမှု နည်းလမ်းအလိုက် ဝင်ငွေ">
+                <SectionCard title={tp('page.revenue_by_payment_method_label')}>
                     {paymentMix.length === 0 ? (
-                        <p className={`text-sm ${mutedCls}`}>အတည်ပြုပြီး ဝင်ငွေ မရှိသေးပါ။</p>
+                        <p className={`text-sm ${mutedCls}`}>{tp('page.no_approved_revenue')}</p>
                     ) : (
                         <div className="space-y-3">
                             {paymentMix.map((m) => (
@@ -130,7 +137,7 @@ export default function Index({ stats, monthlyRevenue, monthlyEnrollments, categ
             </div>
 
             <div className="mt-6 grid items-start gap-5 xl:grid-cols-2">
-                <SectionCard title="အများဆုံး သင်တန်းများ">
+                <SectionCard title={tp('page.top_courses_label')}>
                     {topCourses.length === 0 ? (
                         <p className={`text-sm ${mutedCls}`}>{tp('page.no_courses_yet')}</p>
                     ) : (
@@ -144,7 +151,7 @@ export default function Index({ stats, monthlyRevenue, monthlyEnrollments, categ
                                     <div className="min-w-0 flex-1">
                                         <p className={`truncate text-[.9rem] font-bold ${inkCls}`}>{c.title}</p>
                                         <p className={`mt-0.5 text-[.76rem] ${mutedCls}`}>
-                                            ကျောင်းသား {formatNumber(c.students)} ဦး · Rating {c.rating}
+                                            {tp('page.students_rating_label', { students: formatNumber(c.students), rating: c.rating })}
                                         </p>
                                     </div>
                                     <span className={`text-[.9rem] font-extrabold ${inkCls}`}>{formatKyat(c.revenue)}</span>
@@ -153,7 +160,7 @@ export default function Index({ stats, monthlyRevenue, monthlyEnrollments, categ
                         </div>
                     )}
                 </SectionCard>
-                <SectionCard title="သင်ယူသူ ခရီးစဉ် (Funnel)">
+                <SectionCard title={tp('page.learner_journey_funnel')}>
                     <div className="space-y-3">
                         {funnel.map((f) => (
                             <div key={f.label}>
@@ -170,7 +177,7 @@ export default function Index({ stats, monthlyRevenue, monthlyEnrollments, categ
                             </div>
                         ))}
                     </div>
-                    <p className={`mt-4 text-[.8rem] ${mutedCls}`}>သင်တန်း ပြီးစီးမှုနှုန်း — စာရင်းသွင်းသူမှ ပြီးဆုံးသူအထိ {completionRate.toFixed(1)}%</p>
+                    <p className={`mt-4 text-[.8rem] ${mutedCls}`}>{tp('page.course_completion_rate_label', { percent: completionRate.toFixed(1) })}</p>
                 </SectionCard>
             </div>
         </LmsShell>

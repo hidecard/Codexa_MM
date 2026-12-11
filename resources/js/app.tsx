@@ -1,7 +1,11 @@
 import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
+import { lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
-import { AppToaster } from './components/ui/toast';
+
+// Sonner is only needed once a toast is shown (no page calls toast() yet),
+// so keep it out of the entry chunk and load it in parallel with the page.
+const AppToaster = lazy(() => import('./components/ui/toast').then((module) => ({ default: module.AppToaster })));
 
 createInertiaApp({
     title: (title) => (title ? `${title} · Codexa MM` : 'Codexa MM'),
@@ -10,7 +14,9 @@ createInertiaApp({
         createRoot(el).render(
             <>
                 <App {...props} />
-                <AppToaster />
+                <Suspense fallback={null}>
+                    <AppToaster />
+                </Suspense>
             </>,
         );
     },

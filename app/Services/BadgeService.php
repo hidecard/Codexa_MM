@@ -25,6 +25,12 @@ use Illuminate\Support\Str;
  */
 class BadgeService
 {
+    /** @var array<string, int>|null Per-request memo: settings reads are cache queries on the database cache store. */
+    private ?array $xpRulesCache = null;
+
+    /** @var array<string, array> Per-request memo keyed by user/window (evaluate() + page metrics share one computation). */
+    private array $metricsCache = [];
+
     public const COLORS = ['#ec4899', '#0ea892', '#6366f1', '#f59e0b', '#38bdf8', '#22c55e', '#8b5cf6', '#f43f5e', '#eab308', '#14b8a6'];
 
     /**
@@ -32,12 +38,16 @@ class BadgeService
      */
     public function xpRules(): array
     {
+        if ($this->xpRulesCache !== null) {
+            return $this->xpRulesCache;
+        }
+
         $rules = [];
         foreach (GamificationController::xpRules() as $key => $rule) {
             $rules[$key] = (int) Setting::getValue($key, $rule['value']);
         }
 
-        return $rules;
+        return $this->xpRulesCache = $rules;
     }
 
     /**
@@ -47,6 +57,11 @@ class BadgeService
      */
     public function metrics(User $user, ?Carbon $since = null): array
     {
+        $cacheKey = $user->id.':'.($since?->timestamp ?? 'all');
+        if (isset($this->metricsCache[$cacheKey])) {
+            return $this->metricsCache[$cacheKey];
+        }
+
         $lessons = LessonProgress::query()
             ->where('is_completed', true)
             ->whereHas('enrollment', fn ($q) => $q->where('student_id', $user->id))
@@ -72,7 +87,7 @@ class BadgeService
 
         $rules = $this->xpRules();
 
-        return [
+        return $this->metricsCache[$cacheKey] = [
             'lessons_completed' => $lessons,
             'quizzes_passed' => $quizzes,
             'assignments_submitted' => $assignments,
@@ -275,7 +290,10 @@ class BadgeService
         $rankedIds = array_keys($xpByStudent);
         $users = User::query()->whereIn('id', $rankedIds)->get(['id', 'name'])->keyBy('id');
 
-        $entries = [];
+        // Determine shown entries first, then compute all their streaks
+        // in ONE query (was one streak query per entry — up to 11 per
+        // leaderboard, and the leaderboard page renders two windows).
+        $shown = [];
         $rank = 0;
         foreach ($xpByStudent as $studentId => $xp) {
             $rank++;
@@ -286,10 +304,14 @@ class BadgeService
             if (! $user) {
                 continue;
             }
-            $entries[] = $this->leaderboardEntry($user, $rank, (int) $xp, (int) ($lessonsByStudent[$studentId] ?? 0), $studentId === $currentUserId);
+            $shown[] = [$user, $rank, (int) $xp, (int) ($lessonsByStudent[$studentId] ?? 0), $studentId === $currentUserId];
         }
+        $streaks = $this->streaksFor(array_map(fn (array $row) => $row[0]->id, $shown));
 
-        return $entries;
+        return array_map(
+            fn (array $row) => $this->leaderboardEntry($row[0], $row[1], $row[2], $row[3], $row[4], $streaks[$row[0]->id] ?? 0),
+            $shown,
+        );
     }
 
     public static function initials(string $name): string
@@ -307,13 +329,56 @@ class BadgeService
         return self::COLORS[$id % count(self::COLORS)];
     }
 
-    private function leaderboardEntry(User $user, int $rank, int $xp, int $lessonsDone, bool $isMe): array
+    /**
+     * Current streak per user id, computed from a single query over all
+     * given users' completed-lesson days.
+     *
+     * @param  array<int, int>  $userIds
+     * @return array<int, int>
+     */
+    private function streaksFor(array $userIds): array
+    {
+        if ($userIds === []) {
+            return [];
+        }
+
+        $daysByUser = [];
+        $rows = LessonProgress::query()
+            ->join('enrollments', 'lesson_progress.enrollment_id', '=', 'enrollments.id')
+            ->whereIn('enrollments.student_id', $userIds)
+            ->where('lesson_progress.is_completed', true)
+            ->whereNotNull('lesson_progress.completed_at')
+            ->select(['enrollments.student_id', 'lesson_progress.completed_at'])
+            ->get();
+        foreach ($rows as $row) {
+            $daysByUser[$row->student_id][Carbon::parse($row->completed_at)->toDateString()] = true;
+        }
+
+        $streaks = [];
+        foreach ($userIds as $userId) {
+            $days = $daysByUser[$userId] ?? [];
+            $streak = 0;
+            $day = Carbon::today();
+            if (! isset($days[$day->toDateString()])) {
+                $day = $day->copy()->subDay();
+            }
+            while (isset($days[$day->toDateString()])) {
+                $streak++;
+                $day = $day->copy()->subDay();
+            }
+            $streaks[$userId] = $streak;
+        }
+
+        return $streaks;
+    }
+
+    private function leaderboardEntry(User $user, int $rank, int $xp, int $lessonsDone, bool $isMe, int $streak): array
     {
         return [
             'rank' => $rank,
             'n' => $user->name,
             'xp' => $xp,
-            'streak' => $this->streak($user),
+            'streak' => $streak,
             'done' => $lessonsDone,
             'init' => self::initials($user->name),
             'col' => self::colorFor($user->id),

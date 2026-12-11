@@ -38,18 +38,23 @@ class DashboardController extends Controller
             ->where('status', 'approved')
             ->sum('amount')
             + AcademyAnalytics::orderRevenueForCourses($courseIds);
-        $shareTotal = round($revenue * AcademyAnalytics::instructorShare(), 2);
+        // Read once: instructorShare() is a settings (cache) query and
+        // was previously re-read for every month of the chart below.
+        $instructorShare = AcademyAnalytics::instructorShare();
+        $shareTotal = round($revenue * $instructorShare, 2);
 
-        $reviews = CourseReview::query()
+        $reviewStats = CourseReview::query()
             ->whereIn('course_id', $courseIds)
-            ->where('is_approved', true);
-        $avgRating = round((float) (clone $reviews)->avg('rating'), 1);
-        $reviewsTotal = (clone $reviews)->count();
+            ->where('is_approved', true)
+            ->selectRaw('COUNT(*) as total, AVG(rating) as avg_rating')
+            ->first();
+        $avgRating = round((float) ($reviewStats->avg_rating ?? 0), 1);
+        $reviewsTotal = (int) ($reviewStats->total ?? 0);
 
-        $monthlyShare = array_map(function (array $month) {
+        $monthlyShare = array_map(function (array $month) use ($instructorShare) {
             // monthlyRevenue is in lakhs of total revenue; share is the
             // instructor share from settings.
-            return ['label' => $month['label'], 'value' => round($month['value'] * AcademyAnalytics::instructorShare(), 2)];
+            return ['label' => $month['label'], 'value' => round($month['value'] * $instructorShare, 2)];
         }, AcademyAnalytics::monthlyRevenue(6, $courseIds));
 
         $recentReviews = CourseReview::query()

@@ -45,18 +45,22 @@ export default function Index({
     const filtered = list; // type + search filter server-side
 
     return (
-        <LmsShell title="သင်ခန်းစာ စီမံရန်" nav="admin">
-            <Head title="သင်ခန်းစာ စီမံရန်" />
-            <PageIntro eyebrow="ADMIN" title="သင်ခန်းစာ စီမံရန်" description={`သင်တန်း အားလုံးရဲ့ သင်ခန်းစာများ — စုစုပေါင်း ကြာချိန် ${formatNumber(totalMinutes)} မိနစ်`} />
+        <LmsShell title={tp('page.manage_lessons_label')} nav="admin">
+            <Head title={tp('page.manage_lessons_label')} />
+            <PageIntro
+                eyebrow="ADMIN"
+                title={tp('page.manage_lessons_label')}
+                description={tp('page.admin_lessons_intro', { count: formatNumber(totalMinutes) })}
+            />
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
                     <input
-                        aria-label="သင်ခန်းစာ ရှာရန်"
+                        aria-label={tp('page.search_lessons')}
                         type="search"
                         className={`${inputCls} pl-9`}
-                        placeholder="သင်ခန်းစာ ရှာရန်…"
+                        placeholder={tp('page.search_lessons_placeholder')}
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                     />
@@ -78,12 +82,14 @@ export default function Index({
                         Assignment
                     </Chip>
                 </div>
-                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>သင်ခန်းစာ {formatNumber(lessons?.total ?? filtered.length)} ခု</p>
+                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>
+                    {tp('page.lessons_total_count', { count: formatNumber(lessons?.total ?? filtered.length) })}
+                </p>
             </div>
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ကိုက်ညီတဲ့ သင်ခန်းစာ မတွေ့ပါ" description={tp('page.filter_hint')} />
+                    <EmptyBox title={tp('page.no_matching_lesson')} description={tp('page.filter_hint')} />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
@@ -99,7 +105,7 @@ export default function Index({
                                     {l.is_free && <Pill tone="teal">{tp('page.free_preview')}</Pill>}
                                 </div>
                                 <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
-                                    {l.course} · {l.module} · {l.duration} မိနစ်
+                                    {l.course} · {l.module} · {tp('page.minutes_suffix', { count: l.duration })}
                                 </p>
                             </div>
                         </LmsCard>

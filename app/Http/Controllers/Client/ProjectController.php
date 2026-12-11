@@ -24,8 +24,11 @@ class ProjectController extends Controller
             ]);
         }
 
+        // The index only shows a milestone count; eager-loading
+        // members + milestones.tasks.assignee shipped the whole project
+        // tree for every row.
         $projects = $client->projects()
-            ->with(['members.user:id,name,email', 'milestones.tasks.assignee:id,name,email'])
+            ->withCount('milestones')
             ->filter($request->only(['status', 'search']))
             ->latest()
             ->paginate(20);

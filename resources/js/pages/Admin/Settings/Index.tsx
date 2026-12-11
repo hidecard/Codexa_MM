@@ -114,11 +114,11 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
                 preserveScroll: true,
                 onSuccess: () => {
                     setNoticeError(false);
-                    setNotice('Settings သိမ်းပြီးပါပြီ');
+                    setNotice(tp('page.settings_saved_notice'));
                 },
                 onError: (errors) => {
                     setNoticeError(true);
-                    setNotice(Object.values(errors)[0] ?? 'သိမ်းရာတွင် အမှား ဖြစ်သွားပါတယ် — ထည့်သွင်းထားတာ ပြန်စစ်ပါ');
+                    setNotice(Object.values(errors)[0] ?? tp('page.settings_save_error'));
                 },
             },
         );
@@ -132,11 +132,11 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
     const toggleGateway = (key: keyof typeof gateways) => setGateways({ ...gateways, [key]: !gateways[key] });
 
     const featureRows: { key: keyof typeof features; title: string; desc: string }[] = [
-        { key: 'maintenance', title: 'Maintenance Mode', desc: 'ဖွင့်ထားရင် ကျောင်းသားတွေ ခဏ ဝင်မရပါ' },
-        { key: 'signup', title: 'အကောင့် အသစ် ဖွင့်ခွင့်', desc: 'Signup page ကနေ အကောင့် ဖွင့်ခွင့် ပြုရန်' },
-        { key: 'live', title: 'Live Classes', desc: 'Live session အသစ် စီစဉ်ခွင့် ပြုရန်' },
-        { key: 'certificates', title: 'လက်မှတ် အလိုအလျောက် ထုတ်ပေးရန်', desc: 'သင်တန်း 100% ပြီးတာနဲ့ certificate ထုတ်ပေးရန်' },
-        { key: 'community', title: 'Community ပို့စ်များ', desc: 'ကျောင်းသားတွေ ပို့စ် အသစ် တင်ခွင့် ပြုရန်' },
+        { key: 'maintenance', title: 'Maintenance Mode', desc: tp('page.maintenance_feature_desc') },
+        { key: 'signup', title: tp('page.new_account_signup'), desc: tp('page.signup_feature_desc') },
+        { key: 'live', title: 'Live Classes', desc: tp('page.live_feature_desc') },
+        { key: 'certificates', title: tp('page.auto_issue_certificates'), desc: tp('page.certificates_feature_desc') },
+        { key: 'community', title: tp('page.community_posts_label'), desc: tp('page.community_feature_desc') },
     ];
 
     const gatewayRows: { key: keyof typeof gateways; title: string }[] = [
@@ -152,7 +152,7 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
             <PageIntro
                 eyebrow="ADMIN"
                 title="Platform Settings"
-                description="Platform ရဲ့ အထွေထွေ ချိန်ညှိမှု၊ ငွေပေးချေမှု gateway နဲ့ email template များ စီမံရန်"
+                description={tp('page.admin_settings_intro')}
                 actions={
                     <button
                         type="button"
@@ -161,7 +161,7 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
                             window.location.href = '/admin/settings/export';
                         }}
                     >
-                        <Download className="size-4" /> Settings Backup ဒေါင်းလုဒ်ရန်
+                        <Download className="size-4" /> {tp('page.download_settings_backup')}
                     </button>
                 }
             />
@@ -181,13 +181,13 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
 
             <form onSubmit={save} className="mt-6 grid items-start gap-5 xl:grid-cols-2">
                 <div className="space-y-5">
-                    <SectionCard title="အထွေထွေ ချိန်ညှိမှု">
+                    <SectionCard title={tp('page.general_settings')}>
                         <div className="grid gap-4">
-                            <Input label="Platform အမည်" value={platformName} onChange={(e) => setPlatformName(e.target.value)} />
-                            <Input label="Support အီးမေးလ်" type="email" value={supportEmail} onChange={(e) => setSupportEmail(e.target.value)} />
+                            <Input label={tp('page.platform_name')} value={platformName} onChange={(e) => setPlatformName(e.target.value)} />
+                            <Input label={tp('page.support_email')} type="email" value={supportEmail} onChange={(e) => setSupportEmail(e.target.value)} />
                             <div className="grid grid-cols-2 gap-4">
                                 <Input
-                                    label="ဆရာ ဝင်ငွေ ခွဲဝေနှုန်း (%)"
+                                    label={tp('page.instructor_revenue_share_percent')}
                                     type="number"
                                     min={0}
                                     max={100}
@@ -195,7 +195,7 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
                                     onChange={(e) => setSharePct(Number(e.target.value))}
                                 />
                                 <Input
-                                    label="Refund သတ်မှတ်ရက် (ရက်)"
+                                    label={tp('page.refund_deadline_days')}
                                     type="number"
                                     min={0}
                                     value={refundDays}
@@ -210,7 +210,7 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
                         </div>
                     </SectionCard>
 
-                    <SectionCard title="Feature ဖွင့် / ပိတ်">
+                    <SectionCard title={tp('page.feature_toggles')}>
                         <div className="space-y-4">
                             {featureRows.map((f) => (
                                 <label key={f.key} className="flex cursor-pointer items-center justify-between gap-4">
@@ -226,8 +226,8 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
                 </div>
 
                 <div className="space-y-5">
-                    <SectionCard title="ငွေပေးချေမှု Gateway များ">
-                        <p className={`text-sm ${mutedCls}`}>ပိတ်ထားတဲ့ နည်းလမ်းက Checkout မှာ မပေါ်တော့ပါ</p>
+                    <SectionCard title={tp('page.payment_gateways')}>
+                        <p className={`text-sm ${mutedCls}`}>{tp('page.disabled_method_checkout_hint')}</p>
                         <div className="mt-4 space-y-4">
                             {gatewayRows.map((g) => (
                                 <label key={g.key} className="flex cursor-pointer items-center justify-between gap-4">
@@ -239,11 +239,11 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
                     </SectionCard>
 
                     <LmsCard className="p-5 sm:p-6">
-                        <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>Email Template များ</h2>
+                        <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>{tp('page.email_templates_label')}</h2>
                         <div className="mt-4 grid gap-4">
                             <div>
                                 <label htmlFor="admin-settings-1" className={labelCls}>
-                                    Template ရွေးရန်
+                                    {tp('page.select_template')}
                                 </label>
                                 <select
                                     id="admin-settings-1"
@@ -251,26 +251,28 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
                                     value={template}
                                     onChange={(e) => pickTemplate(e.target.value as TemplateKey)}
                                 >
-                                    <option value="welcome">ကြိုဆို အီးမေးလ် (Welcome)</option>
-                                    <option value="payment">ပေးချေမှု အောင်မြင် (Payment Success)</option>
-                                    <option value="certificate">လက်မှတ် ရရှိ (Certificate Issued)</option>
-                                    <option value="refund">Refund အတည်ပြု (Refund Approved)</option>
+                                    <option value="welcome">{tp('page.welcome_email_option')}</option>
+                                    <option value="payment">{tp('page.payment_success_option')}</option>
+                                    <option value="certificate">{tp('page.certificate_issued_option')}</option>
+                                    <option value="refund">{tp('page.refund_approved_option')}</option>
                                 </select>
                             </div>
-                            <Input label="ခေါင်းစဉ် (Subject)" value={subject} onChange={(e) => setSubject(e.target.value)} />
+                            <Input label={tp('page.subject_label')} value={subject} onChange={(e) => setSubject(e.target.value)} />
                             <div>
                                 <label htmlFor="admin-settings-2" className={labelCls}>
                                     {tp('page.subject')}
                                 </label>
                                 <Textarea id="admin-settings-2" rows={6} value={body} onChange={(e) => setBody(e.target.value)} />
-                                <p className={`mt-1.5 text-[.78rem] ${mutedCls}`}>{'{{name}}, {{course}}, {{amount}}'} စတဲ့ placeholder တွေ သုံးနိုင်ပါတယ်</p>
+                                <p className={`mt-1.5 text-[.78rem] ${mutedCls}`}>
+                                    {'{{name}}, {{course}}, {{amount}}'} {tp('page.template_placeholders_hint')}
+                                </p>
                             </div>
                             <div className="flex flex-wrap gap-2.5">
                                 <button type="submit" className={btnAccentCls}>
-                                    Template သိမ်းရန်
+                                    {tp('page.save_template')}
                                 </button>
-                                <button type="button" className={btnGhostCls} onClick={() => setNotice('စမ်းသပ် အီးမေးလ် ပို့ခြင်း — email backend မချိတ်ရသေးပါ')}>
-                                    စမ်းသပ် ပို့ကြည့်ရန်
+                                <button type="button" className={btnGhostCls} onClick={() => setNotice(tp('page.test_email_not_connected_notice'))}>
+                                    {tp('page.send_test_email')}
                                 </button>
                             </div>
                         </div>

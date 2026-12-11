@@ -37,7 +37,7 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
 
     const showError = (errors: Record<string, string>) => {
         setNoticeError(true);
-        setNotice(Object.values(errors)[0] ?? 'အမှား ဖြစ်သွားပါတယ် — ပြန်စမ်းကြည့်ပါ');
+        setNotice(Object.values(errors)[0] ?? tp('page.something_went_wrong_retry'));
     };
 
     const pick = (tpl: CertTemplate) => {
@@ -62,7 +62,7 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
                 preserveScroll: true,
                 onSuccess: () => {
                     setNoticeError(false);
-                    setNotice('Template သိမ်းပြီး အသုံးပြုနေပါပြီ');
+                    setNotice(tp('page.template_saved_in_use_notice'));
                 },
                 onError: showError,
             },
@@ -78,7 +78,7 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
                 preserveScroll: true,
                 onSuccess: () => {
                     setNoticeError(false);
-                    setNotice(`${active.name} ကို အသုံးပြုနေပါပြီ`);
+                    setNotice(tp('page.template_now_in_use_notice', { name: active.name }));
                 },
                 onError: showError,
             },
@@ -95,7 +95,7 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
                 preserveScroll: true,
                 onSuccess: () => {
                     setNoticeError(false);
-                    setNotice(`Template ${newName.trim()} ထည့်ပြီးပါပြီ`);
+                    setNotice(tp('page.template_added_notice', { name: newName.trim() }));
                     setNewName('');
                 },
                 onError: showError,
@@ -105,12 +105,12 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
 
     const remove = (tpl: CertTemplate) => {
         if (tpl.is_default) return;
-        if (confirm(`"${tpl.name}" ပုံစံကို ဖျက်မှာ သေချာပါသလား?`)) {
+        if (confirm(tp('page.delete_template_confirm', { name: tpl.name }))) {
             router.delete(`/admin/academy/cert-templates/${tpl.id}`, {
                 preserveScroll: true,
                 onSuccess: () => {
                     setNoticeError(false);
-                    setNotice('Template ဖျက်ပြီးပါပြီ');
+                    setNotice(tp('page.template_deleted_notice'));
                 },
                 onError: showError,
             });
@@ -118,13 +118,9 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
     };
 
     return (
-        <LmsShell title="Certificate Template စီမံခန့်ခွဲမှု" nav="admin">
-            <Head title="Certificate Template စီမံခန့်ခွဲမှု" />
-            <PageIntro
-                eyebrow="ADMIN"
-                title="Certificate Template စီမံခန့်ခွဲမှု"
-                description="လက်မှတ် ဒီဇိုင်း ရွေးချယ်၊ စာသားနဲ့ လက်မှတ်ထိုးသူ ပြင်ဆင်ရန် — အသုံးပြုဆဲ ပုံစံက လက်မှတ် အသစ်တိုင်းမှာ သက်ရောက်ပါတယ်"
-            />
+        <LmsShell title={tp('page.manage_cert_template_heading')} nav="admin">
+            <Head title={tp('page.manage_cert_template_heading')} />
+            <PageIntro eyebrow="ADMIN" title={tp('page.manage_cert_template_heading')} description={tp('page.admin_cert_template_intro')} />
 
             {notice && (
                 <div
@@ -140,7 +136,7 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
             )}
 
             <div className="mt-6">
-                <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>ပုံစံများ</h2>
+                <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>{tp('page.templates')}</h2>
                 <div className="mt-3 flex flex-wrap gap-3">
                     {templates.map((t) => (
                         <div key={t.id} className="relative">
@@ -161,7 +157,7 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
                                 <span>
                                     <span className={cn('block font-extrabold', inkCls)}>{t.name}</span>
                                     <span className={cn('text-[.78rem]', mutedCls)}>
-                                        {t.is_default ? 'အသုံးပြုနေပါတယ်' : active?.id === t.id ? 'ပြင်ဆင်နေပါတယ်' : 'ရွေးရန် နှိပ်ပါ'}
+                                        {t.is_default ? tp('page.in_use') : active?.id === t.id ? tp('page.editing_now') : tp('page.click_to_select')}
                                     </span>
                                 </span>
                             </button>
@@ -181,32 +177,35 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
                 </div>
                 <form onSubmit={addTemplate} className="mt-3 flex flex-wrap gap-2">
                     <input
-                        aria-label="ပုံစံ အသစ် အမည်"
+                        aria-label={tp('page.new_template_name')}
                         className={`${inputCls} min-w-[200px] flex-1 sm:max-w-xs`}
-                        placeholder="ပုံစံ အသစ် အမည်"
+                        placeholder={tp('page.new_template_name')}
                         value={newName}
                         onChange={(e) => setNewName(e.target.value)}
                         required
                     />
                     <button type="submit" className={btnGhostCls}>
-                        <Plus className="size-4" /> ပုံစံ အသစ် ထည့်ရန်
+                        <Plus className="size-4" /> {tp('page.add_new_template')}
                     </button>
                 </form>
             </div>
 
             <div className="mt-6 grid items-start gap-5 xl:grid-cols-2">
                 <LmsCard className="p-5 sm:p-6">
-                    <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>ပုံစံ ပြင်ဆင်ရန်{active ? ` — ${active.name}` : ''}</h2>
+                    <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>
+                        {tp('page.edit_template')}
+                        {active ? ` — ${active.name}` : ''}
+                    </h2>
                     <form onSubmit={save} className="mt-4 grid gap-4">
-                        <Input label="လက်မှတ် ခေါင်းစဉ်" value={title} onChange={(e) => setTitle(e.target.value)} />
-                        <Input label="ခေါင်းစဉ်ခွဲ" value={subtitle} onChange={(e) => setSubtitle(e.target.value)} />
+                        <Input label={tp('page.certificate_title_label')} value={title} onChange={(e) => setTitle(e.target.value)} />
+                        <Input label={tp('page.subtitle_label')} value={subtitle} onChange={(e) => setSubtitle(e.target.value)} />
                         <div className="grid gap-4 sm:grid-cols-2">
-                            <Input label="လက်မှတ်ထိုးသူ အမည်" value={signer} onChange={(e) => setSigner(e.target.value)} />
-                            <Input label="လက်မှတ်ထိုးသူ ရာထူး" value={signerRole} onChange={(e) => setSignerRole(e.target.value)} />
+                            <Input label={tp('page.signer_name')} value={signer} onChange={(e) => setSigner(e.target.value)} />
+                            <Input label={tp('page.signer_role')} value={signerRole} onChange={(e) => setSignerRole(e.target.value)} />
                         </div>
                         <div>
                             <label htmlFor="admin-academy-certtemplate-1" className={labelCls}>
-                                အဓိက အရောင်
+                                {tp('page.primary_color')}
                             </label>
                             <div className="flex items-center gap-3">
                                 <input
@@ -221,22 +220,22 @@ export default function Index({ templates = [] }: { templates?: CertTemplate[] }
                         </div>
                         <div className="flex flex-wrap gap-2.5">
                             <button type="submit" className={btnAccentCls}>
-                                <Save className="size-4" /> သိမ်းပြီး အသုံးပြုရန်
+                                <Save className="size-4" /> {tp('page.save_and_use')}
                             </button>
                             {active && !active.is_default && (
                                 <button type="button" className={btnGhostCls} onClick={setDefault}>
-                                    ဒီပုံစံကို အသုံးပြုရန်
+                                    {tp('page.use_this_template')}
                                 </button>
                             )}
                             <button type="button" className={btnGhostCls}>
-                                <Download className="size-4" /> နမူနာ လက်မှတ် ဒေါင်းလုဒ်ရန်
+                                <Download className="size-4" /> {tp('page.download_sample_certificate')}
                             </button>
                         </div>
                     </form>
                 </LmsCard>
 
                 <div>
-                    <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>အစမ်းကြည့် (Preview)</h2>
+                    <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>{tp('page.preview_heading')}</h2>
                     <div className="mt-3 rounded-2xl border-4 bg-white p-8 text-center shadow-sm" style={{ borderColor: design.accent }}>
                         <p className="text-[.72rem] font-extrabold tracking-[0.25em]" style={{ color: design.accent }}>
                             CODEXA MM

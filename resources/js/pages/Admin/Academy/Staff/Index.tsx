@@ -19,19 +19,19 @@ import {
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
-import { useTranslation } from '@/lib/i18n';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type StaffRole = 'Super Admin' | 'Admin' | 'Support' | 'Finance' | 'Instructor';
 type StaffRow = { id: number; name: string; init: string; col: string; email: string; role: StaffRole; status: 'active' | 'inactive' };
 
-const PERMISSIONS: { action: string; roles: Record<string, string> }[] = [
-    { action: 'သင်တန်း စီမံရန်', roles: { 'Super Admin': '✓', Admin: '✓', Support: '—', Finance: '—' } },
-    { action: 'ကျောင်းသား စီမံရန်', roles: { 'Super Admin': '✓', Admin: '✓', Support: '✓ (ကြည့်သာ)', Finance: '—' } },
-    { action: 'ငွေပေးချေမှု စစ်ဆေးရန်', roles: { 'Super Admin': '✓', Admin: '✓', Support: '—', Finance: '✓' } },
-    { action: 'Refund အတည်ပြုရန်', roles: { 'Super Admin': '✓', Admin: '—', Support: '—', Finance: '✓' } },
-    { action: 'Support Ticket ဖြေရန်', roles: { 'Super Admin': '✓', Admin: '✓', Support: '✓', Finance: '—' } },
-    { action: 'Coupon / ကြေညာချက်', roles: { 'Super Admin': '✓', Admin: '✓', Support: '—', Finance: '—' } },
-    { action: 'Staff & Roles စီမံရန်', roles: { 'Super Admin': '✓', Admin: '—', Support: '—', Finance: '—' } },
+const PERMISSIONS: { actionKey?: TranslationKey; action?: string; roles: Record<string, string> }[] = [
+    { actionKey: 'page.manage_courses_label', roles: { 'Super Admin': '✓', Admin: '✓', Support: '—', Finance: '—' } },
+    { actionKey: 'page.manage_students_label', roles: { 'Super Admin': '✓', Admin: '✓', Support: 'view-only', Finance: '—' } },
+    { actionKey: 'page.review_payments_action', roles: { 'Super Admin': '✓', Admin: '✓', Support: '—', Finance: '✓' } },
+    { actionKey: 'page.approve_refunds_action', roles: { 'Super Admin': '✓', Admin: '—', Support: '—', Finance: '✓' } },
+    { actionKey: 'page.answer_support_tickets_action', roles: { 'Super Admin': '✓', Admin: '✓', Support: '✓', Finance: '—' } },
+    { actionKey: 'page.coupon_announcements_action', roles: { 'Super Admin': '✓', Admin: '✓', Support: '—', Finance: '—' } },
+    { actionKey: 'page.manage_staff_roles_action', roles: { 'Super Admin': '✓', Admin: '—', Support: '—', Finance: '—' } },
     { action: 'Platform Settings', roles: { 'Super Admin': '✓', Admin: '—', Support: '—', Finance: '—' } },
 ];
 
@@ -56,7 +56,7 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
 
     const showError = (errors: Record<string, string>) => {
         setNoticeError(true);
-        setNotice(Object.values(errors)[0] ?? 'အမှား ဖြစ်သွားပါတယ် — ပြန်စမ်းကြည့်ပါ');
+        setNotice(Object.values(errors)[0] ?? tp('page.something_went_wrong_retry'));
     };
 
     const invite = (e: FormEvent) => {
@@ -69,7 +69,7 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
                 preserveScroll: true,
                 onSuccess: () => {
                     setNoticeError(false);
-                    setNotice(`${name.trim()} အတွက် အကောင့် ဖွင့်ပြီးပါပြီ — ဖိတ်ခေါ်စာ အီးမေးလ် မပို့ပါ၊ password reset နဲ့ ဝင်ရပါမယ်`);
+                    setNotice(tp('page.account_created_no_invite_notice', { name: name.trim() }));
                     setName('');
                     setEmail('');
                 },
@@ -86,7 +86,7 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
                 preserveScroll: true,
                 onSuccess: () => {
                     setNoticeError(false);
-                    setNotice('Role ပြောင်းပြီးပါပြီ');
+                    setNotice(tp('page.role_changed_notice'));
                 },
                 onError: showError,
             },
@@ -95,7 +95,7 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
 
     const toggleStatus = (s: StaffRow) => {
         const next = s.status === 'active' ? 'inactive' : 'active';
-        if (next === 'inactive' && !confirm(`${s.name} ရဲ့ အကောင့်ကို ပိတ်မှာ သေချာပါသလား?`)) return;
+        if (next === 'inactive' && !confirm(tp('page.close_account_confirm', { name: s.name }))) return;
         router.put(
             `/admin/academy/staff/${s.id}/status`,
             { status: next },
@@ -103,7 +103,7 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
                 preserveScroll: true,
                 onSuccess: () => {
                     setNoticeError(false);
-                    setNotice(next === 'active' ? 'အကောင့် ပြန်ဖွင့်ပြီးပါပြီ' : 'အကောင့် ပိတ်ပြီးပါပြီ');
+                    setNotice(next === 'active' ? tp('page.account_reopened_notice') : tp('page.account_closed_notice'));
                 },
                 onError: showError,
             },
@@ -113,7 +113,7 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
     return (
         <LmsShell title="Staff & Roles" nav="admin">
             <Head title="Staff & Roles" />
-            <PageIntro eyebrow="ADMIN" title="Staff & Roles" description="Admin အဖွဲ့ဝင်များ ဖိတ်ခေါ်ရန်၊ အခန်းကဏ္ဍ (Role) သတ်မှတ်ရန်နဲ့ ခွင့်ပြုချက်များ စီမံရန်" />
+            <PageIntro eyebrow="ADMIN" title="Staff & Roles" description={tp('page.admin_staff_intro')} />
 
             {notice && (
                 <div
@@ -130,14 +130,14 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
 
             <LmsCard className="mt-6 p-5 sm:p-6">
                 <h2 className={`flex items-center gap-2 text-[1.05rem] font-extrabold ${inkCls}`}>
-                    <MailPlus className="size-5" /> အဖွဲ့ဝင် အသစ် ဖိတ်ခေါ်ရန်
+                    <MailPlus className="size-5" /> {tp('page.invite_new_member')}
                 </h2>
                 <form onSubmit={invite} className="mt-4 grid gap-3 sm:grid-cols-4">
                     <Input label={tp('page.name')} value={name} onChange={(e) => setName(e.target.value)} required />
-                    <Input label="အီးမေးလ်" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                    <Input label={tp('page.email_label')} type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
                     <div>
                         <label htmlFor="admin-academy-staff-1" className={labelCls}>
-                            အခန်းကဏ္ဍ (Role)
+                            {tp('page.role_label')}
                         </label>
                         <select
                             id="admin-academy-staff-1"
@@ -152,14 +152,14 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
                     </div>
                     <div className="flex items-end">
                         <button type="submit" className={btnAccentCls}>
-                            ဖိတ်ခေါ်စာ ပို့ရန်
+                            {tp('page.send_invitation')}
                         </button>
                     </div>
                 </form>
-                <p className={`mt-3 text-[.8rem] ${mutedCls}`}>ဖိတ်ခေါ်စာ အီးမေးလ် မပို့သေးပါ — အကောင့် ဖွင့်ပြီး active ဖြစ်သွားပါမယ်၊ အဖွဲ့ဝင်က password reset နဲ့ ဝင်ရပါမယ်။</p>
+                <p className={`mt-3 text-[.8rem] ${mutedCls}`}>{tp('page.invitation_email_hint')}</p>
             </LmsCard>
 
-            <SectionCard title="အဖွဲ့ဝင်များ">
+            <SectionCard title={tp('page.members_label')}>
                 <div className="space-y-3">
                     {(staff?.data ?? []).map((s) => (
                         <div key={s.id} className="flex flex-wrap items-center gap-3.5 rounded-xl border border-slate-100 p-4 dark:border-[#18264a]">
@@ -168,12 +168,16 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.92rem] font-extrabold ${inkCls}`}>{s.name}</p>
                                     {rolePill(s.role)}
-                                    {s.status === 'active' ? <Pill tone="teal">ဖွင့်ထား</Pill> : <Pill tone="slate">{tp('page.closed')}</Pill>}
+                                    {s.status === 'active' ? (
+                                        <Pill tone="teal">{tp('page.enabled_status')}</Pill>
+                                    ) : (
+                                        <Pill tone="slate">{tp('page.closed')}</Pill>
+                                    )}
                                 </div>
                                 <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>{s.email}</p>
                             </div>
                             <select
-                                aria-label={`${s.name} ၏ အခန်းကဏ္ဍ`}
+                                aria-label={tp('page.member_role_label', { name: s.name })}
                                 className={`${inputCls} w-40`}
                                 value={s.role}
                                 onChange={(e) => changeRole(s.id, e.target.value as StaffRole)}
@@ -183,22 +187,22 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
                                 ))}
                             </select>
                             <button type="button" className={btnGhostCls} onClick={() => toggleStatus(s)}>
-                                {s.status === 'active' ? 'ပိတ်ရန်' : 'ဖွင့်ရန်'}
+                                {s.status === 'active' ? tp('page.disable_action') : tp('page.open')}
                             </button>
                         </div>
                     ))}
-                    {(staff?.data.length ?? 0) === 0 && <p className={`py-4 text-center text-sm ${mutedCls}`}>အဖွဲ့ဝင် မရှိသေးပါ</p>}
+                    {(staff?.data.length ?? 0) === 0 && <p className={`py-4 text-center text-sm ${mutedCls}`}>{tp('page.no_members_yet')}</p>}
                 </div>
             </SectionCard>
 
-            <SectionCard title="ခွင့်ပြုချက် ဇယား (Role အလိုက်)">
+            <SectionCard title={tp('page.permission_matrix')}>
                 <div className="overflow-x-auto">
                     <table className="w-full text-sm">
-                        <caption className="sr-only">ခွင့်ပြုချက် ဇယား (Role အလိုက်)</caption>
+                        <caption className="sr-only">{tp('page.permission_matrix')}</caption>
                         <thead>
                             <tr className={`border-b border-slate-200 text-left dark:border-[#1e2c52] ${mutedCls}`}>
                                 <th scope="col" className="py-2 pr-3 font-semibold">
-                                    လုပ်ဆောင်ချက်
+                                    {tp('page.action_label')}
                                 </th>
                                 {ROLES.map((r) => (
                                     <th scope="col" key={r} className="px-3 py-2 text-center font-semibold">
@@ -209,16 +213,16 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
                         </thead>
                         <tbody className="divide-y divide-slate-100 dark:divide-[#18264a]">
                             {PERMISSIONS.map((p) => (
-                                <tr key={p.action}>
+                                <tr key={p.actionKey ?? p.action}>
                                     <th scope="row" className={`py-2.5 pr-3 text-left font-medium ${inkCls}`}>
-                                        {p.action}
+                                        {p.actionKey ? tp(p.actionKey) : p.action}
                                     </th>
                                     {ROLES.map((r) => (
                                         <td
                                             key={r}
                                             className={`px-3 py-2.5 text-center ${p.roles[r] === '✓' ? 'font-bold text-teal-700 dark:text-teal-300' : mutedCls}`}
                                         >
-                                            {p.roles[r]}
+                                            {p.roles[r] === 'view-only' ? tp('page.view_only') : p.roles[r]}
                                         </td>
                                     ))}
                                 </tr>
@@ -228,7 +232,7 @@ export default function Index({ staff }: { staff?: Paged<StaffRow> }) {
                 </div>
                 <p className={`mt-4 flex items-start gap-2 text-[.8rem] ${mutedCls}`}>
                     <ShieldCheck className="mt-0.5 size-4 flex-none" />
-                    ခွင့်ပြုချက်တွေကို ပြောင်းချင်ရင် အဖွဲ့ဝင်ရဲ့ Role ကို အပေါ်က စာရင်းမှာ ပြောင်းပေးပါ။ Super Admin ကသာ Settings နဲ့ Staff ကို စီမံနိုင်ပါတယ်။
+                    {tp('page.permission_matrix_hint')}
                 </p>
             </SectionCard>
             {staff && <Pager page={staff} />}

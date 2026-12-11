@@ -83,8 +83,18 @@ class Badge extends Model
      */
     public static function ensureSeeded(): void
     {
+        // One existence query for the whole starter set (this runs on
+        // every badge evaluation, so per-badge firstOrCreate was 8
+        // queries per profile/achievements/leaderboard request).
+        $existing = static::query()
+            ->whereIn('name', array_column(static::starterBadges(), 'name'))
+            ->pluck('name')
+            ->all();
+
         foreach (static::starterBadges() as $badge) {
-            static::query()->firstOrCreate(['name' => $badge['name']], $badge);
+            if (! in_array($badge['name'], $existing, true)) {
+                static::query()->create($badge);
+            }
         }
     }
 

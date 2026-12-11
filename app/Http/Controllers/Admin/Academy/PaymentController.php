@@ -62,13 +62,30 @@ class PaymentController extends Controller
                 },
             ]);
 
-        $approved = CoursePayment::query()->where('status', 'approved');
-        $today = (clone $approved)->whereDate('created_at', today());
-        $week = (clone $approved)->whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()]);
-        $month = (clone $approved)->whereBetween('created_at', [now()->startOfMonth(), now()->endOfMonth()]);
+        // All header stats in ONE conditional-aggregate query (was six
+        // separate sum/count queries over the same table).
+        $stats = CoursePayment::query()
+            ->selectRaw(
+                "SUM(CASE WHEN status = 'approved' AND created_at >= ? AND created_at < ? THEN amount ELSE 0 END) as today_revenue, ".
+                "SUM(CASE WHEN status = 'approved' AND created_at >= ? AND created_at < ? THEN 1 ELSE 0 END) as today_count, ".
+                "SUM(CASE WHEN status = 'approved' AND created_at >= ? AND created_at <= ? THEN amount ELSE 0 END) as week_revenue, ".
+                "SUM(CASE WHEN status = 'approved' AND created_at >= ? AND created_at <= ? THEN amount ELSE 0 END) as month_revenue, ".
+                "SUM(CASE WHEN status = 'approved' AND created_at >= ? AND created_at <= ? THEN 1 ELSE 0 END) as month_count, ".
+                "SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pending_count",
+                [
+                    today(), today()->addDay(),
+                    today(), today()->addDay(),
+                    now()->startOfWeek(), now()->endOfWeek(),
+                    now()->startOfMonth(), now()->endOfMonth(),
+                    now()->startOfMonth(), now()->endOfMonth(),
+                ],
+            )
+            ->first();
 
-        $monthTotal = (float) $month->sum('amount');
-        $payMix = (clone $month)
+        $monthTotal = (float) ($stats->month_revenue ?? 0);
+        $payMix = CoursePayment::query()
+            ->where('status', 'approved')
+            ->whereBetween('created_at', [now()->startOfMonth(), now()->endOfMonth()])
             ->selectRaw('method, SUM(amount) as total')
             ->groupBy('method')
             ->orderByDesc('total')
@@ -84,12 +101,12 @@ class PaymentController extends Controller
             'payments' => $payments,
             'filters' => ['tab' => $tab],
             'stats' => [
-                'todayRevenue' => (float) $today->sum('amount'),
-                'todayCount' => $today->count(),
-                'weekRevenue' => (float) $week->sum('amount'),
+                'todayRevenue' => (float) ($stats->today_revenue ?? 0),
+                'todayCount' => (int) ($stats->today_count ?? 0),
+                'weekRevenue' => (float) ($stats->week_revenue ?? 0),
                 'monthRevenue' => $monthTotal,
-                'monthCount' => $month->count(),
-                'pendingCount' => CoursePayment::query()->where('status', 'pending')->count(),
+                'monthCount' => (int) ($stats->month_count ?? 0),
+                'pendingCount' => (int) ($stats->pending_count ?? 0),
             ],
             'payMix' => $payMix,
         ]);

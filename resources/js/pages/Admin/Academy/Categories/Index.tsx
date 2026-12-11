@@ -34,7 +34,7 @@ export default function Index({ categories }: { categories?: Paged<CategoryRow> 
         const data = { name: name.trim(), description: description.trim() || null };
         const done = () => {
             resetForm();
-            setNotice(editingId ? 'Category ပြင်ဆင်ပြီးပါပြီ' : 'Category ထည့်ပြီးပါပြီ');
+            setNotice(editingId ? tp('page.category_updated_notice') : tp('page.category_added_notice'));
         };
         if (editingId) {
             router.put(`/admin/academy/categories/${editingId}`, data, { preserveScroll: true, onSuccess: done });
@@ -44,15 +44,15 @@ export default function Index({ categories }: { categories?: Paged<CategoryRow> 
     };
 
     const remove = (id: number) => {
-        if (confirm('ဒီ category ကို ဖျက်မှာ သေချာပါသလား?')) {
-            router.delete(`/admin/academy/categories/${id}`, { preserveScroll: true, onSuccess: () => setNotice('Category ဖျက်ပြီးပါပြီ') });
+        if (confirm(tp('page.delete_category_confirm'))) {
+            router.delete(`/admin/academy/categories/${id}`, { preserveScroll: true, onSuccess: () => setNotice(tp('page.category_deleted_notice')) });
         }
     };
 
     return (
-        <LmsShell title="Category စီမံရန်" nav="admin">
-            <Head title="Category စီမံရန်" />
-            <PageIntro eyebrow="ADMIN" title="Category စီမံရန်" description="သင်တန်း နယ်ပယ်များ — အသစ် ထည့်ရင် သင်တန်းများ page ရဲ့ filter မှာပါ ချက်ချင်း ပေါ်လာပါတယ်" />
+        <LmsShell title={tp('page.manage_categories_label')} nav="admin">
+            <Head title={tp('page.manage_categories_label')} />
+            <PageIntro eyebrow="ADMIN" title={tp('page.manage_categories_label')} description={tp('page.admin_categories_intro')} />
 
             {notice && (
                 <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
@@ -62,26 +62,26 @@ export default function Index({ categories }: { categories?: Paged<CategoryRow> 
 
             <LmsCard className="mt-6 p-5">
                 <h2 className={`flex items-center gap-2 text-[1.05rem] font-extrabold ${inkCls}`}>
-                    <Plus className="size-5" /> {editingId ? 'Category ပြင်ဆင်ရန်' : 'Category အသစ် ထည့်ရန်'}
+                    <Plus className="size-5" /> {editingId ? tp('page.edit_category') : tp('page.add_new_category')}
                 </h2>
                 <form onSubmit={submit} className="mt-4 flex flex-wrap gap-3">
                     <input
-                        aria-label="Category အမည် (English)"
+                        aria-label={tp('page.category_name_english')}
                         className={`${inputCls} min-w-[220px] flex-1 sm:max-w-sm`}
-                        placeholder="Category အမည် (English)"
+                        placeholder={tp('page.category_name_english')}
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         required
                     />
                     <input
-                        aria-label="ဖော်ပြချက် (မထည့်လည်း ရပါတယ်)"
+                        aria-label={tp('page.description_optional')}
                         className={`${inputCls} min-w-[220px] flex-1 sm:max-w-sm`}
-                        placeholder="ဖော်ပြချက် (မထည့်လည်း ရပါတယ်)"
+                        placeholder={tp('page.description_optional')}
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
                     />
                     <button type="submit" className={btnAccentCls}>
-                        {editingId ? 'သိမ်းဆည်းရန်' : 'ထည့်ရန်'}
+                        {editingId ? tp('page.save_action') : tp('page.add')}
                     </button>
                     {editingId && (
                         <button type="button" className={btnGhostCls} onClick={resetForm}>
@@ -89,12 +89,12 @@ export default function Index({ categories }: { categories?: Paged<CategoryRow> 
                         </button>
                     )}
                 </form>
-                <p className={`mt-3 text-[.8rem] ${mutedCls}`}>သင်တန်းတွေ ချိတ်ထားတဲ့ category ကို ဖျက်လို့ မရပါ။ သင်တန်း မရှိတဲ့ category ကိုတော့ ဖျက်နိုင်ပါတယ်။</p>
+                <p className={`mt-3 text-[.8rem] ${mutedCls}`}>{tp('page.category_delete_rule')}</p>
             </LmsCard>
 
             {(categories?.data.length ?? 0) === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="Category မရှိသေးပါ" description="အပေါ်က form မှာ category အသစ် ထည့်နိုင်ပါတယ်" />
+                    <EmptyBox title={tp('page.no_categories_yet')} description={tp('page.add_category_hint')} />
                 </div>
             ) : (
                 <div className="mt-6 grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
@@ -109,7 +109,7 @@ export default function Index({ categories }: { categories?: Paged<CategoryRow> 
                                     {c.is_active ? <Pill tone="teal">Active</Pill> : <Pill tone="slate">{tp('page.closed')}</Pill>}
                                 </div>
                                 <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
-                                    သင်တန်း {c.courses} ခု · ကျောင်းသား {formatNumber(c.students)} ဦး
+                                    {tp('page.courses_students_count', { courses: c.courses, students: formatNumber(c.students) })}
                                 </p>
                                 {c.description && <p className={`mt-1 truncate text-[.8rem] ${mutedCls}`}>{c.description}</p>}
                                 <div className="mt-2 flex flex-wrap gap-2">
@@ -122,12 +122,13 @@ export default function Index({ categories }: { categories?: Paged<CategoryRow> 
                                                 {},
                                                 {
                                                     preserveScroll: true,
-                                                    onSuccess: () => setNotice(c.is_active ? 'Category ပိတ်ထားပြီးပါပြီ' : 'Category ဖွင့်ပြီးပါပြီ'),
+                                                    onSuccess: () =>
+                                                        setNotice(c.is_active ? tp('page.category_disabled_notice') : tp('page.category_enabled_notice')),
                                                 },
                                             )
                                         }
                                     >
-                                        {c.is_active ? 'ပိတ်ရန်' : 'ဖွင့်ရန်'}
+                                        {c.is_active ? tp('page.disable_action') : tp('page.open')}
                                     </button>
                                     <button type="button" className={btnGhostCls} onClick={() => startEdit(c)}>
                                         <Pencil className="size-4" /> {tp('page.edit')}

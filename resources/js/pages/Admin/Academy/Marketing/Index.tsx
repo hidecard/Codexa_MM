@@ -74,11 +74,11 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
         const opts = {
             preserveScroll: true,
             onSuccess: () => {
-                setNotice(editingId ? 'Campaign ပြင်ဆင်ပြီးပါပြီ' : 'Campaign မူကြမ်း သိမ်းပြီးပါပြီ');
+                setNotice(editingId ? tp('page.campaign_updated_notice') : tp('page.campaign_draft_saved_notice'));
                 setEditingId(null);
                 form.reset();
             },
-            onError: () => setError('သိမ်းဆည်းခြင်း မအောင်မြင်ပါ — အချက်အလက်များ စစ်ဆေးပါ'),
+            onError: () => setError(tp('page.save_failed_check')),
         };
         if (editingId) {
             form.put(`/admin/academy/marketing/campaigns/${editingId}`, opts);
@@ -94,8 +94,8 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
             {},
             {
                 preserveScroll: true,
-                onSuccess: () => setNotice(`Campaign "${c.subject}" ပို့ပြီးပါပြီ`),
-                onError: (errs) => setError((errs.send as string) ?? 'Campaign ပို့ခြင်း မအောင်မြင်ပါ'),
+                onSuccess: () => setNotice(tp('page.campaign_sent_notice', { subject: c.subject })),
+                onError: (errs) => setError((errs.send as string) ?? tp('page.campaign_send_failed')),
             },
         );
     };
@@ -109,11 +109,11 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
             {
                 preserveScroll: true,
                 onSuccess: () => {
-                    setNotice(`Campaign "${c.subject}" ပို့ရန် အချိန်သတ်မှတ်ပြီးပါပြီ`);
+                    setNotice(tp('page.campaign_scheduled_notice', { subject: c.subject }));
                     setScheduleFor(null);
                     setScheduleAt('');
                 },
-                onError: (errs) => setError((errs.scheduled_at as string) ?? 'အချိန်သတ်မှတ်ခြင်း မအောင်မြင်ပါ'),
+                onError: (errs) => setError((errs.scheduled_at as string) ?? tp('page.scheduling_failed')),
             },
         );
     };
@@ -121,23 +121,22 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
     const remove = (c: Campaign) => {
         router.delete(`/admin/academy/marketing/campaigns/${c.id}`, {
             preserveScroll: true,
-            onSuccess: () => setNotice(`Campaign "${c.subject}" ဖျက်ပြီးပါပြီ`),
+            onSuccess: () => setNotice(tp('page.campaign_deleted_notice', { subject: c.subject })),
         });
     };
 
     return (
-        <LmsShell title="Email Campaign စီမံရန်" nav="admin">
-            <Head title="Email Campaign စီမံရန်" />
+        <LmsShell title={tp('page.manage_email_campaigns')} nav="admin">
+            <Head title={tp('page.manage_email_campaigns')} />
             <PageIntro
                 eyebrow="ADMIN"
-                title="Email Campaign စီမံရန်"
-                description={`ကျောင်းသားတွေထံ အီးမေးလ် campaign များ ပို့ပြီး ရလဒ်ကို တိုင်းတာပါ — Campaign ${stats?.total ?? campaigns?.total ?? 0} ခု · ပို့ပြီး email ${formatNumber(totalSent)} စောင်`}
+                title={tp('page.manage_email_campaigns')}
+                description={tp('page.admin_marketing_intro', { campaigns: stats?.total ?? campaigns?.total ?? 0, sent: formatNumber(totalSent) })}
             />
 
             {!mailConfigured && (
                 <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
-                    Email ပို့ရန် mail server မပြင်ဆင်ထားသေးပါ (MAIL_MAILER ကို SMTP / SES / Mailgun အဖြစ် ပြင်ဆင်ရန် လိုပါတယ်)။ Campaign များကို မူကြမ်းအဖြစ် သိမ်းနိုင်ပြီး
-                    အချိန်သတ်မှတ်နိုင်ပါတယ် — mail ပြင်ဆင်ပြီးမှ ပို့နိုင်ပါမယ်။
+                    {tp('page.mail_server_not_configured')}
                 </div>
             )}
 
@@ -157,12 +156,12 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
 
             <LmsCard className="mt-6 p-5 sm:p-6">
                 <h2 className={`flex items-center gap-2 text-[1.05rem] font-extrabold ${inkCls}`}>
-                    <Plus className="size-5" /> {editingId ? 'Campaign ပြင်ဆင်ရန်' : 'Campaign အသစ်'}
+                    <Plus className="size-5" /> {editingId ? tp('page.edit_campaign') : tp('page.new_campaign')}
                 </h2>
                 <form onSubmit={submit} className="mt-4 grid gap-3">
                     <div className="grid gap-3 sm:grid-cols-2">
-                        <Input label="Campaign အမည် (မဖြည့်ပါက ခေါင်းစဉ်ကို သုံးပါမယ်)" value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
-                        <Input label="ခေါင်းစဉ် (Subject)" value={form.data.subject} onChange={(e) => form.setData('subject', e.target.value)} required />
+                        <Input label={tp('page.campaign_name_optional')} value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
+                        <Input label={tp('page.subject_label')} value={form.data.subject} onChange={(e) => form.setData('subject', e.target.value)} required />
                     </div>
                     {form.errors.subject && (
                         <p role="alert" className="-mt-1 text-xs font-semibold text-rose-600">
@@ -171,7 +170,7 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
                     )}
                     <div>
                         <label htmlFor="admin-academy-marketing-1" className={labelCls}>
-                            လက်ခံမည့်သူများ
+                            {tp('page.recipients_label')}
                         </label>
                         <select
                             id="admin-academy-marketing-1"
@@ -188,17 +187,17 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
                     </div>
                     <div>
                         <label htmlFor="admin-academy-marketing-2" className={labelCls}>
-                            အီးမေးလ် အကြောင်းအရာ
+                            {tp('page.email_body_label')}
                         </label>
                         <Textarea id="admin-academy-marketing-2" rows={4} value={form.data.body} onChange={(e) => form.setData('body', e.target.value)} />
                     </div>
                     <div className="flex flex-wrap gap-2.5">
                         <button type="submit" className={btnAccentCls} disabled={form.processing}>
-                            {editingId ? 'ပြင်ဆင်မှု သိမ်းရန်' : 'မူကြမ်း သိမ်းရန်'}
+                            {editingId ? tp('page.save_changes') : tp('page.save_draft')}
                         </button>
                         {editingId && (
                             <button type="button" className={btnGhostCls} onClick={cancelEdit}>
-                                ပြင်ဆင်မှု ပယ်ဖျက်ရန်
+                                {tp('page.cancel_edit')}
                             </button>
                         )}
                     </div>
@@ -207,7 +206,7 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
 
             {(campaigns?.data.length ?? 0) === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="Campaign မရှိသေးပါ" description="အပေါ်က form မှာ ပထမဆုံး campaign ဖန်တီးနိုင်ပါတယ်" />
+                    <EmptyBox title={tp('page.no_campaigns_yet')} description={tp('page.create_first_campaign_hint')} />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
@@ -224,24 +223,28 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
                                 </p>
                                 {c.status === 'sent' ? (
                                     <p className={`mt-1 text-[.8rem] font-semibold ${inkCls}`}>
-                                        ပို့ပြီး {formatNumber(c.sent)} ဦး · ဖွင့်ပြီး {formatNumber(c.opened)} · နှိပ်ပြီး {formatNumber(c.clicked)}
+                                        {tp('page.campaign_stats', {
+                                            sent: formatNumber(c.sent),
+                                            opened: formatNumber(c.opened),
+                                            clicked: formatNumber(c.clicked),
+                                        })}
                                     </p>
                                 ) : c.status === 'scheduled' ? (
-                                    <p className={`mt-1 text-[.8rem] font-semibold ${mutedCls}`}>ပို့ရန် အချိန်သတ်မှတ်ထားပါတယ်</p>
+                                    <p className={`mt-1 text-[.8rem] font-semibold ${mutedCls}`}>{tp('page.scheduled_to_send')}</p>
                                 ) : (
-                                    <p className={`mt-1 text-[.8rem] font-semibold ${mutedCls}`}>မပို့ရသေးပါ</p>
+                                    <p className={`mt-1 text-[.8rem] font-semibold ${mutedCls}`}>{tp('page.not_sent_yet')}</p>
                                 )}
                                 {scheduleFor === c.id && (
                                     <div className="mt-3 flex flex-wrap items-center gap-2">
                                         <input
-                                            aria-label="ပို့ရန် အချိန်"
+                                            aria-label={tp('page.send_time_label')}
                                             className={inputCls}
                                             type="datetime-local"
                                             value={scheduleAt}
                                             onChange={(e) => setScheduleAt(e.target.value)}
                                         />
                                         <button type="button" className={btnAccentCls} onClick={() => schedule(c)}>
-                                            အချိန်သတ်မှတ်ရန်
+                                            {tp('page.schedule_action')}
                                         </button>
                                         <button type="button" className={btnGhostCls} onClick={() => setScheduleFor(null)}>
                                             {tp('common.cancel')}
@@ -251,22 +254,22 @@ export default function Index({ campaigns, audiences = {}, mailConfigured = fals
                             </div>
                             <div className="flex flex-none flex-wrap items-center gap-2">
                                 {c.status === 'sent' ? (
-                                    <Pill tone="teal">ပို့ပြီး</Pill>
+                                    <Pill tone="teal">{tp('page.sent_status')}</Pill>
                                 ) : c.status === 'scheduled' ? (
                                     <>
-                                        <Pill tone="amber">စီစဉ်ထား</Pill>
+                                        <Pill tone="amber">{tp('page.scheduled_status')}</Pill>
                                         <button type="button" className={btnAccentCls} onClick={() => sendNow(c)}>
-                                            <Send className="size-4" /> အခု ပို့ရန်
+                                            <Send className="size-4" /> {tp('page.send_now')}
                                         </button>
                                     </>
                                 ) : (
                                     <>
-                                        <Pill tone="slate">မူကြမ်း</Pill>
+                                        <Pill tone="slate">{tp('page.draft_badge')}</Pill>
                                         <button aria-expanded={scheduleFor === c.id} type="button" className={btnGhostCls} onClick={() => setScheduleFor(c.id)}>
-                                            <CalendarClock className="size-4" /> အချိန်သတ်ရန်
+                                            <CalendarClock className="size-4" /> {tp('page.schedule_short')}
                                         </button>
                                         <button type="button" className={btnAccentCls} onClick={() => sendNow(c)}>
-                                            <Send className="size-4" /> အခု ပို့ရန်
+                                            <Send className="size-4" /> {tp('page.send_now')}
                                         </button>
                                     </>
                                 )}

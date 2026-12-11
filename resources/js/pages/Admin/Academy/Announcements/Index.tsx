@@ -18,7 +18,7 @@ import {
     Pager,
     type Paged,
 } from '@/pages/Admin/Academy/_shared';
-import { useTranslation } from '@/lib/i18n';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type AnnouncementRow = {
     id: number;
@@ -36,18 +36,18 @@ type AnnouncementRow = {
 };
 type CourseOption = { id: number; title: string };
 
-const TYPE_OPTIONS = [
-    { value: 'general', label: 'အထွေထွေ' },
-    { value: 'course', label: 'သင်တန်း' },
+const TYPE_OPTIONS: { value: string; labelKey?: TranslationKey; label?: string }[] = [
+    { value: 'general', labelKey: 'page.general' },
+    { value: 'course', labelKey: 'page.course' },
     { value: 'live', label: 'Live Class' },
-    { value: 'promo', label: 'ပရိုမိုးရှင်း' },
-    { value: 'system', label: 'စနစ်' },
+    { value: 'promo', labelKey: 'page.promotion' },
+    { value: 'system', labelKey: 'page.system_label' },
 ];
 
-const AUDIENCE_OPTIONS = [
-    { value: 'all', label: 'ကျောင်းသား အားလုံး' },
-    { value: 'students', label: 'ကျောင်းသားများ' },
-    { value: 'instructors', label: 'ဆရာများ (ကျောင်းသား မမြင်ရ)' },
+const AUDIENCE_OPTIONS: { value: string; labelKey?: TranslationKey; label?: string }[] = [
+    { value: 'all', labelKey: 'page.all_students' },
+    { value: 'students', labelKey: 'page.students_label' },
+    { value: 'instructors', labelKey: 'page.instructors_not_seen_by_students' },
 ];
 
 export default function Index({ announcements, courses = [] }: { announcements?: Paged<AnnouncementRow>; courses?: CourseOption[] }) {
@@ -89,7 +89,7 @@ export default function Index({ announcements, courses = [] }: { announcements?:
         const data = editingId ? fields : { ...fields, publish: !draft };
         const done = () => {
             resetForm();
-            setNotice(editingId ? 'ကြေညာချက် ပြင်ဆင်ပြီးပါပြီ' : draft ? 'Draft အဖြစ် သိမ်းပြီးပါပြီ' : 'ကြေညာချက် ထုတ်ပြန်ပြီးပါပြီ');
+            setNotice(editingId ? tp('page.announcement_updated_notice') : draft ? tp('page.saved_as_draft_notice') : tp('page.announcement_published_notice'));
         };
         if (editingId) {
             router.put(`/admin/academy/announcements/${editingId}`, data, { preserveScroll: true, onSuccess: done });
@@ -99,15 +99,15 @@ export default function Index({ announcements, courses = [] }: { announcements?:
     };
 
     const remove = (id: number) => {
-        if (confirm('ဒီ ကြေညာချက်ကို ဖျက်မှာ သေချာပါသလား?')) {
-            router.delete(`/admin/academy/announcements/${id}`, { preserveScroll: true, onSuccess: () => setNotice('ကြေညာချက် ဖျက်ပြီးပါပြီ') });
+        if (confirm(tp('page.delete_announcement_confirm'))) {
+            router.delete(`/admin/academy/announcements/${id}`, { preserveScroll: true, onSuccess: () => setNotice(tp('page.announcement_deleted_notice')) });
         }
     };
 
     return (
-        <LmsShell title="ကြေညာချက် စီမံခန့်ခွဲမှု" nav="admin">
-            <Head title="ကြေညာချက် စီမံခန့်ခွဲမှု" />
-            <PageIntro eyebrow="ADMIN" title="ကြေညာချက် စီမံခန့်ခွဲမှု" description="ကြေညာချက် အသစ် ထုတ်ပြန်ရန် — ထုတ်ပြန်ပြီးတာနဲ့ ကျောင်းသားတွေရဲ့ ကြေညာချက် page မှာ ချက်ချင်း ပေါ်ပါတယ်" />
+        <LmsShell title={tp('page.manage_announcements_heading')} nav="admin">
+            <Head title={tp('page.manage_announcements_heading')} />
+            <PageIntro eyebrow="ADMIN" title={tp('page.manage_announcements_heading')} description={tp('page.admin_announcements_intro')} />
 
             {notice && (
                 <div
@@ -121,7 +121,7 @@ export default function Index({ announcements, courses = [] }: { announcements?:
             <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_380px]">
                 <div className="space-y-3.5">
                     {(announcements?.data.length ?? 0) === 0 ? (
-                        <EmptyBox title="ကြေညာချက် မရှိတော့ပါ" description="အပေါ်က form မှာ ကြေညာချက် အသစ် ရေးနိုင်ပါတယ်" />
+                        <EmptyBox title={tp('page.no_announcements_left')} description={tp('page.write_new_announcement_hint')} />
                     ) : (
                         (announcements?.data ?? []).map((a) => (
                             <LmsCard key={a.id} className="p-5">
@@ -134,7 +134,7 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                                             <Pin className="mr-1 size-3" /> Pin
                                         </Pill>
                                     )}
-                                    {a.draft && <Pill tone="slate">မူကြမ်း</Pill>}
+                                    {a.draft && <Pill tone="slate">{tp('page.draft_badge')}</Pill>}
                                 </div>
                                 <p className={`mt-1 text-[.8rem] ${mutedCls}`}>
                                     {a.course_title ?? a.audience_label ?? a.audience} · {a.audience_label ?? a.audience} · {a.date}
@@ -149,11 +149,11 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                                                 router.post(
                                                     `/admin/academy/announcements/${a.id}/publish`,
                                                     {},
-                                                    { preserveScroll: true, onSuccess: () => setNotice('ကြေညာချက် ထုတ်ပြန်ပြီးပါပြီ') },
+                                                    { preserveScroll: true, onSuccess: () => setNotice(tp('page.announcement_published_notice')) },
                                                 )
                                             }
                                         >
-                                            ထုတ်ပြန်ရန်
+                                            {tp('page.publish')}
                                         </button>
                                     ) : (
                                         <button
@@ -163,11 +163,11 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                                                 router.post(
                                                     `/admin/academy/announcements/${a.id}/unpublish`,
                                                     {},
-                                                    { preserveScroll: true, onSuccess: () => setNotice('ကြေညာချက် ပြန်ဖြုတ်ပြီးပါပြီ') },
+                                                    { preserveScroll: true, onSuccess: () => setNotice(tp('page.announcement_unpublished_notice')) },
                                                 )
                                             }
                                         >
-                                            ပြန်ဖြုတ်ရန်
+                                            {tp('page.unpublish')}
                                         </button>
                                     )}
                                     <button type="button" className={btnGhostCls} onClick={() => startEdit(a)}>
@@ -184,7 +184,7 @@ export default function Index({ announcements, courses = [] }: { announcements?:
 
                 <LmsCard className="h-fit p-5">
                     <h2 className={`flex items-center gap-2 text-lg font-extrabold ${inkCls}`}>
-                        <Plus className="size-5" /> {editingId ? 'ကြေညာချက် ပြင်ဆင်ရန်' : 'ကြေညာချက် အသစ် ရေးရန်'}
+                        <Plus className="size-5" /> {editingId ? tp('page.edit_announcement') : tp('page.write_new_announcement')}
                     </h2>
                     <form className="mt-4 space-y-3" onSubmit={(e) => submit(e, false)}>
                         <Input label={tp('page.title')} value={title} onChange={(e) => setTitle(e.target.value)} required />
@@ -196,7 +196,7 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                         </div>
                         <div>
                             <label htmlFor="admin-academy-announcements-2" className={labelCls}>
-                                သင်တန်း (ကြေညာချက်က သင်တန်း တစ်ခုချင်းစီအတွက်ပါ)
+                                {tp('page.course_for_announcement')}
                             </label>
                             <select
                                 id="admin-academy-announcements-2"
@@ -221,19 +221,19 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                                 <select id="admin-academy-announcements-3" className={inputCls} value={type} onChange={(e) => setType(e.target.value)}>
                                     {TYPE_OPTIONS.map((o) => (
                                         <option key={o.value} value={o.value}>
-                                            {o.label}
+                                            {o.labelKey ? tp(o.labelKey) : o.label}
                                         </option>
                                     ))}
                                 </select>
                             </div>
                             <div>
                                 <label htmlFor="admin-academy-announcements-4" className={labelCls}>
-                                    ပရိသတ်
+                                    {tp('page.audience')}
                                 </label>
                                 <select id="admin-academy-announcements-4" className={inputCls} value={audience} onChange={(e) => setAudience(e.target.value)}>
                                     {AUDIENCE_OPTIONS.map((o) => (
                                         <option key={o.value} value={o.value}>
-                                            {o.label}
+                                            {o.labelKey ? tp(o.labelKey) : o.label}
                                         </option>
                                     ))}
                                 </select>
@@ -241,19 +241,19 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                         </div>
                         <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
                             <input type="checkbox" checked={pinned} onChange={(e) => setPinned(e.target.checked)} className="size-5 accent-teal-700" />
-                            အပေါ်ဆုံး မှာ Pin လုပ်ထားရန်
+                            {tp('page.pin_to_top')}
                         </label>
                         <button type="submit" className={`${btnAccentCls} w-full`}>
-                            {editingId ? 'သိမ်းဆည်းရန်' : 'ထုတ်ပြန်ရန်'}
+                            {editingId ? tp('page.save_action') : tp('page.publish')}
                         </button>
                         {!editingId && (
                             <button type="button" className={`${btnGhostCls} w-full`} onClick={(e) => submit(e, true)}>
-                                Draft အဖြစ် သိမ်းရန်
+                                {tp('page.save_as_draft')}
                             </button>
                         )}
                         {editingId && (
                             <button type="button" className={`${btnGhostCls} w-full`} onClick={resetForm}>
-                                ပြင်ဆင်မှု ပယ်ဖျက်ရန်
+                                {tp('page.cancel_edit')}
                             </button>
                         )}
                     </form>

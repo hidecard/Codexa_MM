@@ -46,7 +46,7 @@ type ReportRow = {
 function statusPill(status: string, tp: (key: TranslationKey) => string) {
     if (status === 'pending') return <Pill tone="amber">{tp('page.check')}</Pill>;
     if (status === 'hidden') return <Pill tone="slate">{tp('page.hidden')}</Pill>;
-    if (status === 'reported') return <Pill tone="rose">Report လုပ်ထား</Pill>;
+    if (status === 'reported') return <Pill tone="rose">{tp('page.reported_status')}</Pill>;
     return <Pill tone="teal">{tp('page.approved')}</Pill>;
 }
 
@@ -75,8 +75,8 @@ export default function Index({
         router.post(`/admin/academy/reviews/${id}/${action}`, {}, { preserveScroll: true, onSuccess: () => setNotice(done) });
     };
     const remove = (id: number) => {
-        if (confirm('ဒီ review ကို ဖျက်မှာ သေချာပါသလား?')) {
-            router.delete(`/admin/academy/reviews/${id}`, { preserveScroll: true, onSuccess: () => setNotice('Review ကို ဖျက်ပြီးပါပြီ') });
+        if (confirm(tp('page.delete_review_confirm'))) {
+            router.delete(`/admin/academy/reviews/${id}`, { preserveScroll: true, onSuccess: () => setNotice(tp('page.review_deleted_notice')) });
         }
     };
     const sendReply = (id: number) => {
@@ -88,7 +88,7 @@ export default function Index({
                 preserveScroll: true,
                 onSuccess: () => {
                     setReply({ ...reply, [id]: '' });
-                    setNotice('အကြောင်းပြန်ချက် သိမ်းပြီးပါပြီ');
+                    setNotice(tp('page.reply_saved_notice'));
                 },
             },
         );
@@ -97,17 +97,17 @@ export default function Index({
         router.post(
             `/admin/academy/review-reports/${id}/resolve`,
             {},
-            { preserveScroll: true, onSuccess: () => setNotice('Report ကို ဖြေရှင်းပြီးပါပြီ — review ကို ဖျောက်ထားပါတယ်') },
+            { preserveScroll: true, onSuccess: () => setNotice(tp('page.report_resolved_review_hidden_notice')) },
         );
     };
     const dismissReport = (id: number) => {
-        router.post(`/admin/academy/review-reports/${id}/dismiss`, {}, { preserveScroll: true, onSuccess: () => setNotice('Report ကို ပယ်ချပြီးပါပြီ') });
+        router.post(`/admin/academy/review-reports/${id}/dismiss`, {}, { preserveScroll: true, onSuccess: () => setNotice(tp('page.report_rejected_notice')) });
     };
 
     return (
-        <LmsShell title="Review စီမံခန့်ခွဲမှု" nav="admin">
-            <Head title="Review စီမံခန့်ခွဲမှု" />
-            <PageIntro eyebrow="ADMIN" title="Review စီမံခန့်ခွဲမှု" description="ကျောင်းသားများ ရေးသားတဲ့ review များကို စစ်ဆေး အတည်ပြု၊ ဖျောက်ထားနဲ့ ဖျက်သိမ်းရန်" />
+        <LmsShell title={tp('page.manage_reviews_heading')} nav="admin">
+            <Head title={tp('page.manage_reviews_heading')} />
+            <PageIntro eyebrow="ADMIN" title={tp('page.manage_reviews_heading')} description={tp('page.admin_reviews_intro')} />
 
             {notice && (
                 <div
@@ -120,9 +120,9 @@ export default function Index({
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
                 <StatCard label={tp('page.average_rating')} value={`${stats.average.toFixed(1)} / 5`} icon={Star} tone="amber" />
-                <StatCard label="Review စုစုပေါင်း" value={formatNumber(stats.total)} icon={Star} tone="blue" />
-                <StatCard label="စစ်ဆေးရန် ကျန်ရှိ" value={String(pendingCount)} icon={Flag} tone="rose" />
-                <StatCard label="ဖျောက်ထားသော" value={String(stats?.hidden ?? 0)} icon={EyeOff} tone="purple" />
+                <StatCard label={tp('page.total_reviews')} value={formatNumber(stats.total)} icon={Star} tone="blue" />
+                <StatCard label={tp('page.awaiting_review')} value={String(pendingCount)} icon={Flag} tone="rose" />
+                <StatCard label={tp('page.hidden_count_label')} value={String(stats?.hidden ?? 0)} icon={EyeOff} tone="purple" />
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
@@ -133,7 +133,7 @@ export default function Index({
                     {tp('page.check')}
                 </Chip>
                 <Chip active={tab === 'reported'} onClick={() => setTab('reported')}>
-                    Report လုပ်ထား ({stats?.reports ?? reportRows.length})
+                    {tp('page.reported_tab_count', { count: stats?.reports ?? reportRows.length })}
                 </Chip>
                 <Chip active={tab === 'approved'} onClick={() => setTab('approved')}>
                     {tp('page.approved')}
@@ -141,13 +141,13 @@ export default function Index({
             </div>
 
             <p className={`mt-4 text-sm font-semibold ${mutedCls}`}>
-                စစ်ဆေးရန် ကျန်ရှိ {pendingCount} ခု · ပြသနေသော review {stats?.approved ?? 0} ခု · Report စောင့်ဆိုင်းဆဲ {stats?.reports ?? reportRows.length} ခု
+                {tp('page.reviews_summary_counts', { pending: pendingCount, approved: stats?.approved ?? 0, reports: stats?.reports ?? reportRows.length })}
             </p>
 
             {tab === 'reported' ? (
                 reportRows.length === 0 ? (
                     <div className="mt-6">
-                        <EmptyBox title="Report လုပ်ထားသော review မရှိပါ" description="ကျောင်းသားများ report တင်ရင် ဒီမှာ ပေါ်လာပါမယ်" />
+                        <EmptyBox title={tp('page.no_reported_reviews')} description={tp('page.reports_appear_here')} />
                     </div>
                 ) : (
                     <div className="mt-4 space-y-3.5">
@@ -158,22 +158,22 @@ export default function Index({
                                         <div className="flex flex-wrap items-center gap-2">
                                             <p className={`text-[.93rem] font-extrabold ${inkCls}`}>{rep.review?.author ?? '—'}</p>
                                             {rep.review && <Stars value={rep.review.stars} />}
-                                            <Pill tone="rose">Report လုပ်ထား</Pill>
+                                            <Pill tone="rose">{tp('page.reported_status')}</Pill>
                                         </div>
                                         <p className={`mt-0.5 text-[.78rem] ${mutedCls}`}>
-                                            {rep.review?.course ?? '—'} · {rep.date} · Report တင်သူ — {rep.reporter}
+                                            {rep.review?.course ?? '—'} · {rep.date} · {tp('page.reported_by_label', { name: rep.reporter })}
                                         </p>
                                         {rep.review?.text && <p className={`mt-1.5 text-[.88rem] leading-relaxed ${mutedCls}`}>{rep.review.text}</p>}
                                         <p role="alert" className="mt-1.5 text-[.8rem] font-bold text-rose-600">
-                                            Report အကြောင်းရင်း — {rep.reason}
+                                            {tp('page.report_reason_label', { reason: rep.reason })}
                                         </p>
                                     </div>
                                     <div className="flex flex-none flex-wrap gap-2">
                                         <button type="button" className={btnGhostCls} onClick={() => resolveReport(rep.id)}>
-                                            <EyeOff className="size-4" /> ဖြေရှင်းရန် (review ဖျောက်ရန်)
+                                            <EyeOff className="size-4" /> {tp('page.resolve_hide_review')}
                                         </button>
                                         <button type="button" className={btnGhostCls} onClick={() => dismissReport(rep.id)}>
-                                            <Check className="size-4" /> ပယ်ချရန်
+                                            <Check className="size-4" /> {tp('page.reject_action')}
                                         </button>
                                     </div>
                                 </div>
@@ -183,7 +183,7 @@ export default function Index({
                 )
             ) : list.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ဒီ filter မှာ review မရှိပါ" description={tp('page.try_different_filter')} />
+                    <EmptyBox title={tp('page.no_reviews_in_filter')} description={tp('page.try_different_filter')} />
                 </div>
             ) : (
                 <div className="mt-4 space-y-3.5">
@@ -202,34 +202,36 @@ export default function Index({
                                     </p>
                                     <p className={`mt-1.5 text-[.88rem] leading-relaxed ${mutedCls}`}>{r.text}</p>
                                     {r.reply && (
-                                        <p className="mt-1.5 text-[.8rem] font-bold text-teal-700 dark:text-teal-300">Admin အကြောင်းပြန်ချက် — {r.reply}</p>
+                                        <p className="mt-1.5 text-[.8rem] font-bold text-teal-700 dark:text-teal-300">
+                                            {tp('page.admin_reply_label', { reply: r.reply })}
+                                        </p>
                                     )}
                                     <div className="mt-3 flex flex-wrap gap-2">
                                         <input
                                             aria-label={tp('page.reply')}
                                             className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-                                            placeholder="အကြောင်းပြန်ရန်…"
+                                            placeholder={tp('page.reply_placeholder')}
                                             value={reply[r.id] ?? ''}
                                             onChange={(e) => setReply({ ...reply, [r.id]: e.target.value })}
                                         />
                                         <button type="button" className={btnGhostCls} onClick={() => sendReply(r.id)}>
-                                            <Send className="size-4" /> {r.reply ? 'အကြောင်းပြန်ချက် ပြင်ရန်' : 'အကြောင်းပြန်ရန်'}
+                                            <Send className="size-4" /> {r.reply ? tp('page.edit_reply') : tp('page.reply')}
                                         </button>
                                     </div>
                                 </div>
                                 <div className="flex flex-none flex-wrap gap-2">
                                     {r.status !== 'approved' && (
-                                        <button type="button" className={btnGhostCls} onClick={() => act(r.id, 'approve', 'Review ကို အတည်ပြုပြီးပါပြီ')}>
+                                        <button type="button" className={btnGhostCls} onClick={() => act(r.id, 'approve', tp('page.review_approved_notice'))}>
                                             <Check className="size-4" /> {tp('page.approve')}
                                         </button>
                                     )}
                                     {r.status !== 'hidden' ? (
-                                        <button type="button" className={btnGhostCls} onClick={() => act(r.id, 'hide', 'Review ကို ဖျောက်ထားပြီးပါပြီ')}>
-                                            <EyeOff className="size-4" /> ဖျောက်ရန်
+                                        <button type="button" className={btnGhostCls} onClick={() => act(r.id, 'hide', tp('page.review_hidden_notice'))}>
+                                            <EyeOff className="size-4" /> {tp('page.hide_action')}
                                         </button>
                                     ) : (
-                                        <button type="button" className={btnGhostCls} onClick={() => act(r.id, 'unhide', 'Review ကို ပြန်ပြပြီးပါပြီ')}>
-                                            <Eye className="size-4" /> ပြန်ပြရန်
+                                        <button type="button" className={btnGhostCls} onClick={() => act(r.id, 'unhide', tp('page.review_shown_notice'))}>
+                                            <Eye className="size-4" /> {tp('page.show_again_action')}
                                         </button>
                                     )}
                                     <button type="button" className={btnGhostCls} onClick={() => remove(r.id)}>

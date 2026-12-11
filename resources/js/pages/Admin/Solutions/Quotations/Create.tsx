@@ -1,4 +1,5 @@
 import { useForm } from '@inertiajs/react';
+import { useTranslation } from '@/lib/i18n';
 import {
     BackLink,
     Field,
@@ -23,6 +24,7 @@ const STATUSES = ['draft', 'sent', 'approved', 'rejected', 'expired'];
 type Props = { clients: ClientRef[]; projects: ProjectRef[] };
 
 export default function Create({ clients, projects }: Props) {
+    const { t: tp } = useTranslation();
     const form = useForm({
         client_id: '',
         project_id: '',
@@ -100,7 +102,7 @@ export default function Create({ clients, projects }: Props) {
                     <Field label="Valid until" error={form.errors.valid_until}>
                         <input type="date" value={form.data.valid_until} onChange={(e) => form.setData('valid_until', e.target.value)} className={inputCls} />
                     </Field>
-                    <Field label="Tax amount (ကျပ်)" error={form.errors.tax_amount}>
+                    <Field label={tp('page.tax_amount_kyat')} error={form.errors.tax_amount}>
                         <input
                             type="number"
                             min={0}

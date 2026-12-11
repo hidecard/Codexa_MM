@@ -39,22 +39,22 @@ export default function Index({
     const filtered = list; // course + search filter server-side
 
     return (
-        <LmsShell title="အခန်း (Module) စီမံရန်" nav="admin">
-            <Head title="အခန်း (Module) စီမံရန်" />
-            <PageIntro eyebrow="ADMIN" title="အခန်း (Module) စီမံရန်" description="သင်တန်း အားလုံးရဲ့ အခန်းများ — အခန်းတိုင်းရဲ့ သင်ခန်းစာ အရေအတွက်နဲ့ အစီအစဉ် ကြည့်ရှုရန်" />
+        <LmsShell title={tp('page.manage_modules_label')} nav="admin">
+            <Head title={tp('page.manage_modules_label')} />
+            <PageIntro eyebrow="ADMIN" title={tp('page.manage_modules_label')} description={tp('page.admin_modules_intro')} />
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
                     <input
-                        aria-label="သင်တန်း အလိုက် စစ်ထုတ်ရန်"
+                        aria-label={tp('page.filter_by_course')}
                         className={`${inputCls} pl-9`}
-                        placeholder="အခန်း ရှာရန်…"
+                        placeholder={tp('page.search_modules_placeholder')}
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                     />
                 </div>
-                <select aria-label="သင်တန်း အလိုက် စစ်ထုတ်ရန်" className={`${inputCls} w-64`} value={course} onChange={(e) => setCourse(e.target.value)}>
+                <select aria-label={tp('page.filter_by_course')} className={`${inputCls} w-64`} value={course} onChange={(e) => setCourse(e.target.value)}>
                     <option value="all">{tp('page.all_courses')}</option>
                     {courses.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -62,12 +62,14 @@ export default function Index({
                         </option>
                     ))}
                 </select>
-                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>အခန်း {formatNumber(modules?.total ?? filtered.length)} ခု</p>
+                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>
+                    {tp('page.modules_total_count', { count: formatNumber(modules?.total ?? filtered.length) })}
+                </p>
             </div>
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ကိုက်ညီတဲ့ အခန်း မတွေ့ပါ" description={tp('page.filter_hint')} />
+                    <EmptyBox title={tp('page.no_matching_module')} description={tp('page.filter_hint')} />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
@@ -79,10 +81,10 @@ export default function Index({
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold ${inkCls}`}>{m.title}</p>
-                                    <Pill tone="slate">အခန်း {m.position}</Pill>
+                                    <Pill tone="slate">{tp('page.module_position', { position: m.position })}</Pill>
                                 </div>
                                 <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
-                                    {m.course} · သင်ခန်းစာ {m.lessons_count} ခု
+                                    {m.course} · {tp('page.module_lessons_count', { count: m.lessons_count })}
                                 </p>
                                 {m.description && <p className={`mt-1 text-[.84rem] leading-relaxed ${mutedCls}`}>{m.description}</p>}
                             </div>

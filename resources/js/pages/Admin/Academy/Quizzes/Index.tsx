@@ -61,7 +61,7 @@ export default function Index({
     // server page; the course filter itself is server-side.
     const [added, setAdded] = useState<QuestionRow[]>([]);
     const courseId = filters?.course_id ? String(filters.course_id) : 'all';
-    const course = courses.find((c) => String(c.id) === courseId)?.title ?? 'သင်တန်း အားလုံး';
+    const course = courses.find((c) => String(c.id) === courseId)?.title ?? tp('page.all_courses');
     const setCourse = (v: string) => applyFilters('/admin/academy/quizzes', { course_id: v === 'all' ? undefined : v });
     const [q, setQ] = useState('');
     const [options, setOptions] = useState(['', '', '', '']);
@@ -74,15 +74,15 @@ export default function Index({
         setAdded([{ id: Date.now(), course, q: q.trim(), options: [...options], correct }, ...added]);
         setQ('');
         setOptions(['', '', '', '']);
-        setNotice('မေးခွန်း ထည့်ပြီးပါပြီ (ဤ page မှာသာ — backend endpoint မရှိသေးပါ)');
+        setNotice(tp('page.question_added_local_notice'));
     };
 
     const list = [...added.filter((x) => courseId === 'all' || x.course === course), ...(questions?.data ?? SAMPLE_QUESTIONS)];
 
     return (
-        <LmsShell title="Quiz & Assignment စီမံခန့်ခွဲမှု" nav="admin">
-            <Head title="Quiz & Assignment စီမံခန့်ခွဲမှု" />
-            <PageIntro eyebrow="ADMIN" title="Quiz & Assignment စီမံခန့်ခွဲမှု" description="Quiz မေးခွန်းများ ဖန်တီးရန်နဲ့ ကျောင်းသားတွေ တင်ထားတဲ့ assignment များကို အမှတ်ပေးရန်" />
+        <LmsShell title={tp('page.manage_quizzes_assignments_heading')} nav="admin">
+            <Head title={tp('page.manage_quizzes_assignments_heading')} />
+            <PageIntro eyebrow="ADMIN" title={tp('page.manage_quizzes_assignments_heading')} description={tp('page.admin_quizzes_intro')} />
 
             {notice && (
                 <div
@@ -95,19 +95,19 @@ export default function Index({
 
             <div className="mt-6 flex flex-wrap gap-2">
                 <Chip active={tab === 'quiz'} onClick={() => setTab('quiz')}>
-                    Quiz မေးခွန်းများ
+                    {tp('page.quiz_questions')}
                 </Chip>
                 <Chip active={tab === 'assignments'} onClick={() => setTab('assignments')}>
-                    Assignment အမှတ်ပေးရန်
+                    {tp('page.grade_assignments')}
                 </Chip>
             </div>
 
             {tab === 'assignments' ? (
                 <div className="mt-6">
-                    <EmptyBox title="Assignment အမှတ်ပေးရန် — သီးသန့် page ရှိပါတယ်" description="Assignment စီမံခန့်ခွဲမှု page မှာ တင်သွင်းမှုတွေကို ကြည့်ပြီး အမှတ်ပေးနိုင်ပါတယ်" />
+                    <EmptyBox title={tp('page.grade_assignments_separate_page')} description={tp('page.grade_assignments_hint')} />
                     <div className="mt-4 text-center">
                         <a href="/admin/academy/assignments" className={btnAccentCls}>
-                            Assignment စီမံရန် သွားရန်
+                            {tp('page.go_to_manage_assignments')}
                         </a>
                     </div>
                 </div>
@@ -115,7 +115,7 @@ export default function Index({
                 <>
                     <LmsCard className="mt-6 p-5 sm:p-6">
                         <h2 className={`flex items-center gap-2 text-[1.05rem] font-extrabold ${inkCls}`}>
-                            <Plus className="size-5" /> မေးခွန်း အသစ် ထည့်ရန်
+                            <Plus className="size-5" /> {tp('page.add_new_question')}
                         </h2>
                         <form onSubmit={submit} className="mt-4 grid gap-3">
                             <div>
@@ -133,14 +133,14 @@ export default function Index({
                             </div>
                             <div>
                                 <label htmlFor="admin-academy-quizzes-2" className={labelCls}>
-                                    မေးခွန်း
+                                    {tp('page.question_label')}
                                 </label>
                                 <input
                                     id="admin-academy-quizzes-2"
                                     className={inputCls}
                                     value={q}
                                     onChange={(e) => setQ(e.target.value)}
-                                    placeholder="မေးခွန်း ရေးပါ"
+                                    placeholder={tp('page.write_question_placeholder')}
                                     required
                                 />
                             </div>
@@ -148,16 +148,16 @@ export default function Index({
                                 {options.map((o, i) => (
                                     <div key={i} className="flex items-center gap-2">
                                         <input
-                                            aria-label={`ရွေးချယ်မှု ${i + 1}`}
+                                            aria-label={tp('page.option_number', { number: i + 1 })}
                                             className={`${inputCls} flex-1`}
                                             value={o}
                                             onChange={(e) => setOptions(options.map((x, j) => (j === i ? e.target.value : x)))}
-                                            placeholder={`ရွေးချယ်မှု ${i + 1}`}
+                                            placeholder={tp('page.option_number', { number: i + 1 })}
                                             required
                                         />
                                         <label className={`flex flex-none cursor-pointer items-center gap-1.5 text-sm font-medium ${mutedCls}`}>
                                             <input
-                                                aria-label={`ရွေးချယ်မှု ${i + 1} ကို အဖြေမှန်အဖြစ် သတ်မှတ်ရန်`}
+                                                aria-label={tp('page.mark_option_correct', { number: i + 1 })}
                                                 type="radio"
                                                 name="correct"
                                                 checked={correct === i}
@@ -171,16 +171,16 @@ export default function Index({
                             </div>
                             <div>
                                 <button type="submit" className={btnAccentCls}>
-                                    မေးခွန်း ထည့်ရန်
+                                    {tp('page.add_question')}
                                 </button>
                             </div>
                         </form>
                     </LmsCard>
 
-                    <h2 className={`mt-8 text-lg font-extrabold ${inkCls}`}>မေးခွန်း စာရင်း — {course}</h2>
+                    <h2 className={`mt-8 text-lg font-extrabold ${inkCls}`}>{tp('page.question_list_for', { course })}</h2>
                     {list.length === 0 ? (
                         <div className="mt-4">
-                            <EmptyBox title="ဒီ သင်တန်းအတွက် မေးခွန်း မရှိသေးပါ" description="အပေါ်က form မှာ ပထမဆုံး မေးခွန်း ထည့်နိုင်ပါတယ်" />
+                            <EmptyBox title={tp('page.no_questions_for_course')} description={tp('page.add_first_question_hint')} />
                         </div>
                     ) : (
                         <div className="mt-4 space-y-3.5">

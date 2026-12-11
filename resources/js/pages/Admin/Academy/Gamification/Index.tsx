@@ -18,7 +18,7 @@ import {
     selectCls,
 } from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
-import { useTranslation } from '@/lib/i18n';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type Badge = { id: number; name: string; description: string; icon: string; rule_type: string; threshold: number; is_active: boolean };
 type XpRule = { key: string; label: string; xp: number };
@@ -37,17 +37,17 @@ const ICONS: Record<string, typeof Award> = {
     target: Target,
 };
 
-const ICON_LABELS: Record<string, string> = {
-    award: 'ဆု (Award)',
-    book: 'စာအုပ်',
-    cert: 'လက်မှတ်',
-    flame: 'မီး',
+const ICON_LABELS: Record<string, TranslationKey | string> = {
+    award: 'page.icon_award',
+    book: 'page.icon_book',
+    cert: 'page.certificate',
+    flame: 'page.icon_flame',
     quiz: 'Quiz',
-    pen: 'ဘောပင်',
-    chat: 'စကားပြော',
+    pen: 'page.icon_pen',
+    chat: 'page.icon_chat',
     live: 'Live',
-    moon: 'လ',
-    target: 'ပစ်မှတ်',
+    moon: 'page.icon_moon',
+    target: 'page.icon_target',
 };
 
 type BadgeForm = { name: string; description: string; icon: string; rule_type: string; threshold: number };
@@ -77,7 +77,7 @@ export default function Index({
 
     const showError = (errors: Record<string, string>) => {
         setNoticeError(true);
-        setNotice(Object.values(errors)[0] ?? 'အမှား ဖြစ်သွားပါတယ် — ပြန်စမ်းကြည့်ပါ');
+        setNotice(Object.values(errors)[0] ?? tp('page.something_went_wrong_retry'));
     };
 
     const showOk = (message: string) => {
@@ -102,7 +102,7 @@ export default function Index({
             router.put(`/admin/academy/gamification/badges/${editingId}`, payload, {
                 preserveScroll: true,
                 onSuccess: () => {
-                    showOk('Badge ပြင်ပြီးပါပြီ');
+                    showOk(tp('page.badge_updated_notice'));
                     cancelEdit();
                 },
                 onError: showError,
@@ -111,7 +111,7 @@ export default function Index({
             router.post('/admin/academy/gamification/badges', payload, {
                 preserveScroll: true,
                 onSuccess: () => {
-                    showOk('Badge ထည့်ပြီးပါပြီ');
+                    showOk(tp('page.badge_added_notice'));
                     setForm(EMPTY_FORM);
                 },
                 onError: showError,
@@ -125,17 +125,17 @@ export default function Index({
             {},
             {
                 preserveScroll: true,
-                onSuccess: () => showOk(badge.is_active ? 'Badge ပိတ်ပြီးပါပြီ' : 'Badge ဖွင့်ပြီးပါပြီ'),
+                onSuccess: () => showOk(badge.is_active ? tp('page.badge_disabled_notice') : tp('page.badge_enabled_notice')),
                 onError: showError,
             },
         );
     };
 
     const remove = (badge: Badge) => {
-        if (!confirm(`Badge "${badge.name}" ကို ဖျက်မှာ သေချာပါသလား? ရရှိထားတဲ့ ဆုမှတ်တမ်းတွေလည်း ပျက်သွားပါမယ်။`)) return;
+        if (!confirm(tp('page.delete_badge_confirm', { name: badge.name }))) return;
         router.delete(`/admin/academy/gamification/badges/${badge.id}`, {
             preserveScroll: true,
-            onSuccess: () => showOk('Badge ဖျက်ပြီးပါပြီ'),
+            onSuccess: () => showOk(tp('page.badge_deleted_notice')),
             onError: showError,
         });
     };
@@ -147,19 +147,15 @@ export default function Index({
         });
         router.put('/admin/academy/gamification', payload, {
             preserveScroll: true,
-            onSuccess: () => showOk('XP စံနှုန်းများ သိမ်းပြီးပါပြီ'),
+            onSuccess: () => showOk(tp('page.xp_rules_saved_notice')),
             onError: showError,
         });
     };
 
     return (
-        <LmsShell title="ဆုတံဆိပ် & XP စီမံရန်" nav="admin">
-            <Head title="ဆုတံဆိပ် & XP စီမံရန်" />
-            <PageIntro
-                eyebrow="ADMIN"
-                title="ဆုတံဆိပ် & XP စီမံရန်"
-                description="Badge တွေ ပိတ်/ဖွင့်တာနဲ့ XP စံနှုန်းတွေ ပြင်တာက ကျောင်းသားဘက် ဆုတံဆိပ်များ page မှာ ချက်ချင်း သက်ရောက်ပါတယ်"
-            />
+        <LmsShell title={tp('page.manage_badges_xp')} nav="admin">
+            <Head title={tp('page.manage_badges_xp')} />
+            <PageIntro eyebrow="ADMIN" title={tp('page.manage_badges_xp')} description={tp('page.admin_gamification_intro')} />
 
             {notice && (
                 <div
@@ -175,7 +171,7 @@ export default function Index({
             )}
 
             <div className="mt-6 grid items-start gap-5 xl:grid-cols-2">
-                <SectionCard title="Badge စာရင်း">
+                <SectionCard title={tp('page.badge_list')}>
                     <div className="space-y-3">
                         {badges.map((b) => {
                             const Icon = ICONS[b.icon] ?? Award;
@@ -190,7 +186,7 @@ export default function Index({
                                     <div className="min-w-0 flex-1">
                                         <div className="flex flex-wrap items-center gap-2">
                                             <p className={`text-[.92rem] font-extrabold ${inkCls}`}>{b.name}</p>
-                                            {b.is_active ? <Pill tone="teal">ဖွင့်ထား</Pill> : <Pill tone="slate">{tp('page.closed')}</Pill>}
+                                            {b.is_active ? <Pill tone="teal">{tp('page.enabled_status')}</Pill> : <Pill tone="slate">{tp('page.closed')}</Pill>}
                                         </div>
                                         <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
                                             {b.description} · {ruleLabel(b.rule_type)} {b.threshold.toLocaleString()} {ruleUnit(b.rule_type)}
@@ -198,7 +194,7 @@ export default function Index({
                                     </div>
                                     <div className="flex flex-none flex-wrap justify-end gap-1.5">
                                         <button type="button" className={btnGhostCls} onClick={() => toggle(b)}>
-                                            {b.is_active ? 'ပိတ်ရန်' : 'ဖွင့်ရန်'}
+                                            {b.is_active ? tp('page.disable_action') : tp('page.open')}
                                         </button>
                                         <button type="button" className={btnGhostCls} onClick={() => startEdit(b)} aria-label={tp('page.edit')}>
                                             <Pencil className="size-4" />
@@ -210,10 +206,10 @@ export default function Index({
                                 </div>
                             );
                         })}
-                        {badges.length === 0 && <p className={`py-4 text-center text-sm ${mutedCls}`}>Badge မရှိသေးပါ</p>}
+                        {badges.length === 0 && <p className={`py-4 text-center text-sm ${mutedCls}`}>{tp('page.no_badges_yet')}</p>}
                     </div>
                     <form onSubmit={submitBadge} className="mt-4 space-y-3 border-t border-slate-100 pt-4 dark:border-[#18264a]">
-                        <p className={`text-sm font-bold ${inkCls}`}>{editingId !== null ? 'Badge ပြင်ဆင်ရန်' : 'Badge အသစ် ထည့်ရန်'}</p>
+                        <p className={`text-sm font-bold ${inkCls}`}>{editingId !== null ? tp('page.edit_badge') : tp('page.add_new_badge')}</p>
                         <div>
                             <label className={labelCls} htmlFor="badge-name">
                                 {tp('page.name')}
@@ -221,7 +217,7 @@ export default function Index({
                             <input
                                 id="badge-name"
                                 className={inputCls}
-                                placeholder="Badge အမည်"
+                                placeholder={tp('page.badge_name')}
                                 value={form.name}
                                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                                 required
@@ -234,7 +230,7 @@ export default function Index({
                             <input
                                 id="badge-desc"
                                 className={inputCls}
-                                placeholder="ဥပမာ — Quiz 10 ခု အောင်မြင်ခြင်း"
+                                placeholder={tp('page.badge_description_placeholder')}
                                 value={form.description}
                                 onChange={(e) => setForm({ ...form, description: e.target.value })}
                             />
@@ -242,19 +238,19 @@ export default function Index({
                         <div className="grid grid-cols-3 gap-2">
                             <div>
                                 <label className={labelCls} htmlFor="badge-icon">
-                                    အိုင်ကွန်
+                                    {tp('page.icon_label')}
                                 </label>
                                 <select id="badge-icon" className={selectCls} value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })}>
                                     {icons.map((icon) => (
                                         <option key={icon} value={icon}>
-                                            {ICON_LABELS[icon] ?? icon}
+                                            {ICON_LABELS[icon]?.includes('.') ? tp(ICON_LABELS[icon] as TranslationKey) : (ICON_LABELS[icon] ?? icon)}
                                         </option>
                                     ))}
                                 </select>
                             </div>
                             <div>
                                 <label className={labelCls} htmlFor="badge-rule">
-                                    စည်းမျဉ်း
+                                    {tp('page.rule_label')}
                                 </label>
                                 <select
                                     id="badge-rule"
@@ -271,7 +267,7 @@ export default function Index({
                             </div>
                             <div>
                                 <label className={labelCls} htmlFor="badge-threshold">
-                                    သတ်မှတ်ချက်
+                                    {tp('page.threshold_label')}
                                 </label>
                                 <input
                                     id="badge-threshold"
@@ -286,7 +282,8 @@ export default function Index({
                         </div>
                         <div className="flex gap-2">
                             <button type="submit" className={btnAccentCls}>
-                                {editingId !== null ? <Save className="size-4" /> : <Plus className="size-4" />} {editingId !== null ? 'သိမ်းရန်' : 'ထည့်ရန်'}
+                                {editingId !== null ? <Save className="size-4" /> : <Plus className="size-4" />}{' '}
+                                {editingId !== null ? tp('common.save') : tp('page.add')}
                             </button>
                             {editingId !== null && (
                                 <button type="button" className={btnGhostCls} onClick={cancelEdit}>
@@ -298,7 +295,7 @@ export default function Index({
                 </SectionCard>
 
                 <div className="space-y-5">
-                    <SectionCard title="XP စံနှုန်းများ">
+                    <SectionCard title={tp('page.xp_rules')}>
                         <div className="space-y-3">
                             {rules.map((r, i) => (
                                 <div key={r.key} className="flex items-center gap-3">
@@ -316,9 +313,9 @@ export default function Index({
                             ))}
                         </div>
                         <button type="button" className={`${btnAccentCls} mt-4`} onClick={saveRules}>
-                            <Save className="size-4" /> စံနှုန်းများ သိမ်းရန်
+                            <Save className="size-4" /> {tp('page.save_rules')}
                         </button>
-                        <p className={`mt-3 text-[.8rem] ${mutedCls}`}>XP စံနှုန်း ပြောင်းရင် နောက်ပိုင်း လုပ်ဆောင်ချက်တွေမှာပဲ သက်ရောက်ပါတယ်။ ရပြီးသား XP ကို ပြန်မပြောင်းပါ။</p>
+                        <p className={`mt-3 text-[.8rem] ${mutedCls}`}>{tp('page.xp_rules_hint')}</p>
                     </SectionCard>
 
                     <LmsCard className="flex items-center gap-3.5 p-5">
@@ -326,8 +323,8 @@ export default function Index({
                             <Award className="size-5" />
                         </span>
                         <div>
-                            <p className={`font-extrabold ${inkCls}`}>Badge {badges.filter((b) => b.is_active).length} ခု ဖွင့်ထားပါတယ်</p>
-                            <p className={`mt-0.5 text-sm ${mutedCls}`}>စုစုပေါင်း {badges.length} ခု · ကျောင်းသားတွေ Leaderboard မှာ XP နဲ့ ယှဉ်ပြိုင်နိုင်ပါတယ်</p>
+                            <p className={`font-extrabold ${inkCls}`}>{tp('page.badges_enabled_count', { count: badges.filter((b) => b.is_active).length })}</p>
+                            <p className={`mt-0.5 text-sm ${mutedCls}`}>{tp('page.badges_total_hint', { count: badges.length })}</p>
                         </div>
                     </LmsCard>
                 </div>

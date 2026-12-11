@@ -1,9 +1,11 @@
 import { useForm } from '@inertiajs/react';
+import { useTranslation } from '@/lib/i18n';
 import { BackLink, Field, FormActions, FormCard, PageShell, Select, inputCls, mutedCls, statusLabel, type ClientRef, type UserRef } from '../_shared';
 
 type Props = { clients: ClientRef[]; users: UserRef[]; statuses: string[] };
 
 export default function Create({ clients, users, statuses }: Props) {
+    const { t: tp } = useTranslation();
     const form = useForm({
         client_id: '',
         title: '',
@@ -52,7 +54,7 @@ export default function Create({ clients, users, statuses }: Props) {
                     <Field label="Due date" error={form.errors.due_date}>
                         <input type="date" value={form.data.due_date} onChange={(e) => form.setData('due_date', e.target.value)} className={inputCls} />
                     </Field>
-                    <Field label="Budget (ကျပ်)" error={form.errors.budget}>
+                    <Field label={tp('page.budget_kyat')} error={form.errors.budget}>
                         <input
                             type="number"
                             min={0}

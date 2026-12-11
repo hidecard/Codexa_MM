@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { ShieldCheck, Users } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatNumber } from '@/lib/format';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 import { LmsCard, PageIntro, Pill, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 
 type RoleRow = {
@@ -13,37 +14,38 @@ type RoleRow = {
 
 type Props = { roles: RoleRow[] };
 
-const ROLE_LABEL: Record<string, string> = {
+const ROLE_LABEL: Record<string, string | TranslationKey> = {
     admin: 'Admin',
     'super-admin': 'Super Admin',
-    instructor: 'ဆရာ',
-    student: 'ကျောင်းသား',
+    instructor: 'page.instructor',
+    student: 'page.student',
     client: 'Client',
     support: 'Support',
     finance: 'Finance',
 };
 
-const ROLE_DESC: Record<string, string> = {
-    admin: 'Platform တစ်ခုလုံးကို စီမံနိုင်သည်',
-    'super-admin': 'Admin အားလုံးထက် အခွင့်အရေး ပိုများသည်',
-    instructor: 'ကိုယ်ပိုင် သင်တန်းများ ဖန်တီး၊ သင်ကြားနိုင်သည်',
-    student: 'သင်တန်းများ ဝယ်ယူ၊ လေ့လာနိုင်သည်',
-    client: 'Solutions project များကို ကြည့်ရှုနိုင်သည်',
-    support: 'Support ticket များကို ဖြေကြားနိုင်သည်',
-    finance: 'ငွေကြေးဆိုင်ရာ အချက်အလက်များကို ကြည့်ရှုနိုင်သည်',
+const ROLE_DESC: Record<string, TranslationKey> = {
+    admin: 'page.role_desc_admin',
+    'super-admin': 'page.role_desc_super_admin',
+    instructor: 'page.role_desc_instructor',
+    student: 'page.role_desc_student',
+    client: 'page.role_desc_client',
+    support: 'page.role_desc_support',
+    finance: 'page.role_desc_finance',
 };
 
 export default function Index({ roles }: Props) {
+    const { t: tp } = useTranslation();
     return (
-        <LmsShell title="Role များ" nav="admin">
-            <Head title="Role များ" />
+        <LmsShell title={tp('page.roles_label')} nav="admin">
+            <Head title={tp('page.roles_label')} />
             <PageIntro
                 eyebrow="ADMIN"
-                title="Role များ"
-                description="အသုံးပြုသူ တစ်ဦးချင်းစီရဲ့ လုပ်ပိုင်ခွင့်ကို သတ်မှတ်ထားသော role များနှင့် permission များ"
+                title={tp('page.roles_label')}
+                description={tp('page.admin_roles_intro')}
                 actions={
                     <Link href="/admin/users" className={btnGhostCls}>
-                        <Users className="size-4" /> အသုံးပြုသူများ
+                        <Users className="size-4" /> {tp('page.users_label')}
                     </Link>
                 }
             />
@@ -57,15 +59,19 @@ export default function Index({ roles }: Props) {
                                     <ShieldCheck className="size-5" />
                                 </span>
                                 <div>
-                                    <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>{ROLE_LABEL[role.name] ?? role.name}</h2>
-                                    <p className={`text-[.8rem] ${mutedCls}`}>{ROLE_DESC[role.name] ?? role.name}</p>
+                                    <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>
+                                        {ROLE_LABEL[role.name]?.startsWith('page.')
+                                            ? tp(ROLE_LABEL[role.name] as TranslationKey)
+                                            : (ROLE_LABEL[role.name] ?? role.name)}
+                                    </h2>
+                                    <p className={`text-[.8rem] ${mutedCls}`}>{ROLE_DESC[role.name] ? tp(ROLE_DESC[role.name]) : role.name}</p>
                                 </div>
                             </div>
-                            <Pill tone="teal">{formatNumber(role.users_count)} ဦး</Pill>
+                            <Pill tone="teal">{tp('page.people_count_label', { count: formatNumber(role.users_count) })}</Pill>
                         </div>
                         <div className="mt-4 flex flex-wrap gap-1.5">
                             {role.permissions.length === 0 ? (
-                                <p className={`text-[.82rem] ${mutedCls}`}>Permission မသတ်မှတ်ထားပါ။</p>
+                                <p className={`text-[.82rem] ${mutedCls}`}>{tp('page.no_permissions_set')}</p>
                             ) : (
                                 role.permissions.map((permission) => (
                                     <span
@@ -81,13 +87,13 @@ export default function Index({ roles }: Props) {
                             href={`/admin/users?role=${role.name}`}
                             className={`mt-4 inline-block text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                         >
-                            ဒီ role ရှိသူ ကြည့်ရန် →
+                            {tp('page.view_users_with_role')}
                         </Link>
                     </LmsCard>
                 ))}
             </div>
             {roles.length === 0 && (
-                <p className={`mt-6 rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm ${mutedCls}`}>Role မရှိသေးပါ။</p>
+                <p className={`mt-6 rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm ${mutedCls}`}>{tp('page.no_roles_yet')}</p>
             )}
         </LmsShell>
     );

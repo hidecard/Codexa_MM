@@ -54,7 +54,7 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
             preserveScroll: true,
             onSuccess: () => {
                 form.reset();
-                setNotice(`Coupon ${codeText} ဖန်တီးပြီးပါပြီ`);
+                setNotice(tp('page.coupon_created_notice', { code: codeText }));
             },
         });
     };
@@ -84,7 +84,7 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
         editForm.put(`/admin/academy/coupons/${editing.id}`, {
             preserveScroll: true,
             onSuccess: () => {
-                setNotice(`Coupon ${editing.code} ပြင်ဆင်ပြီးပါပြီ`);
+                setNotice(tp('page.coupon_updated_notice', { code: editing.code }));
                 setEditing(null);
             },
         });
@@ -94,21 +94,23 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
         router.post(
             `/admin/academy/coupons/${c.id}/toggle`,
             {},
-            { preserveScroll: true, onSuccess: () => setNotice(`Coupon ${c.code} ${c.active ? 'ပိတ်ပြီးပါပြီ' : 'ပြန်ဖွင့်ပြီးပါပြီ'}`) },
+            {
+                preserveScroll: true,
+                onSuccess: () => setNotice(`Coupon ${c.code} ${c.active ? tp('page.coupon_disabled_notice') : tp('page.coupon_reenabled_notice')}`),
+            },
         );
     };
     const remove = (c: CouponRow) => {
-        router.delete(`/admin/academy/coupons/${c.id}`, { preserveScroll: true, onSuccess: () => setNotice(`Coupon ${c.code} ဖျက်ပြီးပါပြီ`) });
+        router.delete(`/admin/academy/coupons/${c.id}`, {
+            preserveScroll: true,
+            onSuccess: () => setNotice(tp('page.coupon_deleted_notice', { code: c.code })),
+        });
     };
 
     return (
-        <LmsShell title="Coupon & Promotion စီမံခန့်ခွဲမှု" nav="admin">
-            <Head title="Coupon & Promotion စီမံခန့်ခွဲမှု" />
-            <PageIntro
-                eyebrow="ADMIN"
-                title="Coupon & Promotion စီမံခန့်ခွဲမှု"
-                description="လျှော့ဈေး code အသစ် ဖန်တီးရန်၊ အသုံးပြုမှု စောင့်ကြည့်ရန်နဲ့ သက်တမ်း စီမံရန် — Checkout မှာ ချက်ချင်း အသက်ဝင်ပါတယ်"
-            />
+        <LmsShell title={tp('page.manage_coupons_heading')} nav="admin">
+            <Head title={tp('page.manage_coupons_heading')} />
+            <PageIntro eyebrow="ADMIN" title={tp('page.manage_coupons_heading')} description={tp('page.admin_coupons_intro')} />
 
             {notice && (
                 <div
@@ -121,7 +123,7 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
 
             <LmsCard className="mt-6 p-5 sm:p-6">
                 <h2 className={`flex items-center gap-2 text-[1.05rem] font-extrabold ${inkCls}`}>
-                    <Plus className="size-5" /> Coupon အသစ် ဖန်တီးရန်
+                    <Plus className="size-5" /> {tp('page.create_new_coupon')}
                 </h2>
                 <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-4">
                     <div>
@@ -144,7 +146,7 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                     </div>
                     <div>
                         <label htmlFor="admin-academy-coupons-2" className={labelCls}>
-                            လျှော့ဈေး (%)
+                            {tp('page.discount_percent')}
                         </label>
                         <input
                             id="admin-academy-coupons-2"
@@ -163,7 +165,7 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                     </div>
                     <div>
                         <label htmlFor="admin-academy-coupons-3" className={labelCls}>
-                            အသုံးပြုနိုင်သည့် အများဆုံး အကြိမ်
+                            {tp('page.max_uses')}
                         </label>
                         <input
                             id="admin-academy-coupons-3"
@@ -177,7 +179,7 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                     </div>
                     <div>
                         <label htmlFor="admin-academy-coupons-4" className={labelCls}>
-                            သက်တမ်းကုန်ဆုံးရက်
+                            {tp('page.expiry_date')}
                         </label>
                         <input
                             id="admin-academy-coupons-4"
@@ -186,11 +188,11 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                             value={form.data.expires_at}
                             onChange={(e) => form.setData('expires_at', e.target.value)}
                         />
-                        <p className={`mt-1 text-xs ${mutedCls}`}>မရွေးချယ်ပါက သက်တမ်း မရှိပါ</p>
+                        <p className={`mt-1 text-xs ${mutedCls}`}>{tp('page.no_expiry_if_not_selected')}</p>
                     </div>
                     <div className="sm:col-span-4">
                         <button type="submit" className={btnAccentCls} disabled={form.processing}>
-                            Coupon ဖန်တီးရန်
+                            {tp('page.create_coupon')}
                         </button>
                     </div>
                 </form>
@@ -199,7 +201,7 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
             {editing && (
                 <LmsCard className="mt-6 p-5 sm:p-6">
                     <h2 className={`flex items-center gap-2 text-[1.05rem] font-extrabold ${inkCls}`}>
-                        <Pencil className="size-5" /> Coupon {editing.code} ပြင်ဆင်ရန်
+                        <Pencil className="size-5" /> {tp('page.edit_coupon', { code: editing.code })}
                     </h2>
                     <form onSubmit={submitEdit} className="mt-4 grid gap-3 sm:grid-cols-4">
                         <div>
@@ -221,7 +223,7 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                         </div>
                         <div>
                             <label htmlFor="admin-academy-coupons-6" className={labelCls}>
-                                လျှော့ဈေး အမျိုးအစား
+                                {tp('page.discount_type')}
                             </label>
                             <select
                                 id="admin-academy-coupons-6"
@@ -229,13 +231,13 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                                 value={editForm.data.discount_type}
                                 onChange={(e) => editForm.setData('discount_type', e.target.value as 'percent' | 'fixed')}
                             >
-                                <option value="percent">ရာခိုင်နှုန်း (%)</option>
-                                <option value="fixed">ငွေ ပမာဏ (ကျပ်)</option>
+                                <option value="percent">{tp('page.percent_option')}</option>
+                                <option value="fixed">{tp('page.fixed_amount_kyat')}</option>
                             </select>
                         </div>
                         <div>
                             <label htmlFor="admin-academy-coupons-7" className={labelCls}>
-                                {editForm.data.discount_type === 'percent' ? 'လျှော့ဈေး (%)' : 'လျှော့ဈေး (ကျပ်)'}
+                                {editForm.data.discount_type === 'percent' ? tp('page.discount_percent') : tp('page.discount_kyat')}
                             </label>
                             <input
                                 id="admin-academy-coupons-7"
@@ -255,7 +257,7 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                         </div>
                         <div>
                             <label htmlFor="admin-academy-coupons-8" className={labelCls}>
-                                အသုံးပြုနိုင်သည့် အများဆုံး အကြိမ်
+                                {tp('page.max_uses')}
                             </label>
                             <input
                                 id="admin-academy-coupons-8"
@@ -269,7 +271,7 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                         </div>
                         <div>
                             <label htmlFor="admin-academy-coupons-9" className={labelCls}>
-                                သက်တမ်းကုန်ဆုံးရက်
+                                {tp('page.expiry_date')}
                             </label>
                             <input
                                 id="admin-academy-coupons-9"
@@ -287,7 +289,7 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                                     onChange={(e) => editForm.setData('is_active', e.target.checked)}
                                     className="size-5 accent-teal-700"
                                 />
-                                အသုံးပြုရန် ဖွင့်ထားသည်
+                                {tp('page.enabled_for_use')}
                             </label>
                         </div>
                         <div className="flex flex-wrap gap-2 sm:col-span-4">
@@ -303,12 +305,12 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
             )}
 
             <p className={`mt-6 text-sm font-semibold ${mutedCls}`}>
-                Active coupon {activeCount} ခု · အသုံးပြုမှု စုစုပေါင်း {formatNumber(totalUsed)} ကြိမ်
+                {tp('page.active_coupons_usage', { active: activeCount, used: formatNumber(totalUsed) })}
             </p>
 
             {coupons.data.length === 0 ? (
                 <div className="mt-4">
-                    <EmptyBox title="Coupon မရှိတော့ပါ" description="အပေါ်က form မှာ coupon အသစ် ဖန်တီးနိုင်ပါတယ်" />
+                    <EmptyBox title={tp('page.no_coupons_left')} description={tp('page.create_coupon_hint')} />
                 </div>
             ) : (
                 <div className="mt-4 space-y-3.5">
@@ -326,10 +328,18 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                                         <span className="rounded-full bg-amber-500 px-2.5 py-1 text-[.7rem] font-extrabold text-amber-950">
                                             {c.discount_type === 'fixed' ? `-${formatKyat(c.pct)}` : `-${c.pct}%`}
                                         </span>
-                                        {c.active && !exhausted ? <Pill tone="teal">ACTIVE</Pill> : <Pill tone="slate">{exhausted ? 'အကြိမ်ပြည့်' : 'ပိတ်ထား'}</Pill>}
+                                        {c.active && !exhausted ? (
+                                            <Pill tone="teal">ACTIVE</Pill>
+                                        ) : (
+                                            <Pill tone="slate">{exhausted ? tp('page.usage_exhausted') : tp('page.closed')}</Pill>
+                                        )}
                                     </div>
                                     <p className={`mt-1 text-[.8rem] ${mutedCls}`}>
-                                        သက်တမ်း — {c.expiry} · အသုံးပြုပြီး {formatNumber(c.used)} / {c.limit === 0 ? 'အကန့်အသတ် မရှိ' : `${formatNumber(c.limit)} ကြိမ်`}
+                                        {tp('page.coupon_expiry_usage', {
+                                            expiry: c.expiry,
+                                            used: formatNumber(c.used),
+                                            limit: c.limit === 0 ? tp('page.unlimited') : tp('page.times_count', { count: formatNumber(c.limit) }),
+                                        })}
                                     </p>
                                     {c.limit > 0 && (
                                         <div className="mt-2 max-w-[260px]">
@@ -342,7 +352,7 @@ export default function Index({ coupons, stats }: { coupons: Paged<CouponRow>; s
                                         <Pencil className="size-4" /> {tp('page.edit')}
                                     </button>
                                     <button type="button" className={btnGhostCls} onClick={() => toggle(c)}>
-                                        {c.active ? 'ပိတ်ရန်' : 'ပြန်ဖွင့်ရန်'}
+                                        {c.active ? tp('page.disable_action') : tp('page.reopen_action')}
                                     </button>
                                     <button type="button" className={btnGhostCls} onClick={() => remove(c)}>
                                         <Trash2 className="size-4" /> {tp('page.delete')}

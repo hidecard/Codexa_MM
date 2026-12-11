@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Assignment;
 use App\Models\Certificate;
 use App\Models\Enrollment;
+use App\Models\Lesson;
 use App\Models\LessonProgress;
 use App\Models\LiveSession;
 use App\Models\StudentNotification;
@@ -20,8 +21,13 @@ class DashboardController extends Controller
     {
         $user = $request->user();
 
+        // Lesson totals come from a count subquery; eager-loading
+        // course.modules.lessons pulled every lesson row (incl. content)
+        // of every enrolled course just to count them.
         $enrollments = Enrollment::query()
-            ->with(['course.category', 'course.instructor:id,name', 'course.modules.lessons'])
+            ->with([
+                'course' => fn ($q) => $q->select(['id', 'title', 'slug', 'thumbnail', 'category_id', 'instructor_id'])->with(['category:id,name', 'instructor:id,name'])->withCount('lessons'),
+            ])
             ->where('student_id', $user->id)
             ->latest('enrolled_at')
             ->get();
@@ -38,18 +44,29 @@ class DashboardController extends Controller
 
         $lastProgress = LessonProgress::query()
             ->whereIn('enrollment_id', $enrollmentIds)
-            ->with('lesson')
+            ->with('lesson:id,title')
             ->latest('updated_at')
-            ->get()
+            ->get(['id', 'enrollment_id', 'lesson_id', 'updated_at'])
             ->keyBy('enrollment_id');
 
-        $cards = $enrollments->map(function (Enrollment $enrollment) use ($completedLessonCounts, $lastProgress) {
-            $totalLessons = $enrollment->course->modules->sum(fn ($m) => $m->lessons->count());
+        // First lesson per course (continue-lesson fallback for
+        // enrollments with no progress yet), one query for all courses.
+        $firstLessons = Lesson::query()
+            ->join('course_modules', 'lessons.module_id', '=', 'course_modules.id')
+            ->whereIn('course_modules.course_id', $courseIds)
+            ->orderBy('course_modules.position')
+            ->orderBy('lessons.position')
+            ->get(['lessons.id', 'lessons.title', 'course_modules.course_id'])
+            ->groupBy('course_id')
+            ->map(fn ($lessons) => $lessons->first());
+
+        $cards = $enrollments->map(function (Enrollment $enrollment) use ($completedLessonCounts, $lastProgress, $firstLessons) {
+            $totalLessons = (int) $enrollment->course->lessons_count;
             $completed = (int) ($completedLessonCounts[$enrollment->id] ?? 0);
             $progress = $totalLessons > 0 ? (int) round(($completed / $totalLessons) * 100) : 0;
             $continueLesson = optional($lastProgress->get($enrollment->id))->lesson;
             if (! $continueLesson) {
-                $continueLesson = $enrollment->course->modules->flatMap->lessons->sortBy('position')->first();
+                $continueLesson = $firstLessons->get($enrollment->course_id);
             }
 
             return [

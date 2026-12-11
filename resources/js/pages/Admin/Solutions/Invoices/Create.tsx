@@ -1,4 +1,5 @@
 import { useForm } from '@inertiajs/react';
+import { useTranslation } from '@/lib/i18n';
 import {
     BackLink,
     Field,
@@ -26,6 +27,7 @@ type QuotationRef = { id: number; quotation_number: string; client_id: number; t
 type Props = { clients: ClientRef[]; projects: ProjectRef[]; quotations: QuotationRef[] };
 
 export default function Create({ clients, projects, quotations }: Props) {
+    const { t: tp } = useTranslation();
     const form = useForm({
         client_id: '',
         project_id: '',
@@ -114,7 +116,7 @@ export default function Create({ clients, projects, quotations }: Props) {
                     <Field label="Due date" error={form.errors.due_date}>
                         <input type="date" value={form.data.due_date} onChange={(e) => form.setData('due_date', e.target.value)} className={inputCls} />
                     </Field>
-                    <Field label="Tax amount (ကျပ်)" error={form.errors.tax_amount}>
+                    <Field label={tp('page.tax_amount_kyat')} error={form.errors.tax_amount}>
                         <input
                             type="number"
                             min={0}

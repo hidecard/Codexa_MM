@@ -116,8 +116,8 @@ type EnrollmentRow = (typeof SAMPLE_ENROLLMENTS)[number];
 
 function statusPill(status: string, tp: (key: TranslationKey) => string) {
     if (status === 'completed') return <Pill tone="teal">{tp('page.completed')}</Pill>;
-    if (status === 'cancelled') return <Pill tone="rose">ဖျက်သိမ်းထား</Pill>;
-    return <Pill tone="blue">တက်ရောက်နေဆဲ</Pill>;
+    if (status === 'cancelled') return <Pill tone="rose">{tp('page.cancelled_status')}</Pill>;
+    return <Pill tone="blue">{tp('page.enrolled_status')}</Pill>;
 }
 
 export default function Index({ enrollments, filters }: { enrollments?: Paged<EnrollmentRow>; filters?: { tab?: string; q?: string } }) {
@@ -131,18 +131,18 @@ export default function Index({ enrollments, filters }: { enrollments?: Paged<En
     const filtered = list; // tab + search filter server-side
 
     return (
-        <LmsShell title="စာရင်းသွင်းမှုများ" nav="admin">
-            <Head title="စာရင်းသွင်းမှုများ" />
-            <PageIntro eyebrow="ADMIN" title="စာရင်းသွင်းမှုများ" description="ကျောင်းသားတွေရဲ့ သင်တန်း စာရင်းသွင်းမှု အားလုံး — အခြေအနေ၊ ပေးချေငွေနဲ့ ပြီးဆုံးရက် ကြည့်ရှုရန်" />
+        <LmsShell title={tp('page.enrollments_heading')} nav="admin">
+            <Head title={tp('page.enrollments_heading')} />
+            <PageIntro eyebrow="ADMIN" title={tp('page.enrollments_heading')} description={tp('page.admin_enrollments_intro')} />
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
                     <input
-                        aria-label="ကျောင်းသား / သင်တန်း ရှာရန်"
+                        aria-label={tp('page.search_student_course')}
                         type="search"
                         className={`${inputCls} pl-9`}
-                        placeholder="ကျောင်းသား / သင်တန်း ရှာရန်…"
+                        placeholder={tp('page.search_student_course_placeholder')}
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                     />
@@ -152,21 +152,21 @@ export default function Index({ enrollments, filters }: { enrollments?: Paged<En
                         {tp('page.all')}
                     </Chip>
                     <Chip active={tab === 'active'} onClick={() => setTab('active')}>
-                        တက်ရောက်နေဆဲ
+                        {tp('page.enrolled_status')}
                     </Chip>
                     <Chip active={tab === 'completed'} onClick={() => setTab('completed')}>
                         {tp('page.completed')}
                     </Chip>
                     <Chip active={tab === 'cancelled'} onClick={() => setTab('cancelled')}>
-                        ဖျက်သိမ်းထား
+                        {tp('page.cancelled_status')}
                     </Chip>
                 </div>
-                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>စာရင်းသွင်းမှု {formatNumber(filtered.length)} ခု</p>
+                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>{tp('page.enrollments_count', { count: formatNumber(filtered.length) })}</p>
             </div>
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="ကိုက်ညီတဲ့ စာရင်းသွင်းမှု မတွေ့ပါ" description={tp('page.filter_hint')} />
+                    <EmptyBox title={tp('page.no_matching_enrollment')} description={tp('page.filter_hint')} />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
@@ -179,8 +179,8 @@ export default function Index({ enrollments, filters }: { enrollments?: Paged<En
                                     {statusPill(e.status, tp)}
                                 </div>
                                 <p className={`mt-0.5 text-[.8rem] ${mutedCls}`}>
-                                    {e.course} · စာရင်းသွင်းရက် {formatDate(e.enrolled_at)}
-                                    {e.completed_at ? ` · ပြီးဆုံးရက် ${formatDate(e.completed_at)}` : ''}
+                                    {e.course} · {tp('page.enrolled_date', { date: formatDate(e.enrolled_at) })}
+                                    {e.completed_at ? ` · ${tp('page.completed_date', { date: formatDate(e.completed_at) })}` : ''}
                                 </p>
                             </div>
                             <span className={`flex items-center gap-1.5 text-[.9rem] font-extrabold ${inkCls}`}>

@@ -99,22 +99,22 @@ export default function Index({
     const filtered = list; // tab + search filter server-side
 
     return (
-        <LmsShell title="Assignment စီမံခန့်ခွဲမှု" nav="admin">
-            <Head title="Assignment စီမံခန့်ခွဲမှု" />
+        <LmsShell title={tp('page.manage_assignments_heading')} nav="admin">
+            <Head title={tp('page.manage_assignments_heading')} />
             <PageIntro
                 eyebrow="ADMIN"
-                title="Assignment စီမံခန့်ခွဲမှု"
-                description={`ကျောင်းသားတွေ တင်ထားတဲ့ assignment များကို အမှတ်ပေးရန် — စစ်ဆေးရန် စောင့်နေသော တင်သွင်းမှု ${formatNumber(pending)} ခု`}
+                title={tp('page.manage_assignments_heading')}
+                description={tp('page.admin_assignments_intro', { count: formatNumber(pending) })}
             />
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
                     <input
-                        aria-label="Assignment ရှာရန်"
+                        aria-label={tp('page.search_assignments')}
                         type="search"
                         className={`${inputCls} pl-9`}
-                        placeholder="Assignment ရှာရန်…"
+                        placeholder={tp('page.search_assignments_placeholder')}
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                     />
@@ -124,7 +124,7 @@ export default function Index({
                         {tp('page.all')}
                     </Chip>
                     <Chip active={tab === 'open'} onClick={() => setTab('open')}>
-                        ဖွင့်ထားဆဲ
+                        {tp('page.open_status')}
                     </Chip>
                     <Chip active={tab === 'closed'} onClick={() => setTab('closed')}>
                         {tp('page.closed')}
@@ -134,7 +134,7 @@ export default function Index({
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title="တင်သွင်းမှု မရှိတော့ပါ" description="ကျောင်းသားတွေ assignment တင်ရင် ဒီမှာ ပေါ်လာပါမယ်" />
+                    <EmptyBox title={tp('page.no_submissions_left')} description={tp('page.submissions_appear_here')} />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
@@ -146,15 +146,18 @@ export default function Index({
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold leading-snug ${inkCls}`}>{a.title}</p>
-                                    {a.status === 'open' ? <Pill tone="teal">ဖွင့်ထားဆဲ</Pill> : <Pill tone="slate">{tp('page.closed')}</Pill>}
+                                    {a.status === 'open' ? <Pill tone="teal">{tp('page.open_status')}</Pill> : <Pill tone="slate">{tp('page.closed')}</Pill>}
                                 </div>
                                 <p className={`mt-1 text-[.8rem] ${mutedCls}`}>
-                                    {a.course} · {a.instructor} · အမှတ်ပြည့် {a.max_score} · နောက်ဆုံးရက် {formatDate(a.due_at)}
+                                    {a.course} · {a.instructor} · {tp('page.assignment_meta', { max: a.max_score, date: formatDate(a.due_at) })}
                                 </p>
                                 <p className={`mt-1 text-[.84rem] font-bold ${inkCls}`}>
-                                    တင်သွင်းမှု {a.submissions} ခု · အမှတ်ပေးပြီး {a.graded} ခု
+                                    {tp('page.submissions_graded_count', { submissions: a.submissions, graded: a.graded })}
                                     {a.submissions - a.graded > 0 && (
-                                        <span className="text-amber-600 dark:text-amber-300"> · စစ်ဆေးရန် {a.submissions - a.graded} ခု</span>
+                                        <span className="text-amber-600 dark:text-amber-300">
+                                            {' '}
+                                            · {tp('page.to_review_count', { count: a.submissions - a.graded })}
+                                        </span>
                                     )}
                                 </p>
                             </div>

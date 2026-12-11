@@ -11,7 +11,7 @@ type Project = {
     start_date?: string | null;
     due_date?: string | null;
     budget?: string | number | null;
-    milestones?: { id: number; title: string; status: string }[];
+    milestones_count?: number;
 };
 
 type Paginator<T> = { data: T[]; total: number; current_page: number; last_page: number };
@@ -78,7 +78,7 @@ export default function Index({ projects, filters = {} }: Props) {
                                     </div>
                                 </div>
                                 <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-                                    <span className="text-sm text-slate-500">{project.milestones?.length ?? 0} milestones loaded</span>
+                                    <span className="text-sm text-slate-500">{project.milestones_count ?? 0} milestones</span>
                                     <Link
                                         href={`/client/projects/${project.id}`}
                                         className="text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"

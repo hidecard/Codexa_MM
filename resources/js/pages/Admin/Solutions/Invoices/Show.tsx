@@ -223,7 +223,7 @@ export default function Show({ invoice, statuses }: Props) {
                         });
                     }}
                 >
-                    <Field label="Amount (ကျပ်)" error={payment.errors.amount}>
+                    <Field label={tp('page.amount_kyat')} error={payment.errors.amount}>
                         <input
                             type="number"
                             min={0}
@@ -276,7 +276,7 @@ export default function Show({ invoice, statuses }: Props) {
                     <Field label="Due date" error={edit.errors.due_date}>
                         <input type="date" value={edit.data.due_date} onChange={(e) => edit.setData('due_date', e.target.value)} className={inputCls} />
                     </Field>
-                    <Field label="Subtotal (ကျပ်)" error={edit.errors.subtotal}>
+                    <Field label={tp('page.subtotal_kyat')} error={edit.errors.subtotal}>
                         <input
                             type="number"
                             min={0}
@@ -286,7 +286,7 @@ export default function Show({ invoice, statuses }: Props) {
                             className={inputCls}
                         />
                     </Field>
-                    <Field label="Tax amount (ကျပ်)" error={edit.errors.tax_amount}>
+                    <Field label={tp('page.tax_amount_kyat')} error={edit.errors.tax_amount}>
                         <input
                             type="number"
                             min={0}
@@ -296,7 +296,7 @@ export default function Show({ invoice, statuses }: Props) {
                             className={inputCls}
                         />
                     </Field>
-                    <Field label="Total (ကျပ်)" error={edit.errors.total}>
+                    <Field label={tp('page.total_kyat')} error={edit.errors.total}>
                         <input
                             type="number"
                             min={0}
