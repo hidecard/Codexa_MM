@@ -2,8 +2,8 @@
 
 namespace App\Notifications;
 
-use App\Models\Project;
 use App\Models\NotificationPreference;
+use App\Models\Project;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;

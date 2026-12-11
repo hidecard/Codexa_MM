@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,7 +12,9 @@ class EmailCampaign extends Model
     use HasFactory;
 
     public const STATUS_DRAFT = 'draft';
+
     public const STATUS_SCHEDULED = 'scheduled';
+
     public const STATUS_SENT = 'sent';
 
     public const STATUSES = [
@@ -53,9 +56,9 @@ class EmailCampaign extends Model
      * 'all' covers students and instructors; an unknown/empty audience
      * defaults to active students.
      *
-     * @return \Illuminate\Database\Eloquent\Builder<User>
+     * @return Builder<User>
      */
-    public static function audienceQuery(string $audience): \Illuminate\Database\Eloquent\Builder
+    public static function audienceQuery(string $audience): Builder
     {
         $roles = match ($audience) {
             'all' => ['student', 'instructor'],

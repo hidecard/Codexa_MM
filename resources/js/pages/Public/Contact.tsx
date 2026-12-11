@@ -25,7 +25,7 @@ export default function Contact() {
             <Head title={tp('page.contact')} />
             <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
                 <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{tp('page.contact')}</h1>
-                <p className="mt-1 max-w-2xl text-sm text-[#5a6a8a] dark:text-[#97a6c6]">မေးခွန်း၊ အကြံပြုချက်၊ သင်တန်း အဖွဲ့လိုက် ဝယ်ယူမှု — ဘာပဲ ဖြစ်ဖြစ် ကျွန်ုပ်တို့ ထံ ဆက်သွယ်နိုင်ပါတယ်</p>
+                <p className="mt-1 max-w-2xl text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.contact_intro')}</p>
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-3">
                     <Card>
@@ -38,7 +38,7 @@ export default function Contact() {
                                 <a href="mailto:support@codexamm.com" className="mt-0.5 block text-sm font-semibold text-teal-700 dark:text-teal-300">
                                     support@codexamm.com
                                 </a>
-                                <p className="mt-1 text-xs leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">ရုံးချိန် အတွင်း 24 နာရီအတွင်း ပြန်ကြားပေးပါတယ်</p>
+                                <p className="mt-1 text-xs leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.reply_within_24h')}</p>
                             </div>
                         </CardContent>
                     </Card>
@@ -48,12 +48,12 @@ export default function Contact() {
                                 <Phone className="size-5" />
                             </span>
                             <div>
-                                <h2 className="font-extrabold">ဖုန်း / Viber</h2>
+                                <h2 className="font-extrabold">{tp('page.phone_viber')}</h2>
                                 <a href="tel:+959771234567" className="mt-0.5 block text-sm font-semibold text-teal-700 dark:text-teal-300">
                                     09 771 234 567
                                 </a>
                                 <p className="mt-1 flex items-center gap-1 text-xs leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">
-                                    <Clock3 className="size-3.5" /> တနင်္လာ–စနေ · မနက် 9:00 – ညနေ 5:00
+                                    <Clock3 className="size-3.5" /> {tp('page.office_hours')}
                                 </p>
                             </div>
                         </CardContent>
@@ -64,9 +64,9 @@ export default function Contact() {
                                 <MapPin className="size-5" />
                             </span>
                             <div>
-                                <h2 className="font-extrabold">ရုံး လိပ်စာ</h2>
+                                <h2 className="font-extrabold">{tp('page.office_address_label')}</h2>
                                 <p className="mt-0.5 text-sm font-semibold">အမှတ် ၁၂၃၊ ပြည်လမ်း၊ ကမာရွတ် မြို့နယ်၊ ရန်ကုန်</p>
-                                <p className="mt-1 text-xs leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">လာရောက် ဆွေးနွေးချင်ရင် ကြိုတင် appointment ယူပါ</p>
+                                <p className="mt-1 text-xs leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.book_appointment')}</p>
                             </div>
                         </CardContent>
                     </Card>
@@ -75,7 +75,7 @@ export default function Contact() {
                 <div className="mt-8 grid gap-8 lg:grid-cols-2">
                     <Card>
                         <CardContent className="p-6 sm:p-8">
-                            <h2 className="text-xl font-extrabold">Message ပို့ရန်</h2>
+                            <h2 className="text-xl font-extrabold">{tp('page.send_message')}</h2>
                             {props.flash?.success && (
                                 <div
                                     className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200"
@@ -117,7 +117,7 @@ export default function Contact() {
                                     />
                                 </div>
                                 <Input
-                                    label="ဖုန်း (မထည့်လဲ ရပါတယ်)"
+                                    label={tp('page.phone_optional')}
                                     name="phone"
                                     autoComplete="tel"
                                     value={form.data.phone}
@@ -126,7 +126,7 @@ export default function Contact() {
                                 />
                                 <div>
                                     <label htmlFor="topic" className="mb-1.5 block text-sm font-medium">
-                                        ခေါင်းစဉ် အမျိုးအစား
+                                        {tp('page.subject_category')}
                                     </label>
                                     <select
                                         id="topic"
@@ -162,13 +162,13 @@ export default function Contact() {
                                         value={form.data.message}
                                         onChange={(e) => form.setData('message', e.target.value)}
                                         className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-slate-700 dark:bg-slate-900"
-                                        placeholder="သင့် မေးခွန်း သို့မဟုတ် အကြံပြုချက်ကို ရေးပါ…"
+                                        placeholder={tp('page.message_placeholder')}
                                         aria-invalid={Boolean(form.errors.message)}
                                     />
                                     {form.errors.message && <p className="mt-1.5 text-sm text-rose-600">{form.errors.message}</p>}
                                 </div>
                                 <Button type="submit" disabled={form.processing}>
-                                    {form.processing ? 'ပို့နေပါတယ်…' : 'Message ပို့ရန်'}
+                                    {form.processing ? tp('page.sending') : tp('page.send_message')}
                                 </Button>
                             </form>
                         </CardContent>
@@ -176,17 +176,17 @@ export default function Contact() {
                     <div className="space-y-6">
                         <Card>
                             <CardContent className="p-6">
-                                <h2 className="font-extrabold">မြန်ဆန်တဲ့ အကူအညီ</h2>
+                                <h2 className="font-extrabold">{tp('page.quick_help')}</h2>
                                 <p className="mt-2 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">
                                     အကောင့် ဝင်မရတာ၊ video ကြည့်မရတာ စတဲ့ အရေးပေါ် ကိစ္စတွေအတွက် Help page က Support Ticket က ပိုမြန်ပါတယ်။ ပို့လိုက်တဲ့ message တွေက Admin ဘက် Support
                                     Tickets ထဲ ရောက်သွားပြီး အဖွဲ့က အဲဒီကနေ ပြန်ကြားပေးပါတယ်။
                                 </p>
                                 <div className="mt-4 flex flex-wrap gap-3">
                                     <Link href="/faq" className="text-sm font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-300">
-                                        အကူအညီ & FAQ သို့ →
+                                        {tp('page.help_faq_link')}
                                     </Link>
                                     <Link href="/student/messages" className="text-sm font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-300">
-                                        ဆရာထံ Message ပို့ရန် →
+                                        {tp('page.message_instructor_link')}
                                     </Link>
                                 </div>
                             </CardContent>
@@ -194,13 +194,13 @@ export default function Contact() {
                         <Card>
                             <CardContent className="p-6">
                                 <h2 className="font-extrabold">{tp('page.view_courses')}</h2>
-                                <p className="mt-2 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">စာရင်းသွင်းဖို့ အဆင်သင့်ဖြစ်ပြီလား?</p>
+                                <p className="mt-2 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.ready_to_enroll')}</p>
                                 <div className="mt-4 flex flex-wrap gap-3">
                                     <Link href="/courses" className="text-sm font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-300">
-                                        သင်တန်းများ ကြည့်ရန် →
+                                        {tp('page.view_courses_arrow')}
                                     </Link>
                                     <Link href="/services" className="text-sm font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-300">
-                                        ဝန်ဆောင်မှုများ →
+                                        {tp('page.services_arrow')}
                                     </Link>
                                 </div>
                             </CardContent>

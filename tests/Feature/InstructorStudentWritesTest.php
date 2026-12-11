@@ -202,7 +202,7 @@ test('instructor review list hides hidden reviews and reply is scoped to own cou
 
     $this->actingAs($instructor)->get('/instructor/reviews')
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->has('reviews', 1));
+        ->assertInertia(fn (Assert $page) => $page->has('reviews.data', 1));
 
     $this->actingAs($instructor)
         ->post("/instructor/reviews/{$foreign->id}/reply", ['reply' => 'Nope'])
@@ -321,7 +321,7 @@ test('student cannot touch another student notes', function () {
 
     $this->actingAs($student)->get('/student/notes')
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->has('notes', 0));
+        ->assertInertia(fn (Assert $page) => $page->has('notes.data', 0));
 });
 
 // --- Student refund requests ---

@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ImportHistory extends Model
 {
     public const STATUS_COMPLETED = 'completed';
+
     public const STATUS_PARTIAL = 'partial';
+
     public const STATUS_FAILED = 'failed';
 
     public const STATUSES = [

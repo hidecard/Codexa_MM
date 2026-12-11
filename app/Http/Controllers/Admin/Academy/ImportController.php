@@ -105,6 +105,7 @@ class ImportController extends Controller
             if ($row['title'] === '') {
                 $skipped++;
                 $errors[] = 'လိုင်း '.$row['line'].': ခေါင်းစဉ် မပါပါ';
+
                 continue;
             }
 
@@ -184,6 +185,7 @@ class ImportController extends Controller
                 $lower = array_map(fn ($v) => Str::lower($v), $fields);
                 if (in_array('title', $lower, true)) {
                     $columns = $lower;
+
                     continue;
                 }
                 $columns = ['title', 'category', 'price', 'level'];
@@ -194,6 +196,7 @@ class ImportController extends Controller
 
             if ($row['error'] !== null) {
                 $errors[] = $row['error'];
+
                 continue;
             }
 

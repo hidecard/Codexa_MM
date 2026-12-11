@@ -17,7 +17,6 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RolesAndPermissionsSeeder::class,
             ServiceCatalogSeeder::class,
-            PublicContentSeeder::class,
             BadgeSeeder::class,
         ]);
 
@@ -31,5 +30,12 @@ class DatabaseSeeder extends Seeder
                 LearningPathSeeder::class,
             ]);
         }
+
+        // Public content last: sample blog posts need an author user,
+        // which only exists after UserSeeder (demo environments). In
+        // production the seeder skips posts when no user exists yet.
+        $this->call([
+            PublicContentSeeder::class,
+        ]);
     }
 }

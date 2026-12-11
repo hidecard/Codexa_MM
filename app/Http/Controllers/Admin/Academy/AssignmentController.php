@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Academy;
 
 use App\Http\Controllers\Controller;
 use App\Models\Assignment;
+use App\Models\Submission;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -17,7 +18,7 @@ class AssignmentController extends Controller
         $like = '%'.addcslashes($q, '%_\\').'%';
 
         // Ungraded submissions across every assignment (was page-derived).
-        $pending = \App\Models\Submission::query()
+        $pending = Submission::query()
             ->whereNotIn('status', ['graded', 'returned'])
             ->count();
 

@@ -45,34 +45,34 @@ export default function About({ instructors: apiInstructors, stats }: Props) {
             icon: Users,
             tint: 'bg-teal-500/10 text-teal-600 dark:text-teal-300',
             value: `${formatCount(stats?.students && stats.students > 0 ? stats.students : totalStudents)}+`,
-            label: 'သင်တန်း တက်ရောက်မှု စုစုပေါင်း',
+            label: tp('page.total_enrollments'),
         },
         {
             icon: BookOpen,
             tint: 'bg-sky-500/10 text-sky-600 dark:text-sky-300',
-            value: `${stats?.courses && stats.courses > 0 ? stats.courses : SAMPLE_COURSES.length} ခု`,
-            label: 'ဖွင့်လှစ်ထားသော သင်တန်းများ',
+            value: tp('page.items_count', { count: stats?.courses && stats.courses > 0 ? stats.courses : SAMPLE_COURSES.length }),
+            label: tp('page.published_courses_label'),
         },
         {
             icon: Users,
             tint: 'bg-purple-500/10 text-purple-600 dark:text-purple-300',
-            value: `${stats?.instructors && stats.instructors > 0 ? stats.instructors : SAMPLE_INSTRUCTORS.length} ဦး`,
-            label: 'အတွေ့အကြုံရှိ ဆရာ/ဆရာမများ',
+            value: tp('page.people_count', { count: stats?.instructors && stats.instructors > 0 ? stats.instructors : SAMPLE_INSTRUCTORS.length }),
+            label: tp('page.experienced_instructors'),
         },
         {
             icon: Star,
             tint: 'bg-amber-500/10 text-amber-600 dark:text-amber-300',
             value: (stats?.rating ?? avgRating).toFixed(1),
-            label: 'ကျောင်းသား ပျမ်းမျှ အဆင့်သတ်မှတ်ချက်',
+            label: tp('page.student_average_rating'),
         },
     ];
 
     return (
         <PublicLayout>
-            <Head title="ကျွန်ုပ်တို့ အကြောင်း" />
+            <Head title={tp('page.about_us')} />
             <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
                 <div className="max-w-3xl">
-                    <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Codexa MM အကြောင်း</h1>
+                    <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{tp('page.about_codexa')}</h1>
                     <p className="mt-2 text-base leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">
                         မြန်မာ ကျောင်းသားတိုင်း နိုင်ငံတကာ အဆင့်မီ နည်းပညာ ပညာရေးကို မြန်မာဘာသာနဲ့ သင်ယူနိုင်ဖို့ ရည်ရွယ်ပါတယ်
                     </p>
@@ -91,7 +91,7 @@ export default function About({ instructors: apiInstructors, stats }: Props) {
                 </div>
 
                 <section className="mt-10 rounded-2xl bg-white p-6 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:p-8">
-                    <h2 className="text-xl font-extrabold">ကျွန်ုပ်တို့၏ ရည်မှန်းချက်</h2>
+                    <h2 className="text-xl font-extrabold">{tp('page.our_mission')}</h2>
                     <p className="mt-3 leading-7 text-[#5a6a8a] dark:text-[#97a6c6]">
                         Codexa MM ကို 2024 မှာ ရန်ကုန်က developer တစ်စုက စတင် တည်ထောင်ခဲ့ပါတယ်။ အင်္ဂလိပ်စာ အခက်အခဲကြောင့် programming သင်ယူဖို့ နောက်ကျနေတဲ့ မြန်မာ လူငယ်တွေ အတွက် လက်တွေ့ project
                         အခြေပြု၊ မြန်မာလို ရှင်းပြတဲ့ သင်တန်းတွေ ဈေးနှုန်း သင့်တင့်စွာ ပေးနိုင်ဖို့ ဖြစ်ပါတယ်။ သင်ခန်းစာတိုင်းမှာ လက်တွေ့ လေ့ကျင့်ခန်း၊ assignment နဲ့ ဆရာရဲ့ feedback ပါဝင်ပြီး သင်တန်း ပြီးရင်
@@ -111,7 +111,7 @@ export default function About({ instructors: apiInstructors, stats }: Props) {
                 </section>
 
                 <section className="mt-10">
-                    <h2 className="text-xl font-extrabold">ခရီးစဉ် မှတ်တိုင်များ</h2>
+                    <h2 className="text-xl font-extrabold">{tp('page.journey_milestones')}</h2>
                     <div className="mt-5 space-y-4">
                         {milestones.map((m) => (
                             <div key={m.year} className="flex gap-4 rounded-2xl bg-white p-5 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
@@ -127,9 +127,9 @@ export default function About({ instructors: apiInstructors, stats }: Props) {
 
                 <section className="mt-10">
                     <div className="flex flex-wrap items-end justify-between gap-3">
-                        <h2 className="text-xl font-extrabold">သင်ကြားရေး အဖွဲ့</h2>
+                        <h2 className="text-xl font-extrabold">{tp('page.teaching_team')}</h2>
                         <Link href="/instructors" className="text-sm font-bold text-teal-700 dark:text-teal-300">
-                            ဆရာ အားလုံး ကြည့်ရန်
+                            {tp('page.view_all_instructors')}
                         </Link>
                     </div>
                     <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -148,7 +148,7 @@ export default function About({ instructors: apiInstructors, stats }: Props) {
                                       <div className="min-w-0 flex-1">
                                           <p className="truncate font-extrabold">{ins.name}</p>
                                           <p className="text-xs text-[#5a6a8a] dark:text-[#97a6c6]">
-                                              {ins.role} · သင်တန်း {ins.courses} ခု
+                                              {ins.role} · {tp('page.courses_count', { count: ins.courses })}
                                           </p>
                                       </div>
                                       <Link
@@ -175,7 +175,7 @@ export default function About({ instructors: apiInstructors, stats }: Props) {
                                           <div className="min-w-0 flex-1">
                                               <p className="truncate font-extrabold">{ins.name}</p>
                                               <p className="text-xs text-[#5a6a8a] dark:text-[#97a6c6]">
-                                                  {info.role} · သင်တန်း {ins.courses_count ?? 0} ခု
+                                                  {info.role} · {tp('page.courses_count', { count: ins.courses_count ?? 0 })}
                                               </p>
                                           </div>
                                           <Link
@@ -191,7 +191,7 @@ export default function About({ instructors: apiInstructors, stats }: Props) {
                 </section>
 
                 <section className="mt-10 rounded-2xl p-6 text-center text-white sm:p-8" style={{ background: 'linear-gradient(150deg,#0b2a4a,#07332e)' }}>
-                    <h2 className="text-xl font-extrabold">ကျွန်ုပ်တို့နဲ့ အတူ သင်ယူဖို့ အဆင်သင့်လား?</h2>
+                    <h2 className="text-xl font-extrabold">{tp('page.ready_to_learn_with_us')}</h2>
                     <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-teal-100/85">သင်တန်းတွေ ကြည့်ပြီး ဒီနေ့ပဲ စတင်လိုက်ပါ — အကောင့် ဖွင့်တာ အခမဲ့ပါ။</p>
                     <div className="mt-5 flex flex-wrap justify-center gap-3">
                         <Link href="/courses" className="rounded-xl bg-white px-6 py-3 text-sm font-bold text-teal-900 transition hover:bg-teal-50">

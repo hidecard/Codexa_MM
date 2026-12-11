@@ -73,6 +73,9 @@ test('login returns a sanctum token in the envelope and rejects bad credentials'
         ->assertJsonPath('data.id', $student->id);
 
     $this->withToken($token)->postJson('/api/v1/auth/logout')->assertOk();
+    // The in-process test app caches the resolved guard user; a real
+    // follow-up request re-resolves the (now deleted) token and 401s.
+    $this->app['auth']->forgetGuards();
     $this->withToken($token)->getJson('/api/v1/me')
         ->assertStatus(401)
         ->assertJsonPath('error.code', 'unauthenticated');

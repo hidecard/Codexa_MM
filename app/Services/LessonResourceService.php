@@ -5,8 +5,8 @@ namespace App\Services;
 use App\Models\CourseModule;
 use App\Models\Lesson;
 use App\Models\LessonResource;
-use Illuminate\Http\UploadedFile;
 use App\Support\DownloadName;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
 /**

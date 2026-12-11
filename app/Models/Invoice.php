@@ -23,7 +23,6 @@ class Invoice extends Model
         ];
     }
 
-
     public function scopeFilter(Builder $query, array $filters): Builder
     {
         if (! empty($filters['status']) && $filters['status'] !== 'all') {

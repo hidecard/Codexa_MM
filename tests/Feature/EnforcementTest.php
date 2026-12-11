@@ -5,13 +5,19 @@
 // roles, announcement fields, settings export, certificate print view,
 // student Q&A ask, coupon edit, cart, public review form.
 
+use App\Models\Certificate;
+use App\Models\CertificateVerification;
+use App\Models\Coupon;
 use App\Models\Course;
 use App\Models\CourseAnnouncement;
+use App\Models\CourseModule;
 use App\Models\CoursePayment;
 use App\Models\CourseQuestion;
 use App\Models\CourseReview;
 use App\Models\Enrollment;
+use App\Models\Lesson;
 use App\Models\Order;
+use App\Models\Payout;
 use App\Models\Setting;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -239,7 +245,7 @@ test('pending order payments do not count toward payout balance', function () {
 
 test('an admin can edit a coupon and the index exposes edit fields', function () {
     $admin = enfMakeUser('admin');
-    $coupon = \App\Models\Coupon::create([
+    $coupon = Coupon::create([
         'code' => 'SAVE10',
         'discount_type' => 'percent',
         'discount_value' => 10,
@@ -250,9 +256,9 @@ test('an admin can edit a coupon and the index exposes edit fields', function ()
     $this->actingAs($admin)->get('/admin/academy/coupons')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->where('coupons.0.code', 'SAVE10')
-            ->where('coupons.0.discount_type', 'percent')
-            ->has('coupons.0.expires_at'));
+            ->where('coupons.data.0.code', 'SAVE10')
+            ->where('coupons.data.0.discount_type', 'percent')
+            ->has('coupons.data.0.expires_at'));
 
     $this->actingAs($admin)
         ->put("/admin/academy/coupons/{$coupon->id}", [
@@ -376,12 +382,12 @@ test('a student can open the print view for their own certificate', function () 
         'status' => 'completed',
     ]);
 
-    $certificate = \App\Models\Certificate::create([
+    $certificate = Certificate::create([
         'enrollment_id' => $enrollment->id,
         'certificate_number' => 'CERT-TEST-001',
         'issued_at' => now(),
     ]);
-    \App\Models\CertificateVerification::create([
+    CertificateVerification::create([
         'certificate_id' => $certificate->id,
         'verification_code' => 'VERIFY-TEST-001',
     ]);
@@ -426,15 +432,15 @@ test('a non-admin cannot download the settings backup', function () {
 
 // --- Student Q&A ask in the lesson player ---
 
-function enfMakeLesson(Course $course): \App\Models\Lesson
+function enfMakeLesson(Course $course): Lesson
 {
-    $module = \App\Models\CourseModule::query()->create([
+    $module = CourseModule::query()->create([
         'course_id' => $course->id,
         'title' => 'Module 1',
         'position' => 1,
     ]);
 
-    return \App\Models\Lesson::query()->create([
+    return Lesson::query()->create([
         'module_id' => $module->id,
         'title' => 'Lesson 1',
         'content' => 'Hello',
@@ -517,7 +523,7 @@ test('support staff can enter general admin areas but not admin-only ones', func
     $this->actingAs($support)->get('/admin/academy/system')->assertForbidden();
 
     // Admin-only: payout decisions.
-    $payout = \App\Models\Payout::create([
+    $payout = Payout::create([
         'instructor_id' => enfMakeUser('instructor')->id,
         'amount' => 10000,
         'method' => 'kbzpay',

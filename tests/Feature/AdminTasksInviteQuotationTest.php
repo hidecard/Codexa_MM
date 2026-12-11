@@ -61,7 +61,10 @@ test('staff invite link is single-use and cannot reset the password twice', func
     expect($invited->invite_token_hash)->not->toBeNull()
         ->and($invited->invite_accepted_at)->toBeNull();
 
-    // First use sets the password.
+    // First use sets the password. The invitee opens the link as a
+    // guest, so drop the admin session first (accept routes are
+    // guest-only and would bounce an authenticated admin home).
+    auth()->logout();
     $this->post($setupUrl, [
         'password' => 'First-Password-123',
         'password_confirmation' => 'First-Password-123',

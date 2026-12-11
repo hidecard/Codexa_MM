@@ -1,11 +1,6 @@
 <?php
 
 use App\Http\Controllers\Admin\Academy\AnnouncementController as AcademyAnnouncementController;
-use App\Http\Controllers\Admin\ActivityLogController as AdminActivityLogController;
-use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Admin\OverviewController as AdminOverviewController;
-use App\Http\Controllers\Admin\ReportController as AdminReportController;
-use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\Academy\AssignmentController as AcademyAssignmentController;
 use App\Http\Controllers\Admin\Academy\CategoryController as AcademyCategoryController;
 use App\Http\Controllers\Admin\Academy\CertificateController as AcademyCertificateController;
@@ -19,16 +14,21 @@ use App\Http\Controllers\Admin\Academy\RefundController as AcademyRefundControll
 use App\Http\Controllers\Admin\Academy\ReviewController as AcademyReviewController;
 use App\Http\Controllers\Admin\Academy\StudentController as AcademyStudentController;
 use App\Http\Controllers\Admin\Academy\TicketController as AcademyTicketController;
+use App\Http\Controllers\Admin\ActivityLogController as AdminActivityLogController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\OverviewController as AdminOverviewController;
+use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\Admin\Solutions\ClientController;
 use App\Http\Controllers\Admin\Solutions\InvoiceController;
 use App\Http\Controllers\Admin\Solutions\LeadController;
 use App\Http\Controllers\Admin\Solutions\MilestoneController;
-use App\Http\Controllers\Client\TaskCommentController;
 use App\Http\Controllers\Admin\Solutions\ProjectController;
 use App\Http\Controllers\Admin\Solutions\QuotationController;
 use App\Http\Controllers\Admin\Solutions\ServiceCategoryController;
 use App\Http\Controllers\Admin\Solutions\ServiceController;
 use App\Http\Controllers\Admin\Solutions\TaskController as AdminTaskController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Client\TaskCommentController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified', 'admin.access'])->prefix('admin')->name('admin.')->group(function () {

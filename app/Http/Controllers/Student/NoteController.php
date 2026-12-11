@@ -7,6 +7,7 @@ use App\Models\Enrollment;
 use App\Models\StudentNote;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -59,7 +60,7 @@ class NoteController extends Controller
             'courses' => $courses,
             'filters' => ['course_id' => $courseFilter ?: null, 'q' => $q],
             'courseCount' => StudentNote::query()->where('student_id', $user->id)->distinct()->count('course_id'),
-            'lastDate' => $lastNoteAt ? \Illuminate\Support\Carbon::parse($lastNoteAt)->toDateString() : null,
+            'lastDate' => $lastNoteAt ? Carbon::parse($lastNoteAt)->toDateString() : null,
         ]);
     }
 

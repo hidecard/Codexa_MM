@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
-use App\Models\Enrollment;
 use App\Models\Submission;
 use Illuminate\Http\Request;
 use Inertia\Inertia;

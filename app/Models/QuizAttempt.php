@@ -38,6 +38,6 @@ class QuizAttempt extends Model
 
     public function answers(): HasMany
     {
-        return $this->hasMany(QuizAnswer::class);
+        return $this->hasMany(QuizAnswer::class, 'attempt_id');
     }
 }

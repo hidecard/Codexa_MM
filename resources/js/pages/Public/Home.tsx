@@ -229,7 +229,7 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                     className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl px-4 py-3 text-white"
                     style={{ background: 'linear-gradient(120deg,#0b2a4a,#075e52)' }}
                 >
-                    <span className="flex-none rounded-full bg-amber-400 px-3 py-1 text-xs font-extrabold text-amber-950">ပရိုမိုးရှင်း</span>
+                    <span className="flex-none rounded-full bg-amber-400 px-3 py-1 text-xs font-extrabold text-amber-950">{tp('page.promotion')}</span>
                     <p className="min-w-[220px] flex-1 text-sm font-semibold">
                         {landing?.promo ?? (
                             <>
@@ -273,7 +273,7 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                 href="/register"
                                 className="rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#0d1730] ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:text-white dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                             >
-                                အခမဲ့ အကောင့် ဖွင့်ရန်
+                                {tp('page.create_free_account')}
                             </Link>
                         </div>
                         <div className="mt-6 flex items-center gap-3">
@@ -300,10 +300,10 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                         </div>
                         <div className="mt-7 grid max-w-[480px] grid-cols-2 gap-3">
                             {[
-                                { value: `${displayStats.courses}+`, label: 'လက်တွေ့ သင်တန်းများ' },
-                                { value: `${formatCount(displayStats.students)}+`, label: 'သင်ယူနေသော ကျောင်းသားများ' },
-                                { value: `${displayStats.instructors}`, label: 'အတွေ့အကြုံရှိ ဆရာ/ဆရာမများ' },
-                                { value: displayStats.rating.toFixed(1), label: 'ပျမ်းမျှ သင်တန်း rating' },
+                                { value: `${displayStats.courses}+`, label: tp('page.practical_courses') },
+                                { value: `${formatCount(displayStats.students)}+`, label: tp('page.students_learning') },
+                                { value: `${displayStats.instructors}`, label: tp('page.experienced_instructors') },
+                                { value: displayStats.rating.toFixed(1), label: tp('page.average_course_rating') },
                             ].map((s) => (
                                 <div key={s.label} className="rounded-2xl bg-white p-3.5 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
                                     <p className="text-xl font-extrabold leading-none">{s.value}</p>
@@ -389,7 +389,7 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                     href={`/courses/${preview.slug}`}
                                     className="mt-2 block rounded-xl bg-teal-600 py-2.5 text-center text-sm font-bold text-white transition hover:bg-teal-700"
                                 >
-                                    ဆက်လက် သင်ယူရန်
+                                    {tp('page.continue_learning_label')}
                                 </Link>
                             </div>
                             <div className="absolute -bottom-4 left-2 z-10 hidden max-w-[300px] items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:flex">
@@ -415,11 +415,11 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                 <section className="mt-14">
                     <div className="flex flex-wrap items-end justify-between gap-3">
                         <div>
-                            <h2 className="text-2xl font-extrabold tracking-tight">နယ်ပယ်အလိုက် သင်တန်းများ</h2>
-                            <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">ကိုယ် စိတ်ဝင်စားတဲ့ လမ်းကြောင်းကို ရွေးပြီး စတင်လိုက်ပါ</p>
+                            <h2 className="text-2xl font-extrabold tracking-tight">{tp('page.courses_by_field')}</h2>
+                            <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.choose_your_path')}</p>
                         </div>
                         <Link href="/courses" className="text-sm font-bold text-teal-700 dark:text-teal-300">
-                            သင်တန်း အားလုံး ကြည့်ရန်
+                            {tp('page.view_all_courses')}
                         </Link>
                     </div>
                     <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -439,9 +439,10 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                     </span>
                                     <p className="mt-3 text-sm font-extrabold leading-snug">{c.name}</p>
                                     <p className="mt-1 text-xs text-[#5a6a8a] dark:text-[#97a6c6]">
-                                        သင်တန်း {c.count} ခု{c.students > 0 ? ` · ကျောင်းသား ${formatCount(c.students)}` : ''}
+                                        {tp('page.courses_count', { count: c.count })}
+                                        {c.students > 0 ? ` · ${tp('page.students_count', { count: formatCount(c.students) })}` : ''}
                                     </p>
-                                    <p className="mt-2.5 text-xs font-extrabold text-teal-700 dark:text-teal-300">ကြည့်ရန် →</p>
+                                    <p className="mt-2.5 text-xs font-extrabold text-teal-700 dark:text-teal-300">{tp('page.view')} →</p>
                                 </Link>
                             );
                         })}
@@ -452,11 +453,11 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                 <section className="mt-14">
                     <div className="flex flex-wrap items-end justify-between gap-3">
                         <div>
-                            <h2 className="text-2xl font-extrabold tracking-tight">လူကြိုက်များသော သင်တန်းများ</h2>
-                            <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">ကျောင်းသားအများဆုံး စာရင်းသွင်းထားတဲ့ သင်တန်းတွေ</p>
+                            <h2 className="text-2xl font-extrabold tracking-tight">{tp('page.popular_courses')}</h2>
+                            <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.most_enrolled_courses')}</p>
                         </div>
                         <Link href="/courses" className="text-sm font-bold text-teal-700 dark:text-teal-300">
-                            အားလုံး ကြည့်ရန်
+                            {tp('page.view_all')}
                         </Link>
                     </div>
                     <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 pt-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -471,7 +472,7 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                         : 'bg-white text-[#5a6a8a] ring-1 ring-[#dce3f0] hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:text-[#97a6c6] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]'
                                 }`}
                             >
-                                {c === 'All' ? 'အားလုံး' : c}
+                                {c === 'All' ? tp('page.all') : c}
                             </button>
                         ))}
                     </div>
@@ -482,14 +483,14 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                     </div>
                     {featured.length === 0 && (
                         <p className="mt-4 rounded-2xl bg-white p-8 text-center text-sm text-[#5a6a8a] ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:text-[#97a6c6]">
-                            ဒီ အမျိုးအစားမှာ သင်တန်း မရှိသေးပါ
+                            {tp('page.no_courses_in_category')}
                         </p>
                     )}
                 </section>
 
                 {/* Why Codexa MM */}
                 <section className="mt-14">
-                    <h2 className="text-2xl font-extrabold tracking-tight">ဘာကြောင့် Codexa MM လဲ</h2>
+                    <h2 className="text-2xl font-extrabold tracking-tight">{tp('page.why_codexa')}</h2>
                     <p className="mt-1 max-w-[620px] text-sm text-[#5a6a8a] dark:text-[#97a6c6]">
                         ဗီဒီယို ကြည့်ရုံတင် မဟုတ်ဘဲ — လေ့ကျင့်ခန်း၊ အမှတ်ပေးမှု၊ live ဆွေးနွေးမှုနဲ့ လက်မှတ်အထိ သင်ယူမှု ခရီးစဉ် တစ်ခုလုံးကို စီစဉ်ထားပါတယ်
                     </p>
@@ -512,11 +513,11 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                 <section className="mt-14">
                     <div className="flex flex-wrap items-end justify-between gap-3">
                         <div>
-                            <h2 className="text-2xl font-extrabold tracking-tight">အလုပ်အကိုင် လမ်းကြောင်းများ</h2>
-                            <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">ဘာပြီးရင် ဘာသင်ရမလဲ မစဉ်းစားရအောင် အဆင့်ဆင့် စီထားပေးပါတယ်</p>
+                            <h2 className="text-2xl font-extrabold tracking-tight">{tp('page.career_paths')}</h2>
+                            <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.paths_step_by_step')}</p>
                         </div>
                         <Link href="/student/paths" className="text-sm font-bold text-teal-700 dark:text-teal-300">
-                            လမ်းကြောင်း အားလုံး
+                            {tp('page.all_paths')}
                         </Link>
                     </div>
                     <div className="mt-5 grid gap-4 md:grid-cols-2">
@@ -532,8 +533,8 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                 </div>
                                 <div className="p-5">
                                     <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">
-                                        <span>သင်တန်း {p.steps.length} ခု အဆင့်ဆင့်</span>
-                                        <span>ကြာချိန် ခန့်မှန်း {p.months}</span>
+                                        <span>{tp('page.path_steps_count', { count: p.steps.length })}</span>
+                                        <span>{tp('page.estimated_duration', { value: p.months })}</span>
                                         <span>{p.level}</span>
                                     </div>
                                     <div className="mt-4 space-y-2">
@@ -549,13 +550,13 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                             href={`/student/paths/${p.id}`}
                                             className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700"
                                         >
-                                            လမ်းကြောင်း အသေးစိတ်
+                                            {tp('page.path_details')}
                                         </Link>
                                         <Link
                                             href="/student/paths"
                                             className="rounded-xl bg-white px-4 py-2.5 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                                         >
-                                            လမ်းကြောင်းများ ကြည့်ရန်
+                                            {tp('page.view_paths')}
                                         </Link>
                                     </div>
                                 </div>
@@ -566,7 +567,7 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
 
                 {/* How it works */}
                 <section className="mt-14">
-                    <h2 className="text-2xl font-extrabold tracking-tight">ဘယ်လို စတင်ရမလဲ</h2>
+                    <h2 className="text-2xl font-extrabold tracking-tight">{tp('page.how_to_start')}</h2>
                     <div className="mt-6 grid gap-4 md:grid-cols-3">
                         {steps.map((s) => (
                             <div key={s.n} className="rounded-2xl bg-white p-5 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:p-6">
@@ -590,11 +591,11 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                 <section className="mt-14">
                     <div className="flex flex-wrap items-end justify-between gap-3">
                         <div>
-                            <h2 className="text-2xl font-extrabold tracking-tight">သင်ကြားပေးမည့် ဆရာ/ဆရာမများ</h2>
-                            <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">လုပ်ငန်းခွင် အတွေ့အကြုံရှိသူတွေထံမှ တိုက်ရိုက် သင်ယူပါ</p>
+                            <h2 className="text-2xl font-extrabold tracking-tight">{tp('page.meet_instructors')}</h2>
+                            <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.learn_from_experienced')}</p>
                         </div>
                         <Link href="/instructors" className="text-sm font-bold text-teal-700 dark:text-teal-300">
-                            ဆရာ အားလုံး ကြည့်ရန်
+                            {tp('page.view_all_instructors')}
                         </Link>
                     </div>
                     <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -614,18 +615,20 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                               <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#5a6a8a] dark:text-[#97a6c6]">
                                                   <Star className="size-3 fill-amber-400 text-amber-400" />
                                                   <b className="text-[#0d1730] dark:text-white">{ins.rating.toFixed(1)}</b> · ကျောင်းသား{' '}
-                                                  {formatCount(ins.students)} ယောက်
+                                                  {tp('page.joined_count', { count: formatCount(ins.students) })}
                                               </p>
                                           </div>
                                       </div>
                                       <p className="mt-3.5 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">{ins.bio}</p>
                                       <div className="mt-4 flex items-center justify-between gap-2.5">
-                                          <span className="text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">သင်တန်း {ins.courses} ခု</span>
+                                          <span className="text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">
+                                              {tp('page.courses_count', { count: ins.courses })}
+                                          </span>
                                           <Link
                                               href="/instructors"
                                               className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700"
                                           >
-                                              အသေးစိတ် ကြည့်ရန်
+                                              {tp('page.view_details')}
                                           </Link>
                                       </div>
                                   </div>
@@ -650,12 +653,14 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                               {ins.profile?.bio ?? info.bio}
                                           </p>
                                           <div className="mt-4 flex items-center justify-between gap-2.5">
-                                              <span className="text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">သင်တန်း {ins.courses_count ?? 0} ခု</span>
+                                              <span className="text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">
+                                                  {tp('page.courses_count', { count: ins.courses_count ?? 0 })}
+                                              </span>
                                               <Link
                                                   href={`/instructors/${ins.id}`}
                                                   className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700"
                                               >
-                                                  အသေးစိတ် ကြည့်ရန်
+                                                  {tp('page.view_details')}
                                               </Link>
                                           </div>
                                       </div>
@@ -667,7 +672,7 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                 {/* Pricing */}
                 <section className="mt-14">
                     <div className="mx-auto max-w-[640px] text-center">
-                        <h2 className="text-2xl font-extrabold tracking-tight">အဖွဲ့ဝင် Plan များ</h2>
+                        <h2 className="text-2xl font-extrabold tracking-tight">{tp('page.membership_plans')}</h2>
                         <p className="mt-1.5 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">
                             သင်တန်းတွေကို တစ်ခန်းချင်း ဝယ်ယူနိုင်သလို Pro အဖွဲ့ဝင်အဖြစ်လည်း အကျိုးခံစားခွင့် အပိုတွေ ရယူနိုင်ပါတယ်။ အချိန်မရွေး ရပ်/ပြောင်း လုပ်နိုင်ပါတယ်။
                         </p>
@@ -677,14 +682,14 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                 onClick={() => setBilling('monthly')}
                                 className={`rounded-full px-4 py-2 text-sm font-bold transition ${billing === 'monthly' ? 'bg-teal-600 text-white' : 'text-[#5a6a8a] dark:text-[#97a6c6]'}`}
                             >
-                                လစဉ် ပေးချေမှု
+                                {tp('page.monthly_billing')}
                             </button>
                             <button
                                 type="button"
                                 onClick={() => setBilling('yearly')}
                                 className={`rounded-full px-4 py-2 text-sm font-bold transition ${billing === 'yearly' ? 'bg-teal-600 text-white' : 'text-[#5a6a8a] dark:text-[#97a6c6]'}`}
                             >
-                                နှစ်စဉ် · 20% သက်သာ
+                                {tp('page.yearly_save_20')}
                             </button>
                         </div>
                     </div>
@@ -700,13 +705,13 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                         style={{ background: 'linear-gradient(150deg,#0b2a4a,#07332e)' }}
                                     >
                                         <span className="absolute right-4 top-4 rounded-full bg-amber-400 px-2.5 py-1 text-xs font-extrabold text-amber-950">
-                                            လူကြိုက်အများဆုံး
+                                            {tp('page.most_popular')}
                                         </span>
                                         <h3 className="font-extrabold">{plan.name}</h3>
                                         <p className="mt-1 text-sm text-teal-100/80">{plan.desc}</p>
                                         <p className="mt-4 flex items-baseline gap-1.5">
                                             <span className="text-3xl font-extrabold leading-none">{formatCount(price)}</span>
-                                            <span className="font-bold">ကျပ်</span>
+                                            <span className="font-bold">{tp('page.kyat')}</span>
                                             <span className="text-xs font-semibold text-teal-100/75">{plan.period}</span>
                                         </p>
                                         {note && <p className="mt-1.5 text-xs text-teal-100/65">{note}</p>}
@@ -733,9 +738,9 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                     <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{plan.desc}</p>
                                     <p className="mt-4 flex items-baseline gap-1.5">
                                         <span className="text-3xl font-extrabold leading-none">{formatCount(price)}</span>
-                                        <span className="font-bold">ကျပ်</span>
+                                        <span className="font-bold">{tp('page.kyat')}</span>
                                         <span className="text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">
-                                            {plan.name === 'Free' ? '/ အမြဲတမ်း အခမဲ့' : plan.period}
+                                            {plan.name === 'Free' ? tp('page.free_forever_slash') : plan.period}
                                         </span>
                                     </p>
                                     {note && <p className="mt-1.5 text-xs text-[#5a6a8a] dark:text-[#97a6c6]">{note}</p>}
@@ -757,17 +762,15 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                             );
                         })}
                     </div>
-                    <p className="mt-5 text-center text-xs text-[#5a6a8a] dark:text-[#97a6c6]">
-                        ငွေပေးချေမှုနည်းလမ်းများ — KBZPay · WavePay · CB Pay · Bank Transfer
-                    </p>
+                    <p className="mt-5 text-center text-xs text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.payment_methods_line')}</p>
                 </section>
 
                 {/* Testimonials */}
                 <section className="mt-14">
                     <div className="flex flex-wrap items-end justify-between gap-3">
                         <div>
-                            <h2 className="text-2xl font-extrabold tracking-tight">ကျောင်းသားများ၏ အတွေ့အကြုံ</h2>
-                            <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">တကယ် သင်ယူခဲ့သူတွေရဲ့ စကားသံများ</p>
+                            <h2 className="text-2xl font-extrabold tracking-tight">{tp('page.student_experiences')}</h2>
+                            <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.real_student_voices')}</p>
                         </div>
                         <div className="flex gap-2">
                             <button
@@ -827,11 +830,11 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                 <section className="mt-14">
                     <div className="flex flex-wrap items-end justify-between gap-3">
                         <div>
-                            <h2 className="text-2xl font-extrabold tracking-tight">အမေးများသော မေးခွန်းများ</h2>
-                            <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">မစတင်ခင် သိထားသင့်တာတွေ</p>
+                            <h2 className="text-2xl font-extrabold tracking-tight">{tp('page.frequently_asked_questions')}</h2>
+                            <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.before_you_start')}</p>
                         </div>
                         <Link href="/faq" className="text-sm font-bold text-teal-700 dark:text-teal-300">
-                            FAQ အားလုံး + ဆက်သွယ်ရန်
+                            {tp('page.all_faq_contact')}
                         </Link>
                     </div>
                     <div className="mt-5 space-y-3.5">
@@ -871,13 +874,13 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                         className="absolute -bottom-16 -left-10 size-72 rounded-full"
                         style={{ background: 'radial-gradient(circle,rgba(37,99,235,.35),transparent 70%)' }}
                     />
-                    <h2 className="relative text-2xl font-extrabold tracking-tight sm:text-3xl">ဒီနေ့ပဲ စတင် သင်ယူလိုက်ပါ</h2>
+                    <h2 className="relative text-2xl font-extrabold tracking-tight sm:text-3xl">{tp('page.start_learning_today')}</h2>
                     <p className="relative mx-auto mt-3 max-w-[560px] text-sm leading-relaxed text-teal-100/85">
                         အကောင့် ဖွင့်တာ အခမဲ့ပါ။ ပထမ သင်ခန်းစာတွေကို စမ်းကြည့်ပြီး ကိုယ်နဲ့ ကိုက်ညီမှ ဆက်ဝယ်ပါ — 7 ရက်အတွင်း ငွေပြန်အမ်း မူဝါဒလည်း ရှိပါတယ်။
                     </p>
                     <div className="relative mt-6 flex flex-wrap justify-center gap-3">
                         <Link href="/register" className="rounded-xl bg-white px-6 py-3 text-sm font-bold text-teal-900 transition hover:bg-teal-50">
-                            အခမဲ့ အကောင့် ဖွင့်ရန်
+                            {tp('page.create_free_account')}
                         </Link>
                         <Link
                             href="/courses"

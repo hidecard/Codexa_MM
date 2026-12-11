@@ -6,13 +6,13 @@ use App\Http\Controllers\Admin\Academy\ImportController;
 use App\Http\Controllers\Admin\Academy\IntegrationController;
 use App\Http\Controllers\Admin\Academy\LiveSessionController;
 use App\Http\Controllers\Admin\Academy\MarketingController;
-use App\Http\Controllers\Admin\Academy\SystemController;
 use App\Models\ApiKey;
 use App\Models\Course;
 use App\Models\CourseCategory;
 use App\Models\EmailCampaign;
 use App\Models\LiveSession;
 use App\Models\User;
+use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -223,7 +223,8 @@ test('student live index lists scheduled and live sessions and ended recordings'
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Student/LiveClasses/Index')
-            ->has('upcoming', 1)
+            ->has('upcoming.data', 1)
+            ->where('upcoming.total', 1)
             ->has('recorded.data', 1)
             ->where('recorded.total', 1)
             ->where('recorded.data.0.title', 'Ended Session'));
@@ -467,7 +468,7 @@ test('system index returns real runtime data', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/Academy/System/Index')
             ->where('system.php_version', PHP_VERSION)
-            ->where('system.laravel_version', \Illuminate\Foundation\Application::VERSION)
+            ->where('system.laravel_version', Application::VERSION)
             ->where('system.queue', config('queue.default'))
             ->where('system.cache', config('cache.default'))
             ->where('system.database.ok', true)

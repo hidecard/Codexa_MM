@@ -146,13 +146,15 @@ class DashboardController extends Controller
             ])->values();
 
         // Leaderboard (weekly XP)
-        $leaderboard = app(BadgeService::class)->leaderboard(now()->subDays(7), $user->id)
-            ->map(function (array $entry, $index) use ($user) {
+        // BadgeService::leaderboard() returns a plain array of entries
+        // (keys rank/n/xp/you/...), not a Collection.
+        $leaderboard = collect(app(BadgeService::class)->leaderboard(now()->subDays(7), $user->id))
+            ->map(function (array $entry, $index) {
                 return [
-                    'rank' => $index + 1,
-                    'name' => $entry['name'],
+                    'rank' => $entry['rank'] ?? $index + 1,
+                    'name' => $entry['n'] ?? $entry['name'] ?? '',
                     'xp' => $entry['xp'],
-                    'you' => $entry['user_id'] === $user->id,
+                    'you' => (bool) ($entry['you'] ?? false),
                 ];
             })->values();
 

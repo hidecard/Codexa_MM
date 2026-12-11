@@ -16,7 +16,6 @@ class SupportTicket extends Model
         return ['status' => 'string', 'priority' => 'integer'];
     }
 
-
     public function scopeFilter(Builder $query, array $filters): Builder
     {
         if (! empty($filters['status']) && $filters['status'] !== 'all') {

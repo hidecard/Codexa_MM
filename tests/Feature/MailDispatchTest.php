@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 
 uses(RefreshDatabase::class);
@@ -17,6 +18,21 @@ uses(RefreshDatabase::class);
 beforeEach(function () {
     $this->seed(RolesAndPermissionsSeeder::class);
 });
+
+/**
+ * A real invite link: single-use token (only its hash stored, as
+ * StaffController::invite does) inside the temporary signed URL.
+ */
+function mailInviteUrl(User $invited): string
+{
+    $token = Str::random(64);
+    $invited->forceFill([
+        'invite_token_hash' => hash('sha256', $token),
+        'invite_accepted_at' => null,
+    ])->save();
+
+    return URL::temporarySignedRoute('staff.invite.accept', now()->addDays(2), ['user' => $invited->id, 'token' => $token]);
+}
 
 function mailMakeAdmin(): User
 {
@@ -173,7 +189,7 @@ test('staff invite without a real mailer shows the setup link to the admin', fun
 
 test('invite accept page loads with a valid signed link', function () {
     $invited = User::factory()->create(['status' => 'active']);
-    $url = URL::temporarySignedRoute('staff.invite.accept', now()->addDays(7), ['user' => $invited->id]);
+    $url = mailInviteUrl($invited);
 
     $this->get($url)
         ->assertOk()
@@ -195,7 +211,7 @@ test('invite accept page rejects unsigned and expired links', function () {
 
 test('accepting an invite sets the password and redirects to login', function () {
     $invited = User::factory()->create(['status' => 'active']);
-    $url = URL::temporarySignedRoute('staff.invite.accept', now()->addDays(7), ['user' => $invited->id]);
+    $url = mailInviteUrl($invited);
 
     $this->post($url, [
         'password' => 'new-secure-password',
@@ -208,7 +224,7 @@ test('accepting an invite sets the password and redirects to login', function ()
 test('accepting an invite rejects mismatched passwords', function () {
     $invited = User::factory()->create(['status' => 'active']);
     $originalHash = $invited->password;
-    $url = URL::temporarySignedRoute('staff.invite.accept', now()->addDays(7), ['user' => $invited->id]);
+    $url = mailInviteUrl($invited);
 
     $this->post($url, [
         'password' => 'new-secure-password',

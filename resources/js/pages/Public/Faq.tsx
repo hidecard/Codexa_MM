@@ -36,24 +36,24 @@ export default function Faq({ faqs, categories = [], filters = {} }: Props) {
 
     return (
         <PublicLayout>
-            <Head title="အကူအညီ & FAQ" />
+            <Head title={tp('page.help_faq')} />
             <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-                <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">အကူအညီ & FAQ</h1>
-                <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">မကြာခဏ မေးလေ့ရှိတဲ့ မေးခွန်းတွေရဲ့ အဖြေများနဲ့ support ထံ ဆက်သွယ်ရန် နည်းလမ်းများ</p>
+                <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{tp('page.help_faq')}</h1>
+                <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.faq_intro')}</p>
 
                 <form
                     onSubmit={submit}
                     className="mt-8 flex flex-col gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:flex-row"
                 >
                     <label htmlFor="faq-search" className="relative flex-1">
-                        <span className="sr-only">မေးခွန်း ရှာရန်</span>
+                        <span className="sr-only">{tp('page.search_questions')}</span>
                         <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#5a6a8a] dark:text-[#8494b3]" />
                         <input
                             id="faq-search"
                             type="search"
                             value={q}
                             onChange={(e) => setQ(e.target.value)}
-                            placeholder="မေးခွန်း ရှာရန်…"
+                            placeholder={tp('page.search_questions_placeholder')}
                             className="w-full rounded-xl bg-white py-2.5 pl-10 pr-4 text-sm ring-1 ring-[#dce3f0] outline-none placeholder:text-[#5a6a8a] focus:ring-2 focus:ring-teal-500 dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:placeholder:text-[#8494b3]"
                         />
                     </label>
@@ -66,7 +66,7 @@ export default function Faq({ faqs, categories = [], filters = {} }: Props) {
                                 onChange={(e) => setCategory(e.target.value)}
                                 className="w-full rounded-xl bg-white px-3 py-2.5 text-sm ring-1 ring-[#dce3f0] outline-none focus:ring-2 focus:ring-teal-500 dark:bg-[#0d1730] dark:ring-[#1e2c52]"
                             >
-                                <option value="">အမျိုးအစား အားလုံး</option>
+                                <option value="">{tp('page.all_categories')}</option>
                                 {categories.map((item) => (
                                     <option key={item} value={item}>
                                         {item}
@@ -76,11 +76,11 @@ export default function Faq({ faqs, categories = [], filters = {} }: Props) {
                         </label>
                     )}
                     <button type="submit" className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700">
-                        ရှာဖွေရန်
+                        {tp('page.search_button')}
                     </button>
                 </form>
 
-                <h2 className="mt-10 text-xl font-extrabold">အမေးများသော မေးခွန်းများ</h2>
+                <h2 className="mt-10 text-xl font-extrabold">{tp('page.frequently_asked_questions')}</h2>
                 <div className="mt-4 space-y-3.5">
                     {visible.map((item) => (
                         <div
@@ -107,7 +107,7 @@ export default function Faq({ faqs, categories = [], filters = {} }: Props) {
                     ))}
                     {visible.length === 0 && (
                         <p className="rounded-2xl bg-white p-8 text-center text-sm text-[#5a6a8a] ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:text-[#97a6c6]">
-                            ရှာဖွေမှုနဲ့ ကိုက်ညီတဲ့ မေးခွန်း မတွေ့ပါ
+                            {tp('page.no_matching_question')}
                         </p>
                     )}
                 </div>
@@ -134,10 +134,8 @@ export default function Faq({ faqs, categories = [], filters = {} }: Props) {
                 )}
 
                 <section className="mt-10 rounded-2xl bg-white p-6 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
-                    <h2 className="text-lg font-extrabold">Support Ticket တင်ရန်</h2>
-                    <p className="mt-1 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">
-                        အဖြေ မတွေ့ရင် ပြဿနာကို အသေးစိတ် ရေးပြီး တင်ပေးပါ — ပုံမှန်အားဖြင့် 1 ရက်အတွင်း ပြန်ဖြေပေးပါတယ်
-                    </p>
+                    <h2 className="text-lg font-extrabold">{tp('page.submit_support_ticket')}</h2>
+                    <p className="mt-1 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">{tp('page.ticket_intro')}</p>
                     <div className="mt-5 flex flex-wrap gap-3">
                         <Link
                             href="/contact"
@@ -149,13 +147,13 @@ export default function Faq({ faqs, categories = [], filters = {} }: Props) {
                             href="/student/messages"
                             className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                         >
-                            <MessageSquare className="size-4" /> Messages မှ စာပို့ရန်
+                            <MessageSquare className="size-4" /> {tp('page.message_via_messages')}
                         </Link>
                         <Link
                             href="/student/community"
                             className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
                         >
-                            Community မှာ မေးရန်
+                            {tp('page.ask_in_community')}
                         </Link>
                     </div>
                     <p className="mt-4 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">

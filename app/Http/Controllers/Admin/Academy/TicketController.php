@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin\Academy;
 use App\Http\Controllers\Controller;
 use App\Models\SupportTicket;
 use App\Models\SupportTicketMessage;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -90,7 +91,7 @@ class TicketController extends Controller
         return in_array($request->query('tab'), ['open', 'in_progress', 'resolved'], true) ? $request->query('tab') : 'all';
     }
 
-    private function ticketRows(Request $request): \Illuminate\Contracts\Pagination\LengthAwarePaginator
+    private function ticketRows(Request $request): LengthAwarePaginator
     {
         $tab = $this->tab($request);
 

@@ -187,10 +187,16 @@ test('client milestone and task details are restricted to owned projects', funct
     $foreignTask = ProjectTask::query()->create(['milestone_id' => $foreignMilestone->id, 'title' => 'Foreign task']);
 
     $this->actingAs($user)->get(route('client.milestones.show', $milestone))
-        ->assertOk()->assertJsonPath('milestone.id', $milestone->id);
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('Client/Milestones/Show')
+            ->where('milestone.id', $milestone->id));
     $this->actingAs($user)->get(route('client.milestones.show', $foreignMilestone))->assertForbidden();
     $this->actingAs($user)->get(route('client.tasks.show', $task))
-        ->assertOk()->assertJsonPath('task.id', $task->id);
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('Client/Tasks/Show')
+            ->where('task.id', $task->id));
     $this->actingAs($user)->get(route('client.tasks.show', $foreignTask))->assertForbidden();
 });
 

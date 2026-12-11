@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Certificate;
 use App\Models\CoursePayment;
 use App\Models\Enrollment;
+use App\Models\Lesson;
 use App\Models\LessonProgress;
 use App\Support\AcademyAnalytics;
 use Inertia\Inertia;
@@ -84,7 +85,7 @@ class ReportController extends Controller
             return 0;
         }
 
-        $lessonCounts = \App\Models\Lesson::query()
+        $lessonCounts = Lesson::query()
             ->join('course_modules', 'lessons.module_id', '=', 'course_modules.id')
             ->selectRaw('course_modules.course_id as course_id, COUNT(*) as total')
             ->groupBy('course_modules.course_id')

@@ -2,10 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Models\LearningPath;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\LearningPath>
+ * @extends Factory<LearningPath>
  */
 class LearningPathFactory extends Factory
 {

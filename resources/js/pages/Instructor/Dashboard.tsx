@@ -43,14 +43,14 @@ export default function Dashboard({ stats, monthlyShare, recentReviews, unanswer
             <PageIntro
                 eyebrow="INSTRUCTOR"
                 title="Instructor Dashboard"
-                description={`မင်္ဂလာပါ ဆရာ ${name} — သင့်သင်တန်းများ၊ ကျောင်းသားများနဲ့ ဝင်ငွေကို ဒီ workspace ကနေ စီမံနိုင်ပါတယ်`}
+                description={tp('page.instructor_greeting', { name })}
                 actions={
                     <>
                         <Link href="/instructor/earnings" className={btnGhostCls}>
-                            <Wallet className="size-4" /> ဝင်ငွေ ကြည့်ရန်
+                            <Wallet className="size-4" /> {tp('page.view_earnings')}
                         </Link>
                         <Link href="/instructor/courses/create" className={btnAccentCls}>
-                            + သင်တန်း အသစ် ဖန်တီးရန်
+                            + {tp('page.create_new_course')}
                         </Link>
                     </>
                 }
@@ -58,24 +58,30 @@ export default function Dashboard({ stats, monthlyShare, recentReviews, unanswer
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
                 <StatCard
-                    label={`ကိုယ်ပိုင် သင်တန်း · Published ${stats.publishedCourses} ခု`}
-                    value={`${formatNumber(stats.courses)} ခု`}
+                    label={tp('page.own_courses_published', { count: stats.publishedCourses })}
+                    value={tp('page.items_count', { count: formatNumber(stats.courses) })}
                     sub={`${stats.draftCourses} draft`}
                     icon={BookOpen}
                     tone="purple"
                 />
                 <StatCard
-                    label="သင်တန်း တက်ရောက်သူ စုစုပေါင်း"
-                    value={`${formatNumber(stats.students)} ဦး`}
-                    sub={`▲ ${formatNumber(stats.newStudents)} ဦး · ဒီအပတ် အသစ်`}
+                    label={tp('page.total_course_students')}
+                    value={tp('page.people_count', { count: formatNumber(stats.students) })}
+                    sub={tp('page.new_this_week_count', { count: formatNumber(stats.newStudents) })}
                     icon={Users}
                     tone="blue"
                 />
-                <StatCard label="ခွဲဝေငွေ စုစုပေါင်း (50%)" value={formatKyat(stats.shareTotal)} sub="အတည်ပြုပြီး ရောင်းရငွေအပေါ် တွက်ချက်ထားသည်" icon={Wallet} tone="teal" />
                 <StatCard
-                    label={`ပျမ်းမျှ Rating · Review ${formatNumber(stats.reviewsTotal)} ခု`}
+                    label={tp('page.total_share_50')}
+                    value={formatKyat(stats.shareTotal)}
+                    sub={tp('page.based_on_approved_sales')}
+                    icon={Wallet}
+                    tone="teal"
+                />
+                <StatCard
+                    label={tp('page.average_rating_reviews', { count: formatNumber(stats.reviewsTotal) })}
                     value={stats.avgRating.toFixed(1)}
-                    sub={`${unansweredCount} မေးခွန်း`}
+                    sub={tp('page.questions_count', { count: unansweredCount })}
                     icon={Star}
                     tone="amber"
                 />
@@ -84,28 +90,28 @@ export default function Dashboard({ stats, monthlyShare, recentReviews, unanswer
             <div className="mt-6 grid items-start gap-5 xl:grid-cols-3">
                 <div className="min-w-0 space-y-6 xl:col-span-2">
                     <SectionCard
-                        title="လစဉ် ခွဲဝေငွေ (ကျပ် သိန်းပေါင်း)"
+                        title={tp('page.monthly_share_lakh')}
                         action={
                             <Link href="/instructor/earnings" className={btnGhostCls}>
                                 {tp('page.details')}
                             </Link>
                         }
                     >
-                        <p className={`text-[.83rem] ${mutedCls}`}>သင်တန်း ဝင်ငွေရဲ့ 50% ကို ဆရာ ခွဲဝေငွေ အဖြစ် လစဉ် တွက်ချက်ထားပါတယ်</p>
+                        <p className={`text-[.83rem] ${mutedCls}`}>{tp('page.share_explanation')}</p>
                         <BarChart data={monthlyShare} max={Math.ceil(shareMax)} />
                     </SectionCard>
 
                     <SectionCard
-                        title="လတ်တလော Review များ"
+                        title={tp('page.recent_reviews')}
                         action={
                             <Link href="/instructor/reviews" className={btnGhostCls}>
-                                Review အားလုံး
+                                {tp('page.all_reviews')}
                             </Link>
                         }
                     >
                         <div>
                             {recentReviews.length === 0 ? (
-                                <p className={`text-[.86rem] ${mutedCls}`}>Review မရှိသေးပါ။</p>
+                                <p className={`text-[.86rem] ${mutedCls}`}>{tp('page.no_reviews_yet')}</p>
                             ) : (
                                 recentReviews.map((r) => (
                                     <div key={r.id} className="flex gap-3.5 border-b border-slate-100 py-3.5 last:border-0 dark:border-[#18264a]">
@@ -127,10 +133,10 @@ export default function Dashboard({ stats, monthlyShare, recentReviews, unanswer
                 </div>
 
                 <div className="min-w-0 space-y-6">
-                    <SectionCard title="မဖြေရသေးတဲ့ မေးခွန်းများ">
+                    <SectionCard title={tp('page.unanswered_questions')}>
                         <div className="space-y-3">
                             {unansweredQuestions.length === 0 ? (
-                                <p className={`text-[.86rem] ${mutedCls}`}>မဖြေရသေးတဲ့ မေးခွန်း မရှိပါ — အကုန် ဖြေပြီးပါပြီ</p>
+                                <p className={`text-[.86rem] ${mutedCls}`}>{tp('page.no_unanswered_questions')}</p>
                             ) : (
                                 unansweredQuestions.map((q) => (
                                     <div key={q.id} className="rounded-xl bg-slate-50 p-3.5 dark:bg-[#12234a]">
@@ -143,14 +149,14 @@ export default function Dashboard({ stats, monthlyShare, recentReviews, unanswer
                             )}
                         </div>
                         <Link href="/instructor/qa" className={`${btnAccentCls} mt-4 w-full`}>
-                            <MessageCircleQuestion className="size-4" /> မေးခွန်းများ ဖြေရန်
+                            <MessageCircleQuestion className="size-4" /> {tp('page.answer_questions')}
                         </Link>
                     </SectionCard>
 
-                    <SectionCard title="လာမည့် Live Session များ">
+                    <SectionCard title={tp('page.upcoming_live_sessions')}>
                         <div className="space-y-3">
                             {upcomingLive.length === 0 ? (
-                                <p className={`text-[.86rem] ${mutedCls}`}>လာမည့် Live session မရှိပါ။</p>
+                                <p className={`text-[.86rem] ${mutedCls}`}>{tp('page.no_upcoming_live_session')}</p>
                             ) : (
                                 upcomingLive.map((s) => (
                                     <div key={s.title} className="rounded-xl bg-slate-50 p-3.5 dark:bg-[#12234a]">
@@ -166,17 +172,17 @@ export default function Dashboard({ stats, monthlyShare, recentReviews, unanswer
                             )}
                         </div>
                         <Link href="/instructor/live-host" className={`${btnGhostCls} mt-4 w-full`}>
-                            <Video className="size-4" /> Live စီမံရန်
+                            <Video className="size-4" /> {tp('page.manage_live')}
                         </Link>
                     </SectionCard>
                 </div>
             </div>
 
             <LmsCard className="mt-6 p-5 sm:p-6">
-                <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>အမြန် လုပ်ဆောင်ချက်များ</h2>
+                <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>{tp('page.quick_actions')}</h2>
                 <div className="mt-4 flex flex-wrap gap-2.5">
                     <Link href="/instructor/students" className={btnGhostCls}>
-                        <Users className="size-4" /> ကျောင်းသားများ
+                        <Users className="size-4" /> {tp('page.students_label')}
                     </Link>
                     <Link href="/instructor/assignments" className={btnGhostCls}>
                         <BookOpen className="size-4" /> Assignments

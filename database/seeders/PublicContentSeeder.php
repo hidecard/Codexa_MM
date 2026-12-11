@@ -26,7 +26,10 @@ class PublicContentSeeder extends Seeder
             ['title' => 'Learning to ship: a practical path for new developers', 'category' => 'Academy', 'excerpt' => 'How guided projects and fundamentals build real confidence.'],
             ['title' => 'Building reliable web platforms with clarity', 'category' => 'Engineering', 'excerpt' => 'What we prioritize when delivering maintainable systems.'],
         ];
-        foreach ($posts as $post) {
+        // Blog posts need an author (author_id is NOT NULL). On a fresh
+        // production database no user exists yet, so skip the sample
+        // posts instead of crashing the whole seed run.
+        foreach ($author ? $posts : [] as $post) {
             BlogPost::updateOrCreate(
                 ['slug' => Str::slug($post['title'])],
                 [

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class LiveRaiseHand extends Model
 {
     public const STATUS_PENDING = 'pending';
+
     public const STATUS_LOWERED = 'lowered';
 
     public const STATUSES = [

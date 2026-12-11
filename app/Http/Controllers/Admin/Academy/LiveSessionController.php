@@ -171,9 +171,9 @@ class LiveSessionController extends Controller
             ->withCount('attendances')
             ->whereIn('status', [LiveSession::STATUS_SCHEDULED, LiveSession::STATUS_LIVE])
             ->orderBy('scheduled_at')
-            ->get()
-            ->map(fn (LiveSession $s) => $s->toDisplayArray())
-            ->values();
+            ->paginate(50, ['*'], 'upcoming_page')
+            ->withQueryString()
+            ->through(fn (LiveSession $s) => $s->toDisplayArray());
 
         // Real recordings attached to sessions, with real view counts,
         // plus ended sessions that have no recording yet (shown without

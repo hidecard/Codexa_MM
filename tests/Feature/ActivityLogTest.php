@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Coupon;
 use App\Models\Course;
 use App\Models\CourseCategory;
 use App\Models\CoursePayment;
@@ -227,7 +228,7 @@ test('coupon and payout decisions are logged', function () {
         'discount_value' => 10,
     ])->assertRedirect();
 
-    $coupon = \App\Models\Coupon::query()->where('code', 'LOGTEST10')->firstOrFail();
+    $coupon = Coupon::query()->where('code', 'LOGTEST10')->firstOrFail();
     expect(SystemLog::query()->where('event', 'coupon.created')->where('user_id', $admin->id)->exists())->toBeTrue();
 
     $this->actingAs($admin)->post(route('admin.academy.coupons.toggle', $coupon))->assertRedirect();

@@ -13,8 +13,11 @@ class LiveSession extends Model
     use HasFactory;
 
     public const STATUS_SCHEDULED = 'scheduled';
+
     public const STATUS_LIVE = 'live';
+
     public const STATUS_ENDED = 'ended';
+
     public const STATUS_CANCELLED = 'cancelled';
 
     public const STATUSES = [

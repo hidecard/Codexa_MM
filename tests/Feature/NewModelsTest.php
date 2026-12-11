@@ -6,6 +6,7 @@ use App\Models\CommunityPost;
 use App\Models\CourseReview;
 use App\Models\Enrollment;
 use App\Models\InstructorApplication;
+use App\Models\Lesson;
 use App\Models\LessonProgress;
 use App\Models\ReviewReport;
 use App\Models\User;
@@ -258,7 +259,7 @@ test('five completed lessons earn the 100 XP badge and a completed course earns 
     // Complete 3 more lessons via additional modules/lessons on the course.
     $module = $course->modules()->first();
     for ($i = 3; $i <= 5; $i++) {
-        $lesson = \App\Models\Lesson::query()->create([
+        $lesson = Lesson::query()->create([
             'module_id' => $module->id, 'title' => "Lesson {$i}", 'content' => 'x',
             'duration' => 5, 'type' => 'video', 'is_free' => false, 'position' => $i,
         ]);

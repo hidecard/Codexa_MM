@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
+import { Pager, type Paged } from '@/components/shared/pager';
 import { Bell, CalendarDays, Eye, PlayCircle, Radio, Users } from 'lucide-react';
 import { postJson } from '@/lib/csrf';
 import { useTranslation } from '@/lib/i18n';
@@ -32,13 +33,27 @@ type Recorded = {
     session_title: string;
 };
 
-type Props = { upcoming?: LiveClass[]; recorded?: Recorded[] };
+type Props = { upcoming?: Paged<LiveClass>; recorded?: Paged<Recorded> };
 
-export default function Index({ upcoming = [], recorded = [] }: Props) {
+const emptyPage = <T,>(): Paged<T> => ({ data: [], total: 0, current_page: 1, last_page: 1, prev_page_url: null, next_page_url: null });
+
+/** Open the section the paginator URL points into (recordings_page /
+ *  upcoming_page > 1), so a shared/refreshed pager link lands on it. */
+function initialTab(): 'all' | 'upcoming' | 'recorded' {
+    if (typeof window === 'undefined') return 'all';
+    const params = new URLSearchParams(window.location.search);
+    if (Number(params.get('recordings_page')) > 1) return 'recorded';
+    if (Number(params.get('upcoming_page')) > 1) return 'upcoming';
+    return 'all';
+}
+
+export default function Index({ upcoming, recorded }: Props) {
     const { t: tp } = useTranslation();
-    const list = upcoming;
-    const recs = recorded;
-    const [tab, setTab] = useState<'all' | 'upcoming' | 'recorded'>('all');
+    const upcomingPage = upcoming ?? emptyPage<LiveClass>();
+    const recordedPage = recorded ?? emptyPage<Recorded>();
+    const list = upcomingPage.data;
+    const recs = recordedPage.data;
+    const [tab, setTab] = useState<'all' | 'upcoming' | 'recorded'>(initialTab);
     const [reminded, setReminded] = useState<number[]>([]);
     const toggleRemind = (id: number) => setReminded((r) => (r.includes(id) ? r.filter((x) => x !== id) : [...r, id]));
 
@@ -52,15 +67,15 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
             <Head title="Live Classes" />
             <div>
                 <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">Live Classes</h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ဆရာ/ဆရာမများနဲ့ တိုက်ရိုက် သင်ယူရမည့် အတန်းများနှင့် မှတ်တမ်းများ</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.live_classes_subtitle')}</p>
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
                 {(
                     [
-                        { key: 'all', label: 'အားလုံး' },
-                        { key: 'upcoming', label: 'လာမည့် အတန်းများ' },
-                        { key: 'recorded', label: 'မှတ်တမ်းများ' },
+                        { key: 'all', label: tp('page.all') },
+                        { key: 'upcoming', label: tp('page.upcoming_classes') },
+                        { key: 'recorded', label: tp('page.recordings') },
                     ] as { key: 'all' | 'upcoming' | 'recorded'; label: string }[]
                 ).map((t) => (
                     <button
@@ -76,9 +91,9 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
 
             {tab !== 'recorded' && (
                 <section className="mt-6">
-                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">လာမည့် အတန်းများ</h2>
+                    <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{tp('page.upcoming_classes')}</h2>
                     {list.length === 0 ? (
-                        <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">လာမည့် live class မရှိသေးပါ — session အသစ် စီစဉ်ရင် ဒီမှာ ပေါ်လာပါမယ်။</p>
+                        <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">{tp('page.no_upcoming_live_classes')}</p>
                     ) : (
                         <div className="mt-4 flex flex-col gap-4">
                             {list.map((s) => (
@@ -113,7 +128,7 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
                                         </p>
                                         <p className="mt-1.5 text-sm leading-6 text-slate-600 dark:text-slate-300">{s.desc}</p>
                                         <p className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                                            <Users className="size-3.5" /> {s.joined} ယောက် ပါဝင်မည်
+                                            <Users className="size-3.5" /> {tp('page.joined_count', { count: s.joined })}
                                         </p>
                                     </div>
                                     <div className="flex shrink-0 flex-col gap-2 sm:w-44">
@@ -122,7 +137,7 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
                                                 href={`/student/live-classes/${s.id}`}
                                                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             >
-                                                <Radio className="size-4" /> အတန်း ဝင်ရန်
+                                                <Radio className="size-4" /> {tp('page.join_class')}
                                             </Link>
                                         ) : (
                                             <button
@@ -130,7 +145,7 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
                                                 onClick={() => toggleRemind(s.id)}
                                                 className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold ${reminded.includes(s.id) ? 'bg-teal-50 text-teal-700 ring-1 ring-teal-200 dark:bg-teal-900/20 dark:text-teal-300' : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                                             >
-                                                <Bell className="size-4" /> {reminded.includes(s.id) ? 'သတိပေးချက် ထားပြီးပါပြီ' : 'သတိပေးချက် ထားရန်'}
+                                                <Bell className="size-4" /> {reminded.includes(s.id) ? tp('page.reminder_set') : tp('page.set_reminder')}
                                             </button>
                                         )}
                                         <Link
@@ -144,16 +159,17 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
                             ))}
                         </div>
                     )}
+                    <Pager page={upcomingPage} label={tp('page.upcoming_classes')} />
                 </section>
             )}
 
             {tab !== 'upcoming' && (
                 <section className="mt-8">
                     <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
-                        <PlayCircle className="size-5 text-teal-600 dark:text-teal-300" /> Live မှတ်တမ်းများ
+                        <PlayCircle className="size-5 text-teal-600 dark:text-teal-300" /> {tp('page.live_recordings')}
                     </h2>
                     {recs.length === 0 ? (
-                        <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">မှတ်တမ်း မရှိသေးပါ — live class ပြီးဆုံးရင် မှတ်တမ်းတွေ ဒီမှာ ပေါ်လာပါမယ်။</p>
+                        <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">{tp('page.no_recordings_yet')}</p>
                     ) : (
                         <div className="mt-4 grid gap-4 md:grid-cols-3">
                             {recs.map((r) => (
@@ -186,7 +202,7 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
                                             <CalendarDays className="size-3.5" /> {r.dur || '—'}
                                         </span>
                                         <span className="inline-flex items-center gap-1">
-                                            <Eye className="size-3.5" /> {r.views.toLocaleString()} ကြည့်ရှုမှု
+                                            <Eye className="size-3.5" /> {tp('page.views_count', { count: r.views.toLocaleString() })}
                                         </span>
                                     </p>
                                     <div className="mt-3 flex flex-wrap gap-3">
@@ -201,14 +217,14 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
                                                 {tp('page.watch_recording')} → <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
                                             </a>
                                         ) : (
-                                            <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">မှတ်တမ်း မရှိသေးပါ</span>
+                                            <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">{tp('page.no_recording')}</span>
                                         )}
                                         {r.course > 0 && (
                                             <Link
                                                 href={`/student/courses/${r.course}/learn`}
                                                 className="text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                             >
-                                                သင်တန်း ဖွင့်ရန် →
+                                                {tp('page.open_course')} →
                                             </Link>
                                         )}
                                     </div>
@@ -216,6 +232,7 @@ export default function Index({ upcoming = [], recorded = [] }: Props) {
                             ))}
                         </div>
                     )}
+                    <Pager page={recordedPage} label={tp('page.recordings')} />
                 </section>
             )}
         </LmsShell>

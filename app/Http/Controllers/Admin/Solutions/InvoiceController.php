@@ -10,11 +10,11 @@ use App\Models\Quotation;
 use App\Notifications\InvoiceIssued;
 use App\Notifications\PaymentRecorded;
 use App\Support\ActivityLog;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
-use Illuminate\Contracts\View\View;
 use Inertia\Response;
 
 class InvoiceController extends Controller

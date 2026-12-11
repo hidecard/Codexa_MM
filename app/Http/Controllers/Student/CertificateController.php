@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Certificate;
 use App\Models\Enrollment;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -44,7 +45,7 @@ class CertificateController extends Controller
      * shell) with print CSS and a Print button. Students print or save it
      * as PDF from the browser — no PDF library needed.
      */
-    public function print(Request $request, Certificate $certificate): \Illuminate\View\View
+    public function print(Request $request, Certificate $certificate): View
     {
         $this->authorizeOwnership($request, $certificate);
 

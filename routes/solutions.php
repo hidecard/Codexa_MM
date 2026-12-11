@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\Solutions\MilestoneController as AdminMilestoneController;
 use App\Http\Controllers\Client\DocumentController;
 use App\Http\Controllers\Client\FeedbackController;
 use App\Http\Controllers\Client\InvoiceController;
@@ -7,7 +8,6 @@ use App\Http\Controllers\Client\MilestoneController;
 use App\Http\Controllers\Client\ProjectController;
 use App\Http\Controllers\Client\QuotationController;
 use App\Http\Controllers\Client\SupportController;
-use App\Http\Controllers\Admin\Solutions\MilestoneController as AdminMilestoneController;
 use App\Http\Controllers\Client\TaskCommentController;
 use App\Http\Controllers\Client\TaskController;
 use Illuminate\Support\Facades\Route;

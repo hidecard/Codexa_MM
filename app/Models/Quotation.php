@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
+use DomainException;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use DomainException;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['client_id', 'project_id', 'quotation_number', 'subtotal', 'tax_amount', 'total', 'status', 'valid_until', 'notes'])]
@@ -41,7 +41,6 @@ class Quotation extends Model
             'valid_until' => 'date',
         ];
     }
-
 
     public function scopeFilter(Builder $query, array $filters): Builder
     {

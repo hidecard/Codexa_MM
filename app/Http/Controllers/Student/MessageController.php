@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
+use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\LiveSession;
 use App\Models\Message;
@@ -10,6 +11,7 @@ use App\Models\User;
 use App\Support\AcademyAnalytics;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -120,19 +122,19 @@ class MessageController extends Controller
      * People the student may message: instructors of their enrolled
      * (active/completed) courses plus the support (admin) account.
      *
-     * @return \Illuminate\Support\Collection<int, int>
+     * @return Collection<int, int>
      */
-    private function allowedContactIds(User $user): \Illuminate\Support\Collection
+    private function allowedContactIds(User $user): Collection
     {
         $courseIds = Enrollment::query()
             ->where('student_id', $user->id)
             ->whereIn('status', ['active', 'completed'])
             ->pluck('course_id');
 
-        $instructorIds = \App\Models\Course::query()
+        $instructorIds = Course::query()
             ->whereIn('id', $courseIds)
             ->pluck('instructor_id')
-            ->merge(\App\Models\Course::query()->whereIn('id', $courseIds)->with('instructors:id')->get()->flatMap->instructors->pluck('id'))
+            ->merge(Course::query()->whereIn('id', $courseIds)->with('instructors:id')->get()->flatMap->instructors->pluck('id'))
             ->unique()
             ->values();
 

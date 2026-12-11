@@ -16,7 +16,6 @@ class Client extends Model
         return ['status' => 'string'];
     }
 
-
     public function scopeFilter(Builder $query, array $filters): Builder
     {
         if (! empty($filters['status']) && $filters['status'] !== 'all') {

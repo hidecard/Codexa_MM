@@ -8,6 +8,7 @@ use App\Models\Enrollment;
 use App\Models\Lesson;
 use App\Models\LessonProgress;
 use App\Support\AcademyAnalytics;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -109,7 +110,7 @@ class StudentController extends Controller
         if (! $date) {
             return '—';
         }
-        $date = \Carbon\Carbon::parse($date);
+        $date = Carbon::parse($date);
         if ($date->isToday()) {
             return 'ယနေ့';
         }

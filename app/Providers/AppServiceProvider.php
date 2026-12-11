@@ -18,6 +18,11 @@ use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Models\Submission;
 use App\Models\SupportTicket;
+use App\Observers\CourseObserver;
+use App\Observers\EnrollmentObserver;
+use App\Observers\ProjectTaskObserver;
+use App\Payments\PaymentProvider;
+use App\Payments\PaymentProviderManager;
 use App\Policies\AssignmentPolicy;
 use App\Policies\ClientPolicy;
 use App\Policies\CoursePolicy;
@@ -32,17 +37,12 @@ use App\Policies\ServiceCategoryPolicy;
 use App\Policies\ServicePolicy;
 use App\Policies\SubmissionPolicy;
 use App\Policies\SupportTicketPolicy;
-use App\Observers\CourseObserver;
-use App\Observers\EnrollmentObserver;
-use App\Observers\ProjectTaskObserver;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
-use App\Payments\PaymentProvider;
-use App\Payments\PaymentProviderManager;
 
 class AppServiceProvider extends ServiceProvider
 {

@@ -11,6 +11,7 @@ use App\Models\Setting;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Shared read aggregates for the admin dashboard, admin reports and the
@@ -82,6 +83,21 @@ class AcademyAnalytics
         return static::METHOD_LABELS[$method ?? ''] ?? ($method ? ucfirst($method) : '—');
     }
 
+    /**
+     * SQL expression bucketing a timestamp column by month as 'YYYY-MM',
+     * portable across the supported drivers (MySQL DATE_FORMAT does not
+     * exist on SQLite/PostgreSQL, which broke dashboards/reports there).
+     * $column is an internal constant, never user input.
+     */
+    public static function monthExpr(string $column): string
+    {
+        return match (DB::connection()->getDriverName()) {
+            'sqlite' => "strftime('%Y-%m', {$column})",
+            'pgsql' => "to_char({$column}, 'YYYY-MM')",
+            default => "DATE_FORMAT({$column}, '%Y-%m')",
+        };
+    }
+
     /** Last N months (oldest first) as Carbon instances at month start. */
     public static function lastMonths(int $months = 6): Collection
     {
@@ -97,7 +113,7 @@ class AcademyAnalytics
             ->where('status', 'approved')
             ->where('created_at', '>=', $from)
             ->when($courseIds !== null, fn (Builder $q) => $q->whereIn('course_id', $courseIds))
-            ->selectRaw("DATE_FORMAT(created_at, '%Y-%m') as month, SUM(amount) as total")
+            ->selectRaw(static::monthExpr('created_at').' as month, SUM(amount) as total')
             ->groupBy('month')
             ->pluck('total', 'month');
 
@@ -125,7 +141,7 @@ class AcademyAnalytics
 
         $counts = Enrollment::query()
             ->where('enrolled_at', '>=', $from)
-            ->selectRaw("DATE_FORMAT(enrolled_at, '%Y-%m') as month, COUNT(*) as total")
+            ->selectRaw(static::monthExpr('enrolled_at').' as month, COUNT(*) as total')
             ->groupBy('month')
             ->pluck('total', 'month');
 

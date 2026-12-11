@@ -186,3 +186,44 @@ test('student recordings tab is an empty paginator when nothing has ended', func
             ->where('recorded.total', 0)
             ->where('recorded.current_page', 1));
 });
+
+test('student upcoming live classes paginate at 50 with upcoming_page', function () {
+    $student = recordingsStudent();
+    $instructor = recordingsInstructor();
+
+    // 55 course-less scheduled sessions, soonest first.
+    for ($i = 1; $i <= 55; $i++) {
+        recordingsSession($instructor, [
+            'title' => "Upcoming Session {$i}",
+            'scheduled_at' => now()->addDays($i)->setTime(19, 0)->toDateTimeString(),
+            'status' => 'scheduled',
+        ]);
+    }
+
+    // Cancelled/ended sessions never appear in upcoming.
+    recordingsSession($instructor, ['title' => 'Cancelled Session', 'status' => 'cancelled',
+        'scheduled_at' => now()->addDay()->setTime(19, 0)->toDateTimeString()]);
+
+    $this->actingAs($student)->get('/student/live-classes')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('Student/LiveClasses/Index')
+            ->has('upcoming.data', 50)
+            ->where('upcoming.total', 55)
+            ->where('upcoming.current_page', 1)
+            ->where('upcoming.last_page', 2)
+            ->where('upcoming.data.0.title', 'Upcoming Session 1')
+            ->where('upcoming.data.49.title', 'Upcoming Session 50')
+            ->where('upcoming.prev_page_url', null)
+            ->has('upcoming.next_page_url'));
+
+    $this->actingAs($student)->get('/student/live-classes?upcoming_page=2')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->has('upcoming.data', 5)
+            ->where('upcoming.current_page', 2)
+            ->where('upcoming.data.0.title', 'Upcoming Session 51')
+            ->where('upcoming.data.4.title', 'Upcoming Session 55')
+            ->has('upcoming.prev_page_url')
+            ->where('upcoming.next_page_url', null));
+});

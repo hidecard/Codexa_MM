@@ -268,23 +268,23 @@ class OrderController extends Controller
             ->mapWithKeys(fn (CoursePayment $p) => [(int) Str::after((string) $p->notes, 'Order #') => $p->method]);
 
         $orders = $page->through(function (Order $o) use ($paymentMethods) {
-                $titles = $o->items->map(fn ($item) => $item->course?->title)->filter()->values();
-                $first = $o->items->first();
+            $titles = $o->items->map(fn ($item) => $item->course?->title)->filter()->values();
+            $first = $o->items->first();
 
-                return [
-                    'id' => $o->displayCode(),
-                    'orderId' => $o->id,
-                    'courseId' => $first?->course_id,
-                    'title' => $titles->isEmpty()
-                        ? 'သင်တန်း'
-                        : $titles->first().($titles->count() > 1 ? ' +'.($titles->count() - 1).' ခု' : ''),
-                    'items' => $titles->values()->all(),
-                    'amount' => (float) $o->total,
-                    'method' => $this->methodLabel($paymentMethods->get($o->id)),
-                    'date' => optional($o->created_at)?->toDateString(),
-                    'status' => $o->status,
-                ];
-            });
+            return [
+                'id' => $o->displayCode(),
+                'orderId' => $o->id,
+                'courseId' => $first?->course_id,
+                'title' => $titles->isEmpty()
+                    ? 'သင်တန်း'
+                    : $titles->first().($titles->count() > 1 ? ' +'.($titles->count() - 1).' ခု' : ''),
+                'items' => $titles->values()->all(),
+                'amount' => (float) $o->total,
+                'method' => $this->methodLabel($paymentMethods->get($o->id)),
+                'date' => optional($o->created_at)?->toDateString(),
+                'status' => $o->status,
+            ];
+        });
 
         return Inertia::render('Student/Orders/Index', [
             'orders' => $orders,

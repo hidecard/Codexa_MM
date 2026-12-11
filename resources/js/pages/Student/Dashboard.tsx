@@ -5,7 +5,7 @@ import { SectionCard } from '@/components/lms/section-card';
 import { ProgressBar } from '@/components/lms/progress-bar';
 import { formatMinutes } from '@/lib/format';
 import { BookOpen, CalendarDays, Flame, PlayCircle, Radio, Trophy, Video } from 'lucide-react';
-import { useTranslation } from '@/lib/i18n';
+import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type EnrollmentCard = {
     id: number;
@@ -40,11 +40,11 @@ const SAMPLE_WEEK = [
     { day: 'စနေ', minutes: 41 },
     { day: 'တနင်္ဂနွေ', minutes: 0 },
 ];
-const QUICK_LINKS = [
-    { href: '/student/live-classes', label: 'Live Classes', sub: 'တိုက်ရိုက် သင်တန်းများ', icon: Video },
-    { href: '/student/community', label: 'Community', sub: 'ဆွေးနွေးမှုများ', icon: BookOpen },
-    { href: '/student/leaderboard', label: 'Leaderboard', sub: 'အဆင့်သတ်မှတ်ချက်', icon: Trophy },
-    { href: '/student/schedule', label: 'အချိန်ဇယား', sub: 'ဒီအပတ် အစီအစဉ်', icon: CalendarDays },
+const QUICK_LINKS: { href: string; label?: string; labelKey?: TranslationKey; subKey: TranslationKey; icon: typeof Video }[] = [
+    { href: '/student/live-classes', label: 'Live Classes', subKey: 'page.live_classes_sub', icon: Video },
+    { href: '/student/community', label: 'Community', subKey: 'page.discussions_sub', icon: BookOpen },
+    { href: '/student/leaderboard', label: 'Leaderboard', subKey: 'page.rankings_sub', icon: Trophy },
+    { href: '/student/schedule', labelKey: 'page.schedule', subKey: 'page.this_week_plan', icon: CalendarDays },
 ];
 
 export default function Dashboard({
@@ -60,7 +60,7 @@ export default function Dashboard({
 }: Props) {
     const { t: tp } = useTranslation();
     const { auth } = usePage<{ auth?: { user?: { name?: string | null } } }>().props;
-    const userName = auth?.user?.name?.split(' ')[0] ?? 'ကျောင်းသား';
+    const userName = auth?.user?.name?.split(' ')[0] ?? tp('page.student');
     const continueItem = enrollments.find((e) => e.continue_lesson && (e.status === 'active' || e.status === 'completed'));
     const week = weeklyActivity && weeklyActivity.length > 0 ? weeklyActivity : SAMPLE_WEEK;
     const maxMinutes = Math.max(1, ...week.map((d) => d.minutes));
@@ -71,50 +71,56 @@ export default function Dashboard({
             <Head title="Dashboard" />
             <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">မင်္ဂလာပါ, {userName}</h1>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ယနေ့လည်း ဆက်လက်သင်ယူလိုက်ရအောင် — ရည်မှန်းချက်နဲ့ နီးကပ်လာပါပြီ။</p>
+                    <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+                        {tp('page.greeting', { name: userName })}
+                    </h1>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.keep_learning_today')}</p>
                 </div>
                 <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 dark:border-slate-800 dark:bg-slate-900">
                     <Flame className="size-4 text-amber-500" />
-                    <span className="text-sm font-extrabold text-slate-900 dark:text-white">12 ရက်</span>
-                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">ဆက်တိုက်လေ့လာမှု</span>
+                    <span className="text-sm font-extrabold text-slate-900 dark:text-white">{tp('page.days_count', { count: 12 })}</span>
+                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{tp('page.learning_streak')}</span>
                 </div>
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-4">
-                <StatCard label="စာရင်းသွင်းထားသော သင်တန်း" value={stats.enrolled} tone="teal" />
+                <StatCard label={tp('page.enrolled_courses')} value={stats.enrolled} tone="teal" />
                 <StatCard
-                    label="စုစုပေါင်း လေ့လာချိန်"
-                    value={totalWatchMinutes > 0 ? formatMinutes(totalWatchMinutes) : `${formatMinutes(weekTotal)} (ဒီအပတ်)`}
+                    label={tp('page.total_learning_time')}
+                    value={totalWatchMinutes > 0 ? formatMinutes(totalWatchMinutes) : tp('page.this_week_suffix', { value: formatMinutes(weekTotal) })}
                     tone="blue"
                 />
-                <StatCard label="ရရှိထားသော လက်မှတ်" value={certificates.length} tone="purple" />
-                <StatCard label="ပြီးစီးသော သင်တန်း" value={stats.completed} tone="amber" />
+                <StatCard label={tp('page.certificates_earned')} value={certificates.length} tone="purple" />
+                <StatCard label={tp('page.completed_courses')} value={stats.completed} tone="amber" />
             </div>
 
             {continueItem && continueItem.continue_lesson && (
                 <section className="mt-6 rounded-3xl bg-slate-950 p-6 text-white dark:bg-slate-800 sm:p-8">
-                    <p className="text-sm font-bold uppercase tracking-wider text-teal-300">ဆက်လက်သင်ယူရန်</p>
+                    <p className="text-sm font-bold uppercase tracking-wider text-teal-300">{tp('page.continue_learning_label')}</p>
                     <h2 className="mt-2 text-2xl font-extrabold">{continueItem.course.title}</h2>
-                    <p className="mt-1 text-slate-300">နောက်သင်ခန်းစာ: {continueItem.continue_lesson.title}</p>
+                    <p className="mt-1 text-slate-300">{tp('page.next_lesson', { title: continueItem.continue_lesson.title })}</p>
                     <div className="mt-4">
                         <ProgressBar value={continueItem.progress} tone="teal" />
                     </div>
                     <p className="mt-2 text-sm text-slate-300">
-                        {continueItem.completed_lessons}/{continueItem.total_lessons} သင်ခန်းစာ · {continueItem.progress}% ပြီးစီး
+                        {tp('page.lessons_progress', {
+                            completed: continueItem.completed_lessons,
+                            total: continueItem.total_lessons,
+                            progress: continueItem.progress,
+                        })}
                     </p>
                     <div className="mt-5 flex flex-wrap gap-3">
                         <Link
                             href={`/student/courses/${continueItem.course.id}/lessons/${continueItem.continue_lesson.id}`}
                             className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            <PlayCircle className="size-5" /> သင်ခန်းစာ ဆက်လုပ်ရန်
+                            <PlayCircle className="size-5" /> {tp('page.continue_lesson')}
                         </Link>
                         <Link
                             href={`/student/courses/${continueItem.course.id}/learn`}
                             className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                         >
-                            သင်တန်း ကြည့်ရန်
+                            {tp('page.view_course')}
                         </Link>
                     </div>
                 </section>
@@ -123,7 +129,7 @@ export default function Dashboard({
             <div className="mt-6 grid gap-6 lg:grid-cols-3">
                 <div className="lg:col-span-2">
                     <SectionCard
-                        title="ဒီအပတ် လေ့လာချိန်"
+                        title={tp('page.this_week_learning_time')}
                         action={
                             <Link
                                 href="/student/progress"
@@ -145,12 +151,12 @@ export default function Dashboard({
                                 </div>
                             ))}
                         </div>
-                        <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">ဒီအပတ် စုစုပေါင်း {formatMinutes(weekTotal)} လေ့လာခဲ့သည်။</p>
+                        <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">{tp('page.studied_this_week', { value: formatMinutes(weekTotal) })}</p>
                     </SectionCard>
                 </div>
 
                 <SectionCard
-                    title="လာမည့် Live Class"
+                    title={tp('page.upcoming_live_class')}
                     action={
                         <Link
                             href="/student/live-classes"
@@ -178,7 +184,7 @@ export default function Dashboard({
                                             </span>
                                             {live.liveNow && (
                                                 <span className="mt-1 inline-block rounded-full bg-rose-600 px-2 py-0.5 text-[11px] font-bold text-white">
-                                                    ယခု Live လွှင့်နေသည်
+                                                    {tp('page.live_now')}
                                                 </span>
                                             )}
                                         </span>
@@ -187,7 +193,7 @@ export default function Dashboard({
                             ))}
                         </ul>
                     ) : (
-                        <p className="text-sm text-slate-500 dark:text-slate-400">Live Class လာမည့် မရှိသေးပါ။</p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">{tp('page.no_upcoming_live_class')}</p>
                     )}
                 </SectionCard>
             </div>
@@ -199,14 +205,14 @@ export default function Dashboard({
                         href="/student/my-courses"
                         className="text-sm font-bold text-teal-600 dark:text-teal-300 hover:text-teal-700 dark:hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                     >
-                        အားလုံး ကြည့်ရန်
+                        {tp('page.view_all')}
                     </Link>
                 </div>
                 {enrollments.length === 0 ? (
                     <div className="mt-4 rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-700 dark:bg-slate-900">
                         <BookOpen className="mx-auto size-10 text-slate-300" />
                         <p className="mt-3 font-semibold text-slate-700 dark:text-slate-200">{tp('page.no_courses_yet')}</p>
-                        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သင်တန်း ရှာဖွေ စာရင်းသွင်းပြီး စတင် သင်ယူလိုက်ပါ။</p>
+                        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{tp('page.find_course_to_start')}</p>
                         <Link
                             href="/courses"
                             className="mt-5 inline-flex rounded-xl bg-slate-950 px-5 py-3 text-sm font-bold text-white hover:bg-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
@@ -236,7 +242,7 @@ export default function Dashboard({
                                     <ProgressBar value={e.progress} tone="teal" />
                                 </div>
                                 <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                                    {e.completed_lessons}/{e.total_lessons} သင်ခန်းစာ · {e.progress}% ပြီးစီး
+                                    {tp('page.lessons_progress', { completed: e.completed_lessons, total: e.total_lessons, progress: e.progress })}
                                 </p>
                                 <div className="mt-4">
                                     {e.status === 'active' || e.status === 'completed' ? (
@@ -248,7 +254,7 @@ export default function Dashboard({
                                         </Link>
                                     ) : (
                                         <span className="inline-flex rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-500 dark:bg-slate-800">
-                                            အတည်ပြုရန် စောင့်နေသည်
+                                            {tp('page.waiting_for_approval')}
                                         </span>
                                     )}
                                 </div>
@@ -260,7 +266,7 @@ export default function Dashboard({
 
             <div className="mt-8 grid gap-6 lg:grid-cols-2">
                 <SectionCard
-                    title="ပေးရမည့် Assignment"
+                    title={tp('page.assignments_due')}
                     action={
                         <Link
                             href="/student/assignments"
@@ -271,7 +277,7 @@ export default function Dashboard({
                     }
                 >
                     {assignments.length === 0 ? (
-                        <p className="text-sm text-slate-500 dark:text-slate-400">Assignment မရှိသေးပါ။</p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">{tp('page.no_assignments_yet')}</p>
                     ) : (
                         <ul className="space-y-3">
                             {assignments.slice(0, 5).map((a) => (
@@ -280,7 +286,7 @@ export default function Dashboard({
                                         <p className="font-semibold text-slate-900 dark:text-white">{a.title}</p>
                                         <p className="text-xs text-slate-500 dark:text-slate-400">
                                             {a.course?.title}
-                                            {a.due_at ? ` · သတ်မှတ် ${a.due_at}` : ''}
+                                            {a.due_at ? ` · ${tp('page.due_date', { date: a.due_at })}` : ''}
                                         </p>
                                     </div>
                                     <Link
@@ -316,7 +322,9 @@ export default function Dashboard({
                                     <span className="w-6 text-center text-sm font-extrabold text-amber-500">#{l.rank}</span>
                                     <span className="flex-1 font-bold text-slate-900 dark:text-white">
                                         {l.name}
-                                        {l.you && <span className="ml-2 rounded-full bg-teal-600 px-2 py-0.5 text-[11px] font-bold text-white">သင်</span>}
+                                        {l.you && (
+                                            <span className="ml-2 rounded-full bg-teal-600 px-2 py-0.5 text-[11px] font-bold text-white">{tp('page.you')}</span>
+                                        )}
                                     </span>
                                     <span className="text-sm font-bold text-slate-500 dark:text-slate-400">{l.xp.toLocaleString()} XP</span>
                                 </li>
@@ -327,9 +335,9 @@ export default function Dashboard({
                     )}
                 </SectionCard>
 
-                <SectionCard title="လတ်တလော လုပ်ဆောင်မှု">
+                <SectionCard title={tp('page.recent_activity')}>
                     {activities.length === 0 ? (
-                        <p className="text-sm text-slate-500 dark:text-slate-400">သင်ယူမှု မှတ်တမ်း ဤနေရာတွင် ပေါ်လာပါမည်။</p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">{tp('page.learning_history_here')}</p>
                     ) : (
                         <ul className="space-y-3">
                             {activities.slice(0, 5).map((a) => (
@@ -337,7 +345,7 @@ export default function Dashboard({
                                     <span className={`mt-1.5 size-2 shrink-0 rounded-full ${a.is_completed ? 'bg-emerald-500' : 'bg-teal-500'}`} />
                                     <div>
                                         <p className="font-medium text-slate-900 dark:text-white">
-                                            {a.is_completed ? 'ပြီးစီးခဲ့သည်' : 'ဆက်လက် လုပ်ဆောင်နေသည်'}: {a.lesson}
+                                            {a.is_completed ? tp('page.completed_activity') : tp('page.in_progress_activity')}: {a.lesson}
                                         </p>
                                         <p className="text-xs text-slate-500 dark:text-slate-400">
                                             {a.course}
@@ -350,7 +358,7 @@ export default function Dashboard({
                     )}
                 </SectionCard>
 
-                <SectionCard title="နောက်ထပ် စာမျက်နှာများ">
+                <SectionCard title={tp('page.more_pages')}>
                     <div className="grid grid-cols-2 gap-3">
                         {QUICK_LINKS.map((q) => (
                             <Link
@@ -359,8 +367,8 @@ export default function Dashboard({
                                 className="rounded-xl border border-slate-200 p-4 hover:border-teal-300 hover:bg-teal-50/50 dark:border-slate-700 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
                                 <q.icon className="size-5 text-teal-600 dark:text-teal-300" />
-                                <p className="mt-2 text-sm font-extrabold text-slate-900 dark:text-white">{q.label}</p>
-                                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{q.sub}</p>
+                                <p className="mt-2 text-sm font-extrabold text-slate-900 dark:text-white">{q.labelKey ? tp(q.labelKey) : q.label}</p>
+                                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{tp(q.subKey)}</p>
                             </Link>
                         ))}
                     </div>

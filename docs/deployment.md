@@ -7,7 +7,7 @@ mail/payment providers) must be supplied by the project owner.
 
 ## Stack requirements
 
-- PHP 8.3+ with extensions: mbstring, xml, curl, zip, bcmath, intl, gd,
+- PHP 8.4+ with extensions: mbstring, xml, curl, zip, bcmath, intl, gd,
   pdo_pgsql (production) / pdo_sqlite (local)
 - Composer 2, Node 20.19+ or 22.12+ (Vite 8), npm
 - PostgreSQL 15+ (production), Redis 7+ (cache/queue/sessions)
@@ -68,7 +68,7 @@ server {
     }
 
     location ~ \.php$ {
-        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
         include fastcgi_params;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
     }

@@ -1,9 +1,9 @@
 <?php
 
 use App\Models\Client;
+use App\Models\Coupon;
 use App\Models\Course;
 use App\Models\CoursePayment;
-use App\Models\Coupon;
 use App\Models\Enrollment;
 use App\Models\Invoice;
 use App\Models\Payment;

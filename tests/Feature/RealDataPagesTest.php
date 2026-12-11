@@ -130,9 +130,9 @@ test('admin activity logs surface system_logs rows', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/ActivityLogs/Index')
-            ->has('logs', 1)
-            ->where('logs.0.action', 'Payment approved')
-            ->where('logs.0.type', 'payment'));
+            ->has('logs.data', 1)
+            ->where('logs.data.0.action', 'Payment approved')
+            ->where('logs.data.0.type', 'payment'));
 });
 
 test('admin can list users and assign roles', function () {

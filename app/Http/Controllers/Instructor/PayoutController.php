@@ -11,6 +11,7 @@ use App\Models\Payout;
 use App\Models\User;
 use App\Support\AcademyAnalytics;
 use App\Support\ActivityLog;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -188,7 +189,7 @@ class PayoutController extends Controller
             ->whereIn('course_id', $courseIds)
             ->where('status', 'approved')
             ->where('created_at', '>=', $from)
-            ->selectRaw("DATE_FORMAT(created_at, '%Y-%m') as month, COUNT(*) as sales, SUM(amount) as total")
+            ->selectRaw(AcademyAnalytics::monthExpr('created_at').' as month, COUNT(*) as sales, SUM(amount) as total')
             ->groupBy('month')
             ->get()
             ->keyBy('month');
@@ -216,7 +217,7 @@ class PayoutController extends Controller
         })->values()->all();
     }
 
-    private function payoutList(User $user): \Illuminate\Contracts\Pagination\LengthAwarePaginator
+    private function payoutList(User $user): LengthAwarePaginator
     {
         return Payout::query()
             ->where('instructor_id', $user->id)

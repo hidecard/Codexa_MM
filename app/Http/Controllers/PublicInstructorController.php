@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\CourseReview;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -53,7 +54,7 @@ class PublicInstructorController extends Controller
             ->latest('published_at')
             ->get();
 
-        $reviews = \App\Models\CourseReview::query()
+        $reviews = CourseReview::query()
             ->where('is_approved', true)
             ->whereIn('course_id', $courses->pluck('id'))
             ->with(['student:id,name', 'course:id,title,slug'])

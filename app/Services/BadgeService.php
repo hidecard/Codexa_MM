@@ -12,7 +12,6 @@ use App\Models\Setting;
 use App\Models\Submission;
 use App\Models\User;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 /**

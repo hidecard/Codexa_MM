@@ -25,7 +25,7 @@ class SearchController extends Controller
         $articles = [];
 
         if ($q !== '') {
-            $like = '%' . $q . '%';
+            $like = '%'.$q.'%';
 
             if (in_array($tab, ['all', 'courses'], true)) {
                 $courses = Course::query()
@@ -102,10 +102,10 @@ class SearchController extends Controller
                     ->map(fn (CommunityPost $a) => [
                         'title' => $a->title,
                         'cat' => $a->category,
-                        'href' => '/student/community/' . $a->id,
+                        'href' => '/student/community/'.$a->id,
                     ])
                     ->values();
-        }
+            }
         }
 
         return Inertia::render('Student/Search/Index', [

@@ -7,6 +7,7 @@ import { ThemeToggle } from '@/components/shared/theme-toggle';
 import { adminBottomNav, adminNav, instructorBottomNav, instructorNav, studentBottomNav, studentNav, type LmsNavItem, type LmsNavSection } from '@/lib/lms-nav';
 import { useTranslation, type TranslationKey } from '@/lib/i18n';
 import { useFocusTrap } from '@/lib/use-focus-trap';
+import { useMenu } from '@/lib/use-menu';
 import { cn } from '@/lib/utils';
 
 export type LmsRole = 'student' | 'instructor' | 'admin';
@@ -151,22 +152,22 @@ export function LmsShell({ title, nav, actions, hideBottomNav = false, children 
     // Modal drawer/sheet: trap Tab, Escape closes, focus returns to trigger.
     const drawerRef = useFocusTrap<HTMLDivElement>(drawerOpen, () => setDrawerOpen(false));
     const moreRef = useFocusTrap<HTMLDivElement>(moreOpen, () => setMoreOpen(false));
-    const [notifOpen, setNotifOpen] = useState(false);
-    const [avatarOpen, setAvatarOpen] = useState(false);
+    // WAI-ARIA menu buttons: arrow-key navigation, Escape returns focus
+    // to the trigger, Tab / click-outside close (see lib/use-menu).
+    const notifMenu = useMenu();
+    const avatarMenu = useMenu();
 
     useEffect(() => {
-        if (!notifOpen && !avatarOpen && !drawerOpen && !moreOpen) return;
+        if (!drawerOpen && !moreOpen) return;
         const onKey = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
-                setNotifOpen(false);
-                setAvatarOpen(false);
                 setDrawerOpen(false);
                 setMoreOpen(false);
             }
         };
         document.addEventListener('keydown', onKey);
         return () => document.removeEventListener('keydown', onKey);
-    }, [notifOpen, avatarOpen, drawerOpen, moreOpen]);
+    }, [drawerOpen, moreOpen]);
 
     useEffect(() => {
         document.body.style.overflow = drawerOpen || moreOpen ? 'hidden' : '';
@@ -260,57 +261,52 @@ export function LmsShell({ title, nav, actions, hideBottomNav = false, children 
                         <ThemeToggle className="flex-none" />
 
                         {/* Notifications dropdown */}
-                        <div className="relative flex-none">
+                        <div ref={notifMenu.containerRef} className="relative flex-none">
                             <button
                                 type="button"
+                                {...notifMenu.triggerProps}
                                 onClick={() => {
-                                    setNotifOpen((v) => !v);
-                                    setAvatarOpen(false);
+                                    notifMenu.toggle();
+                                    avatarMenu.close();
                                 }}
                                 aria-label={t('common.notifications')}
-                                aria-haspopup="true"
-                                aria-expanded={notifOpen}
                                 className="grid size-10 place-items-center rounded-xl border border-lms-line bg-lms-surface text-lms-muted transition hover:border-lms-accent hover:text-lms-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
                                 <Bell aria-hidden="true" className="size-5" />
                             </button>
-                            {notifOpen ? (
-                                <>
-                                    <button
-                                        type="button"
-                                        aria-label={t('common.close_notifications')}
-                                        className="fixed inset-0 z-40 cursor-default"
-                                        onClick={() => setNotifOpen(false)}
-                                    />
-                                    <div className="lms-animate-fade-in absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-lms-line bg-lms-surface p-2 shadow-xl">
-                                        <p className="px-3 pb-2 pt-2 text-sm font-extrabold text-lms-ink">{t('common.notifications')}</p>
-                                        <p className="rounded-xl bg-lms-surface-2 px-3 py-4 text-center text-sm font-medium text-lms-muted">
-                                            {t('common.no_new_notifications')}
-                                        </p>
-                                        <Link
-                                            href={config.notificationsHref}
-                                            onClick={() => setNotifOpen(false)}
-                                            className="mt-2 block rounded-xl px-3 py-2.5 text-center text-sm font-bold text-lms-accent transition hover:bg-lms-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-                                        >
-                                            {t('common.view_all')}
-                                        </Link>
-                                    </div>
-                                </>
+                            {notifMenu.open ? (
+                                <div
+                                    {...notifMenu.menuProps}
+                                    aria-label={t('common.notifications')}
+                                    className="lms-animate-fade-in absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-lms-line bg-lms-surface p-2 shadow-xl"
+                                >
+                                    <p className="px-3 pb-2 pt-2 text-sm font-extrabold text-lms-ink">{t('common.notifications')}</p>
+                                    <p className="rounded-xl bg-lms-surface-2 px-3 py-4 text-center text-sm font-medium text-lms-muted">
+                                        {t('common.no_new_notifications')}
+                                    </p>
+                                    <Link
+                                        {...notifMenu.itemProps}
+                                        href={config.notificationsHref}
+                                        onClick={() => notifMenu.close()}
+                                        className="mt-2 block rounded-xl px-3 py-2.5 text-center text-sm font-bold text-lms-accent transition hover:bg-lms-surface-2 focus:bg-lms-surface-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                    >
+                                        {t('common.view_all')}
+                                    </Link>
+                                </div>
                             ) : null}
                         </div>
 
                         {/* Avatar dropdown */}
                         {user ? (
-                            <div className="relative flex-none">
+                            <div ref={avatarMenu.containerRef} className="relative flex-none">
                                 <button
                                     type="button"
+                                    {...avatarMenu.triggerProps}
                                     onClick={() => {
-                                        setAvatarOpen((v) => !v);
-                                        setNotifOpen(false);
+                                        avatarMenu.toggle();
+                                        notifMenu.close();
                                     }}
                                     aria-label={t('common.account_menu')}
-                                    aria-haspopup="true"
-                                    aria-expanded={avatarOpen}
                                     className="flex items-center gap-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
                                     <span
@@ -321,48 +317,47 @@ export function LmsShell({ title, nav, actions, hideBottomNav = false, children 
                                     </span>
                                     <ChevronDown
                                         aria-hidden="true"
-                                        className={cn('hidden size-4 text-lms-muted transition-transform sm:block', avatarOpen && 'rotate-180')}
+                                        className={cn('hidden size-4 text-lms-muted transition-transform sm:block', avatarMenu.open && 'rotate-180')}
                                     />
                                 </button>
-                                {avatarOpen ? (
-                                    <>
-                                        <button
-                                            type="button"
-                                            aria-label={t('common.close_account_menu')}
-                                            className="fixed inset-0 z-40 cursor-default"
-                                            onClick={() => setAvatarOpen(false)}
-                                        />
-                                        <div className="lms-animate-fade-in absolute right-0 z-50 mt-2 w-56 rounded-2xl border border-lms-line bg-lms-surface p-2 shadow-xl">
-                                            <div className="border-b border-lms-line-soft px-3 pb-3 pt-2">
-                                                <p className="truncate text-sm font-extrabold text-lms-ink">{user.name}</p>
-                                                <p className="truncate text-xs text-lms-faint">{t(config.roleLabelKey)}</p>
-                                            </div>
-                                            <Link
-                                                href={config.profileHref}
-                                                onClick={() => setAvatarOpen(false)}
-                                                className="mt-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-lms-ink transition hover:bg-lms-surface-2 hover:text-lms-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-                                            >
-                                                <User aria-hidden="true" className="size-4" />
-                                                {t('common.profile')}
-                                            </Link>
-                                            <Link
-                                                href={config.settingsHref}
-                                                onClick={() => setAvatarOpen(false)}
-                                                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-lms-ink transition hover:bg-lms-surface-2 hover:text-lms-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-                                            >
-                                                <Settings aria-hidden="true" className="size-4" />
-                                                {t('common.settings')}
-                                            </Link>
-                                            <button
-                                                type="button"
-                                                onClick={logOut}
-                                                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:bg-red-500/10"
-                                            >
-                                                <LogOut aria-hidden="true" className="size-4" />
-                                                {t('auth.log_out')}
-                                            </button>
+                                {avatarMenu.open ? (
+                                    <div
+                                        {...avatarMenu.menuProps}
+                                        aria-label={t('common.account_menu')}
+                                        className="lms-animate-fade-in absolute right-0 z-50 mt-2 w-56 rounded-2xl border border-lms-line bg-lms-surface p-2 shadow-xl"
+                                    >
+                                        <div className="border-b border-lms-line-soft px-3 pb-3 pt-2">
+                                            <p className="truncate text-sm font-extrabold text-lms-ink">{user.name}</p>
+                                            <p className="truncate text-xs text-lms-faint">{t(config.roleLabelKey)}</p>
                                         </div>
-                                    </>
+                                        <Link
+                                            {...avatarMenu.itemProps}
+                                            href={config.profileHref}
+                                            onClick={() => avatarMenu.close()}
+                                            className="mt-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-lms-ink transition hover:bg-lms-surface-2 hover:text-lms-accent focus:bg-lms-surface-2 focus:text-lms-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                        >
+                                            <User aria-hidden="true" className="size-4" />
+                                            {t('common.profile')}
+                                        </Link>
+                                        <Link
+                                            {...avatarMenu.itemProps}
+                                            href={config.settingsHref}
+                                            onClick={() => avatarMenu.close()}
+                                            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-lms-ink transition hover:bg-lms-surface-2 hover:text-lms-accent focus:bg-lms-surface-2 focus:text-lms-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                        >
+                                            <Settings aria-hidden="true" className="size-4" />
+                                            {t('common.settings')}
+                                        </Link>
+                                        <button
+                                            {...avatarMenu.itemProps}
+                                            type="button"
+                                            onClick={logOut}
+                                            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 focus:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10"
+                                        >
+                                            <LogOut aria-hidden="true" className="size-4" />
+                                            {t('auth.log_out')}
+                                        </button>
+                                    </div>
                                 ) : null}
                             </div>
                         ) : null}
