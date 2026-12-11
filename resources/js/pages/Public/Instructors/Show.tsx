@@ -14,19 +14,29 @@ export default function Show({ instructor, courses = [], reviews = [] }: Props) 
     const displayCourses = courses.length > 0 ? courses.map(mapApiCourse) : sampleCourses;
     const totalStudents = sampleCourses.reduce((s, c) => s + (c.students ?? 0), 0);
     const avgRating =
-        reviews.length > 0 ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : sampleCourses.length > 0 ? sampleCourses.reduce((s, c) => s + (c.rating ?? 0), 0) / sampleCourses.length : null;
+        reviews.length > 0
+            ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length
+            : sampleCourses.length > 0
+              ? sampleCourses.reduce((s, c) => s + (c.rating ?? 0), 0) / sampleCourses.length
+              : null;
 
     return (
         <PublicLayout>
             <Head title={`${instructor.name} — ဆရာ/ဆရာမ`} />
             <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-                <Link href="/instructors" className="inline-flex items-center gap-2 text-sm font-semibold text-[#5a6a8a] hover:text-teal-700 dark:text-[#97a6c6] dark:hover:text-teal-300">
+                <Link
+                    href="/instructors"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#5a6a8a] hover:text-teal-700 dark:text-[#97a6c6] dark:hover:text-teal-300"
+                >
                     <ArrowLeft className="size-4" /> ဆရာ/ဆရာမများသို့
                 </Link>
 
                 <header className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:p-8">
                     <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                        <span className="grid size-24 flex-none place-items-center rounded-3xl text-2xl font-extrabold text-white" style={{ background: info.grad }}>
+                        <span
+                            className="grid size-24 flex-none place-items-center rounded-3xl text-2xl font-extrabold text-white"
+                            style={{ background: info.grad }}
+                        >
                             {initials(instructor.name)}
                         </span>
                         <div className="min-w-0 flex-1">
@@ -79,7 +89,10 @@ export default function Show({ instructor, courses = [], reviews = [] }: Props) 
                                 <blockquote key={review.id} className="rounded-2xl bg-white p-5 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
                                     <p className="flex items-center gap-1" aria-label={`${review.rating} out of 5 stars`}>
                                         {Array.from({ length: 5 }).map((_, i) => (
-                                            <Star key={i} className={`size-4 ${i < review.rating ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-600'}`} />
+                                            <Star
+                                                key={i}
+                                                className={`size-4 ${i < review.rating ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-600'}`}
+                                            />
                                         ))}
                                     </p>
                                     {review.comment && <p className="mt-2 leading-7 text-[#5a6a8a] dark:text-[#97a6c6]">“{review.comment}”</p>}

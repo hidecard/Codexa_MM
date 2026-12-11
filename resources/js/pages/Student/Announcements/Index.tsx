@@ -52,14 +52,13 @@ export default function Index({ announcements, filters }: { announcements?: Page
             <Head title="Announcements" />
             <div>
                 <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">Announcements</h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    သင်တန်းအကြောင်းကြားချက်များ
-                </p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သင်တန်းအကြောင်းကြားချက်များ</p>
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
                 {FILTERS.map((f) => (
-                    <button aria-pressed={filter === f.key}
+                    <button
+                        aria-pressed={filter === f.key}
                         key={f.key}
                         onClick={() => setFilter(f.key)}
                         className={`rounded-full px-4 py-2 text-sm font-bold ${filter === f.key ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
@@ -90,8 +89,15 @@ export default function Index({ announcements, filters }: { announcements?: Page
                                             <Badge variant="secondary">{typeLabel(a.category)}</Badge>
                                         </div>
                                         <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
-                                            {a.course?.title && <Link href={`/courses/${a.course.slug}`} className="font-semibold text-teal-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">{a.course.title}</Link>}
-                                            {' '}· {new Date(a.published_at).toLocaleDateString('my-MM', { year: 'numeric', month: 'long', day: 'numeric' })}
+                                            {a.course?.title && (
+                                                <Link
+                                                    href={`/courses/${a.course.slug}`}
+                                                    className="font-semibold text-teal-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                                >
+                                                    {a.course.title}
+                                                </Link>
+                                            )}{' '}
+                                            · {new Date(a.published_at).toLocaleDateString('my-MM', { year: 'numeric', month: 'long', day: 'numeric' })}
                                         </p>
                                     </div>
                                 </div>

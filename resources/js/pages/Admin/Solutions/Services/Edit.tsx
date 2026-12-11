@@ -32,7 +32,10 @@ export default function Edit({ service, categories }: Props) {
     const submit = () => {
         form.transform((data) => ({
             ...data,
-            features: featuresText.split('\n').map((f) => f.trim()).filter(Boolean),
+            features: featuresText
+                .split('\n')
+                .map((f) => f.trim())
+                .filter(Boolean),
         }));
         form.put(`/admin/solutions/services/${service.id}`);
     };
@@ -83,12 +86,28 @@ export default function Edit({ service, categories }: Props) {
                         <input value={form.data.icon} onChange={(e) => form.setData('icon', e.target.value)} className={inputCls} />
                     </Field>
                     <Field label="Short description" error={form.errors.short_description}>
-                        <input value={form.data.short_description} onChange={(e) => form.setData('short_description', e.target.value)} maxLength={500} className={inputCls} />
+                        <input
+                            value={form.data.short_description}
+                            onChange={(e) => form.setData('short_description', e.target.value)}
+                            maxLength={500}
+                            className={inputCls}
+                        />
                     </Field>
                     <Field label="Description" error={form.errors.description} className="sm:col-span-2">
-                        <textarea required rows={5} value={form.data.description} onChange={(e) => form.setData('description', e.target.value)} className={`${inputCls} h-auto py-2.5`} />
+                        <textarea
+                            required
+                            rows={5}
+                            value={form.data.description}
+                            onChange={(e) => form.setData('description', e.target.value)}
+                            className={`${inputCls} h-auto py-2.5`}
+                        />
                     </Field>
-                    <Field label="Features" error={(form.errors as Record<string, string | undefined>).features} hint="One feature per line." className="sm:col-span-2">
+                    <Field
+                        label="Features"
+                        error={(form.errors as Record<string, string | undefined>).features}
+                        hint="One feature per line."
+                        className="sm:col-span-2"
+                    >
                         <textarea rows={4} value={featuresText} onChange={(e) => setFeaturesText(e.target.value)} className={`${inputCls} h-auto py-2.5`} />
                     </Field>
                     <div className="sm:col-span-2">

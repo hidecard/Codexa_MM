@@ -69,7 +69,10 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
                         <h2 className={`text-lg font-extrabold ${inkCls}`}>ကျောင်းသား အဖြေများ</h2>
                         <div className="mt-4 space-y-6">
                             {attempt.answers.map((answer, index) => (
-                                <div key={answer.question_id} className="space-y-4 rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-[#1e2c52] dark:bg-[#12234a]">
+                                <div
+                                    key={answer.question_id}
+                                    className="space-y-4 rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-[#1e2c52] dark:bg-[#12234a]"
+                                >
                                     <div className="flex items-start justify-between gap-4">
                                         <div className="flex-1">
                                             <h3 className={`font-medium ${inkCls}`}>
@@ -94,9 +97,28 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
                                                 const isSelected = answer.answer === option.id;
                                                 const isCorrect = option.is_correct;
                                                 return (
-                                                    <div key={option.id} className={cn('flex items-center gap-3 rounded-lg border bg-white p-3 dark:bg-[#0d1730]', optionBorder(isSelected, isCorrect, quiz.show_correct_answers))}>
-                                                        <span className={cn('flex size-5 flex-none items-center justify-center rounded-full border-2', isCorrect ? 'border-green-600 text-green-600' : isSelected ? 'border-rose-600 text-rose-600' : 'border-slate-300 text-slate-300')}>
-                                                            {isCorrect ? <CheckCircle className="size-4" /> : isSelected ? <XCircle className="size-4" /> : null}
+                                                    <div
+                                                        key={option.id}
+                                                        className={cn(
+                                                            'flex items-center gap-3 rounded-lg border bg-white p-3 dark:bg-[#0d1730]',
+                                                            optionBorder(isSelected, isCorrect, quiz.show_correct_answers),
+                                                        )}
+                                                    >
+                                                        <span
+                                                            className={cn(
+                                                                'flex size-5 flex-none items-center justify-center rounded-full border-2',
+                                                                isCorrect
+                                                                    ? 'border-green-600 text-green-600'
+                                                                    : isSelected
+                                                                      ? 'border-rose-600 text-rose-600'
+                                                                      : 'border-slate-300 text-slate-300',
+                                                            )}
+                                                        >
+                                                            {isCorrect ? (
+                                                                <CheckCircle className="size-4" />
+                                                            ) : isSelected ? (
+                                                                <XCircle className="size-4" />
+                                                            ) : null}
                                                         </span>
                                                         <span className={inkCls}>{option.text}</span>
                                                         {quiz.show_correct_answers && isCorrect && <Pill tone="teal">အဖြေမှန်</Pill>}
@@ -109,9 +131,28 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
                                                 const isSelected = selectedIds.includes(option.id);
                                                 const isCorrect = option.is_correct;
                                                 return (
-                                                    <div key={option.id} className={cn('flex items-center gap-3 rounded-lg border bg-white p-3 dark:bg-[#0d1730]', optionBorder(isSelected, isCorrect, quiz.show_correct_answers))}>
-                                                        <span className={cn('flex size-5 flex-none items-center justify-center rounded-full border-2', isCorrect ? 'border-green-600 text-green-600' : isSelected ? 'border-rose-600 text-rose-600' : 'border-slate-300 text-slate-300')}>
-                                                            {isCorrect ? <CheckCircle className="size-4" /> : isSelected ? <XCircle className="size-4" /> : null}
+                                                    <div
+                                                        key={option.id}
+                                                        className={cn(
+                                                            'flex items-center gap-3 rounded-lg border bg-white p-3 dark:bg-[#0d1730]',
+                                                            optionBorder(isSelected, isCorrect, quiz.show_correct_answers),
+                                                        )}
+                                                    >
+                                                        <span
+                                                            className={cn(
+                                                                'flex size-5 flex-none items-center justify-center rounded-full border-2',
+                                                                isCorrect
+                                                                    ? 'border-green-600 text-green-600'
+                                                                    : isSelected
+                                                                      ? 'border-rose-600 text-rose-600'
+                                                                      : 'border-slate-300 text-slate-300',
+                                                            )}
+                                                        >
+                                                            {isCorrect ? (
+                                                                <CheckCircle className="size-4" />
+                                                            ) : isSelected ? (
+                                                                <XCircle className="size-4" />
+                                                            ) : null}
                                                         </span>
                                                         <span className={inkCls}>{option.text}</span>
                                                         {quiz.show_correct_answers && isCorrect && <Pill tone="teal">အဖြေမှန်</Pill>}
@@ -122,7 +163,11 @@ export default function AttemptDetail({ quiz, attempt }: { quiz: Quiz; attempt: 
                                             <div className="space-y-2">
                                                 <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-[#1e2c52] dark:bg-[#0d1730]">
                                                     <span className={cn('font-mono text-sm', inkCls)}>{(answer.answer as string) || '(အဖြေ မရှိ)'}</span>
-                                                    {answer.is_correct ? <CheckCircle className="size-5 text-green-600" /> : <XCircle className="size-5 text-rose-600" />}
+                                                    {answer.is_correct ? (
+                                                        <CheckCircle className="size-5 text-green-600" />
+                                                    ) : (
+                                                        <XCircle className="size-5 text-rose-600" />
+                                                    )}
                                                 </div>
                                                 {quiz.show_correct_answers && answer.correct_option && (
                                                     <div className="flex items-center gap-3 rounded-lg border border-green-200 bg-green-50 p-3 dark:border-green-900 dark:bg-green-950/30">

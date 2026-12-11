@@ -141,7 +141,11 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                         </div>
                     </div>
                     {open && (
-                        <nav id="public-mobile-nav" className="border-t border-[#dce3f0] bg-white px-4 py-3 dark:border-[#1e2c52] dark:bg-[#0d1730] lg:hidden" aria-label={t('nav.mobile_navigation')}>
+                        <nav
+                            id="public-mobile-nav"
+                            className="border-t border-[#dce3f0] bg-white px-4 py-3 dark:border-[#1e2c52] dark:bg-[#0d1730] lg:hidden"
+                            aria-label={t('nav.mobile_navigation')}
+                        >
                             <div className="flex flex-col gap-1">
                                 {navItems.map((item) => (
                                     <Link
@@ -165,10 +169,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                 </div>
                                 <div className="mt-2 flex gap-2 border-t border-[#e7ecf5] pt-3 dark:border-[#18264a]">
                                     {user ? (
-                                        <Link
-                                            href="/dashboard"
-                                            className="flex-1 rounded-xl bg-teal-700 px-4 py-2 text-center text-sm font-bold text-white"
-                                        >
+                                        <Link href="/dashboard" className="flex-1 rounded-xl bg-teal-700 px-4 py-2 text-center text-sm font-bold text-white">
                                             {t('nav.dashboard')}
                                         </Link>
                                     ) : (
@@ -179,10 +180,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                             >
                                                 {t('nav.login')}
                                             </Link>
-                                            <Link
-                                                href="/register"
-                                                className="flex-1 rounded-xl bg-teal-700 px-4 py-2 text-center text-sm font-bold text-white"
-                                            >
+                                            <Link href="/register" className="flex-1 rounded-xl bg-teal-700 px-4 py-2 text-center text-sm font-bold text-white">
                                                 {t('nav.signup')}
                                             </Link>
                                         </>
@@ -198,9 +196,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
                             <div className="sm:col-span-2 lg:col-span-4">
                                 <BrandLogo href="/" variant="dark" className="w-44" />
-                                <p className="mt-4 max-w-sm text-sm leading-6 text-slate-400">
-                                    {t('nav.footer_blurb')}
-                                </p>
+                                <p className="mt-4 max-w-sm text-sm leading-6 text-slate-400">{t('nav.footer_blurb')}</p>
                                 <ul className="mt-6 space-y-3 text-sm text-slate-400">
                                     <li className="flex items-start gap-3">
                                         <MapPin className="mt-0.5 size-4 shrink-0 text-teal-400" aria-hidden="true" />
@@ -278,16 +274,28 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                         <div className="mt-12 flex flex-col gap-4 border-t border-slate-800 pt-8 sm:flex-row sm:items-center sm:justify-between">
                             <p className="text-sm text-slate-400">© {new Date().getFullYear()} Codexa MM · Learn · Code · Grow</p>
                             <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                                <Link href="/privacy-policy" className="rounded text-slate-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                                <Link
+                                    href="/privacy-policy"
+                                    className="rounded text-slate-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                >
                                     {t('nav.privacy')}
                                 </Link>
-                                <Link href="/terms" className="rounded text-slate-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                                <Link
+                                    href="/terms"
+                                    className="rounded text-slate-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                >
                                     {t('nav.terms')}
                                 </Link>
-                                <Link href="/faq" className="rounded text-slate-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                                <Link
+                                    href="/faq"
+                                    className="rounded text-slate-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                >
                                     {t('nav.faq')}
                                 </Link>
-                                <Link href="/contact" className="rounded text-slate-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                                <Link
+                                    href="/contact"
+                                    className="rounded text-slate-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                >
                                     {t('nav.contact')}
                                 </Link>
                             </div>

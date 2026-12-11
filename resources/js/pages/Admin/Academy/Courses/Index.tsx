@@ -3,7 +3,22 @@ import { Head, Link } from '@inertiajs/react';
 import { Eye, Pencil, Plus, Search } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatKyat, formatNumber } from '@/lib/format';
-import { Chip, EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, mutedCls, Pager, applyFilters, useDebouncedSearch, type Paged } from '@/pages/Admin/Academy/_shared';
+import {
+    Chip,
+    EmptyBox,
+    LmsCard,
+    PageIntro,
+    Pill,
+    btnAccentCls,
+    btnGhostCls,
+    inkCls,
+    inputCls,
+    mutedCls,
+    Pager,
+    applyFilters,
+    useDebouncedSearch,
+    type Paged,
+} from '@/pages/Admin/Academy/_shared';
 import { SAMPLE_COURSES } from '@/pages/Admin/Academy/_sample';
 
 type AdminCourse = {
@@ -72,7 +87,10 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
             />
 
             {notice && (
-                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div
+                    role="status"
+                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
+                >
                     {notice}
                 </div>
             )}
@@ -101,7 +119,11 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                         </select>
                         <input aria-label="ဈေးနှုန်း (ကျပ်)" className={inputCls} type="number" placeholder="ဈေးနှုန်း (ကျပ်)" />
                     </div>
-                    <button type="button" className={`${btnAccentCls} mt-4`} onClick={() => setNotice('သင်တန်း ထည့်ခြင်း — admin course store endpoint မရှိသေးပါ။ Instructor ဘက်က ဖန်တီးတဲ့ သင်တန်းတွေကို ဒီမှာ စီမံနိုင်ပါတယ်။')}>
+                    <button
+                        type="button"
+                        className={`${btnAccentCls} mt-4`}
+                        onClick={() => setNotice('သင်တန်း ထည့်ခြင်း — admin course store endpoint မရှိသေးပါ။ Instructor ဘက်က ဖန်တီးတဲ့ သင်တန်းတွေကို ဒီမှာ စီမံနိုင်ပါတယ်။')}
+                    >
                         Draft အဖြစ် ထည့်ရန်
                     </button>
                 </LmsCard>
@@ -110,7 +132,14 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
-                    <input aria-label="သင်တန်း ရှာရန်" type="search" className={`${inputCls} pl-9`} placeholder="သင်တန်း ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
+                    <input
+                        aria-label="သင်တန်း ရှာရန်"
+                        type="search"
+                        className={`${inputCls} pl-9`}
+                        placeholder="သင်တန်း ရှာရန်…"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                    />
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Chip active={tab === 'all'} onClick={() => setTab('all')}>
@@ -146,7 +175,8 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                                     {statusPill(c.status)}
                                 </div>
                                 <p className={`mt-1 text-[.8rem] ${mutedCls}`}>
-                                    {c.category ?? ''} · {c.level} · {c.instructor ?? ''} · သင်ခန်းစာ {c.lessons_count ?? 0} ခု · ကျောင်းသား {formatNumber(c.enrollments_count ?? 0)} ဦး
+                                    {c.category ?? ''} · {c.level} · {c.instructor ?? ''} · သင်ခန်းစာ {c.lessons_count ?? 0} ခု · ကျောင်းသား{' '}
+                                    {formatNumber(c.enrollments_count ?? 0)} ဦး
                                     {c.rating ? ` · Rating ${c.rating}` : ''}
                                 </p>
                                 <p className={`mt-1 text-[.84rem] font-bold ${inkCls}`}>

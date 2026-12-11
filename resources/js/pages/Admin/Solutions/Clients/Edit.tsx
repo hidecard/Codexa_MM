@@ -53,7 +53,12 @@ export default function Edit({ client }: { client: Client }) {
                         />
                     </Field>
                     <Field label="Company email" error={form.errors.company_email}>
-                        <input type="email" value={form.data.company_email} onChange={(e) => form.setData('company_email', e.target.value)} className={inputCls} />
+                        <input
+                            type="email"
+                            value={form.data.company_email}
+                            onChange={(e) => form.setData('company_email', e.target.value)}
+                            className={inputCls}
+                        />
                     </Field>
                     <Field label="Company phone" error={form.errors.company_phone}>
                         <input value={form.data.company_phone} onChange={(e) => form.setData('company_phone', e.target.value)} className={inputCls} />
@@ -62,7 +67,12 @@ export default function Edit({ client }: { client: Client }) {
                         <input value={form.data.tax_id} onChange={(e) => form.setData('tax_id', e.target.value)} className={inputCls} />
                     </Field>
                     <Field label="Company address" error={form.errors.company_address} className="sm:col-span-2">
-                        <textarea rows={3} value={form.data.company_address} onChange={(e) => form.setData('company_address', e.target.value)} className={`${inputCls} h-auto py-2.5`} />
+                        <textarea
+                            rows={3}
+                            value={form.data.company_address}
+                            onChange={(e) => form.setData('company_address', e.target.value)}
+                            className={`${inputCls} h-auto py-2.5`}
+                        />
                     </Field>
                     <div className="sm:col-span-2">
                         <FormActions processing={form.processing} submitLabel="Save changes" cancelHref={`/admin/solutions/clients/${client.id}`} />

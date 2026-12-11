@@ -35,24 +35,41 @@ export default function Show({ task, activity = [] }: { task: Task; activity?: A
                 <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
                     {priorityLabel[task.priority] || 'Priority'} priority
                 </span>
-                <Link href="/client/tasks" className="text-sm font-bold text-slate-500 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">All tasks</Link>
+                <Link
+                    href="/client/tasks"
+                    className="text-sm font-bold text-slate-500 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                >
+                    All tasks
+                </Link>
             </div>
             <PortalCard className="mt-6">
                 <CardContent className="p-6">
                     <div className="grid grid-cols-2 gap-3 text-sm">
-                        <div className="rounded-xl bg-slate-50 p-3"><span className="block text-slate-500">Due date</span><strong>{task.due_date || 'Not set'}</strong></div>
-                        <div className="rounded-xl bg-slate-50 p-3"><span className="block text-slate-500">Assigned to</span><strong>{task.assignee?.name || 'Unassigned'}</strong></div>
+                        <div className="rounded-xl bg-slate-50 p-3">
+                            <span className="block text-slate-500">Due date</span>
+                            <strong>{task.due_date || 'Not set'}</strong>
+                        </div>
+                        <div className="rounded-xl bg-slate-50 p-3">
+                            <span className="block text-slate-500">Assigned to</span>
+                            <strong>{task.assignee?.name || 'Unassigned'}</strong>
+                        </div>
                     </div>
                     {task.milestone && (
                         <Meta>
                             Milestone:{' '}
-                            <Link href={`/client/milestones/${task.milestone.id}`} className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                            <Link
+                                href={`/client/milestones/${task.milestone.id}`}
+                                className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                            >
                                 {task.milestone.title}
                             </Link>
                             {task.milestone.project && (
                                 <>
                                     {' · Project: '}
-                                    <Link href={`/client/projects/${task.milestone.project.id}`} className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                                    <Link
+                                        href={`/client/projects/${task.milestone.project.id}`}
+                                        className="font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                                    >
                                         {task.milestone.project.title}
                                     </Link>
                                 </>
@@ -63,9 +80,7 @@ export default function Show({ task, activity = [] }: { task: Task; activity?: A
             </PortalCard>
             <h2 className="mt-8 text-lg font-black text-slate-950">Activity history</h2>
             <div className="mt-4 space-y-3">
-                {activity.length === 0 && (
-                    <p className="text-sm text-slate-500">No activity recorded for this task yet.</p>
-                )}
+                {activity.length === 0 && <p className="text-sm text-slate-500">No activity recorded for this task yet.</p>}
                 {activity.map((entry) => (
                     <div key={entry.id} className="flex gap-3 text-sm">
                         <span className="mt-1.5 size-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
@@ -81,9 +96,7 @@ export default function Show({ task, activity = [] }: { task: Task; activity?: A
             </div>
             <h2 className="mt-8 text-lg font-black text-slate-950">Comments</h2>
             <div className="mt-4 space-y-3">
-                {(task.comments ?? []).length === 0 && (
-                    <p className="text-sm text-slate-500">No comments yet. Ask a question or leave an update below.</p>
-                )}
+                {(task.comments ?? []).length === 0 && <p className="text-sm text-slate-500">No comments yet. Ask a question or leave an update below.</p>}
                 {(task.comments ?? []).map((comment) => (
                     <PortalCard key={comment.id}>
                         <CardContent className="p-4">
@@ -101,7 +114,9 @@ export default function Show({ task, activity = [] }: { task: Task; activity?: A
                     form.post(`/client/tasks/${task.id}/comments`, { preserveScroll: true, onSuccess: () => form.reset() });
                 }}
             >
-                <label htmlFor="task-comment" className="text-sm font-bold text-slate-700">Add a comment</label>
+                <label htmlFor="task-comment" className="text-sm font-bold text-slate-700">
+                    Add a comment
+                </label>
                 <textarea
                     id="task-comment"
                     value={form.data.body}
@@ -111,8 +126,16 @@ export default function Show({ task, activity = [] }: { task: Task; activity?: A
                     className="mt-2 w-full rounded-xl border border-slate-200 p-3 text-sm focus:border-blue-500 focus:outline-none"
                     placeholder="Write a comment…"
                 />
-                {form.errors.body && <p role="alert" className="mt-1 text-sm text-red-600">{form.errors.body}</p>}
-                <button type="submit" disabled={form.processing} className="mt-3 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                {form.errors.body && (
+                    <p role="alert" className="mt-1 text-sm text-red-600">
+                        {form.errors.body}
+                    </p>
+                )}
+                <button
+                    type="submit"
+                    disabled={form.processing}
+                    className="mt-3 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                >
                     Post comment
                 </button>
             </form>

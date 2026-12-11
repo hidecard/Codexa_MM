@@ -43,7 +43,12 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
     const { auth } = usePage<{ auth?: { user?: { name?: string | null; email?: string | null } } }>().props;
     const user = auth?.user;
     const name = user?.name ?? 'ကျောင်းသား';
-    const initials = name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+    const initials = name
+        .split(' ')
+        .map((w) => w[0])
+        .slice(0, 2)
+        .join('')
+        .toUpperCase();
 
     const [editing, setEditing] = useState(false);
     const [displayName, setDisplayName] = useState(name);
@@ -56,7 +61,10 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
     const [notifAssignments, setNotifAssignments] = useState(true);
     const [notifCommunity, setNotifCommunity] = useState(false);
 
-    const save = () => { setSaved(true); setEditing(false); };
+    const save = () => {
+        setSaved(true);
+        setEditing(false);
+    };
 
     const toggle = (on: boolean, set: (v: boolean) => void) => (
         <button
@@ -87,8 +95,12 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                     <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                             <h2 className="text-2xl font-extrabold">{displayName}</h2>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-1 text-[11px] font-extrabold text-amber-950"><Crown className="size-3" /> PRO PLAN</span>
-                            <span className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-extrabold">LEVEL {Math.max(1, Math.floor(totalXp / 500))}</span>
+                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-1 text-[11px] font-extrabold text-amber-950">
+                                <Crown className="size-3" /> PRO PLAN
+                            </span>
+                            <span className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-extrabold">
+                                LEVEL {Math.max(1, Math.floor(totalXp / 500))}
+                            </span>
                         </div>
                         <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-slate-300">
                             <MapPin className="size-4" /> {city} · {formatNumber(totalXp)} XP
@@ -97,10 +109,17 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                         <p className="mt-2 max-w-xl text-sm text-slate-300">{bio}</p>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                        <button aria-expanded={editing} onClick={() => setEditing((e) => !e)} className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                        <button
+                            aria-expanded={editing}
+                            onClick={() => setEditing((e) => !e)}
+                            className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        >
                             <Pencil className="size-4" /> Profile ပြင်ဆင်ရန်
                         </button>
-                        <Link href="/student/certificates" className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                        <Link
+                            href="/student/certificates"
+                            className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        >
                             <Award className="size-4" /> လက်မှတ်များ ကြည့်ရန်
                         </Link>
                     </div>
@@ -120,32 +139,70 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
                         <label className="block">
                             <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">အမည်</span>
-                            <input value={displayName} onChange={(e) => setDisplayName(e.target.value)} className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                            <input
+                                value={displayName}
+                                onChange={(e) => setDisplayName(e.target.value)}
+                                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                            />
                         </label>
                         <label className="block">
                             <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">မြို့</span>
-                            <input value={city} onChange={(e) => setCity(e.target.value)} className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                            <input
+                                value={city}
+                                onChange={(e) => setCity(e.target.value)}
+                                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                            />
                         </label>
                         <label className="block sm:col-span-2">
                             <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Bio</span>
-                            <textarea value={bio} onChange={(e) => setBio(e.target.value)} rows={3} className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                            <textarea
+                                value={bio}
+                                onChange={(e) => setBio(e.target.value)}
+                                rows={3}
+                                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                            />
                         </label>
                         <label className="block">
                             <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">အဓိက ရည်မှန်းချက်</span>
-                            <select value={goal} onChange={(e) => setGoal(e.target.value)} className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
-                                {GOALS.map((g) => <option key={g} value={g}>{g}</option>)}
+                            <select
+                                value={goal}
+                                onChange={(e) => setGoal(e.target.value)}
+                                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                            >
+                                {GOALS.map((g) => (
+                                    <option key={g} value={g}>
+                                        {g}
+                                    </option>
+                                ))}
                             </select>
                         </label>
                         <div>
                             <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Interface ဘာသာစကား</span>
                             <div className="flex gap-2">
-                                <button aria-pressed={language === 'my'} onClick={() => setLanguage('my')} className={`rounded-xl px-4 py-2.5 text-sm font-bold ${language === 'my' ? 'bg-teal-600 text-white' : 'border border-slate-200 dark:border-slate-700'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}>မြန်မာ</button>
-                                <button aria-pressed={language === 'en'} onClick={() => setLanguage('en')} className={`rounded-xl px-4 py-2.5 text-sm font-bold ${language === 'en' ? 'bg-teal-600 text-white' : 'border border-slate-200 dark:border-slate-700'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}>English</button>
+                                <button
+                                    aria-pressed={language === 'my'}
+                                    onClick={() => setLanguage('my')}
+                                    className={`rounded-xl px-4 py-2.5 text-sm font-bold ${language === 'my' ? 'bg-teal-600 text-white' : 'border border-slate-200 dark:border-slate-700'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
+                                >
+                                    မြန်မာ
+                                </button>
+                                <button
+                                    aria-pressed={language === 'en'}
+                                    onClick={() => setLanguage('en')}
+                                    className={`rounded-xl px-4 py-2.5 text-sm font-bold ${language === 'en' ? 'bg-teal-600 text-white' : 'border border-slate-200 dark:border-slate-700'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
+                                >
+                                    English
+                                </button>
                             </div>
                         </div>
                     </div>
                     <div className="mt-4 flex items-center gap-3">
-                        <button onClick={save} className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သိမ်းရန်</button>
+                        <button
+                            onClick={save}
+                            className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        >
+                            သိမ်းရန်
+                        </button>
                         {saved && <span className="text-sm font-semibold text-emerald-600">သိမ်းပြီးပါပြီ (ဤ browser တွင်သာ)</span>}
                     </div>
                     <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">အကောင့် အမည်/အီးမေးလ် အပြောင်းအလဲ အပြည့်အစုံအတွက် အကောင့် ဆက်တင်များကို အသုံးပြုပါ။</p>
@@ -153,7 +210,17 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
             )}
 
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
-                <SectionCard title="အောင်မြင်မှု Badges" action={<Link href="/student/achievements" className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">အားလုံး</Link>}>
+                <SectionCard
+                    title="အောင်မြင်မှု Badges"
+                    action={
+                        <Link
+                            href="/student/achievements"
+                            className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        >
+                            အားလုံး
+                        </Link>
+                    }
+                >
                     {badges.length > 0 ? (
                         <>
                             <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -161,8 +228,13 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                             </p>
                             <ul className="mt-4 space-y-3">
                                 {badges.map((b) => (
-                                    <li key={b.name} className={`flex items-center gap-3 rounded-xl p-3 ${b.earned ? 'bg-slate-50 dark:bg-slate-800' : 'bg-slate-50/60 opacity-60 dark:bg-slate-800/60'}`}>
-                                        <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${b.earned ? 'bg-amber-50 text-amber-600 dark:bg-amber-900/30' : 'bg-slate-100 text-slate-500 dark:text-slate-400 dark:bg-slate-700'}`}>
+                                    <li
+                                        key={b.name}
+                                        className={`flex items-center gap-3 rounded-xl p-3 ${b.earned ? 'bg-slate-50 dark:bg-slate-800' : 'bg-slate-50/60 opacity-60 dark:bg-slate-800/60'}`}
+                                    >
+                                        <span
+                                            className={`grid size-10 shrink-0 place-items-center rounded-xl ${b.earned ? 'bg-amber-50 text-amber-600 dark:bg-amber-900/30' : 'bg-slate-100 text-slate-500 dark:text-slate-400 dark:bg-slate-700'}`}
+                                        >
                                             {badgeIcon(b.icon)}
                                         </span>
                                         <span>
@@ -187,24 +259,54 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
                 </SectionCard>
 
                 <div className="space-y-6">
-                    <SectionCard title="လက်ရှိ PLAN" action={<Link href="/student/membership" className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Plan စီမံရန်</Link>}>
+                    <SectionCard
+                        title="လက်ရှိ PLAN"
+                        action={
+                            <Link
+                                href="/student/membership"
+                                className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            >
+                                Plan စီမံရန်
+                            </Link>
+                        }
+                    >
                         <p className="text-lg font-extrabold text-slate-900 dark:text-white">Pro Plan</p>
                         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သက်တမ်း — 2027 ဇန်နဝါရီ 15 အထိ · 30,000 ကျပ် / လ</p>
-                        <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">သင်တန်းအားလုံး unlimited, Live class အားလုံး, လက်မှတ်နဲ့ ဆရာ feedback ပါဝင်ပါတယ်။</p>
+                        <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                            သင်တန်းအားလုံး unlimited, Live class အားလုံး, လက်မှတ်နဲ့ ဆရာ feedback ပါဝင်ပါတယ်။
+                        </p>
                     </SectionCard>
 
                     <SectionCard title="အသိပေးချက် ချိန်ညှိမှုများ">
                         <ul className="space-y-4">
                             <li className="flex items-center justify-between gap-3">
-                                <span className="flex items-center gap-3"><Bell className="size-5 text-teal-600" /><span><span className="block font-bold text-slate-900 dark:text-white">Live class သတိပေးချက်</span><span className="block text-xs text-slate-500 dark:text-slate-400">အတန်း မစခင် 30 မိနစ် အလို</span></span></span>
+                                <span className="flex items-center gap-3">
+                                    <Bell className="size-5 text-teal-600" />
+                                    <span>
+                                        <span className="block font-bold text-slate-900 dark:text-white">Live class သတိပေးချက်</span>
+                                        <span className="block text-xs text-slate-500 dark:text-slate-400">အတန်း မစခင် 30 မိနစ် အလို</span>
+                                    </span>
+                                </span>
                                 {toggle(notifLive, setNotifLive)}
                             </li>
                             <li className="flex items-center justify-between gap-3">
-                                <span className="flex items-center gap-3"><Bell className="size-5 text-teal-600" /><span><span className="block font-bold text-slate-900 dark:text-white">Assignment သတိပေးချက်</span><span className="block text-xs text-slate-500 dark:text-slate-400">သတ်မှတ် ရက် နီးလာလျှင်</span></span></span>
+                                <span className="flex items-center gap-3">
+                                    <Bell className="size-5 text-teal-600" />
+                                    <span>
+                                        <span className="block font-bold text-slate-900 dark:text-white">Assignment သတိပေးချက်</span>
+                                        <span className="block text-xs text-slate-500 dark:text-slate-400">သတ်မှတ် ရက် နီးလာလျှင်</span>
+                                    </span>
+                                </span>
                                 {toggle(notifAssignments, setNotifAssignments)}
                             </li>
                             <li className="flex items-center justify-between gap-3">
-                                <span className="flex items-center gap-3"><Bell className="size-5 text-teal-600" /><span><span className="block font-bold text-slate-900 dark:text-white">Community အကြောင်းကြားချက်</span><span className="block text-xs text-slate-500 dark:text-slate-400">မှတ်ချက် အသစ် ရရှိလျှင်</span></span></span>
+                                <span className="flex items-center gap-3">
+                                    <Bell className="size-5 text-teal-600" />
+                                    <span>
+                                        <span className="block font-bold text-slate-900 dark:text-white">Community အကြောင်းကြားချက်</span>
+                                        <span className="block text-xs text-slate-500 dark:text-slate-400">မှတ်ချက် အသစ် ရရှိလျှင်</span>
+                                    </span>
+                                </span>
                                 {toggle(notifCommunity, setNotifCommunity)}
                             </li>
                         </ul>
@@ -215,9 +317,24 @@ export default function Profile({ stats = {}, badges = [], totalXp = 0 }: Props)
 
                     <SectionCard title="အကောင့် & လုံခြုံရေး">
                         <div className="flex flex-wrap gap-2">
-                            <Link href="/student/security" className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><ShieldCheck className="size-4" /> လုံခြုံရေး</Link>
-                            <Link href="/student/payment-methods" className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ငွေပေးချေမှု နည်းလမ်းများ</Link>
-                            <Link href="/student/payments" className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ငွေပေးချေမှု မှတ်တမ်း</Link>
+                            <Link
+                                href="/student/security"
+                                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            >
+                                <ShieldCheck className="size-4" /> လုံခြုံရေး
+                            </Link>
+                            <Link
+                                href="/student/payment-methods"
+                                className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            >
+                                ငွေပေးချေမှု နည်းလမ်းများ
+                            </Link>
+                            <Link
+                                href="/student/payments"
+                                className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            >
+                                ငွေပေးချေမှု မှတ်တမ်း
+                            </Link>
                         </div>
                     </SectionCard>
                 </div>

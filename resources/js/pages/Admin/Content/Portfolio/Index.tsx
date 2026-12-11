@@ -27,7 +27,9 @@ export default function Index({ projects }: { projects: Paginator<Project> }) {
                             <span className={`block text-xs ${mutedCls}`}>/{project.slug}</span>
                         </td>
                         <td className={cellCls}>{project.client_name ?? '—'}</td>
-                        <td className={cellCls}><StatusPill value={project.status} /></td>
+                        <td className={cellCls}>
+                            <StatusPill value={project.status} />
+                        </td>
                         <td className={cellCls}>{project.published_at ? formatDate(project.published_at) : 'Not published'}</td>
                     </tr>
                 )}

@@ -61,7 +61,9 @@ export default function Index({ posts, categories = [], filters = {} }: Props) {
                             Programming သင်ယူနည်း၊ အလုပ်အကိုင် အကြံပြုချက်နဲ့ နည်းပညာ ဆောင်းပါးများ — Codexa MM အဖွဲ့နဲ့ ဆရာများက ရေးသားပါတယ်
                         </p>
                     </div>
-                    <span className="rounded-full bg-teal-500/10 px-3.5 py-1.5 text-xs font-extrabold text-teal-700 dark:text-teal-300">ဆောင်းပါး {formatCount(count)} ပုဒ်</span>
+                    <span className="rounded-full bg-teal-500/10 px-3.5 py-1.5 text-xs font-extrabold text-teal-700 dark:text-teal-300">
+                        ဆောင်းပါး {formatCount(count)} ပုဒ်
+                    </span>
                 </div>
 
                 <form onSubmit={submit} className="mt-6 flex gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
@@ -132,12 +134,20 @@ export default function Index({ posts, categories = [], filters = {} }: Props) {
                     sampleFiltered.length > 0 ? (
                         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                             {sampleFiltered.map((post) => (
-                                <article key={post.id} className="overflow-hidden rounded-2xl bg-white p-3.5 ring-1 ring-[#dce3f0] transition hover:-translate-y-0.5 hover:shadow-md dark:bg-[#0d1730] dark:ring-[#1e2c52]">
-                                    <div className="relative grid aspect-[16/9] place-items-center overflow-hidden rounded-xl" style={{ background: post.grad }}>
+                                <article
+                                    key={post.id}
+                                    className="overflow-hidden rounded-2xl bg-white p-3.5 ring-1 ring-[#dce3f0] transition hover:-translate-y-0.5 hover:shadow-md dark:bg-[#0d1730] dark:ring-[#1e2c52]"
+                                >
+                                    <div
+                                        className="relative grid aspect-[16/9] place-items-center overflow-hidden rounded-xl"
+                                        style={{ background: post.grad }}
+                                    >
                                         <span className="font-mono text-3xl font-bold text-white/95" style={{ textShadow: '0 4px 18px rgba(0,0,0,.35)' }}>
                                             {post.glyph}
                                         </span>
-                                        <span className="absolute left-3 top-3 rounded-full bg-black/40 px-2.5 py-1 text-[0.65rem] font-bold text-white backdrop-blur">{post.cat}</span>
+                                        <span className="absolute left-3 top-3 rounded-full bg-black/40 px-2.5 py-1 text-[0.65rem] font-bold text-white backdrop-blur">
+                                            {post.cat}
+                                        </span>
                                     </div>
                                     <div className="px-1.5 pb-1.5 pt-3.5">
                                         <h3 className="text-base font-extrabold leading-snug">
@@ -162,7 +172,14 @@ export default function Index({ posts, categories = [], filters = {} }: Props) {
                     ) : (
                         <div className="mt-6 rounded-2xl bg-white p-10 text-center ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
                             <p className="text-lg font-extrabold">ဒီ အမျိုးအစားမှာ ဆောင်းပါး မရှိသေးပါ</p>
-                            <button type="button" onClick={() => { setSampleCat('All'); setQ(''); }} className="mt-4 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setSampleCat('All');
+                                    setQ('');
+                                }}
+                                className="mt-4 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700"
+                            >
                                 ဆောင်းပါး အားလုံး ကြည့်ရန်
                             </button>
                         </div>
@@ -178,24 +195,39 @@ export default function Index({ posts, categories = [], filters = {} }: Props) {
                             {posts!.data.map((post) => {
                                 const meta = categoryMeta(post.category?.name);
                                 return (
-                                    <article key={post.id} className="overflow-hidden rounded-2xl bg-white p-3.5 ring-1 ring-[#dce3f0] transition hover:-translate-y-0.5 hover:shadow-md dark:bg-[#0d1730] dark:ring-[#1e2c52]">
+                                    <article
+                                        key={post.id}
+                                        className="overflow-hidden rounded-2xl bg-white p-3.5 ring-1 ring-[#dce3f0] transition hover:-translate-y-0.5 hover:shadow-md dark:bg-[#0d1730] dark:ring-[#1e2c52]"
+                                    >
                                         {post.featured_image ? (
                                             <img src={post.featured_image} alt="" className="aspect-[16/9] w-full rounded-xl object-cover" />
                                         ) : (
-                                            <div className="relative grid aspect-[16/9] place-items-center overflow-hidden rounded-xl" style={{ background: meta.grad }}>
-                                                <span className="font-mono text-3xl font-bold text-white/95" style={{ textShadow: '0 4px 18px rgba(0,0,0,.35)' }}>
+                                            <div
+                                                className="relative grid aspect-[16/9] place-items-center overflow-hidden rounded-xl"
+                                                style={{ background: meta.grad }}
+                                            >
+                                                <span
+                                                    className="font-mono text-3xl font-bold text-white/95"
+                                                    style={{ textShadow: '0 4px 18px rgba(0,0,0,.35)' }}
+                                                >
                                                     {meta.glyph}
                                                 </span>
                                             </div>
                                         )}
                                         <div className="px-1.5 pb-1.5 pt-3.5">
-                                            {post.category && <p className="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">{post.category.name}</p>}
+                                            {post.category && (
+                                                <p className="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">
+                                                    {post.category.name}
+                                                </p>
+                                            )}
                                             <h3 className="mt-1.5 text-base font-extrabold leading-snug">
                                                 <Link href={`/blog/${post.slug}`} className="hover:text-teal-700 dark:hover:text-teal-300">
                                                     {post.title}
                                                 </Link>
                                             </h3>
-                                            {post.excerpt && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">{post.excerpt}</p>}
+                                            {post.excerpt && (
+                                                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">{post.excerpt}</p>
+                                            )}
                                             <p className="mt-3.5 text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">
                                                 {post.author?.name}
                                                 {formatDate(post.published_at) ? ` · ${formatDate(post.published_at)}` : ''}
@@ -227,7 +259,11 @@ export default function Index({ posts, categories = [], filters = {} }: Props) {
                                             dangerouslySetInnerHTML={{ __html: link.label }}
                                         />
                                     ) : (
-                                        <span key={i} className="rounded-lg px-3 py-2 text-sm text-[#5a6a8a]" dangerouslySetInnerHTML={{ __html: link.label }} />
+                                        <span
+                                            key={i}
+                                            className="rounded-lg px-3 py-2 text-sm text-[#5a6a8a]"
+                                            dangerouslySetInnerHTML={{ __html: link.label }}
+                                        />
                                     ),
                                 )}
                             </nav>

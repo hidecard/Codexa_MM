@@ -238,9 +238,7 @@ export type TranslationKey =
     | 'auth.subcopy'
     | 'auth.footer_line';
 
-export type Translations = Partial<
-    Record<'nav' | 'auth' | 'common' | 'portal', Partial<Record<string, string>>>
->;
+export type Translations = Partial<Record<'nav' | 'auth' | 'common' | 'portal', Partial<Record<string, string>>>>;
 
 type I18nProps = {
     locale?: string;
@@ -248,11 +246,7 @@ type I18nProps = {
 };
 
 /** Pure lookup, usable outside React. Falls back to the key itself. */
-export function translate(
-    translations: Translations | undefined,
-    key: TranslationKey,
-    replacements?: Record<string, string | number>,
-): string {
+export function translate(translations: Translations | undefined, key: TranslationKey, replacements?: Record<string, string | number>): string {
     const [group, name] = key.split('.') as ['nav' | 'auth' | 'common' | 'portal', string];
     let text = translations?.[group]?.[name] ?? key;
     if (replacements) {
@@ -268,7 +262,6 @@ export function useTranslation() {
     const { locale, translations } = usePage<I18nProps>().props;
     return {
         locale: (locale === 'en' ? 'en' : 'my') as Locale,
-        t: (key: TranslationKey, replacements?: Record<string, string | number>) =>
-            translate(translations, key, replacements),
+        t: (key: TranslationKey, replacements?: Record<string, string | number>) => translate(translations, key, replacements),
     };
 }

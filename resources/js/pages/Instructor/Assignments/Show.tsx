@@ -6,8 +6,23 @@ import { Input } from '@/components/ui/input';
 import { formatDate } from '@/lib/format';
 import { Avatar, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 
-type Submission = { id: number; status: string; content?: string | null; submitted_at?: string | null; student?: { id: number; name: string; email: string } | null; grade?: { score: number; feedback?: string | null } | null };
-type Assignment = { id: number; title: string; instructions: string; max_score: number; due_at?: string | null; allow_late_submission: boolean; course?: { id: number; title: string } | null };
+type Submission = {
+    id: number;
+    status: string;
+    content?: string | null;
+    submitted_at?: string | null;
+    student?: { id: number; name: string; email: string } | null;
+    grade?: { score: number; feedback?: string | null } | null;
+};
+type Assignment = {
+    id: number;
+    title: string;
+    instructions: string;
+    max_score: number;
+    due_at?: string | null;
+    allow_late_submission: boolean;
+    course?: { id: number; title: string } | null;
+};
 
 function initials(name: string) {
     return name
@@ -19,21 +34,43 @@ function initials(name: string) {
 }
 
 function GradeForm({ assignmentId, submission, maxScore }: { assignmentId: number; submission: Submission; maxScore: number }) {
-    const { data, setData, post, processing, errors } = useForm({ score: submission.grade?.score ?? 0, feedback: submission.grade?.feedback ?? '', status: 'graded' as 'graded' | 'returned' });
+    const { data, setData, post, processing, errors } = useForm({
+        score: submission.grade?.score ?? 0,
+        feedback: submission.grade?.feedback ?? '',
+        status: 'graded' as 'graded' | 'returned',
+    });
     const submit = (e: FormEvent) => {
         e.preventDefault();
         post(`/instructor/assignments/${assignmentId}/submissions/${submission.id}/grade`, { preserveScroll: true });
     };
     return (
         <form onSubmit={submit} className="mt-3 grid gap-3 sm:grid-cols-3">
-            <Input label="အမှတ်" type="number" min={0} max={maxScore} step="0.01" value={data.score} onChange={(e) => setData('score', Number(e.target.value))} error={errors.score} />
+            <Input
+                label="အမှတ်"
+                type="number"
+                min={0}
+                max={maxScore}
+                step="0.01"
+                value={data.score}
+                onChange={(e) => setData('score', Number(e.target.value))}
+                error={errors.score}
+            />
             <div className="sm:col-span-2">
-                <label htmlFor="instructor-assignments-show-1" className={labelCls}>Feedback</label>
+                <label htmlFor="instructor-assignments-show-1" className={labelCls}>
+                    Feedback
+                </label>
                 <input id="instructor-assignments-show-1" className={inputCls} value={data.feedback} onChange={(e) => setData('feedback', e.target.value)} />
             </div>
             <div>
-                <label htmlFor="instructor-assignments-show-2" className={labelCls}>အခြေအနေ</label>
-                <select id="instructor-assignments-show-2" className={inputCls} value={data.status} onChange={(e) => setData('status', e.target.value as 'graded' | 'returned')}>
+                <label htmlFor="instructor-assignments-show-2" className={labelCls}>
+                    အခြေအနေ
+                </label>
+                <select
+                    id="instructor-assignments-show-2"
+                    className={inputCls}
+                    value={data.status}
+                    onChange={(e) => setData('status', e.target.value as 'graded' | 'returned')}
+                >
                     <option value="graded">အမှတ်ပေးပြီး</option>
                     <option value="returned">ပြန်ပေးပြီး</option>
                 </select>

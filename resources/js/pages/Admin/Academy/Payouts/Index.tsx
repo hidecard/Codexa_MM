@@ -4,13 +4,38 @@ import { Check, Download, Pause, Plus, Wallet, X } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { formatKyat } from '@/lib/format';
-import { Chip, EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls, Pager, applyFilters, type Paged } from '@/pages/Admin/Academy/_shared';
+import {
+    Chip,
+    EmptyBox,
+    LmsCard,
+    PageIntro,
+    Pill,
+    btnAccentCls,
+    btnGhostCls,
+    inkCls,
+    inputCls,
+    labelCls,
+    mutedCls,
+    Pager,
+    applyFilters,
+    type Paged,
+} from '@/pages/Admin/Academy/_shared';
 import { type SamplePayout } from '@/pages/Admin/Academy/_sample';
 
 type PayoutRow = Omit<SamplePayout, 'status'> & { pid: number; status: 'pending' | 'paid' | 'hold' | 'rejected' };
 type InstructorOption = { id: number; name: string };
 
-export default function Index({ payouts, instructors, filters, stats }: { payouts: Paged<PayoutRow>; instructors: InstructorOption[]; filters?: { tab?: string }; stats?: { pending: number; pendingTotal: number; paidTotal: number; total: number } }) {
+export default function Index({
+    payouts,
+    instructors,
+    filters,
+    stats,
+}: {
+    payouts: Paged<PayoutRow>;
+    instructors: InstructorOption[];
+    filters?: { tab?: string };
+    stats?: { pending: number; pendingTotal: number; paidTotal: number; total: number };
+}) {
     const tab = (filters?.tab ?? 'all') as 'all' | 'pending' | 'paid' | 'hold';
     const setTab = (t: typeof tab) => applyFilters('/admin/academy/payouts', { tab: t });
     const [notice, setNotice] = useState('');
@@ -22,7 +47,11 @@ export default function Index({ payouts, instructors, filters, stats }: { payout
     const list = payouts.data; // tab filters server-side
 
     const approve = (p: PayoutRow) => {
-        router.post(`/admin/academy/payouts/${p.pid}/approve`, {}, { preserveScroll: true, onSuccess: () => setNotice(`${p.id} ကို ပေးချေပြီးအဖြစ် မှတ်သားပြီးပါပြီ`) });
+        router.post(
+            `/admin/academy/payouts/${p.pid}/approve`,
+            {},
+            { preserveScroll: true, onSuccess: () => setNotice(`${p.id} ကို ပေးချေပြီးအဖြစ် မှတ်သားပြီးပါပြီ`) },
+        );
     };
     const hold = (p: PayoutRow) => {
         router.post(`/admin/academy/payouts/${p.pid}/hold`, {}, { preserveScroll: true, onSuccess: () => setNotice(`${p.id} ကို ဆိုင်းငံ့ထားပြီးပါပြီ`) });
@@ -64,7 +93,10 @@ export default function Index({ payouts, instructors, filters, stats }: { payout
             />
 
             {notice && (
-                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div
+                    role="status"
+                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
+                >
                     {notice}
                 </div>
             )}
@@ -81,8 +113,16 @@ export default function Index({ payouts, instructors, filters, stats }: { payout
                 </h2>
                 <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-4">
                     <div>
-                        <label htmlFor="admin-academy-payouts-1" className={labelCls}>ဆရာ</label>
-                        <select id="admin-academy-payouts-1" className={inputCls} value={form.data.instructor_id} onChange={(e) => form.setData('instructor_id', e.target.value)} required>
+                        <label htmlFor="admin-academy-payouts-1" className={labelCls}>
+                            ဆရာ
+                        </label>
+                        <select
+                            id="admin-academy-payouts-1"
+                            className={inputCls}
+                            value={form.data.instructor_id}
+                            onChange={(e) => form.setData('instructor_id', e.target.value)}
+                            required
+                        >
                             <option value="">ဆရာ ရွေးပါ</option>
                             {instructors.map((i) => (
                                 <option key={i.id} value={i.id}>
@@ -90,16 +130,42 @@ export default function Index({ payouts, instructors, filters, stats }: { payout
                                 </option>
                             ))}
                         </select>
-                        {form.errors.instructor_id && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{form.errors.instructor_id}</p>}
+                        {form.errors.instructor_id && (
+                            <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">
+                                {form.errors.instructor_id}
+                            </p>
+                        )}
                     </div>
                     <div>
-                        <label htmlFor="admin-academy-payouts-2" className={labelCls}>ပမာဏ (ကျပ်)</label>
-                        <input id="admin-academy-payouts-2" className={inputCls} type="number" min={1} value={form.data.amount} onChange={(e) => form.setData('amount', e.target.value)} placeholder="100000" required />
-                        {form.errors.amount && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{form.errors.amount}</p>}
+                        <label htmlFor="admin-academy-payouts-2" className={labelCls}>
+                            ပမာဏ (ကျပ်)
+                        </label>
+                        <input
+                            id="admin-academy-payouts-2"
+                            className={inputCls}
+                            type="number"
+                            min={1}
+                            value={form.data.amount}
+                            onChange={(e) => form.setData('amount', e.target.value)}
+                            placeholder="100000"
+                            required
+                        />
+                        {form.errors.amount && (
+                            <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">
+                                {form.errors.amount}
+                            </p>
+                        )}
                     </div>
                     <div>
-                        <label htmlFor="admin-academy-payouts-3" className={labelCls}>ပေးချေမှု နည်းလမ်း</label>
-                        <select id="admin-academy-payouts-3" className={inputCls} value={form.data.method} onChange={(e) => form.setData('method', e.target.value)}>
+                        <label htmlFor="admin-academy-payouts-3" className={labelCls}>
+                            ပေးချေမှု နည်းလမ်း
+                        </label>
+                        <select
+                            id="admin-academy-payouts-3"
+                            className={inputCls}
+                            value={form.data.method}
+                            onChange={(e) => form.setData('method', e.target.value)}
+                        >
                             <option>KBZPay</option>
                             <option>WavePay</option>
                             <option>CB Pay</option>
@@ -107,8 +173,16 @@ export default function Index({ payouts, instructors, filters, stats }: { payout
                         </select>
                     </div>
                     <div>
-                        <label htmlFor="admin-academy-payouts-4" className={labelCls}>ကာလ (ဥပမာ 2026-11)</label>
-                        <input id="admin-academy-payouts-4" className={inputCls} value={form.data.period} onChange={(e) => form.setData('period', e.target.value)} placeholder="2026-11" />
+                        <label htmlFor="admin-academy-payouts-4" className={labelCls}>
+                            ကာလ (ဥပမာ 2026-11)
+                        </label>
+                        <input
+                            id="admin-academy-payouts-4"
+                            className={inputCls}
+                            value={form.data.period}
+                            onChange={(e) => form.setData('period', e.target.value)}
+                            placeholder="2026-11"
+                        />
                     </div>
                     <div className="sm:col-span-4">
                         <button type="submit" className={btnAccentCls} disabled={form.processing}>
@@ -144,7 +218,15 @@ export default function Index({ payouts, instructors, filters, stats }: { payout
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold ${inkCls}`}>{p.name}</p>
-                                    {p.status === 'paid' ? <Pill tone="teal">ပေးပြီး</Pill> : p.status === 'hold' ? <Pill tone="rose">ဆိုင်းငံ့ထား</Pill> : p.status === 'rejected' ? <Pill tone="rose">ပယ်ချပြီး</Pill> : <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill>}
+                                    {p.status === 'paid' ? (
+                                        <Pill tone="teal">ပေးပြီး</Pill>
+                                    ) : p.status === 'hold' ? (
+                                        <Pill tone="rose">ဆိုင်းငံ့ထား</Pill>
+                                    ) : p.status === 'rejected' ? (
+                                        <Pill tone="rose">ပယ်ချပြီး</Pill>
+                                    ) : (
+                                        <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill>
+                                    )}
                                 </div>
                                 <p className={`mt-1 text-[.8rem] ${mutedCls}`}>
                                     {p.id} · {p.method} · {p.date}

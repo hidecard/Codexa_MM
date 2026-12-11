@@ -65,7 +65,11 @@ export function CourseCard({ course, href, showAddToCart = false }: CourseCardPr
 
     return (
         <article className="group flex flex-col overflow-hidden rounded-2xl border border-lms-line bg-lms-surface transition duration-200 hover:-translate-y-1 hover:border-lms-accent hover:shadow-[0_10px_30px_rgba(13,30,70,0.08)] dark:hover:shadow-[0_14px_34px_rgba(0,0,0,0.35)]">
-            <Link href={detailHref} className="relative block aspect-video overflow-hidden bg-gradient-to-br text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-500" aria-label={course.title}>
+            <Link
+                href={detailHref}
+                className="relative block aspect-video overflow-hidden bg-gradient-to-br text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-500"
+                aria-label={course.title}
+            >
                 {course.image ? (
                     <img src={course.image} alt="" className="size-full object-cover" loading="lazy" />
                 ) : (
@@ -76,7 +80,9 @@ export function CourseCard({ course, href, showAddToCart = false }: CourseCardPr
                     {course.category ? (
                         <span className="rounded-full bg-white/90 px-2.5 py-1 text-[0.68rem] font-extrabold text-slate-800">{course.category}</span>
                     ) : null}
-                    {course.level ? <span className="rounded-full bg-black/45 px-2.5 py-1 text-[0.68rem] font-bold text-white backdrop-blur-sm">{course.level}</span> : null}
+                    {course.level ? (
+                        <span className="rounded-full bg-black/45 px-2.5 py-1 text-[0.68rem] font-bold text-white backdrop-blur-sm">{course.level}</span>
+                    ) : null}
                 </span>
             </Link>
 
@@ -130,8 +136,8 @@ export function CourseCard({ course, href, showAddToCart = false }: CourseCardPr
                                 <span className="text-xs font-semibold text-lms-faint line-through">{formatKyat(course.oldPrice)}</span>
                             ) : null}
                         </div>
-                        {canAddToCart && (
-                            added ? (
+                        {canAddToCart &&
+                            (added ? (
                                 <p role="status" className="mt-2 flex items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-teal-300">
                                     <Check aria-hidden="true" className="size-4" /> {t('common.added_to_cart')}
                                 </p>
@@ -144,8 +150,7 @@ export function CourseCard({ course, href, showAddToCart = false }: CourseCardPr
                                 >
                                     <ShoppingCart aria-hidden="true" className="size-4" /> {t('common.add_to_cart')}
                                 </button>
-                            )
-                        )}
+                            ))}
                     </>
                 )}
             </div>

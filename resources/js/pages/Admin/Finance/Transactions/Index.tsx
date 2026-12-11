@@ -26,7 +26,9 @@ export default function Index({ transactions }: { transactions: Paginator<Transa
                         <td className={cellCls}>{tx.payment_id ? `#${tx.payment_id}` : '—'}</td>
                         <td className={cellCls}>{tx.amount !== null ? formatKyat(tx.amount) : '—'}</td>
                         <td className={cellCls}>{tx.method ?? '—'}</td>
-                        <td className={cellCls}><StatusPill value={tx.status} /></td>
+                        <td className={cellCls}>
+                            <StatusPill value={tx.status} />
+                        </td>
                         <td className={cellCls}>{tx.created_at ? formatDate(tx.created_at) : '—'}</td>
                     </tr>
                 )}

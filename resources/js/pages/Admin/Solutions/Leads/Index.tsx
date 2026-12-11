@@ -42,11 +42,7 @@ export default function Index({ leads, users, filters, statuses }: Props) {
     const [assignedTo, setAssignedTo] = useState(String(filters.assigned_to ?? 'all'));
 
     const apply = () =>
-        router.get(
-            '/admin/solutions/leads',
-            { search: search || undefined, status, assigned_to: assignedTo },
-            { preserveState: true, replace: true },
-        );
+        router.get('/admin/solutions/leads', { search: search || undefined, status, assigned_to: assignedTo }, { preserveState: true, replace: true });
 
     return (
         <PageShell
@@ -55,13 +51,15 @@ export default function Index({ leads, users, filters, statuses }: Props) {
             actions={<CreateLink href="/admin/solutions/leads/create" label="New lead" />}
         >
             <FilterBar search={search} onSearchChange={setSearch} onSubmit={apply}>
-                <Select aria-label="Filter by status"
+                <Select
+                    aria-label="Filter by status"
                     value={status}
                     onChange={setStatus}
                     className="w-44"
                     options={[{ value: 'all', label: 'All statuses' }, ...statuses.map((s) => ({ value: s, label: statusLabel(s) }))]}
                 />
-                <Select aria-label="Filter by assignee"
+                <Select
+                    aria-label="Filter by assignee"
                     value={assignedTo}
                     onChange={setAssignedTo}
                     className="w-52"

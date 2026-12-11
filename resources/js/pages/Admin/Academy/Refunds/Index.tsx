@@ -6,7 +6,15 @@ import { StatCard } from '@/components/lms/stat-card';
 import { formatKyat } from '@/lib/format';
 import { Chip, EmptyBox, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, mutedCls, Pager, applyFilters, type Paged } from '@/pages/Admin/Academy/_shared';
 
-type RefundRow = { id: number; student: string; course: string; amount: number; reason: string; date: string; status: 'pending' | 'approved' | 'rejected' | 'processed' };
+type RefundRow = {
+    id: number;
+    student: string;
+    course: string;
+    amount: number;
+    reason: string;
+    date: string;
+    status: 'pending' | 'approved' | 'rejected' | 'processed';
+};
 
 function statusPill(status: string) {
     if (status === 'pending') return <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill>;
@@ -15,7 +23,15 @@ function statusPill(status: string) {
     return <Pill tone="rose">ပယ်ချပြီး</Pill>;
 }
 
-export default function Index({ refunds, filters, stats }: { refunds: Paged<RefundRow>; filters?: { tab?: string }; stats?: { pending: number; pendingTotal: number; approved: number; rejected: number } }) {
+export default function Index({
+    refunds,
+    filters,
+    stats,
+}: {
+    refunds: Paged<RefundRow>;
+    filters?: { tab?: string };
+    stats?: { pending: number; pendingTotal: number; approved: number; rejected: number };
+}) {
     const tab = (filters?.tab ?? 'all') as 'all' | 'pending' | 'approved' | 'rejected';
     const setTab = (t: typeof tab) => applyFilters('/admin/academy/refunds', { tab: t });
     const [notice, setNotice] = useState('');
@@ -51,7 +67,10 @@ export default function Index({ refunds, filters, stats }: { refunds: Paged<Refu
             />
 
             {notice && (
-                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div
+                    role="status"
+                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
+                >
                     {notice}
                 </div>
             )}

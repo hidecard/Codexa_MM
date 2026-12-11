@@ -10,12 +10,48 @@ const TOPICS = ['Web Development', 'Programming', 'Backend', 'Mobile', 'Design',
 const DAILY = ['တစ်နေ့ 15 မိနစ်', 'တစ်နေ့ 30 မိနစ်', 'တစ်နေ့ 1 နာရီ', 'တစ်နေ့ 2 နာရီ+'];
 
 const RECOMMENDATIONS: Record<string, { path: string; href: string; courses: { title: string; href: string }[] }> = {
-    'Web Development': { path: 'Web Developer လမ်းကြောင်း', href: '/student/paths/1', courses: [{ title: 'HTML & CSS Foundations', href: '/courses/html-css-foundations' }, { title: 'JavaScript Deep Dive', href: '/courses/javascript-deep-dive' }] },
-    Programming: { path: 'Python & Data လမ်းကြောင်း', href: '/student/paths/2', courses: [{ title: 'Python for Beginners', href: '/courses/python-for-beginners' }, { title: 'Git, GitHub & Team Workflow', href: '/courses/git-github-team-workflow' }] },
-    Backend: { path: 'Web Developer လမ်းကြောင်း', href: '/student/paths/1', courses: [{ title: 'PHP & Laravel Framework', href: '/courses/php-laravel-framework' }, { title: 'MySQL & Database Design', href: '/courses/mysql-database-design' }] },
-    Mobile: { path: 'Mobile Developer လမ်းကြောင်း', href: '/student/paths/3', courses: [{ title: 'Flutter Mobile Development', href: '/courses/flutter-mobile-development' }] },
-    Design: { path: 'UI/UX Designer လမ်းကြောင်း', href: '/student/paths/4', courses: [{ title: 'UI/UX Design with Figma', href: '/courses/ui-ux-design-with-figma' }, { title: 'HTML & CSS Foundations', href: '/courses/html-css-foundations' }] },
-    Tools: { path: 'Web Developer လမ်းကြောင်း', href: '/student/paths/1', courses: [{ title: 'Git, GitHub & Team Workflow', href: '/courses/git-github-team-workflow' }] },
+    'Web Development': {
+        path: 'Web Developer လမ်းကြောင်း',
+        href: '/student/paths/1',
+        courses: [
+            { title: 'HTML & CSS Foundations', href: '/courses/html-css-foundations' },
+            { title: 'JavaScript Deep Dive', href: '/courses/javascript-deep-dive' },
+        ],
+    },
+    Programming: {
+        path: 'Python & Data လမ်းကြောင်း',
+        href: '/student/paths/2',
+        courses: [
+            { title: 'Python for Beginners', href: '/courses/python-for-beginners' },
+            { title: 'Git, GitHub & Team Workflow', href: '/courses/git-github-team-workflow' },
+        ],
+    },
+    Backend: {
+        path: 'Web Developer လမ်းကြောင်း',
+        href: '/student/paths/1',
+        courses: [
+            { title: 'PHP & Laravel Framework', href: '/courses/php-laravel-framework' },
+            { title: 'MySQL & Database Design', href: '/courses/mysql-database-design' },
+        ],
+    },
+    Mobile: {
+        path: 'Mobile Developer လမ်းကြောင်း',
+        href: '/student/paths/3',
+        courses: [{ title: 'Flutter Mobile Development', href: '/courses/flutter-mobile-development' }],
+    },
+    Design: {
+        path: 'UI/UX Designer လမ်းကြောင်း',
+        href: '/student/paths/4',
+        courses: [
+            { title: 'UI/UX Design with Figma', href: '/courses/ui-ux-design-with-figma' },
+            { title: 'HTML & CSS Foundations', href: '/courses/html-css-foundations' },
+        ],
+    },
+    Tools: {
+        path: 'Web Developer လမ်းကြောင်း',
+        href: '/student/paths/1',
+        courses: [{ title: 'Git, GitHub & Team Workflow', href: '/courses/git-github-team-workflow' }],
+    },
 };
 
 export default function Index() {
@@ -44,18 +80,42 @@ export default function Index() {
                         သင့်ရည်မှန်းချက် — {goal} · {level} · {daily} လေ့လာရန် စီစဉ်ထားပါတယ်။
                     </p>
                     <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 text-left dark:border-slate-800 dark:bg-slate-900">
-                        <p className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white"><Target className="size-5 text-teal-600" /> သင့်အတွက် အကြံပြုထားသော လမ်းကြောင်း</p>
-                        <Link href={rec.href} className="mt-2 block text-lg font-extrabold text-teal-700 hover:text-teal-800 dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">{rec.path}</Link>
+                        <p className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white">
+                            <Target className="size-5 text-teal-600" /> သင့်အတွက် အကြံပြုထားသော လမ်းကြောင်း
+                        </p>
+                        <Link
+                            href={rec.href}
+                            className="mt-2 block text-lg font-extrabold text-teal-700 hover:text-teal-800 dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        >
+                            {rec.path}
+                        </Link>
                         <p className="mt-3 text-sm font-bold text-slate-500 dark:text-slate-400">စတင် သင်ယူရန် သင်တန်းများ</p>
                         <ul className="mt-2 space-y-2">
                             {rec.courses.map((c) => (
-                                <li key={c.title}><Link href={c.href} className="text-sm font-bold text-slate-900 hover:text-teal-700 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">→ {c.title}</Link></li>
+                                <li key={c.title}>
+                                    <Link
+                                        href={c.href}
+                                        className="text-sm font-bold text-slate-900 hover:text-teal-700 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                    >
+                                        → {c.title}
+                                    </Link>
+                                </li>
                             ))}
                         </ul>
                     </div>
                     <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
-                        <Link href="/student/dashboard" className="rounded-xl bg-teal-600 px-6 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Dashboard သို့ သွားရန်</Link>
-                        <Link href={rec.href} className="rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">လမ်းကြောင်း ကြည့်ရန်</Link>
+                        <Link
+                            href="/student/dashboard"
+                            className="rounded-xl bg-teal-600 px-6 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        >
+                            Dashboard သို့ သွားရန်
+                        </Link>
+                        <Link
+                            href={rec.href}
+                            className="rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        >
+                            လမ်းကြောင်း ကြည့်ရန်
+                        </Link>
                     </div>
                 </div>
             </LmsShell>
@@ -69,7 +129,9 @@ export default function Index() {
                 <h1 className="text-center text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">ကြိုဆိုပါတယ် — စတင် ပြင်ဆင်ကြရအောင်</h1>
                 <p className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400">အဆင့် ၄ ဆင့်ပဲ လိုပါတယ် — သင့်အတွက် သင့်တော်တဲ့ သင်ယူမှု လမ်းကြောင်းကို အကြံပြုပေးပါမယ်</p>
                 <div className="mt-6 flex items-center gap-3">
-                    <div className="flex-1"><ProgressBar value={(step / 4) * 100} tone="teal" /></div>
+                    <div className="flex-1">
+                        <ProgressBar value={(step / 4) * 100} tone="teal" />
+                    </div>
                     <span className="text-sm font-extrabold text-teal-700 dark:text-teal-300">အဆင့် {step} / 4</span>
                 </div>
 
@@ -141,14 +203,36 @@ export default function Index() {
 
                     <div className="mt-8 flex items-center justify-between">
                         {step > 1 ? (
-                            <button onClick={() => setStep((s) => s - 1)} className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><ChevronLeft className="size-4" /> ယခင်</button>
+                            <button
+                                onClick={() => setStep((s) => s - 1)}
+                                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            >
+                                <ChevronLeft className="size-4" /> ယခင်
+                            </button>
                         ) : (
-                            <Link href="/student/dashboard" className="text-sm font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">နောက်မှ လုပ်ရန်</Link>
+                            <Link
+                                href="/student/dashboard"
+                                className="text-sm font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            >
+                                နောက်မှ လုပ်ရန်
+                            </Link>
                         )}
                         {step < 4 ? (
-                            <button onClick={() => setStep((s) => s + 1)} disabled={!canNext} className="inline-flex items-center gap-1 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ဆက်သွားရန် <ChevronRight className="size-4" /></button>
+                            <button
+                                onClick={() => setStep((s) => s + 1)}
+                                disabled={!canNext}
+                                className="inline-flex items-center gap-1 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            >
+                                ဆက်သွားရန် <ChevronRight className="size-4" />
+                            </button>
                         ) : (
-                            <button onClick={() => setDone(true)} disabled={!canNext} className="inline-flex items-center gap-1 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ပြီးဆုံးပြီး စတင်ရန် <Rocket className="size-4" /></button>
+                            <button
+                                onClick={() => setDone(true)}
+                                disabled={!canNext}
+                                className="inline-flex items-center gap-1 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            >
+                                ပြီးဆုံးပြီး စတင်ရန် <Rocket className="size-4" />
+                            </button>
                         )}
                     </div>
                 </div>

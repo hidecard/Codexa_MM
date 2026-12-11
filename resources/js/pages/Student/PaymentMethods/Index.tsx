@@ -44,7 +44,11 @@ export default function Index({ methods }: Props) {
                     <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">ငွေပေးချေမှု နည်းလမ်းများ</h1>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သိမ်းထားသော ငွေပေးချေမှု နည်းလမ်းများကို စီမံပါ — checkout တွင် လျင်မြန်စွာ သုံးနိုင်ပါသည်</p>
                 </div>
-                <button aria-expanded={showForm} onClick={() => setShowForm((s) => !s)} className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                <button
+                    aria-expanded={showForm}
+                    onClick={() => setShowForm((s) => !s)}
+                    className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                >
                     <Plus className="size-4" /> နည်းလမ်း အသစ် ထည့်ရန်
                 </button>
             </div>
@@ -53,11 +57,32 @@ export default function Index({ methods }: Props) {
                 <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                     <h2 className="font-extrabold text-slate-900 dark:text-white">ငွေပေးချေမှု နည်းလမ်း အသစ်</h2>
                     <div className="mt-3 grid gap-3 sm:grid-cols-[200px_1fr_auto]">
-                        <select aria-label="ပေးချေမှု နည်းလမ်း" value={methodId} onChange={(e) => setMethodId(e.target.value)} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
-                            {Object.entries(METHOD_META).map(([id, m]) => <option key={id} value={id}>{m.name}</option>)}
+                        <select
+                            aria-label="ပေးချေမှု နည်းလမ်း"
+                            value={methodId}
+                            onChange={(e) => setMethodId(e.target.value)}
+                            className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                        >
+                            {Object.entries(METHOD_META).map(([id, m]) => (
+                                <option key={id} value={id}>
+                                    {m.name}
+                                </option>
+                            ))}
                         </select>
-                        <input aria-label={methodId === 'bank' ? 'ဘဏ် · အကောင့် အမည် · အကောင့် နံပါတ်' : 'ဖုန်းနံပါတ် (ဥပမာ: 09xxxxxxxxx)'} value={detail} onChange={(e) => setDetail(e.target.value)} placeholder={methodId === 'bank' ? 'ဘဏ် · အကောင့် အမည် · အကောင့် နံပါတ်' : 'ဖုန်းနံပါတ် (ဥပမာ: 09xxxxxxxxx)'} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
-                        <button onClick={add} disabled={!detail.trim()} className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သိမ်းရန်</button>
+                        <input
+                            aria-label={methodId === 'bank' ? 'ဘဏ် · အကောင့် အမည် · အကောင့် နံပါတ်' : 'ဖုန်းနံပါတ် (ဥပမာ: 09xxxxxxxxx)'}
+                            value={detail}
+                            onChange={(e) => setDetail(e.target.value)}
+                            placeholder={methodId === 'bank' ? 'ဘဏ် · အကောင့် အမည် · အကောင့် နံပါတ်' : 'ဖုန်းနံပါတ် (ဥပမာ: 09xxxxxxxxx)'}
+                            className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                        />
+                        <button
+                            onClick={add}
+                            disabled={!detail.trim()}
+                            className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        >
+                            သိမ်းရန်
+                        </button>
                     </div>
                     <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">မှတ်ချက် — ငွေပေးချေမှု အချက်အလက်များကို ဤ browser တွင်သာ နမူနာ အနေဖြင့် သိမ်းထားသည်။</p>
                 </div>
@@ -68,31 +93,64 @@ export default function Index({ methods }: Props) {
                     const meta = METHOD_META[m.methodId] ?? { name: m.methodId, sub: '', icon: CreditCard };
                     const Icon = meta.icon;
                     return (
-                        <article key={m.id} className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-                            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-teal-50 text-teal-600 dark:bg-teal-900/30 dark:text-teal-300"><Icon className="size-6" /></span>
+                        <article
+                            key={m.id}
+                            className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                        >
+                            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-teal-50 text-teal-600 dark:bg-teal-900/30 dark:text-teal-300">
+                                <Icon className="size-6" />
+                            </span>
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <h2 className="font-extrabold text-slate-900 dark:text-white">{meta.name}</h2>
-                                    {m.isDefault && <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2.5 py-1 text-[11px] font-bold text-white"><Star className="size-3" /> မူရင်း</span>}
+                                    {m.isDefault && (
+                                        <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2.5 py-1 text-[11px] font-bold text-white">
+                                            <Star className="size-3" /> မူရင်း
+                                        </span>
+                                    )}
                                 </div>
                                 <p className="mt-0.5 font-mono text-sm text-slate-600 dark:text-slate-300">{m.detail}</p>
                                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{meta.sub}</p>
                             </div>
                             <div className="flex gap-2">
                                 {!m.isDefault && (
-                                    <button onClick={() => setDefault(m.id)} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">မူရင်း အဖြစ် သတ်မှတ်ရန်</button>
+                                    <button
+                                        onClick={() => setDefault(m.id)}
+                                        className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                    >
+                                        မူရင်း အဖြစ် သတ်မှတ်ရန်
+                                    </button>
                                 )}
-                                <button onClick={() => setList((l) => l.filter((x) => x.id !== m.id))} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:border-slate-700 dark:hover:bg-rose-900/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><Trash2 className="size-3.5" /> ဖျက်ရန်</button>
+                                <button
+                                    onClick={() => setList((l) => l.filter((x) => x.id !== m.id))}
+                                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:border-slate-700 dark:hover:bg-rose-900/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                >
+                                    <Trash2 className="size-3.5" /> ဖျက်ရန်
+                                </button>
                             </div>
                         </article>
                     );
                 })}
-                {list.length === 0 && <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">သိမ်းထားသော နည်းလမ်း မရှိပါ။</p>}
+                {list.length === 0 && (
+                    <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">
+                        သိမ်းထားသော နည်းလမ်း မရှိပါ။
+                    </p>
+                )}
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
-                <Link href="/student/payments" className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ငွေပေးချေမှု မှတ်တမ်း</Link>
-                <Link href="/student/orders" className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ဝယ်ယူမှု မှတ်တမ်း</Link>
+                <Link
+                    href="/student/payments"
+                    className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                >
+                    ငွေပေးချေမှု မှတ်တမ်း
+                </Link>
+                <Link
+                    href="/student/orders"
+                    className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                >
+                    ဝယ်ယူမှု မှတ်တမ်း
+                </Link>
             </div>
         </LmsShell>
     );

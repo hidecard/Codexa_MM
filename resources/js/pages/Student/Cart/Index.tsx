@@ -51,7 +51,9 @@ export default function Index({ courses = [] }: Props) {
         <LmsShell title="ခြင်းတောင်း" nav="student">
             <Head title="Cart" />
             <div>
-                <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl"><ShoppingCart className="size-7 text-teal-600" /> ခြင်းတောင်း</h1>
+                <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+                    <ShoppingCart className="size-7 text-teal-600" /> ခြင်းတောင်း
+                </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ဝယ်ယူရန် ရွေးထားသော သင်တန်း {courses.length} ခု</p>
             </div>
 
@@ -61,52 +63,126 @@ export default function Index({ courses = [] }: Props) {
                     icon={<ShoppingCart className="size-10" />}
                     title="ခြင်းတောင်း ဗလာဖြစ်နေပါတယ်"
                     description="သင်တန်း ရှာဖွေ၍ ခြင်းတောင်းထဲ ထည့်လိုက်ပါ။"
-                    action={<Link href="/courses" className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သင်တန်းများ ရှာဖွေရန်</Link>}
+                    action={
+                        <Link
+                            href="/courses"
+                            className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        >
+                            သင်တန်းများ ရှာဖွေရန်
+                        </Link>
+                    }
                 />
             ) : (
                 <div className="mt-6 grid gap-6 lg:grid-cols-3">
                     <div className="flex flex-col gap-4 lg:col-span-2">
                         {courses.map((c) => (
-                            <article key={c.id} className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                            <article
+                                key={c.id}
+                                className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                            >
                                 <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-slate-950 font-mono text-lg font-bold text-white dark:bg-slate-800">
-                                    {c.title.split(' ').map((w) => w[0]).slice(0, 2).join('')}
+                                    {c.title
+                                        .split(' ')
+                                        .map((w) => w[0])
+                                        .slice(0, 2)
+                                        .join('')}
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                    <Link href={`/courses/${c.slug}`} className="font-extrabold leading-snug text-slate-900 hover:text-teal-700 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">{c.title}</Link>
-                                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{c.instructor}{c.lessons ? ` · သင်ခန်းစာ ${c.lessons} ခု` : ''}</p>
+                                    <Link
+                                        href={`/courses/${c.slug}`}
+                                        className="font-extrabold leading-snug text-slate-900 hover:text-teal-700 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                    >
+                                        {c.title}
+                                    </Link>
+                                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                                        {c.instructor}
+                                        {c.lessons ? ` · သင်ခန်းစာ ${c.lessons} ခု` : ''}
+                                    </p>
                                     <p className="mt-1.5">
                                         <span className="font-extrabold text-teal-700 dark:text-teal-300">{formatKyat(c.price)}</span>
-                                        {c.oldPrice && <span className="ml-2 text-sm text-slate-500 dark:text-slate-400 line-through">{formatKyat(c.oldPrice)}</span>}
+                                        {c.oldPrice && (
+                                            <span className="ml-2 text-sm text-slate-500 dark:text-slate-400 line-through">{formatKyat(c.oldPrice)}</span>
+                                        )}
                                     </p>
                                 </div>
-                                <button onClick={() => router.delete(`/student/cart/${c.id}`)} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:border-slate-700 dark:hover:bg-rose-900/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                                <button
+                                    onClick={() => router.delete(`/student/cart/${c.id}`)}
+                                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:border-slate-700 dark:hover:bg-rose-900/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                >
                                     <Trash2 className="size-3.5" /> ဖယ်ရှားရန်
                                 </button>
                             </article>
                         ))}
-                        <Link href="/courses" className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">← သင်တန်း ထပ်ရှာရန်</Link>
+                        <Link
+                            href="/courses"
+                            className="text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        >
+                            ← သင်တန်း ထပ်ရှာရန်
+                        </Link>
                     </div>
 
                     <div className="h-fit rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-24">
                         <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">အနှစ်ချုပ်</h2>
                         <div className="mt-4 space-y-2 text-sm">
-                            <div className="flex justify-between"><span className="text-slate-500 dark:text-slate-400">စုစုပေါင်း (မူရင်းဈေး)</span><span className="font-bold text-slate-900 line-through dark:text-white">{formatKyat(oldTotal)}</span></div>
-                            <div className="flex justify-between"><span className="text-slate-500 dark:text-slate-400">လျှော့ဈေး</span><span className="font-bold text-emerald-600">−{formatKyat(oldTotal - subtotal)}</span></div>
-                            {applied?.valid && <div className="flex justify-between"><span className="text-slate-500 dark:text-slate-400">ကူပွန် {applied.code} {applied.discount_type === 'percent' ? `(${applied.discount_value}%)` : ''}</span><span className="font-bold text-emerald-600">−{formatKyat(discount)}</span></div>}
-                            <div className="flex justify-between border-t border-slate-200 pt-3 text-base dark:border-slate-700"><span className="font-extrabold text-slate-900 dark:text-white">ပေးရမည့် စုစုပေါင်း</span><span className="font-extrabold text-teal-700 dark:text-teal-300">{formatKyat(total)}</span></div>
+                            <div className="flex justify-between">
+                                <span className="text-slate-500 dark:text-slate-400">စုစုပေါင်း (မူရင်းဈေး)</span>
+                                <span className="font-bold text-slate-900 line-through dark:text-white">{formatKyat(oldTotal)}</span>
+                            </div>
+                            <div className="flex justify-between">
+                                <span className="text-slate-500 dark:text-slate-400">လျှော့ဈေး</span>
+                                <span className="font-bold text-emerald-600">−{formatKyat(oldTotal - subtotal)}</span>
+                            </div>
+                            {applied?.valid && (
+                                <div className="flex justify-between">
+                                    <span className="text-slate-500 dark:text-slate-400">
+                                        ကူပွန် {applied.code} {applied.discount_type === 'percent' ? `(${applied.discount_value}%)` : ''}
+                                    </span>
+                                    <span className="font-bold text-emerald-600">−{formatKyat(discount)}</span>
+                                </div>
+                            )}
+                            <div className="flex justify-between border-t border-slate-200 pt-3 text-base dark:border-slate-700">
+                                <span className="font-extrabold text-slate-900 dark:text-white">ပေးရမည့် စုစုပေါင်း</span>
+                                <span className="font-extrabold text-teal-700 dark:text-teal-300">{formatKyat(total)}</span>
+                            </div>
                         </div>
 
                         <div className="mt-5">
-                            <label htmlFor="student-cart-1" className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-200"><Tag className="size-4" /> ကူပွန် ကုဒ်</label>
+                            <label htmlFor="student-cart-1" className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-200">
+                                <Tag className="size-4" /> ကူပွန် ကုဒ်
+                            </label>
                             <div className="flex gap-2">
-                                <input id="student-cart-1" value={coupon} onChange={(e) => { setCoupon(e.target.value); setCouponError(''); }} placeholder="CODEXA10" className="min-w-0 flex-1 rounded-xl border border-slate-300 px-3 py-2.5 text-sm uppercase outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
-                                <button onClick={applyCoupon} disabled={checkingCoupon} className="shrink-0 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">အသုံးပြုရန်</button>
+                                <input
+                                    id="student-cart-1"
+                                    value={coupon}
+                                    onChange={(e) => {
+                                        setCoupon(e.target.value);
+                                        setCouponError('');
+                                    }}
+                                    placeholder="CODEXA10"
+                                    className="min-w-0 flex-1 rounded-xl border border-slate-300 px-3 py-2.5 text-sm uppercase outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                />
+                                <button
+                                    onClick={applyCoupon}
+                                    disabled={checkingCoupon}
+                                    className="shrink-0 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                >
+                                    အသုံးပြုရန်
+                                </button>
                             </div>
-                            {couponError && <p role="alert" className="mt-1.5 text-xs text-rose-600">{couponError}</p>}
+                            {couponError && (
+                                <p role="alert" className="mt-1.5 text-xs text-rose-600">
+                                    {couponError}
+                                </p>
+                            )}
                             {applied?.valid && <p className="mt-1.5 text-xs font-bold text-emerald-600">ကူပွန် အသုံးပြုပြီးပါပြီ — ငွေပေးချေမှု စာမျက်နှာမှာ ထပ်ရိုက်ရန် မလိုပါ။</p>}
                         </div>
 
-                        <Link href={applied?.valid ? `/student/checkout?coupon=${encodeURIComponent(applied.code ?? '')}` : '/student/checkout'} className="mt-6 block rounded-xl bg-teal-600 px-5 py-3 text-center text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ငွေပေးချေရန် ဆက်သွားရန်</Link>
+                        <Link
+                            href={applied?.valid ? `/student/checkout?coupon=${encodeURIComponent(applied.code ?? '')}` : '/student/checkout'}
+                            className="mt-6 block rounded-xl bg-teal-600 px-5 py-3 text-center text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        >
+                            ငွေပေးချေရန် ဆက်သွားရန်
+                        </Link>
                         <p className="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">KBZPay · WavePay · CB Pay · Bank Transfer</p>
                     </div>
                 </div>

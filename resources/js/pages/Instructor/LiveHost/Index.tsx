@@ -136,7 +136,11 @@ export default function Index({ sessions = [] }: Props) {
             <PageIntro
                 eyebrow="INSTRUCTOR"
                 title="Live Class Host View"
-                description={session ? `${session.title} · ${session.when} ${session.time} · ${session.instructor} သင်ကြားမည်` : 'မိမိ၏ live session များကို ဒီကနေ စတင်/ပြီးဆုံးနိုင်ပါတယ်'}
+                description={
+                    session
+                        ? `${session.title} · ${session.when} ${session.time} · ${session.instructor} သင်ကြားမည်`
+                        : 'မိမိ၏ live session များကို ဒီကနေ စတင်/ပြီးဆုံးနိုင်ပါတယ်'
+                }
                 actions={
                     <Link href="/student/live-classes" className={btnGhostCls}>
                         Live Classes သို့
@@ -145,7 +149,10 @@ export default function Index({ sessions = [] }: Props) {
             />
 
             {notice && (
-                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div
+                    role="status"
+                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
+                >
                     {notice}
                 </div>
             )}
@@ -163,7 +170,9 @@ export default function Index({ sessions = [] }: Props) {
                 <>
                     {sessions.length > 1 && (
                         <div className="mt-6 max-w-md">
-                            <label htmlFor="instructor-livehost-1" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-[#97a6c6]">Host လုပ်မည့် session</label>
+                            <label htmlFor="instructor-livehost-1" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-[#97a6c6]">
+                                Host လုပ်မည့် session
+                            </label>
                             <select id="instructor-livehost-1" className={inputCls} value={session.id} onChange={(e) => setSelectedId(Number(e.target.value))}>
                                 {sessions.map((s) => (
                                     <option key={s.id} value={s.id}>
@@ -195,15 +204,17 @@ export default function Index({ sessions = [] }: Props) {
                                                 <Users className="size-3.5" /> ကြည့်ရှုသူ 0 ဦး
                                             </span>
                                             <p className="text-lg font-extrabold text-white">အတန်း မစတင်ရသေးပါ</p>
-                                            <p className="max-w-md text-sm text-slate-300">
-                                                စတင်ရန် ခလုတ်နှိပ်ရင် ကျောင်းသားတွေ ချက်ချင်း ဝင်ရောက်နိုင်ပါမယ်။
-                                            </p>
+                                            <p className="max-w-md text-sm text-slate-300">စတင်ရန် ခလုတ်နှိပ်ရင် ကျောင်းသားတွေ ချက်ချင်း ဝင်ရောက်နိုင်ပါမယ်။</p>
                                         </>
                                     )}
                                 </div>
                                 <div className="flex flex-wrap gap-2.5 p-4">
                                     {live ? (
-                                        <button type="button" className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500" onClick={end}>
+                                        <button
+                                            type="button"
+                                            className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                            onClick={end}
+                                        >
                                             <Square className="size-4" /> အတန်း ပြီးဆုံးရန်
                                         </button>
                                     ) : (
@@ -214,7 +225,13 @@ export default function Index({ sessions = [] }: Props) {
                                     <button aria-pressed={sharing} type="button" className={btnGhostCls} onClick={() => setSharing(!sharing)} disabled={!live}>
                                         <MonitorUp className="size-4" /> {sharing ? 'မျှဝေမှု ရပ်ရန်' : 'စခရင် မျှဝေရန်'}
                                     </button>
-                                    <button aria-pressed={recording} type="button" className={btnGhostCls} onClick={() => setRecording(!recording)} disabled={!live}>
+                                    <button
+                                        aria-pressed={recording}
+                                        type="button"
+                                        className={btnGhostCls}
+                                        onClick={() => setRecording(!recording)}
+                                        disabled={!live}
+                                    >
                                         <Mic className="size-4" /> {recording ? 'အသံဖမ်းမှု ရပ်ရန်' : 'အသံဖမ်းရန်'}
                                     </button>
                                 </div>
@@ -266,13 +283,19 @@ export default function Index({ sessions = [] }: Props) {
                             <SectionCard title="Live Chat">
                                 <div ref={chatBoxRef} className="max-h-64 space-y-3 overflow-y-auto">
                                     {(room?.chat ?? []).length === 0 ? (
-                                        <p className={`text-sm ${mutedCls}`}>{live ? 'Chat မရှိသေးပါ — ပထမဆုံး စာတို ပို့နိုင်ပါတယ်။' : 'အတန်း မစတင်ရသေးပါ — live ဖြစ်မှ chat သုံးနိုင်ပါတယ်။'}</p>
+                                        <p className={`text-sm ${mutedCls}`}>
+                                            {live ? 'Chat မရှိသေးပါ — ပထမဆုံး စာတို ပို့နိုင်ပါတယ်။' : 'အတန်း မစတင်ရသေးပါ — live ဖြစ်မှ chat သုံးနိုင်ပါတယ်။'}
+                                        </p>
                                     ) : (
                                         room!.chat.map((m) => (
                                             <div key={m.id}>
                                                 <p className={`text-[.78rem] font-bold ${inkCls}`}>
                                                     {m.name}
-                                                    {m.is_host && <span className="ml-1.5 rounded-full bg-teal-100 px-1.5 py-0.5 text-[10px] font-extrabold text-teal-700 dark:bg-teal-900/40 dark:text-teal-300">HOST</span>}
+                                                    {m.is_host && (
+                                                        <span className="ml-1.5 rounded-full bg-teal-100 px-1.5 py-0.5 text-[10px] font-extrabold text-teal-700 dark:bg-teal-900/40 dark:text-teal-300">
+                                                            HOST
+                                                        </span>
+                                                    )}
                                                     <span className={`ml-1.5 font-semibold ${mutedCls}`}>{m.time}</span>
                                                 </p>
                                                 <p className={`mt-0.5 text-[.86rem] leading-relaxed ${mutedCls}`}>{m.message}</p>
@@ -281,7 +304,8 @@ export default function Index({ sessions = [] }: Props) {
                                     )}
                                 </div>
                                 <div className="mt-3 flex gap-2">
-                                    <input aria-label="စာတို ရေးရန်"
+                                    <input
+                                        aria-label="စာတို ရေးရန်"
                                         className="h-10 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                         placeholder="စာတို ရေးရန်…"
                                         value={msg}

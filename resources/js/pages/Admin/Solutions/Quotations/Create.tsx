@@ -83,16 +83,32 @@ export default function Create({ clients, projects }: Props) {
                         />
                     </Field>
                     <Field label="Quotation number" error={form.errors.quotation_number}>
-                        <input value={form.data.quotation_number} onChange={(e) => form.setData('quotation_number', e.target.value)} placeholder="Leave blank to auto-generate (QUO-YYYY-0001)" className={inputCls} />
+                        <input
+                            value={form.data.quotation_number}
+                            onChange={(e) => form.setData('quotation_number', e.target.value)}
+                            placeholder="Leave blank to auto-generate (QUO-YYYY-0001)"
+                            className={inputCls}
+                        />
                     </Field>
                     <Field label="Status" error={form.errors.status}>
-                        <Select value={form.data.status} onChange={(v) => form.setData('status', v)} options={STATUSES.map((s) => ({ value: s, label: statusLabel(s) }))} />
+                        <Select
+                            value={form.data.status}
+                            onChange={(v) => form.setData('status', v)}
+                            options={STATUSES.map((s) => ({ value: s, label: statusLabel(s) }))}
+                        />
                     </Field>
                     <Field label="Valid until" error={form.errors.valid_until}>
                         <input type="date" value={form.data.valid_until} onChange={(e) => form.setData('valid_until', e.target.value)} className={inputCls} />
                     </Field>
                     <Field label="Tax amount (ကျပ်)" error={form.errors.tax_amount}>
-                        <input type="number" min={0} step="0.01" value={form.data.tax_amount} onChange={(e) => form.setData('tax_amount', Number(e.target.value))} className={inputCls} />
+                        <input
+                            type="number"
+                            min={0}
+                            step="0.01"
+                            value={form.data.tax_amount}
+                            onChange={(e) => form.setData('tax_amount', Number(e.target.value))}
+                            className={inputCls}
+                        />
                     </Field>
                     <div className="sm:col-span-2">
                         <p className="mb-2 text-sm font-medium text-slate-700 dark:text-[#97a6c6]">Line items</p>
@@ -103,7 +119,12 @@ export default function Create({ clients, projects }: Props) {
                         />
                     </div>
                     <Field label="Notes" error={form.errors.notes} className="sm:col-span-2">
-                        <textarea rows={3} value={form.data.notes} onChange={(e) => form.setData('notes', e.target.value)} className={`${inputCls} h-auto py-2.5`} />
+                        <textarea
+                            rows={3}
+                            value={form.data.notes}
+                            onChange={(e) => form.setData('notes', e.target.value)}
+                            className={`${inputCls} h-auto py-2.5`}
+                        />
                     </Field>
                     <div className="sm:col-span-2">
                         <TotalsSummary subtotal={subtotal} tax={num(form.data.tax_amount)} total={total} />

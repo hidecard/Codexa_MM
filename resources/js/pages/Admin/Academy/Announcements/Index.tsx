@@ -4,9 +4,35 @@ import { Megaphone, Pencil, Pin, Plus, Trash2 } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls, Pager, type Paged } from '@/pages/Admin/Academy/_shared';
+import {
+    EmptyBox,
+    LmsCard,
+    PageIntro,
+    Pill,
+    btnAccentCls,
+    btnGhostCls,
+    inkCls,
+    inputCls,
+    labelCls,
+    mutedCls,
+    Pager,
+    type Paged,
+} from '@/pages/Admin/Academy/_shared';
 
-type AnnouncementRow = { id: number; title: string; content: string; course_id: number; course_title?: string | null; type: string; type_label?: string; audience: string; audience_label?: string; pinned: boolean; date: string; draft?: boolean };
+type AnnouncementRow = {
+    id: number;
+    title: string;
+    content: string;
+    course_id: number;
+    course_title?: string | null;
+    type: string;
+    type_label?: string;
+    audience: string;
+    audience_label?: string;
+    pinned: boolean;
+    date: string;
+    draft?: boolean;
+};
 type CourseOption = { id: number; title: string };
 
 const TYPE_OPTIONS = [
@@ -79,14 +105,13 @@ export default function Index({ announcements, courses = [] }: { announcements?:
     return (
         <LmsShell title="ကြေညာချက် စီမံခန့်ခွဲမှု" nav="admin">
             <Head title="ကြေညာချက် စီမံခန့်ခွဲမှု" />
-            <PageIntro
-                eyebrow="ADMIN"
-                title="ကြေညာချက် စီမံခန့်ခွဲမှု"
-                description="ကြေညာချက် အသစ် ထုတ်ပြန်ရန် — ထုတ်ပြန်ပြီးတာနဲ့ ကျောင်းသားတွေရဲ့ ကြေညာချက် page မှာ ချက်ချင်း ပေါ်ပါတယ်"
-            />
+            <PageIntro eyebrow="ADMIN" title="ကြေညာချက် စီမံခန့်ခွဲမှု" description="ကြေညာချက် အသစ် ထုတ်ပြန်ရန် — ထုတ်ပြန်ပြီးတာနဲ့ ကျောင်းသားတွေရဲ့ ကြေညာချက် page မှာ ချက်ချင်း ပေါ်ပါတယ်" />
 
             {notice && (
-                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div
+                    role="status"
+                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
+                >
                     {notice}
                 </div>
             )}
@@ -118,7 +143,13 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                                         <button
                                             type="button"
                                             className={btnGhostCls}
-                                            onClick={() => router.post(`/admin/academy/announcements/${a.id}/publish`, {}, { preserveScroll: true, onSuccess: () => setNotice('ကြေညာချက် ထုတ်ပြန်ပြီးပါပြီ') })}
+                                            onClick={() =>
+                                                router.post(
+                                                    `/admin/academy/announcements/${a.id}/publish`,
+                                                    {},
+                                                    { preserveScroll: true, onSuccess: () => setNotice('ကြေညာချက် ထုတ်ပြန်ပြီးပါပြီ') },
+                                                )
+                                            }
                                         >
                                             ထုတ်ပြန်ရန်
                                         </button>
@@ -126,7 +157,13 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                                         <button
                                             type="button"
                                             className={btnGhostCls}
-                                            onClick={() => router.post(`/admin/academy/announcements/${a.id}/unpublish`, {}, { preserveScroll: true, onSuccess: () => setNotice('ကြေညာချက် ပြန်ဖြုတ်ပြီးပါပြီ') })}
+                                            onClick={() =>
+                                                router.post(
+                                                    `/admin/academy/announcements/${a.id}/unpublish`,
+                                                    {},
+                                                    { preserveScroll: true, onSuccess: () => setNotice('ကြေညာချက် ပြန်ဖြုတ်ပြီးပါပြီ') },
+                                                )
+                                            }
                                         >
                                             ပြန်ဖြုတ်ရန်
                                         </button>
@@ -150,12 +187,22 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                     <form className="mt-4 space-y-3" onSubmit={(e) => submit(e, false)}>
                         <Input label="ခေါင်းစဉ်" value={title} onChange={(e) => setTitle(e.target.value)} required />
                         <div>
-                            <label htmlFor="admin-academy-announcements-1" className={labelCls}>အကြောင်းအရာ</label>
+                            <label htmlFor="admin-academy-announcements-1" className={labelCls}>
+                                အကြောင်းအရာ
+                            </label>
                             <Textarea id="admin-academy-announcements-1" rows={4} value={content} onChange={(e) => setContent(e.target.value)} />
                         </div>
                         <div>
-                            <label htmlFor="admin-academy-announcements-2" className={labelCls}>သင်တန်း (ကြေညာချက်က သင်တန်း တစ်ခုချင်းစီအတွက်ပါ)</label>
-                            <select id="admin-academy-announcements-2" className={inputCls} value={courseId} onChange={(e) => setCourseId(e.target.value ? Number(e.target.value) : '')} required>
+                            <label htmlFor="admin-academy-announcements-2" className={labelCls}>
+                                သင်တန်း (ကြေညာချက်က သင်တန်း တစ်ခုချင်းစီအတွက်ပါ)
+                            </label>
+                            <select
+                                id="admin-academy-announcements-2"
+                                className={inputCls}
+                                value={courseId}
+                                onChange={(e) => setCourseId(e.target.value ? Number(e.target.value) : '')}
+                                required
+                            >
                                 <option value="">သင်တန်း ရွေးပါ</option>
                                 {courses.map((c) => (
                                     <option key={c.id} value={c.id}>
@@ -166,7 +213,9 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                             <div>
-                                <label htmlFor="admin-academy-announcements-3" className={labelCls}>အမျိုးအစား</label>
+                                <label htmlFor="admin-academy-announcements-3" className={labelCls}>
+                                    အမျိုးအစား
+                                </label>
                                 <select id="admin-academy-announcements-3" className={inputCls} value={type} onChange={(e) => setType(e.target.value)}>
                                     {TYPE_OPTIONS.map((o) => (
                                         <option key={o.value} value={o.value}>
@@ -176,7 +225,9 @@ export default function Index({ announcements, courses = [] }: { announcements?:
                                 </select>
                             </div>
                             <div>
-                                <label htmlFor="admin-academy-announcements-4" className={labelCls}>ပရိသတ်</label>
+                                <label htmlFor="admin-academy-announcements-4" className={labelCls}>
+                                    ပရိသတ်
+                                </label>
                                 <select id="admin-academy-announcements-4" className={inputCls} value={audience} onChange={(e) => setAudience(e.target.value)}>
                                     {AUDIENCE_OPTIONS.map((o) => (
                                         <option key={o.value} value={o.value}>

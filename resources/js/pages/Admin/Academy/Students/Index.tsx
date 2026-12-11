@@ -5,7 +5,22 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { ProgressBar } from '@/components/lms/progress-bar';
 import { formatNumber } from '@/lib/format';
-import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, btnGhostCls, inkCls, inputCls, mutedCls, type Paged, applyFilters, useDebouncedSearch } from '@/pages/Admin/Academy/_shared';
+import {
+    Avatar,
+    Chip,
+    EmptyBox,
+    LmsCard,
+    PageIntro,
+    Pager,
+    Pill,
+    btnGhostCls,
+    inkCls,
+    inputCls,
+    mutedCls,
+    type Paged,
+    applyFilters,
+    useDebouncedSearch,
+} from '@/pages/Admin/Academy/_shared';
 import { SAMPLE_STUDENTS } from '@/pages/Admin/Academy/_sample';
 
 type AdminStudent = {
@@ -25,11 +40,19 @@ type AdminStudent = {
 
 const COLS = ['#ec4899', '#0ea892', '#6366f1', '#f59e0b', '#38bdf8', '#22c55e', '#8b5cf6', '#f43f5e', '#eab308', '#14b8a6'];
 
-export default function Index({ students, total, filters, proCount = 0 }: { students?: Paged<AdminStudent>; total?: number; filters?: { tab?: string; q?: string }; proCount?: number }) {
+export default function Index({
+    students,
+    total,
+    filters,
+    proCount = 0,
+}: {
+    students?: Paged<AdminStudent>;
+    total?: number;
+    filters?: { tab?: string; q?: string };
+    proCount?: number;
+}) {
     // SAMPLE DATA fallback (prototype): used until Admin/Academy/StudentController is wired.
-    const list: AdminStudent[] =
-        students?.data ??
-        SAMPLE_STUDENTS.map((s, i) => ({ id: i + 1, ...s }));
+    const list: AdminStudent[] = students?.data ?? SAMPLE_STUDENTS.map((s, i) => ({ id: i + 1, ...s }));
     const [query, setQuery] = useState(filters?.q ?? '');
     const tab = (filters?.tab ?? 'all') as 'all' | 'pro' | 'free' | 'inactive';
     const setTab = (t: typeof tab) => applyFilters('/admin/academy/students', { tab: t, q: query });
@@ -61,7 +84,14 @@ export default function Index({ students, total, filters, proCount = 0 }: { stud
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
-                    <input aria-label="ကျောင်းသား ရှာရန်" type="search" className={`${inputCls} pl-9`} placeholder="ကျောင်းသား ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
+                    <input
+                        aria-label="ကျောင်းသား ရှာရန်"
+                        type="search"
+                        className={`${inputCls} pl-9`}
+                        placeholder="ကျောင်းသား ရှာရန်…"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                    />
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Chip active={tab === 'all'} onClick={() => setTab('all')}>

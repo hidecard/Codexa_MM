@@ -133,9 +133,7 @@ export default function Show({ quotation, statuses }: Props) {
                             onChange={(items) => itemsForm.setData('items', items)}
                             errors={itemsForm.errors as Record<string, string | undefined>}
                         />
-                        <p className={`mt-3 text-xs ${mutedCls}`}>
-                            Saving items recalculates the subtotal and applies 18% tax on the server.
-                        </p>
+                        <p className={`mt-3 text-xs ${mutedCls}`}>Saving items recalculates the subtotal and applies 18% tax on the server.</p>
                         <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
                             <TotalsSummary
                                 subtotal={itemsSubtotal(itemsForm.data.items)}
@@ -178,26 +176,65 @@ export default function Show({ quotation, statuses }: Props) {
                     }}
                     className="grid gap-4 sm:grid-cols-2"
                 >
-                    <Field label="Quotation number" error={edit.errors.quotation_number} hint={quotation.status !== 'draft' ? 'Issued — number is locked' : undefined}>
-                        <input value={edit.data.quotation_number} onChange={(e) => edit.setData('quotation_number', e.target.value)} disabled={quotation.status !== 'draft'} className={inputCls} />
+                    <Field
+                        label="Quotation number"
+                        error={edit.errors.quotation_number}
+                        hint={quotation.status !== 'draft' ? 'Issued — number is locked' : undefined}
+                    >
+                        <input
+                            value={edit.data.quotation_number}
+                            onChange={(e) => edit.setData('quotation_number', e.target.value)}
+                            disabled={quotation.status !== 'draft'}
+                            className={inputCls}
+                        />
                     </Field>
                     <Field label="Status" error={edit.errors.status}>
-                        <Select value={edit.data.status} onChange={(v) => edit.setData('status', v)} options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))} />
+                        <Select
+                            value={edit.data.status}
+                            onChange={(v) => edit.setData('status', v)}
+                            options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))}
+                        />
                     </Field>
                     <Field label="Valid until" error={edit.errors.valid_until}>
                         <input type="date" value={edit.data.valid_until} onChange={(e) => edit.setData('valid_until', e.target.value)} className={inputCls} />
                     </Field>
                     <Field label="Subtotal (ကျပ်)" error={edit.errors.subtotal} hint={`Currently ${money(quotation.subtotal)}`}>
-                        <input type="number" min={0} step="0.01" value={edit.data.subtotal} onChange={(e) => edit.setData('subtotal', Number(e.target.value))} className={inputCls} />
+                        <input
+                            type="number"
+                            min={0}
+                            step="0.01"
+                            value={edit.data.subtotal}
+                            onChange={(e) => edit.setData('subtotal', Number(e.target.value))}
+                            className={inputCls}
+                        />
                     </Field>
                     <Field label="Tax amount (ကျပ်)" error={edit.errors.tax_amount}>
-                        <input type="number" min={0} step="0.01" value={edit.data.tax_amount} onChange={(e) => edit.setData('tax_amount', Number(e.target.value))} className={inputCls} />
+                        <input
+                            type="number"
+                            min={0}
+                            step="0.01"
+                            value={edit.data.tax_amount}
+                            onChange={(e) => edit.setData('tax_amount', Number(e.target.value))}
+                            className={inputCls}
+                        />
                     </Field>
                     <Field label="Total (ကျပ်)" error={edit.errors.total}>
-                        <input type="number" min={0} step="0.01" value={edit.data.total} onChange={(e) => edit.setData('total', Number(e.target.value))} className={inputCls} />
+                        <input
+                            type="number"
+                            min={0}
+                            step="0.01"
+                            value={edit.data.total}
+                            onChange={(e) => edit.setData('total', Number(e.target.value))}
+                            className={inputCls}
+                        />
                     </Field>
                     <Field label="Notes" error={edit.errors.notes} className="sm:col-span-2">
-                        <textarea rows={3} value={edit.data.notes} onChange={(e) => edit.setData('notes', e.target.value)} className={`${inputCls} h-auto py-2.5`} />
+                        <textarea
+                            rows={3}
+                            value={edit.data.notes}
+                            onChange={(e) => edit.setData('notes', e.target.value)}
+                            className={`${inputCls} h-auto py-2.5`}
+                        />
                     </Field>
                     <div className="sm:col-span-2">
                         <FormActions processing={edit.processing} submitLabel="Save changes" cancelHref="/admin/finance/quotations" />

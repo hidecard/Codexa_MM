@@ -79,7 +79,10 @@ export default function Index({ reviews, filters, stats }: Props) {
             />
 
             {flash?.success && (
-                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div
+                    role="status"
+                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
+                >
                     {flash.success}
                 </div>
             )}
@@ -97,7 +100,10 @@ export default function Index({ reviews, filters, stats }: Props) {
                         <div key={d.stars} className="flex items-center gap-3 text-sm">
                             <span className={`w-10 flex-none font-bold ${inkCls}`}>{d.stars} ကြယ်</span>
                             <div aria-hidden="true" className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-[#12234a]">
-                                <div className="h-full rounded-full bg-amber-400" style={{ width: `${totalReviews ? Math.round((d.count / totalReviews) * 100) : 0}%` }} />
+                                <div
+                                    className="h-full rounded-full bg-amber-400"
+                                    style={{ width: `${totalReviews ? Math.round((d.count / totalReviews) * 100) : 0}%` }}
+                                />
                             </div>
                             <span className={`w-8 flex-none text-right font-semibold ${mutedCls}`}>{d.count}</span>
                         </div>
@@ -141,7 +147,8 @@ export default function Index({ reviews, filters, stats }: Props) {
                                         </div>
                                     ) : (
                                         <div className="mt-3 flex flex-wrap gap-2">
-                                            <input aria-label="ကျောင်းသားထံ ပြန်ကြားရန်"
+                                            <input
+                                                aria-label="ကျောင်းသားထံ ပြန်ကြားရန်"
                                                 className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                                 placeholder="ကျောင်းသားထံ ပြန်ကြားရန်…"
                                                 value={draft[r.id] ?? ''}

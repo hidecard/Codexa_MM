@@ -54,7 +54,9 @@ export default function NotificationPreferences() {
                     <li key={row.key} className="flex items-center justify-between gap-3">
                         <span>
                             <span className="block text-sm font-bold text-slate-900 dark:text-white">{t(row.labelKey)}</span>
-                            <span id={`notif-pref-${row.key}-hint`} className="block text-xs text-slate-500 dark:text-slate-400">{t(row.hintKey)}</span>
+                            <span id={`notif-pref-${row.key}-hint`} className="block text-xs text-slate-500 dark:text-slate-400">
+                                {t(row.hintKey)}
+                            </span>
                         </span>
                         <button
                             type="button"
@@ -74,7 +76,11 @@ export default function NotificationPreferences() {
                     </li>
                 ))}
             </ul>
-            {saved && <p role="status" className="mt-3 text-xs font-semibold text-emerald-700 dark:text-emerald-400">{t('common.preferences_saved')}</p>}
+            {saved && (
+                <p role="status" className="mt-3 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                    {t('common.preferences_saved')}
+                </p>
+            )}
         </div>
     );
 }

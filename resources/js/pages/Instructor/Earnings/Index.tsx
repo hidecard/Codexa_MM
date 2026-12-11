@@ -58,7 +58,10 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
             />
 
             {flash?.success && (
-                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div
+                    role="status"
+                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
+                >
                     {flash.success}
                 </div>
             )}
@@ -67,7 +70,12 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                 <StatCard label="သင်တန်း ရောင်းရငွေ စုစုပေါင်း" value={formatKyat(stats.totalRevenue)} icon={BookOpen} tone="blue" />
                 <StatCard label="ခွဲဝေငွေ စုစုပေါင်း" value={formatKyat(stats.totalShare)} sub="50%" icon={Wallet} tone="teal" />
                 <StatCard label="ဒီလ ခွဲဝေငွေ" value={formatKyat(stats.thisMonthShare)} icon={Wallet} tone="amber" />
-                <StatCard label={`ကျောင်းသား စုစုပေါင်း · သင်တန်း ${stats.coursesCount} ခု`} value={`${formatNumber(stats.totalStudents)} ဦး`} icon={Users} tone="purple" />
+                <StatCard
+                    label={`ကျောင်းသား စုစုပေါင်း · သင်တန်း ${stats.coursesCount} ခု`}
+                    value={`${formatNumber(stats.totalStudents)} ဦး`}
+                    icon={Users}
+                    tone="purple"
+                />
             </div>
 
             <div className="mt-6 grid items-start gap-5 xl:grid-cols-3">
@@ -80,7 +88,10 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                                 {courseEarnings.map((c) => (
                                     <div key={c.id}>
                                         <div className="flex flex-wrap items-center justify-between gap-3">
-                                            <Link href={`/instructor/earnings/${c.id}`} className={`text-[.9rem] font-bold hover:underline ${inkCls} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}>
+                                            <Link
+                                                href={`/instructor/earnings/${c.id}`}
+                                                className={`text-[.9rem] font-bold hover:underline ${inkCls} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
+                                            >
                                                 {c.title}
                                             </Link>
                                             <span className={`text-[.8rem] font-bold ${mutedCls}`}>
@@ -102,7 +113,10 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                     <SectionCard title="လစဉ် မှတ်တမ်း">
                         <div>
                             {months.map((m) => (
-                                <div key={m.label} className="flex flex-wrap items-center gap-3 border-b border-slate-100 py-3 last:border-0 dark:border-[#18264a]">
+                                <div
+                                    key={m.label}
+                                    className="flex flex-wrap items-center gap-3 border-b border-slate-100 py-3 last:border-0 dark:border-[#18264a]"
+                                >
                                     <div className="min-w-0 flex-1 basis-[130px]">
                                         <p className={`text-[.88rem] font-bold ${inkCls}`}>{m.label}</p>
                                         <p className={`mt-0.5 text-[.76rem] ${mutedCls}`}>
@@ -122,7 +136,10 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                         ) : (
                             <div>
                                 {payouts.map((p) => (
-                                    <div key={p.id} className="flex flex-wrap items-center gap-3 border-b border-slate-100 py-3 last:border-0 dark:border-[#18264a]">
+                                    <div
+                                        key={p.id}
+                                        className="flex flex-wrap items-center gap-3 border-b border-slate-100 py-3 last:border-0 dark:border-[#18264a]"
+                                    >
                                         <div className="min-w-0 flex-1">
                                             <p className={`text-[.88rem] font-bold ${inkCls}`}>
                                                 {p.id} · {p.method}
@@ -130,7 +147,13 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                                             <p className={`mt-0.5 text-[.76rem] ${mutedCls}`}>{formatDate(p.date)}</p>
                                         </div>
                                         <span className={`text-[.9rem] font-extrabold ${inkCls}`}>{formatKyat(p.amount)}</span>
-                                        {p.status === 'paid' ? <Pill tone="teal">ပေးပြီး</Pill> : p.status === 'rejected' ? <Pill tone="rose">ပယ်ချပြီး</Pill> : <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill>}
+                                        {p.status === 'paid' ? (
+                                            <Pill tone="teal">ပေးပြီး</Pill>
+                                        ) : p.status === 'rejected' ? (
+                                            <Pill tone="rose">ပယ်ချပြီး</Pill>
+                                        ) : (
+                                            <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill>
+                                        )}
                                     </div>
                                 ))}
                             </div>
@@ -141,9 +164,7 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
 
                 <div className="min-w-0 space-y-6">
                     <SectionCard title="Payout ထုတ်ယူရန်">
-                        <p className={`mt-3 text-[1.3rem] font-extrabold leading-none ${inkCls}`}>
-                            {formatKyat(availableBalance)}
-                        </p>
+                        <p className={`mt-3 text-[1.3rem] font-extrabold leading-none ${inkCls}`}>{formatKyat(availableBalance)}</p>
                         <p className={`mt-1.5 text-[.8rem] font-semibold ${mutedCls}`}>ထုတ်ယူနိုင်သော ခွဲဝေငွေ (အတည်ပြုပြီး ရောင်းရငွေ၏ 50%)</p>
                         {pendingPayout ? (
                             <div className="mt-4 rounded-xl bg-slate-50 p-3.5 dark:bg-[#12234a]">
@@ -155,8 +176,11 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                         ) : (
                             <form onSubmit={requestPayout} className="mt-4 space-y-3">
                                 <div>
-                                    <label htmlFor="instructor-earnings-1" className={`mb-1.5 block text-[.8rem] font-bold ${inkCls}`}>ထုတ်ယူမည့် ငွေ (ကျပ်)</label>
-                                    <input id="instructor-earnings-1"
+                                    <label htmlFor="instructor-earnings-1" className={`mb-1.5 block text-[.8rem] font-bold ${inkCls}`}>
+                                        ထုတ်ယူမည့် ငွေ (ကျပ်)
+                                    </label>
+                                    <input
+                                        id="instructor-earnings-1"
                                         type="number"
                                         min={1}
                                         max={availableBalance}
@@ -164,11 +188,18 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                                         onChange={(e) => setData('amount', Number(e.target.value))}
                                         className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb]"
                                     />
-                                    {errors.amount && <p role="alert" className="mt-1 text-xs text-rose-600">{errors.amount}</p>}
+                                    {errors.amount && (
+                                        <p role="alert" className="mt-1 text-xs text-rose-600">
+                                            {errors.amount}
+                                        </p>
+                                    )}
                                 </div>
                                 <div>
-                                    <label htmlFor="instructor-earnings-2" className={`mb-1.5 block text-[.8rem] font-bold ${inkCls}`}>ထုတ်ယူမှု နည်းလမ်း</label>
-                                    <select id="instructor-earnings-2"
+                                    <label htmlFor="instructor-earnings-2" className={`mb-1.5 block text-[.8rem] font-bold ${inkCls}`}>
+                                        ထုတ်ယူမှု နည်းလမ်း
+                                    </label>
+                                    <select
+                                        id="instructor-earnings-2"
                                         value={data.method}
                                         onChange={(e) => setData('method', e.target.value as (typeof PAYOUT_METHODS)[number]['key'])}
                                         className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb]"
@@ -179,19 +210,23 @@ export default function Index({ availableBalance = 0, pendingPayout = null, stat
                                             </option>
                                         ))}
                                     </select>
-                                    {errors.method && <p role="alert" className="mt-1 text-xs text-rose-600">{errors.method}</p>}
+                                    {errors.method && (
+                                        <p role="alert" className="mt-1 text-xs text-rose-600">
+                                            {errors.method}
+                                        </p>
+                                    )}
                                 </div>
                                 <button type="submit" className={`${btnAccentCls} w-full py-3 text-[.95rem]`} disabled={processing || availableBalance <= 0}>
                                     Payout တောင်းဆိုရန်
                                 </button>
-                                {availableBalance <= 0 && <p className={`text-[.78rem] ${mutedCls}`}>ထုတ်ယူနိုင်သော ခွဲဝေငွေ မရှိသေးပါ — ငွေပေးချေမှု အတည်ပြုပြီးမှ ခွဲဝေငွေ ရရှိပါမယ်။</p>}
+                                {availableBalance <= 0 && (
+                                    <p className={`text-[.78rem] ${mutedCls}`}>ထုတ်ယူနိုင်သော ခွဲဝေငွေ မရှိသေးပါ — ငွေပေးချေမှု အတည်ပြုပြီးမှ ခွဲဝေငွေ ရရှိပါမယ်။</p>
+                                )}
                             </form>
                         )}
                         <div className="mt-5 border-t border-slate-100 pt-4 dark:border-[#18264a]">
                             <p className={`text-[.82rem] font-bold ${inkCls}`}>ထုတ်ယူမှု နည်းလမ်း</p>
-                            <p className={`mt-1 text-[.78rem] ${mutedCls}`}>
-                                Payout တောင်းဆိုမှုတွေကို Admin ဘက် "ဆရာ Payout စီမံရန်" မှာ အတည်ပြုပေးပါတယ်။
-                            </p>
+                            <p className={`mt-1 text-[.78rem] ${mutedCls}`}>Payout တောင်းဆိုမှုတွေကို Admin ဘက် "ဆရာ Payout စီမံရန်" မှာ အတည်ပြုပေးပါတယ်။</p>
                         </div>
                     </SectionCard>
                 </div>

@@ -10,7 +10,13 @@ type SeoProps = {
 
 type SharedProps = { url?: string; site?: { name?: string; url?: string } };
 
-export function SeoHead({ title = 'Codexa MM', description = 'Codexa MM brings technology education and software solutions together.', image = '/brand/codexa-wordmark-dark.svg', type = 'website', structuredData }: SeoProps) {
+export function SeoHead({
+    title = 'Codexa MM',
+    description = 'Codexa MM brings technology education and software solutions together.',
+    image = '/brand/codexa-wordmark-dark.svg',
+    type = 'website',
+    structuredData,
+}: SeoProps) {
     const { url, site } = usePage<SharedProps>().props;
     const origin = site?.url || (typeof window !== 'undefined' ? window.location.origin : 'https://codexamm.com');
     const canonical = new URL((url || '/').split('?')[0], origin).toString();
@@ -37,7 +43,9 @@ export function SeoHead({ title = 'Codexa MM', description = 'Codexa MM brings t
             <meta head-key="twitter:title" name="twitter:title" content={title} />
             <meta head-key="twitter:description" name="twitter:description" content={description} />
             <meta head-key="twitter:image" name="twitter:image" content={imageUrl} />
-            <script head-key="structured-data" type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+            <script head-key="structured-data" type="application/ld+json">
+                {JSON.stringify(jsonLd)}
+            </script>
         </Head>
     );
 }

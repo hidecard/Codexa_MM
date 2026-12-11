@@ -59,7 +59,8 @@ export default function Dashboard({ stats, monthlyRevenue, monthlyRevenueTotal, 
     const now = new Date();
     const monthLabel = `${MYANMAR_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
     const chartMax = Math.max(1, ...monthlyRevenue.map((m) => m.value));
-    const revenueChange = stats.monthRevenueChange === null ? 'ယခင်လ အချက်အလက် မရှိ' : `${stats.monthRevenueChange >= 0 ? '▲' : '▼'} ${Math.abs(stats.monthRevenueChange)}%`;
+    const revenueChange =
+        stats.monthRevenueChange === null ? 'ယခင်လ အချက်အလက် မရှိ' : `${stats.monthRevenueChange >= 0 ? '▲' : '▼'} ${Math.abs(stats.monthRevenueChange)}%`;
 
     return (
         <LmsShell title="Admin Dashboard" nav="admin">
@@ -82,9 +83,27 @@ export default function Dashboard({ stats, monthlyRevenue, monthlyRevenueTotal, 
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
                 <StatCard label="ဒီလ ဝင်ငွေ · ပြီးခဲ့တဲ့လထက်" value={formatKyat(stats.monthRevenue)} sub={revenueChange} icon={TrendingUp} tone="teal" />
-                <StatCard label="ကျောင်းသား စုစုပေါင်း · ဒီအပတ် အသစ်" value={`${formatNumber(stats.totalStudents)} ဦး`} sub={`▲ ${stats.newStudentsWeek} ဦး`} icon={Users} tone="blue" />
-                <StatCard label={`သင်တန်း စုစုပေါင်း · Published ${stats.publishedCourses} · Draft ${stats.draftCourses}`} value={`${stats.totalCourses} ခု`} sub={`${stats.reviewCourses} review`} icon={BookOpen} tone="purple" />
-                <StatCard label={`ပျမ်းမျှ သင်တန်း ပြီးစီးနှုန်း · ယနေ့ active ${stats.activeToday} ဦး`} value={`${stats.avgCompletion}%`} sub="သင်ခန်းစာ ပြီးစီးမှုအပေါ် တွက်ချက်ထားသည်" icon={Star} tone="amber" />
+                <StatCard
+                    label="ကျောင်းသား စုစုပေါင်း · ဒီအပတ် အသစ်"
+                    value={`${formatNumber(stats.totalStudents)} ဦး`}
+                    sub={`▲ ${stats.newStudentsWeek} ဦး`}
+                    icon={Users}
+                    tone="blue"
+                />
+                <StatCard
+                    label={`သင်တန်း စုစုပေါင်း · Published ${stats.publishedCourses} · Draft ${stats.draftCourses}`}
+                    value={`${stats.totalCourses} ခု`}
+                    sub={`${stats.reviewCourses} review`}
+                    icon={BookOpen}
+                    tone="purple"
+                />
+                <StatCard
+                    label={`ပျမ်းမျှ သင်တန်း ပြီးစီးနှုန်း · ယနေ့ active ${stats.activeToday} ဦး`}
+                    value={`${stats.avgCompletion}%`}
+                    sub="သင်ခန်းစာ ပြီးစီးမှုအပေါ် တွက်ချက်ထားသည်"
+                    icon={Star}
+                    tone="amber"
+                />
             </div>
 
             <div className="mt-6 grid items-start gap-5 xl:grid-cols-3">
@@ -107,7 +126,10 @@ export default function Dashboard({ stats, monthlyRevenue, monthlyRevenueTotal, 
                         ) : (
                             <div>
                                 {topCourses.map((c, i) => (
-                                    <div key={c.id} className="flex flex-wrap items-center gap-3 border-b border-slate-100 py-3 last:border-0 dark:border-[#18264a]">
+                                    <div
+                                        key={c.id}
+                                        className="flex flex-wrap items-center gap-3 border-b border-slate-100 py-3 last:border-0 dark:border-[#18264a]"
+                                    >
                                         <span className={`w-6 flex-none text-center text-sm font-extrabold ${mutedCls}`}>{i + 1}</span>
                                         <div className="min-w-0 flex-1">
                                             <p className={`truncate text-[.9rem] font-bold ${inkCls}`}>{c.title}</p>
@@ -135,7 +157,10 @@ export default function Dashboard({ stats, monthlyRevenue, monthlyRevenueTotal, 
                         ) : (
                             <div>
                                 {recentPayments.map((t) => (
-                                    <div key={t.id} className="flex flex-wrap items-center gap-3 border-b border-slate-100 py-3 last:border-0 dark:border-[#18264a]">
+                                    <div
+                                        key={t.id}
+                                        className="flex flex-wrap items-center gap-3 border-b border-slate-100 py-3 last:border-0 dark:border-[#18264a]"
+                                    >
                                         <div className="min-w-0 flex-1">
                                             <p className={`text-[.9rem] font-bold ${inkCls}`}>{t.n}</p>
                                             <p className={`mt-0.5 text-[.76rem] ${mutedCls}`}>
@@ -143,7 +168,15 @@ export default function Dashboard({ stats, monthlyRevenue, monthlyRevenueTotal, 
                                             </p>
                                         </div>
                                         <span className={`text-[.9rem] font-extrabold ${inkCls}`}>{formatKyat(t.amount)}</span>
-                                        {t.status === 'success' ? <Pill tone="teal">ပေးချေပြီး</Pill> : t.status === 'pending' ? <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill> : t.status === 'refunded' ? <Pill tone="rose">ငွေပြန်အမ်းပြီး</Pill> : <Pill tone="rose">ပယ်ချပြီး</Pill>}
+                                        {t.status === 'success' ? (
+                                            <Pill tone="teal">ပေးချေပြီး</Pill>
+                                        ) : t.status === 'pending' ? (
+                                            <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill>
+                                        ) : t.status === 'refunded' ? (
+                                            <Pill tone="rose">ငွေပြန်အမ်းပြီး</Pill>
+                                        ) : (
+                                            <Pill tone="rose">ပယ်ချပြီး</Pill>
+                                        )}
                                     </div>
                                 ))}
                             </div>
@@ -155,7 +188,11 @@ export default function Dashboard({ stats, monthlyRevenue, monthlyRevenueTotal, 
                     <SectionCard title="လုပ်ဆောင်ရန် ကျန်နေသည်များ">
                         <div className="space-y-2">
                             {tasks.map((t) => (
-                                <Link key={t.title} href={t.href} className="flex items-center gap-3 rounded-xl bg-slate-50 p-3.5 transition hover:bg-slate-100 dark:bg-[#12234a] dark:hover:bg-[#18264a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                                <Link
+                                    key={t.title}
+                                    href={t.href}
+                                    className="flex items-center gap-3 rounded-xl bg-slate-50 p-3.5 transition hover:bg-slate-100 dark:bg-[#12234a] dark:hover:bg-[#18264a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                >
                                     <span className="grid size-8 flex-none place-items-center rounded-full bg-amber-500/15 text-sm font-extrabold text-amber-700 dark:text-amber-300">
                                         {t.count}
                                     </span>

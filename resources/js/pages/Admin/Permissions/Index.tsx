@@ -61,10 +61,7 @@ export default function Index({ groups, roles }: Props) {
     };
 
     const toggle = (name: string) => {
-        setData(
-            'permissions',
-            data.permissions.includes(name) ? data.permissions.filter((p) => p !== name) : [...data.permissions, name],
-        );
+        setData('permissions', data.permissions.includes(name) ? data.permissions.filter((p) => p !== name) : [...data.permissions, name]);
     };
 
     const save = () => {
@@ -73,9 +70,7 @@ export default function Index({ groups, roles }: Props) {
     };
 
     const dirty =
-        selected !== undefined &&
-        (data.permissions.length !== selected.permissions.length ||
-            data.permissions.some((p) => !selected.permissions.includes(p)));
+        selected !== undefined && (data.permissions.length !== selected.permissions.length || data.permissions.some((p) => !selected.permissions.includes(p)));
 
     return (
         <LmsShell title="Permission များ" nav="admin">
@@ -93,14 +88,13 @@ export default function Index({ groups, roles }: Props) {
 
             <div className="mt-6 flex flex-wrap gap-2">
                 {roles.map((role) => (
-                    <button aria-pressed={role.id === selected?.id}
+                    <button
+                        aria-pressed={role.id === selected?.id}
                         key={role.id}
                         type="button"
                         onClick={() => selectRole(role)}
                         className={`rounded-full px-4 py-2 text-sm font-bold ${
-                            role.id === selected?.id
-                                ? 'bg-teal-600 text-white'
-                                : 'bg-slate-100 text-slate-600 dark:bg-[#12234a] dark:text-slate-300'
+                            role.id === selected?.id ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600 dark:bg-[#12234a] dark:text-slate-300'
                         } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
                     >
                         {ROLE_LABEL[role.name] ?? role.name}
@@ -146,7 +140,11 @@ export default function Index({ groups, roles }: Props) {
                             {processing ? 'သိမ်းဆည်းနေသည်…' : 'သိမ်းဆည်းမည်'}
                         </button>
                         {dirty && <Pill tone="amber">အပြောင်းအလဲ မသိမ်းရသေးပါ</Pill>}
-                        {errors.permissions && <p role="alert" className="text-sm font-bold text-red-600">{errors.permissions}</p>}
+                        {errors.permissions && (
+                            <p role="alert" className="text-sm font-bold text-red-600">
+                                {errors.permissions}
+                            </p>
+                        )}
                     </div>
                 </>
             )}

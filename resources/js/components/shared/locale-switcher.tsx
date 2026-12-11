@@ -20,10 +20,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
         <div
             role="group"
             aria-label={t('common.language')}
-            className={cn(
-                'inline-flex items-center rounded-xl border border-lms-line bg-lms-surface p-0.5',
-                className,
-            )}
+            className={cn('inline-flex items-center rounded-xl border border-lms-line bg-lms-surface p-0.5', className)}
         >
             {options.map((option) => (
                 <button
@@ -35,9 +32,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
                     lang={option.value}
                     className={cn(
                         'rounded-lg px-2.5 py-1.5 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500',
-                        locale === option.value
-                            ? 'bg-teal-700 text-white'
-                            : 'text-lms-muted hover:text-lms-ink',
+                        locale === option.value ? 'bg-teal-700 text-white' : 'text-lms-muted hover:text-lms-ink',
                     )}
                 >
                     {option.label}

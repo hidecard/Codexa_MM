@@ -68,7 +68,8 @@ export type LmsNavSection = { labelKey: TranslationKey; label: string; items: Lm
 
 export const studentNav: LmsNavSection[] = [
     {
-        labelKey: 'portal.section_menu', label: 'MENU',
+        labelKey: 'portal.section_menu',
+        label: 'MENU',
         items: [
             { labelKey: 'portal.landing_page', label: 'Landing Page', href: '/', icon: Globe, badge: 'အသစ်' },
             { labelKey: 'portal.dashboard_home', label: 'ပင်မစာမျက်နှာ', href: '/student/dashboard', icon: LayoutDashboard },
@@ -84,7 +85,8 @@ export const studentNav: LmsNavSection[] = [
         ],
     },
     {
-        labelKey: 'portal.section_other', label: 'အခြား',
+        labelKey: 'portal.section_other',
+        label: 'အခြား',
         items: [
             { labelKey: 'portal.live_classes', label: 'Live Classes', href: '/student/live-classes', icon: Video },
             { labelKey: 'portal.community', label: 'Community', href: '/student/community', icon: Users },
@@ -121,7 +123,8 @@ export const studentNav: LmsNavSection[] = [
 
 export const instructorNav: LmsNavSection[] = [
     {
-        labelKey: 'portal.section_instructor', label: 'ဆရာ · INSTRUCTOR',
+        labelKey: 'portal.section_instructor',
+        label: 'ဆရာ · INSTRUCTOR',
         items: [
             { labelKey: 'portal.instructor_dashboard', label: 'Instructor Dashboard', href: '/instructor/dashboard', icon: LayoutDashboard },
             { labelKey: 'portal.instructor_courses', label: 'ဆရာ၏ သင်တန်းများ', href: '/instructor/courses', icon: BookOpen },
@@ -138,21 +141,24 @@ export const instructorNav: LmsNavSection[] = [
         ],
     },
     {
-        labelKey: 'portal.section_account', label: 'အကောင့်',
+        labelKey: 'portal.section_account',
+        label: 'အကောင့်',
         items: [{ labelKey: 'portal.profile', label: 'Profile', href: '/instructor/profile', icon: User }],
     },
 ];
 
 export const adminNav: LmsNavSection[] = [
     {
-        labelKey: 'portal.section_overview', label: 'ခြုံငုံသုံးသပ်ချက်',
+        labelKey: 'portal.section_overview',
+        label: 'ခြုံငုံသုံးသပ်ချက်',
         items: [
             { labelKey: 'portal.admin_dashboard', label: 'Admin Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
             { labelKey: 'portal.reports_analytics', label: 'Reports & Analytics', href: '/admin/reports', icon: TrendingUp },
         ],
     },
     {
-        labelKey: 'portal.section_academy', label: 'အကယ်ဒမီ',
+        labelKey: 'portal.section_academy',
+        label: 'အကယ်ဒမီ',
         items: [
             { labelKey: 'portal.manage_courses', label: 'သင်တန်း စီမံရန်', href: '/admin/academy/courses', icon: BookOpen },
             { labelKey: 'portal.manage_categories', label: 'Category စီမံရန်', href: '/admin/academy/categories', icon: Folder },
@@ -171,7 +177,8 @@ export const adminNav: LmsNavSection[] = [
         ],
     },
     {
-        labelKey: 'portal.section_finance', label: 'ငွေကြေး',
+        labelKey: 'portal.section_finance',
+        label: 'ငွေကြေး',
         items: [
             { labelKey: 'portal.payments', label: 'ငွေပေးချေမှုများ', href: '/admin/academy/payments', icon: CreditCard },
             { labelKey: 'portal.manage_payouts', label: 'ဆရာ Payout စီမံရန်', href: '/admin/academy/payouts', icon: Wallet },
@@ -180,11 +187,13 @@ export const adminNav: LmsNavSection[] = [
         ],
     },
     {
-        labelKey: 'portal.section_solutions', label: 'Solutions',
+        labelKey: 'portal.section_solutions',
+        label: 'Solutions',
         items: [{ labelKey: 'portal.tasks', label: 'Tasks', href: '/admin/solutions/tasks', icon: ClipboardList }],
     },
     {
-        labelKey: 'portal.section_platform', label: 'ပလက်ဖောင်း',
+        labelKey: 'portal.section_platform',
+        label: 'ပလက်ဖောင်း',
         items: [
             { labelKey: 'portal.manage_announcements', label: 'ကြေညာချက် စီမံရန်', href: '/admin/academy/announcements', icon: Megaphone },
             { labelKey: 'portal.support_tickets', label: 'Support Tickets', href: '/admin/academy/tickets', icon: LifeBuoy },

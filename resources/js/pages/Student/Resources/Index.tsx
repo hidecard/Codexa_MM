@@ -4,7 +4,16 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { Code2, Download, FileText, FolderDown, Presentation, Search, Zap } from 'lucide-react';
 import { Pager, applyFilters, useDebouncedSearch, type Paged } from '@/components/shared/pager';
 
-type Resource = { id: number; type: 'slides' | 'code' | 'cheat' | 'worksheet'; label: string; title: string; course: string; courseId: number; size: string; meta: string };
+type Resource = {
+    id: number;
+    type: 'slides' | 'code' | 'cheat' | 'worksheet';
+    label: string;
+    title: string;
+    course: string;
+    courseId: number;
+    size: string;
+    meta: string;
+};
 type Props = { resources: Paged<Resource>; filters?: { tab?: string; q?: string } };
 
 const TYPE_STYLE: Record<Resource['type'], { icon: typeof FileText; bg: string; text: string }> = {
@@ -35,14 +44,17 @@ export default function Index({ resources, filters }: Props) {
         <LmsShell title="ရင်းမြစ်များ" nav="student">
             <Head title="Resources" />
             <div>
-                <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl"><FolderDown className="size-7 text-teal-600" /> ရင်းမြစ်များ</h1>
+                <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+                    <FolderDown className="size-7 text-teal-600" /> ရင်းမြစ်များ
+                </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">စာရင်းသွင်းထားသော သင်တန်းများမှ အရင်းအမြစ် {list.length} ခု</p>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="flex flex-wrap gap-2">
                     {TABS.map((t) => (
-                        <button aria-pressed={tab === t.key}
+                        <button
+                            aria-pressed={tab === t.key}
                             key={t.key}
                             onClick={() => setTab(t.key)}
                             className={`rounded-full px-4 py-2 text-sm font-bold ${tab === t.key ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
@@ -53,7 +65,14 @@ export default function Index({ resources, filters }: Props) {
                 </div>
                 <div className="relative ml-auto w-full sm:w-64">
                     <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
-                    <input aria-label="ရင်းမြစ် ရှာဖွေရန်" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ရင်းမြစ် ရှာဖွေရန်…" className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-white" />
+                    <input
+                        aria-label="ရင်းမြစ် ရှာဖွေရန်"
+                        type="search"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        placeholder="ရင်းမြစ် ရှာဖွေရန်…"
+                        className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                    />
                 </div>
             </div>
 
@@ -64,21 +83,39 @@ export default function Index({ resources, filters }: Props) {
                     return (
                         <article key={r.id} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                             <div className="flex items-start justify-between gap-3">
-                                <span className={`grid size-12 place-items-center rounded-2xl ${st.bg} ${st.text}`}><Icon className="size-5" /></span>
+                                <span className={`grid size-12 place-items-center rounded-2xl ${st.bg} ${st.text}`}>
+                                    <Icon className="size-5" />
+                                </span>
                                 <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase ${st.bg} ${st.text}`}>{r.label}</span>
                             </div>
                             <h2 className="mt-3.5 font-extrabold leading-snug text-slate-900 dark:text-white">{r.title}</h2>
                             <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">{r.course}</p>
-                            <p className="mt-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400">{r.meta} · {r.size}</p>
+                            <p className="mt-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                {r.meta} · {r.size}
+                            </p>
                             <div className="mt-auto flex gap-2.5 pt-4">
-                                <a href={`/student/resources/${r.id}/download`} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><Download className="size-4" /> ဒေါင်းလုဒ်ရန်</a>
-                                <Link href={`/student/courses/${r.courseId}/learn`} className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သင်တန်း</Link>
+                                <a
+                                    href={`/student/resources/${r.id}/download`}
+                                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                >
+                                    <Download className="size-4" /> ဒေါင်းလုဒ်ရန်
+                                </a>
+                                <Link
+                                    href={`/student/courses/${r.courseId}/learn`}
+                                    className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                >
+                                    သင်တန်း
+                                </Link>
                             </div>
                         </article>
                     );
                 })}
             </div>
-            {filtered.length === 0 && <p className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">ရင်းမြစ် မတွေ့ပါ။</p>}
+            {filtered.length === 0 && (
+                <p className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">
+                    ရင်းမြစ် မတွေ့ပါ။
+                </p>
+            )}
             <Pager page={resources} />
         </LmsShell>
     );

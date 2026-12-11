@@ -12,7 +12,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, type 
     const describedBy = error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined;
     return (
         <div className="w-full">
-            {label && <label htmlFor={inputId} className="mb-1.5 block text-sm font-medium text-slate-700">{label}</label>}
+            {label && (
+                <label htmlFor={inputId} className="mb-1.5 block text-sm font-medium text-slate-700">
+                    {label}
+                </label>
+            )}
             <input
                 id={inputId}
                 type={type}
@@ -26,8 +30,16 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, type 
                 )}
                 {...props}
             />
-            {error && <p id={`${inputId}-error`} role="alert" className="mt-1.5 text-sm text-rose-700">{error}</p>}
-            {!error && hint && <p id={`${inputId}-hint`} className="mt-1.5 text-sm text-slate-500">{hint}</p>}
+            {error && (
+                <p id={`${inputId}-error`} role="alert" className="mt-1.5 text-sm text-rose-700">
+                    {error}
+                </p>
+            )}
+            {!error && hint && (
+                <p id={`${inputId}-hint`} className="mt-1.5 text-sm text-slate-500">
+                    {hint}
+                </p>
+            )}
         </div>
     );
 });

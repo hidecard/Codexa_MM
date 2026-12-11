@@ -2,10 +2,34 @@ import { useState } from 'react';
 import { Head, router } from '@inertiajs/react';
 import { Eye, LifeBuoy, Send, X } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
-import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, mutedCls, Pager, applyFilters, type Paged } from '@/pages/Admin/Academy/_shared';
+import {
+    Avatar,
+    Chip,
+    EmptyBox,
+    LmsCard,
+    PageIntro,
+    Pill,
+    btnAccentCls,
+    btnGhostCls,
+    inkCls,
+    mutedCls,
+    Pager,
+    applyFilters,
+    type Paged,
+} from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
 
-type TicketRow = { id: number; subject: string; student: string; init: string; col: string; message: string; date: string; status: 'open' | 'in_progress' | 'resolved'; priority: 'low' | 'medium' | 'high' };
+type TicketRow = {
+    id: number;
+    subject: string;
+    student: string;
+    init: string;
+    col: string;
+    message: string;
+    date: string;
+    status: 'open' | 'in_progress' | 'resolved';
+    priority: 'low' | 'medium' | 'high';
+};
 type TicketMessage = { id: number; author: string; is_admin: boolean; is_internal: boolean; message: string; date: string };
 type SelectedTicket = Omit<TicketRow, 'message'> & { messages: TicketMessage[] };
 
@@ -21,7 +45,15 @@ function priorityPill(priority: string) {
     return <Pill tone="slate">သာမန်</Pill>;
 }
 
-export default function Index({ tickets, selectedTicket = null, filters }: { tickets?: Paged<TicketRow>; selectedTicket?: SelectedTicket | null; filters?: { tab?: string } }) {
+export default function Index({
+    tickets,
+    selectedTicket = null,
+    filters,
+}: {
+    tickets?: Paged<TicketRow>;
+    selectedTicket?: SelectedTicket | null;
+    filters?: { tab?: string };
+}) {
     const tab = (filters?.tab ?? 'all') as 'all' | 'open' | 'in_progress' | 'resolved';
     const setTab = (t: typeof tab) => applyFilters(selectedTicket ? `/admin/academy/tickets/${selectedTicket.id}` : '/admin/academy/tickets', { tab: t });
     const [reply, setReply] = useState<Record<number, string>>({});
@@ -39,21 +71,27 @@ export default function Index({ tickets, selectedTicket = null, filters }: { tic
         router.post(
             `/admin/academy/tickets/${id}/reply`,
             { message: reply[id].trim(), is_internal: isInternal },
-            { preserveScroll: true, onSuccess: () => { setReply({ ...reply, [id]: '' }); setInternal(false); setNotice('အကြောင်းပြန်ချက် ပို့ပြီးပါပြီ'); } },
+            {
+                preserveScroll: true,
+                onSuccess: () => {
+                    setReply({ ...reply, [id]: '' });
+                    setInternal(false);
+                    setNotice('အကြောင်းပြန်ချက် ပို့ပြီးပါပြီ');
+                },
+            },
         );
     };
 
     return (
         <LmsShell title="Support Tickets" nav="admin">
             <Head title="Support Tickets" />
-            <PageIntro
-                eyebrow="ADMIN"
-                title="Support Tickets"
-                description="ကျောင်းသားတွေ Help page ကနေ တင်တဲ့ ticket များကို ဖြေကြား၊ အခြေအနေ စီမံရန်"
-            />
+            <PageIntro eyebrow="ADMIN" title="Support Tickets" description="ကျောင်းသားတွေ Help page ကနေ တင်တဲ့ ticket များကို ဖြေကြား၊ အခြေအနေ စီမံရန်" />
 
             {notice && (
-                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div
+                    role="status"
+                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
+                >
                     {notice}
                 </div>
             )}
@@ -82,7 +120,10 @@ export default function Index({ tickets, selectedTicket = null, filters }: { tic
                             <p className={`text-sm ${mutedCls}`}>မက်ဆေ့ချ် မရှိသေးပါ။</p>
                         ) : (
                             selectedTicket.messages.map((m) => (
-                                <div key={m.id} className={cn('rounded-xl px-3.5 py-3 text-sm', m.is_admin ? 'bg-teal-600/10' : 'bg-slate-100 dark:bg-[#0d1730]')}>
+                                <div
+                                    key={m.id}
+                                    className={cn('rounded-xl px-3.5 py-3 text-sm', m.is_admin ? 'bg-teal-600/10' : 'bg-slate-100 dark:bg-[#0d1730]')}
+                                >
                                     <p className={`text-[.78rem] font-bold ${inkCls}`}>
                                         {m.author} {m.is_admin && '· Admin'} · {m.date}
                                         {m.is_internal && <span className="ml-2 text-amber-600">အတွင်းမှတ်စု (ကျောင်းသား မမြင်ရပါ)</span>}
@@ -93,7 +134,8 @@ export default function Index({ tickets, selectedTicket = null, filters }: { tic
                         )}
                     </div>
                     <div className="mt-3 flex flex-wrap gap-2">
-                        <input aria-label="အကြောင်းပြန်ရန်"
+                        <input
+                            aria-label="အကြောင်းပြန်ရန်"
                             className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             placeholder="အကြောင်းပြန်ရန်…"
                             value={reply[selectedTicket.id] ?? ''}
@@ -107,7 +149,11 @@ export default function Index({ tickets, selectedTicket = null, filters }: { tic
                             အတွင်းမှတ်စု အဖြစ်
                         </label>
                         {selectedTicket.status !== 'resolved' && (
-                            <button type="button" className={btnGhostCls} onClick={() => setStatus(selectedTicket.id, 'resolved', 'Ticket ကို ဖြေရှင်းပြီးအဖြစ် မှတ်ပြီးပါပြီ')}>
+                            <button
+                                type="button"
+                                className={btnGhostCls}
+                                onClick={() => setStatus(selectedTicket.id, 'resolved', 'Ticket ကို ဖြေရှင်းပြီးအဖြစ် မှတ်ပြီးပါပြီ')}
+                            >
                                 ဖြေရှင်းပြီး မှတ်ရန်
                             </button>
                         )}
@@ -152,12 +198,17 @@ export default function Index({ tickets, selectedTicket = null, filters }: { tic
                                     </p>
                                     <p className={`mt-1.5 text-[.88rem] leading-relaxed ${mutedCls}`}>{t.message}</p>
                                     <div className="mt-3 flex flex-wrap gap-2">
-                                        <button type="button" className={btnGhostCls} onClick={() => router.get(`/admin/academy/tickets/${t.id}`, {}, { preserveScroll: true })}>
+                                        <button
+                                            type="button"
+                                            className={btnGhostCls}
+                                            onClick={() => router.get(`/admin/academy/tickets/${t.id}`, {}, { preserveScroll: true })}
+                                        >
                                             <Eye className="size-4" /> ကြည့်ရန်
                                         </button>
                                         {t.status !== 'resolved' && (
                                             <>
-                                                <input aria-label="အကြောင်းပြန်ရန်"
+                                                <input
+                                                    aria-label="အကြောင်းပြန်ရန်"
                                                     className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                                     placeholder="အကြောင်းပြန်ရန်…"
                                                     value={reply[t.id] ?? ''}
@@ -166,7 +217,11 @@ export default function Index({ tickets, selectedTicket = null, filters }: { tic
                                                 <button type="button" className={btnAccentCls} onClick={() => sendReply(t.id)}>
                                                     <Send className="size-4" /> ပို့ရန်
                                                 </button>
-                                                <button type="button" className={btnGhostCls} onClick={() => setStatus(t.id, 'resolved', 'Ticket ကို ဖြေရှင်းပြီးအဖြစ် မှတ်ပြီးပါပြီ')}>
+                                                <button
+                                                    type="button"
+                                                    className={btnGhostCls}
+                                                    onClick={() => setStatus(t.id, 'resolved', 'Ticket ကို ဖြေရှင်းပြီးအဖြစ် မှတ်ပြီးပါပြီ')}
+                                                >
                                                     ဖြေရှင်းပြီး မှတ်ရန်
                                                 </button>
                                             </>

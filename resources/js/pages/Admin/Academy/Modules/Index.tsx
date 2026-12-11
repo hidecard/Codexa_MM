@@ -3,11 +3,31 @@ import { Head } from '@inertiajs/react';
 import { BookOpen, Search } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatNumber } from '@/lib/format';
-import { EmptyBox, LmsCard, PageIntro, Pill, inkCls, inputCls, mutedCls, Pager, applyFilters, useDebouncedSearch, type Paged } from '@/pages/Admin/Academy/_shared';
+import {
+    EmptyBox,
+    LmsCard,
+    PageIntro,
+    Pill,
+    inkCls,
+    inputCls,
+    mutedCls,
+    Pager,
+    applyFilters,
+    useDebouncedSearch,
+    type Paged,
+} from '@/pages/Admin/Academy/_shared';
 
 type ModuleRow = { id: number; title: string; course: string; position: number; lessons_count: number; description: string | null };
 
-export default function Index({ modules, courses = [], filters }: { modules?: Paged<ModuleRow>; courses?: { id: number; title: string }[]; filters?: { course_id?: number | null; q?: string } }) {
+export default function Index({
+    modules,
+    courses = [],
+    filters,
+}: {
+    modules?: Paged<ModuleRow>;
+    courses?: { id: number; title: string }[];
+    filters?: { course_id?: number | null; q?: string };
+}) {
     const list = modules?.data ?? [];
     const [query, setQuery] = useState(filters?.q ?? '');
     const course = filters?.course_id ? String(filters.course_id) : 'all';
@@ -19,16 +39,18 @@ export default function Index({ modules, courses = [], filters }: { modules?: Pa
     return (
         <LmsShell title="အခန်း (Module) စီမံရန်" nav="admin">
             <Head title="အခန်း (Module) စီမံရန်" />
-            <PageIntro
-                eyebrow="ADMIN"
-                title="အခန်း (Module) စီမံရန်"
-                description="သင်တန်း အားလုံးရဲ့ အခန်းများ — အခန်းတိုင်းရဲ့ သင်ခန်းစာ အရေအတွက်နဲ့ အစီအစဉ် ကြည့်ရှုရန်"
-            />
+            <PageIntro eyebrow="ADMIN" title="အခန်း (Module) စီမံရန်" description="သင်တန်း အားလုံးရဲ့ အခန်းများ — အခန်းတိုင်းရဲ့ သင်ခန်းစာ အရေအတွက်နဲ့ အစီအစဉ် ကြည့်ရှုရန်" />
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
-                    <input aria-label="သင်တန်း အလိုက် စစ်ထုတ်ရန်" className={`${inputCls} pl-9`} placeholder="အခန်း ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
+                    <input
+                        aria-label="သင်တန်း အလိုက် စစ်ထုတ်ရန်"
+                        className={`${inputCls} pl-9`}
+                        placeholder="အခန်း ရှာရန်…"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                    />
                 </div>
                 <select aria-label="သင်တန်း အလိုက် စစ်ထုတ်ရန်" className={`${inputCls} w-64`} value={course} onChange={(e) => setCourse(e.target.value)}>
                     <option value="all">သင်တန်း အားလုံး</option>

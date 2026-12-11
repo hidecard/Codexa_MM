@@ -36,8 +36,7 @@ export default function Index({ clients, filters }: Props) {
     const [search, setSearch] = useState(filters.search ?? '');
     const [status, setStatus] = useState(filters.status ?? 'all');
 
-    const apply = () =>
-        router.get('/admin/solutions/clients', { search: search || undefined, status }, { preserveState: true, replace: true });
+    const apply = () => router.get('/admin/solutions/clients', { search: search || undefined, status }, { preserveState: true, replace: true });
 
     return (
         <PageShell
@@ -46,7 +45,8 @@ export default function Index({ clients, filters }: Props) {
             actions={<CreateLink href="/admin/solutions/clients/create" label="New client" />}
         >
             <FilterBar search={search} onSearchChange={setSearch} onSubmit={apply}>
-                <Select aria-label="Filter by status"
+                <Select
+                    aria-label="Filter by status"
                     value={status}
                     onChange={setStatus}
                     className="w-44"
@@ -82,7 +82,10 @@ export default function Index({ clients, filters }: Props) {
                             </td>
                             <td className={`${tdCls} ${mutedCls}`}>{formatDate(client.created_at)}</td>
                             <td className={`${tdCls} text-right`}>
-                                <Link href={`/admin/solutions/clients/${client.id}/edit`} className="text-sm font-bold text-teal-700 hover:underline dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                                <Link
+                                    href={`/admin/solutions/clients/${client.id}/edit`}
+                                    className="text-sm font-bold text-teal-700 hover:underline dark:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                >
                                     Edit
                                 </Link>
                             </td>

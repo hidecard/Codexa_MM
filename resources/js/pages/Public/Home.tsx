@@ -46,18 +46,69 @@ type Props = {
 };
 
 const features = [
-    { icon: BookOpen, tint: 'bg-teal-500/10 text-teal-600 dark:text-teal-300', title: 'မြန်မာဘာသာ သင်ခန်းစာများ', text: 'Concept တိုင်းကို မြန်မာလို ရှင်းရှင်းလင်းလင်း ရှင်းပြပြီး English technical term တွေကိုပါ တွဲဖက် သင်ပေးတာမို့ အခြေခံမရှိသူလည်း လိုက်နိုင်ပါတယ်။' },
-    { icon: Video, tint: 'bg-rose-500/10 text-rose-600 dark:text-rose-300', title: 'Live Class + မှတ်တမ်း', text: 'အပတ်စဉ် live session တွေမှာ ဆရာကို တိုက်ရိုက် မေးမြန်းနိုင်ပြီး လွတ်သွားရင်လည်း မှတ်တမ်းကို အချိန်မရွေး ပြန်ကြည့်နိုင်ပါတယ်။' },
-    { icon: Code2, tint: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300', title: 'Project-based သင်ယူမှု', text: 'သင်ခန်းစာတိုင်းမှာ လက်တွေ့ လေ့ကျင့်ခန်းနဲ့ assignment ပါဝင်ပြီး ဆရာက အမှတ်ပေး မှတ်ချက် ပြန်ပေးတာမို့ portfolio အတွက် project တွေ စုဆောင်းပြီးသား ဖြစ်ပါတယ်။' },
-    { icon: Award, tint: 'bg-amber-500/10 text-amber-600 dark:text-amber-300', title: 'အတည်ပြုနိုင်သော လက်မှတ်', text: 'သင်တန်း ပြီးဆုံးရင် Certificate ID ပါတဲ့ လက်မှတ် ရရှိပြီး အလုပ်ရှင်က link ဖြင့် တိုက်ရိုက် အတည်ပြုနိုင်တာမို့ CV နဲ့ LinkedIn မှာ ယုံကြည်စိတ်ချစွာ ထည့်သုံးနိုင်ပါတယ်။' },
-    { icon: Wallet, tint: 'bg-sky-500/10 text-sky-600 dark:text-sky-300', title: 'မြန်မာ ငွေပေးချေမှုများ', text: 'KBZPay, WavePay, CB Pay နဲ့ bank transfer — ကိုယ် အဆင်ပြေတဲ့ နည်းလမ်းနဲ့ ပေးချေနိုင်ပြီး အတည်ပြုပြီးတာနဲ့ သင်ခန်းစာတွေ ချက်ချင်း ပွင့်သွားပါမယ်။' },
-    { icon: MessagesSquare, tint: 'bg-pink-500/10 text-pink-600 dark:text-pink-300', title: 'Community + ဆရာ Support', text: 'တစ်ယောက်တည်း မဟုတ်ပါ — မေးခွန်းတွေကို community မှာ ဆွေးနွေးနိုင်ပြီး ဆရာတွေကလည်း message ဖြင့် ကူညီ ဖြေကြားပေးပါတယ်။' },
+    {
+        icon: BookOpen,
+        tint: 'bg-teal-500/10 text-teal-600 dark:text-teal-300',
+        title: 'မြန်မာဘာသာ သင်ခန်းစာများ',
+        text: 'Concept တိုင်းကို မြန်မာလို ရှင်းရှင်းလင်းလင်း ရှင်းပြပြီး English technical term တွေကိုပါ တွဲဖက် သင်ပေးတာမို့ အခြေခံမရှိသူလည်း လိုက်နိုင်ပါတယ်။',
+    },
+    {
+        icon: Video,
+        tint: 'bg-rose-500/10 text-rose-600 dark:text-rose-300',
+        title: 'Live Class + မှတ်တမ်း',
+        text: 'အပတ်စဉ် live session တွေမှာ ဆရာကို တိုက်ရိုက် မေးမြန်းနိုင်ပြီး လွတ်သွားရင်လည်း မှတ်တမ်းကို အချိန်မရွေး ပြန်ကြည့်နိုင်ပါတယ်။',
+    },
+    {
+        icon: Code2,
+        tint: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300',
+        title: 'Project-based သင်ယူမှု',
+        text: 'သင်ခန်းစာတိုင်းမှာ လက်တွေ့ လေ့ကျင့်ခန်းနဲ့ assignment ပါဝင်ပြီး ဆရာက အမှတ်ပေး မှတ်ချက် ပြန်ပေးတာမို့ portfolio အတွက် project တွေ စုဆောင်းပြီးသား ဖြစ်ပါတယ်။',
+    },
+    {
+        icon: Award,
+        tint: 'bg-amber-500/10 text-amber-600 dark:text-amber-300',
+        title: 'အတည်ပြုနိုင်သော လက်မှတ်',
+        text: 'သင်တန်း ပြီးဆုံးရင် Certificate ID ပါတဲ့ လက်မှတ် ရရှိပြီး အလုပ်ရှင်က link ဖြင့် တိုက်ရိုက် အတည်ပြုနိုင်တာမို့ CV နဲ့ LinkedIn မှာ ယုံကြည်စိတ်ချစွာ ထည့်သုံးနိုင်ပါတယ်။',
+    },
+    {
+        icon: Wallet,
+        tint: 'bg-sky-500/10 text-sky-600 dark:text-sky-300',
+        title: 'မြန်မာ ငွေပေးချေမှုများ',
+        text: 'KBZPay, WavePay, CB Pay နဲ့ bank transfer — ကိုယ် အဆင်ပြေတဲ့ နည်းလမ်းနဲ့ ပေးချေနိုင်ပြီး အတည်ပြုပြီးတာနဲ့ သင်ခန်းစာတွေ ချက်ချင်း ပွင့်သွားပါမယ်။',
+    },
+    {
+        icon: MessagesSquare,
+        tint: 'bg-pink-500/10 text-pink-600 dark:text-pink-300',
+        title: 'Community + ဆရာ Support',
+        text: 'တစ်ယောက်တည်း မဟုတ်ပါ — မေးခွန်းတွေကို community မှာ ဆွေးနွေးနိုင်ပြီး ဆရာတွေကလည်း message ဖြင့် ကူညီ ဖြေကြားပေးပါတယ်။',
+    },
 ];
 
 const steps = [
-    { n: '1', grad: 'linear-gradient(135deg,#0ea892,#078575)', title: 'အကောင့် အခမဲ့ ဖွင့်ပါ', text: 'ဖုန်းနံပါတ် သို့မဟုတ် အီးမေးလ်နဲ့ ၁ မိနစ်အတွင်း အကောင့် ဖွင့်ပြီး သင်တန်းတိုင်းရဲ့ အခမဲ့ preview သင်ခန်းစာတွေကို စမ်းကြည့်နိုင်ပါတယ်။', cta: 'အကောင့် ဖွင့်ရန်', href: '/register' },
-    { n: '2', grad: 'linear-gradient(135deg,#2563eb,#0ea892)', title: 'သင်တန်း ရွေးပြီး စာရင်းသွင်းပါ', text: 'ကိုယ့်အဆင့်နဲ့ ကိုက်ညီတဲ့ သင်တန်း သို့မဟုတ် လမ်းကြောင်းကို ရွေးပြီး KBZPay, WavePay စတဲ့ နည်းလမ်းတွေနဲ့ ပေးချေ စာရင်းသွင်းပါ။', cta: 'သင်တန်း ရွေးရန်', href: '/courses' },
-    { n: '3', grad: 'linear-gradient(135deg,#7c3aed,#2563eb)', title: 'သင်ယူပြီး လက်မှတ် ရယူပါ', text: 'Assignment တွေ ဖြေ၊ project တွေ လက်တွေ့ လုပ်ရင်း သင်ယူပါ။ ပြီးဆုံးရင် လက်မှတ်နဲ့ portfolio အဆင်သင့် ဖြစ်နေပါပြီ။', cta: 'လက်မှတ် နမူနာ ကြည့်ရန်', href: '/student/certificates' },
+    {
+        n: '1',
+        grad: 'linear-gradient(135deg,#0ea892,#078575)',
+        title: 'အကောင့် အခမဲ့ ဖွင့်ပါ',
+        text: 'ဖုန်းနံပါတ် သို့မဟုတ် အီးမေးလ်နဲ့ ၁ မိနစ်အတွင်း အကောင့် ဖွင့်ပြီး သင်တန်းတိုင်းရဲ့ အခမဲ့ preview သင်ခန်းစာတွေကို စမ်းကြည့်နိုင်ပါတယ်။',
+        cta: 'အကောင့် ဖွင့်ရန်',
+        href: '/register',
+    },
+    {
+        n: '2',
+        grad: 'linear-gradient(135deg,#2563eb,#0ea892)',
+        title: 'သင်တန်း ရွေးပြီး စာရင်းသွင်းပါ',
+        text: 'ကိုယ့်အဆင့်နဲ့ ကိုက်ညီတဲ့ သင်တန်း သို့မဟုတ် လမ်းကြောင်းကို ရွေးပြီး KBZPay, WavePay စတဲ့ နည်းလမ်းတွေနဲ့ ပေးချေ စာရင်းသွင်းပါ။',
+        cta: 'သင်တန်း ရွေးရန်',
+        href: '/courses',
+    },
+    {
+        n: '3',
+        grad: 'linear-gradient(135deg,#7c3aed,#2563eb)',
+        title: 'သင်ယူပြီး လက်မှတ် ရယူပါ',
+        text: 'Assignment တွေ ဖြေ၊ project တွေ လက်တွေ့ လုပ်ရင်း သင်ယူပါ။ ပြီးဆုံးရင် လက်မှတ်နဲ့ portfolio အဆင်သင့် ဖြစ်နေပါပြီ။',
+        cta: 'လက်မှတ် နမူနာ ကြည့်ရန်',
+        href: '/student/certificates',
+    },
 ];
 
 const plans = [
@@ -108,10 +159,7 @@ function slugify(name: string): string {
 
 export default function Home({ courses: apiCourses, categories: apiCategories, instructors: apiInstructors, stats, landing }: Props) {
     const usingSampleCourses = !apiCourses || apiCourses.length === 0;
-    const courses: LmsCourse[] = useMemo(
-        () => (usingSampleCourses ? SAMPLE_COURSES : apiCourses.map(mapApiCourse)),
-        [apiCourses, usingSampleCourses],
-    );
+    const courses: LmsCourse[] = useMemo(() => (usingSampleCourses ? SAMPLE_COURSES : apiCourses.map(mapApiCourse)), [apiCourses, usingSampleCourses]);
     const usingSampleInstructors = !apiInstructors || apiInstructors.length === 0;
 
     const categoryCards = useMemo(() => {
@@ -281,7 +329,9 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                     <span className="size-2.5 rounded-full bg-red-400" />
                                     <span className="size-2.5 rounded-full bg-amber-400" />
                                     <span className="size-2.5 rounded-full bg-emerald-400" />
-                                    <span className="ml-2 truncate font-mono text-xs font-bold text-[#5a6a8a] dark:text-[#8494b3]">codexamm · lesson player</span>
+                                    <span className="ml-2 truncate font-mono text-xs font-bold text-[#5a6a8a] dark:text-[#8494b3]">
+                                        codexamm · lesson player
+                                    </span>
                                 </div>
                                 <div
                                     className="relative mt-4 grid aspect-video place-items-center overflow-hidden rounded-xl"
@@ -294,8 +344,13 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                     >
                                         <Play className="size-6 fill-current" />
                                     </Link>
-                                    <span className="absolute left-3 top-3 rounded-full bg-black/40 px-2.5 py-1 text-[0.65rem] font-bold text-white backdrop-blur">PREVIEW</span>
-                                    <span className="absolute bottom-3 right-3 font-mono text-2xl font-bold text-white/90" style={{ textShadow: '0 4px 18px rgba(0,0,0,.35)' }}>
+                                    <span className="absolute left-3 top-3 rounded-full bg-black/40 px-2.5 py-1 text-[0.65rem] font-bold text-white backdrop-blur">
+                                        PREVIEW
+                                    </span>
+                                    <span
+                                        className="absolute bottom-3 right-3 font-mono text-2xl font-bold text-white/90"
+                                        style={{ textShadow: '0 4px 18px rgba(0,0,0,.35)' }}
+                                    >
                                         {previewMeta.glyph}
                                     </span>
                                 </div>
@@ -322,7 +377,9 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                                 {lesson.done ? <Check className="size-3" strokeWidth={3} /> : <Play className="size-2.5 fill-current" />}
                                             </span>
                                             <p className="flex-1 truncate text-sm font-semibold">{lesson.title}</p>
-                                            <span className="flex-none rounded-full bg-teal-500/10 px-2 py-0.5 text-xs font-bold text-teal-700 dark:text-teal-300">{lesson.time}</span>
+                                            <span className="flex-none rounded-full bg-teal-500/10 px-2 py-0.5 text-xs font-bold text-teal-700 dark:text-teal-300">
+                                                {lesson.time}
+                                            </span>
                                         </div>
                                     ))}
                                 </div>
@@ -341,7 +398,10 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                     <p className="text-xs font-extrabold leading-snug">လက်မှတ် ရရှိပါပြီ</p>
                                     <p className="truncate text-xs text-[#5a6a8a] dark:text-[#97a6c6]">UI/UX Design with Figma · CXMM-2026-1042</p>
                                 </div>
-                                <Link href="/student/certificates" className="flex-none rounded-lg bg-[#eef3fb] px-3 py-1.5 text-xs font-bold dark:bg-[#12234a]">
+                                <Link
+                                    href="/student/certificates"
+                                    className="flex-none rounded-lg bg-[#eef3fb] px-3 py-1.5 text-xs font-bold dark:bg-[#12234a]"
+                                >
                                     ကြည့်ရန်
                                 </Link>
                             </div>
@@ -369,7 +429,10 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                     href={`/courses?category=${c.slug}`}
                                     className="rounded-2xl bg-white p-4 text-left ring-1 ring-[#dce3f0] transition hover:-translate-y-0.5 hover:shadow-md dark:bg-[#0d1730] dark:ring-[#1e2c52]"
                                 >
-                                    <span className="grid size-11 place-items-center rounded-xl font-mono text-xs font-bold text-white" style={{ background: meta.grad }}>
+                                    <span
+                                        className="grid size-11 place-items-center rounded-xl font-mono text-xs font-bold text-white"
+                                        style={{ background: meta.grad }}
+                                    >
                                         {meta.glyph}
                                     </span>
                                     <p className="mt-3 text-sm font-extrabold leading-snug">{c.name}</p>
@@ -480,7 +543,10 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                         ))}
                                     </div>
                                     <div className="mt-5 flex flex-wrap gap-2.5">
-                                        <Link href={`/student/paths/${p.id}`} className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700">
+                                        <Link
+                                            href={`/student/paths/${p.id}`}
+                                            className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700"
+                                        >
                                             လမ်းကြောင်း အသေးစိတ်
                                         </Link>
                                         <Link
@@ -534,7 +600,10 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                             ? SAMPLE_INSTRUCTORS.slice(0, 6).map((ins) => (
                                   <div key={ins.id} className="rounded-2xl bg-white p-5 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
                                       <div className="flex items-center gap-4">
-                                          <span className="grid size-16 flex-none place-items-center rounded-2xl text-base font-extrabold text-white" style={{ background: ins.grad }}>
+                                          <span
+                                              className="grid size-16 flex-none place-items-center rounded-2xl text-base font-extrabold text-white"
+                                              style={{ background: ins.grad }}
+                                          >
                                               {initials(ins.name)}
                                           </span>
                                           <div className="min-w-0">
@@ -542,14 +611,18 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                               <p className="text-xs font-bold text-teal-700 dark:text-teal-300">{ins.role}</p>
                                               <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#5a6a8a] dark:text-[#97a6c6]">
                                                   <Star className="size-3 fill-amber-400 text-amber-400" />
-                                                  <b className="text-[#0d1730] dark:text-white">{ins.rating.toFixed(1)}</b> · ကျောင်းသား {formatCount(ins.students)} ယောက်
+                                                  <b className="text-[#0d1730] dark:text-white">{ins.rating.toFixed(1)}</b> · ကျောင်းသား{' '}
+                                                  {formatCount(ins.students)} ယောက်
                                               </p>
                                           </div>
                                       </div>
                                       <p className="mt-3.5 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">{ins.bio}</p>
                                       <div className="mt-4 flex items-center justify-between gap-2.5">
                                           <span className="text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">သင်တန်း {ins.courses} ခု</span>
-                                          <Link href="/instructors" className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700">
+                                          <Link
+                                              href="/instructors"
+                                              className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700"
+                                          >
                                               အသေးစိတ် ကြည့်ရန်
                                           </Link>
                                       </div>
@@ -560,7 +633,10 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                   return (
                                       <div key={ins.id} className="rounded-2xl bg-white p-5 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
                                           <div className="flex items-center gap-4">
-                                              <span className="grid size-16 flex-none place-items-center rounded-2xl text-base font-extrabold text-white" style={{ background: info.grad }}>
+                                              <span
+                                                  className="grid size-16 flex-none place-items-center rounded-2xl text-base font-extrabold text-white"
+                                                  style={{ background: info.grad }}
+                                              >
                                                   {initials(ins.name)}
                                               </span>
                                               <div className="min-w-0">
@@ -568,7 +644,9 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                                   <p className="text-xs font-bold text-teal-700 dark:text-teal-300">{info.role}</p>
                                               </div>
                                           </div>
-                                          <p className="mt-3.5 line-clamp-3 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">{ins.profile?.bio ?? info.bio}</p>
+                                          <p className="mt-3.5 line-clamp-3 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">
+                                              {ins.profile?.bio ?? info.bio}
+                                          </p>
                                           <div className="mt-4 flex items-center justify-between gap-2.5">
                                               <span className="text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">သင်တန်း {ins.courses_count ?? 0} ခု</span>
                                               <Link
@@ -619,7 +697,9 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                         className="relative overflow-hidden rounded-2xl p-5 text-white shadow-xl ring-1 ring-teal-400/30 sm:p-6"
                                         style={{ background: 'linear-gradient(150deg,#0b2a4a,#07332e)' }}
                                     >
-                                        <span className="absolute right-4 top-4 rounded-full bg-amber-400 px-2.5 py-1 text-xs font-extrabold text-amber-950">လူကြိုက်အများဆုံး</span>
+                                        <span className="absolute right-4 top-4 rounded-full bg-amber-400 px-2.5 py-1 text-xs font-extrabold text-amber-950">
+                                            လူကြိုက်အများဆုံး
+                                        </span>
                                         <h3 className="font-extrabold">{plan.name}</h3>
                                         <p className="mt-1 text-sm text-teal-100/80">{plan.desc}</p>
                                         <p className="mt-4 flex items-baseline gap-1.5">
@@ -636,7 +716,10 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                                 </p>
                                             ))}
                                         </div>
-                                        <Link href="/student/membership" className="mt-6 block rounded-xl bg-white py-2.5 text-center text-sm font-bold text-teal-900 transition hover:bg-teal-50">
+                                        <Link
+                                            href="/student/membership"
+                                            className="mt-6 block rounded-xl bg-white py-2.5 text-center text-sm font-bold text-teal-900 transition hover:bg-teal-50"
+                                        >
                                             {plan.cta}
                                         </Link>
                                     </div>
@@ -649,7 +732,9 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                                     <p className="mt-4 flex items-baseline gap-1.5">
                                         <span className="text-3xl font-extrabold leading-none">{formatCount(price)}</span>
                                         <span className="font-bold">ကျပ်</span>
-                                        <span className="text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">{plan.name === 'Free' ? '/ အမြဲတမ်း အခမဲ့' : plan.period}</span>
+                                        <span className="text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">
+                                            {plan.name === 'Free' ? '/ အမြဲတမ်း အခမဲ့' : plan.period}
+                                        </span>
                                     </p>
                                     {note && <p className="mt-1.5 text-xs text-[#5a6a8a] dark:text-[#97a6c6]">{note}</p>}
                                     <div className="mt-5 space-y-2.5 text-sm">
@@ -670,7 +755,9 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                             );
                         })}
                     </div>
-                    <p className="mt-5 text-center text-xs text-[#5a6a8a] dark:text-[#97a6c6]">ငွေပေးချေမှုနည်းလမ်းများ — KBZPay · WavePay · CB Pay · Bank Transfer</p>
+                    <p className="mt-5 text-center text-xs text-[#5a6a8a] dark:text-[#97a6c6]">
+                        ငွေပေးချေမှုနည်းလမ်းများ — KBZPay · WavePay · CB Pay · Bank Transfer
+                    </p>
                 </section>
 
                 {/* Testimonials */}
@@ -707,7 +794,10 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                         </div>
                         <p className="mt-4 text-base leading-relaxed">“{testimonial.text}”</p>
                         <div className="mt-5 flex items-center gap-3">
-                            <span className="grid size-11 place-items-center rounded-full text-xs font-extrabold text-white" style={{ background: testimonial.color }}>
+                            <span
+                                className="grid size-11 place-items-center rounded-full text-xs font-extrabold text-white"
+                                style={{ background: testimonial.color }}
+                            >
                                 {testimonial.init}
                             </span>
                             <div>
@@ -745,9 +835,16 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                     <div className="mt-5 space-y-3.5">
                         {SAMPLE_FAQS.slice(0, 5).map((f, i) => (
                             <div key={f.q} className="overflow-hidden rounded-2xl bg-white ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
-                                <button type="button" aria-expanded={faqOpen === i} onClick={() => setFaqOpen(faqOpen === i ? null : i)} className="flex w-full items-center gap-3 p-5 text-left">
+                                <button
+                                    type="button"
+                                    aria-expanded={faqOpen === i}
+                                    onClick={() => setFaqOpen(faqOpen === i ? null : i)}
+                                    className="flex w-full items-center gap-3 p-5 text-left"
+                                >
                                     <span className="min-w-0 flex-1 font-extrabold leading-snug">{f.q}</span>
-                                    <ChevronDown className={`size-4 flex-none text-[#5a6a8a] transition-transform dark:text-[#8494b3] ${faqOpen === i ? 'rotate-180' : ''}`} />
+                                    <ChevronDown
+                                        className={`size-4 flex-none text-[#5a6a8a] transition-transform dark:text-[#8494b3] ${faqOpen === i ? 'rotate-180' : ''}`}
+                                    />
                                 </button>
                                 {faqOpen === i && (
                                     <div className="px-5 pb-5">
@@ -764,8 +861,14 @@ export default function Home({ courses: apiCourses, categories: apiCategories, i
                     className="relative mt-14 overflow-hidden rounded-2xl p-6 text-center text-white sm:p-10"
                     style={{ background: 'linear-gradient(150deg,#0b2a4a,#07332e)' }}
                 >
-                    <div className="absolute -right-8 -top-16 size-72 rounded-full" style={{ background: 'radial-gradient(circle,rgba(45,212,191,.4),transparent 70%)' }} />
-                    <div className="absolute -bottom-16 -left-10 size-72 rounded-full" style={{ background: 'radial-gradient(circle,rgba(37,99,235,.35),transparent 70%)' }} />
+                    <div
+                        className="absolute -right-8 -top-16 size-72 rounded-full"
+                        style={{ background: 'radial-gradient(circle,rgba(45,212,191,.4),transparent 70%)' }}
+                    />
+                    <div
+                        className="absolute -bottom-16 -left-10 size-72 rounded-full"
+                        style={{ background: 'radial-gradient(circle,rgba(37,99,235,.35),transparent 70%)' }}
+                    />
                     <h2 className="relative text-2xl font-extrabold tracking-tight sm:text-3xl">ဒီနေ့ပဲ စတင် သင်ယူလိုက်ပါ</h2>
                     <p className="relative mx-auto mt-3 max-w-[560px] text-sm leading-relaxed text-teal-100/85">
                         အကောင့် ဖွင့်တာ အခမဲ့ပါ။ ပထမ သင်ခန်းစာတွေကို စမ်းကြည့်ပြီး ကိုယ်နဲ့ ကိုက်ညီမှ ဆက်ဝယ်ပါ — 7 ရက်အတွင်း ငွေပြန်အမ်း မူဝါဒလည်း ရှိပါတယ်။

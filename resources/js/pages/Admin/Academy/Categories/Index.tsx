@@ -50,11 +50,7 @@ export default function Index({ categories }: { categories?: Paged<CategoryRow> 
     return (
         <LmsShell title="Category စီမံရန်" nav="admin">
             <Head title="Category စီမံရန်" />
-            <PageIntro
-                eyebrow="ADMIN"
-                title="Category စီမံရန်"
-                description="သင်တန်း နယ်ပယ်များ — အသစ် ထည့်ရင် သင်တန်းများ page ရဲ့ filter မှာပါ ချက်ချင်း ပေါ်လာပါတယ်"
-            />
+            <PageIntro eyebrow="ADMIN" title="Category စီမံရန်" description="သင်တန်း နယ်ပယ်များ — အသစ် ထည့်ရင် သင်တန်းများ page ရဲ့ filter မှာပါ ချက်ချင်း ပေါ်လာပါတယ်" />
 
             {notice && (
                 <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
@@ -67,8 +63,21 @@ export default function Index({ categories }: { categories?: Paged<CategoryRow> 
                     <Plus className="size-5" /> {editingId ? 'Category ပြင်ဆင်ရန်' : 'Category အသစ် ထည့်ရန်'}
                 </h2>
                 <form onSubmit={submit} className="mt-4 flex flex-wrap gap-3">
-                    <input aria-label="Category အမည် (English)" className={`${inputCls} min-w-[220px] flex-1 sm:max-w-sm`} placeholder="Category အမည် (English)" value={name} onChange={(e) => setName(e.target.value)} required />
-                    <input aria-label="ဖော်ပြချက် (မထည့်လည်း ရပါတယ်)" className={`${inputCls} min-w-[220px] flex-1 sm:max-w-sm`} placeholder="ဖော်ပြချက် (မထည့်လည်း ရပါတယ်)" value={description} onChange={(e) => setDescription(e.target.value)} />
+                    <input
+                        aria-label="Category အမည် (English)"
+                        className={`${inputCls} min-w-[220px] flex-1 sm:max-w-sm`}
+                        placeholder="Category အမည် (English)"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        required
+                    />
+                    <input
+                        aria-label="ဖော်ပြချက် (မထည့်လည်း ရပါတယ်)"
+                        className={`${inputCls} min-w-[220px] flex-1 sm:max-w-sm`}
+                        placeholder="ဖော်ပြချက် (မထည့်လည်း ရပါတယ်)"
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                    />
                     <button type="submit" className={btnAccentCls}>
                         {editingId ? 'သိမ်းဆည်းရန်' : 'ထည့်ရန်'}
                     </button>
@@ -106,7 +115,14 @@ export default function Index({ categories }: { categories?: Paged<CategoryRow> 
                                         type="button"
                                         className={btnGhostCls}
                                         onClick={() =>
-                                            router.post(`/admin/academy/categories/${c.id}/toggle`, {}, { preserveScroll: true, onSuccess: () => setNotice(c.is_active ? 'Category ပိတ်ထားပြီးပါပြီ' : 'Category ဖွင့်ပြီးပါပြီ') })
+                                            router.post(
+                                                `/admin/academy/categories/${c.id}/toggle`,
+                                                {},
+                                                {
+                                                    preserveScroll: true,
+                                                    onSuccess: () => setNotice(c.is_active ? 'Category ပိတ်ထားပြီးပါပြီ' : 'Category ဖွင့်ပြီးပါပြီ'),
+                                                },
+                                            )
                                         }
                                     >
                                         {c.is_active ? 'ပိတ်ရန်' : 'ဖွင့်ရန်'}

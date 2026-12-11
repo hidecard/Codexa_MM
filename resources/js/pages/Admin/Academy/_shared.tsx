@@ -10,8 +10,7 @@ import { cn } from '@/lib/utils';
  * live under @/components/lms and @/lib and are imported directly.
  */
 
-export const cardCls =
-    'rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-[#1e2c52] dark:bg-[#0d1730]';
+export const cardCls = 'rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-[#1e2c52] dark:bg-[#0d1730]';
 export const inkCls = 'text-slate-900 dark:text-[#e9eefb]';
 export const mutedCls = 'text-slate-500 dark:text-[#97a6c6]';
 export const faintCls = 'text-slate-500 dark:text-[#97a6c6]';
@@ -31,24 +30,12 @@ export function LmsCard({ className, children }: { className?: string; children:
     return <div className={cn(cardCls, className)}>{children}</div>;
 }
 
-export function PageIntro({
-    eyebrow,
-    title,
-    description,
-    actions,
-}: {
-    eyebrow?: string;
-    title: string;
-    description?: string;
-    actions?: ReactNode;
-}) {
+export function PageIntro({ eyebrow, title, description, actions }: { eyebrow?: string; title: string; description?: string; actions?: ReactNode }) {
     return (
         <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
                 <div className="flex flex-wrap items-center gap-2.5">
-                    <h1 className={cn('text-[1.65rem] font-extrabold leading-tight tracking-tight sm:text-[2rem]', inkCls)}>
-                        {title}
-                    </h1>
+                    <h1 className={cn('text-[1.65rem] font-extrabold leading-tight tracking-tight sm:text-[2rem]', inkCls)}>{title}</h1>
                     {eyebrow && (
                         <span className="rounded-full bg-violet-500/10 px-2.5 py-1 text-[.7rem] font-extrabold tracking-wide text-violet-700 dark:text-violet-300">
                             {eyebrow}
@@ -65,11 +52,7 @@ export function PageIntro({
 export function Avatar({ init, color, size = 'md' }: { init: string; color: string; size?: 'sm' | 'md' | 'lg' }) {
     const sz = size === 'sm' ? 'size-8 text-[.68rem]' : size === 'lg' ? 'size-12 text-[.85rem]' : 'size-10 text-[.72rem]';
     return (
-        <span
-            aria-hidden="true"
-            className={cn('grid flex-none place-items-center rounded-full font-extrabold text-white', sz)}
-            style={{ background: color }}
-        >
+        <span aria-hidden="true" className={cn('grid flex-none place-items-center rounded-full font-extrabold text-white', sz)} style={{ background: color }}>
             {init}
         </span>
     );
@@ -82,22 +65,17 @@ export function Stars({ value, className }: { value: number; className?: string 
                 <Star
                     key={i}
                     aria-hidden="true"
-                    className={cn('size-3.5', i < value ? 'fill-amber-400 text-amber-400' : 'fill-slate-200 text-slate-200 dark:fill-slate-700 dark:text-slate-700')}
+                    className={cn(
+                        'size-3.5',
+                        i < value ? 'fill-amber-400 text-amber-400' : 'fill-slate-200 text-slate-200 dark:fill-slate-700 dark:text-slate-700',
+                    )}
                 />
             ))}
         </span>
     );
 }
 
-export function Chip({
-    active,
-    onClick,
-    children,
-}: {
-    active?: boolean;
-    onClick?: () => void;
-    children: ReactNode;
-}) {
+export function Chip({ active, onClick, children }: { active?: boolean; onClick?: () => void; children: ReactNode }) {
     return (
         <button
             type="button"
@@ -125,25 +103,14 @@ export function EmptyBox({ title, description }: { title: string; description?: 
 }
 
 /** Simple vertical bar chart (prototype style). values in "သိန်း" (lakh) or any unit. */
-export function BarChart({
-    data,
-    max,
-    unit = 'သိန်း',
-}: {
-    data: { label: string; value: number }[];
-    max: number;
-    unit?: string;
-}) {
+export function BarChart({ data, max, unit = 'သိန်း' }: { data: { label: string; value: number }[]; max: number; unit?: string }) {
     return (
         <div>
             <div aria-hidden="true" className="mt-6 flex h-[170px] items-end gap-2 sm:gap-3">
                 {data.map((d, i) => (
                     <div key={d.label} className="flex h-full flex-1 flex-col justify-end" title={`${d.value} ${unit}`}>
                         <div
-                            className={cn(
-                                'w-full rounded-t-lg',
-                                i < data.length - 1 ? 'bg-teal-600/35 dark:bg-teal-400/30' : 'bg-teal-600 dark:bg-teal-400',
-                            )}
+                            className={cn('w-full rounded-t-lg', i < data.length - 1 ? 'bg-teal-600/35 dark:bg-teal-400/30' : 'bg-teal-600 dark:bg-teal-400')}
                             style={{ height: `${Math.max(4, Math.round((d.value / max) * 100))}%` }}
                         />
                     </div>
@@ -164,13 +131,7 @@ export function BarChart({
     );
 }
 
-export function Pill({
-    tone,
-    children,
-}: {
-    tone: 'teal' | 'amber' | 'rose' | 'violet' | 'blue' | 'slate' | 'green';
-    children: ReactNode;
-}) {
+export function Pill({ tone, children }: { tone: 'teal' | 'amber' | 'rose' | 'violet' | 'blue' | 'slate' | 'green'; children: ReactNode }) {
     const tones: Record<string, string> = {
         teal: 'bg-teal-600/10 text-teal-700 dark:text-teal-300',
         amber: 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
@@ -180,11 +141,7 @@ export function Pill({
         slate: 'bg-slate-500/10 text-slate-600 dark:text-slate-300',
         green: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
     };
-    return (
-        <span className={cn('inline-flex flex-none items-center rounded-full px-2.5 py-1 text-[.7rem] font-extrabold', tones[tone])}>
-            {children}
-        </span>
-    );
+    return <span className={cn('inline-flex flex-none items-center rounded-full px-2.5 py-1 text-[.7rem] font-extrabold', tones[tone])}>{children}</span>;
 }
 
 // Pagination helpers live in @/components/shared/pager so student and

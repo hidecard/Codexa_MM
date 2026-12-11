@@ -23,9 +23,7 @@ export default function Contact() {
             <Head title="ဆက်သွယ်ရန်" />
             <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
                 <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">ဆက်သွယ်ရန်</h1>
-                <p className="mt-1 max-w-2xl text-sm text-[#5a6a8a] dark:text-[#97a6c6]">
-                    မေးခွန်း၊ အကြံပြုချက်၊ သင်တန်း အဖွဲ့လိုက် ဝယ်ယူမှု — ဘာပဲ ဖြစ်ဖြစ် ကျွန်ုပ်တို့ ထံ ဆက်သွယ်နိုင်ပါတယ်
-                </p>
+                <p className="mt-1 max-w-2xl text-sm text-[#5a6a8a] dark:text-[#97a6c6]">မေးခွန်း၊ အကြံပြုချက်၊ သင်တန်း အဖွဲ့လိုက် ဝယ်ယူမှု — ဘာပဲ ဖြစ်ဖြစ် ကျွန်ုပ်တို့ ထံ ဆက်သွယ်နိုင်ပါတယ်</p>
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-3">
                     <Card>
@@ -77,7 +75,10 @@ export default function Contact() {
                         <CardContent className="p-6 sm:p-8">
                             <h2 className="text-xl font-extrabold">Message ပို့ရန်</h2>
                             {props.flash?.success && (
-                                <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200" role="status">
+                                <div
+                                    className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200"
+                                    role="status"
+                                >
                                     {props.flash.success}
                                 </div>
                             )}
@@ -93,10 +94,34 @@ export default function Contact() {
                                     className="absolute -left-[9999px] h-px w-px overflow-hidden"
                                 />
                                 <div className="grid gap-5 sm:grid-cols-2">
-                                    <Input label="အမည်" name="name" autoComplete="name" required value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} error={form.errors.name} />
-                                    <Input label="Email" name="email" type="email" autoComplete="email" required value={form.data.email} onChange={(e) => form.setData('email', e.target.value)} error={form.errors.email} />
+                                    <Input
+                                        label="အမည်"
+                                        name="name"
+                                        autoComplete="name"
+                                        required
+                                        value={form.data.name}
+                                        onChange={(e) => form.setData('name', e.target.value)}
+                                        error={form.errors.name}
+                                    />
+                                    <Input
+                                        label="Email"
+                                        name="email"
+                                        type="email"
+                                        autoComplete="email"
+                                        required
+                                        value={form.data.email}
+                                        onChange={(e) => form.setData('email', e.target.value)}
+                                        error={form.errors.email}
+                                    />
                                 </div>
-                                <Input label="ဖုန်း (မထည့်လဲ ရပါတယ်)" name="phone" autoComplete="tel" value={form.data.phone} onChange={(e) => form.setData('phone', e.target.value)} error={form.errors.phone} />
+                                <Input
+                                    label="ဖုန်း (မထည့်လဲ ရပါတယ်)"
+                                    name="phone"
+                                    autoComplete="tel"
+                                    value={form.data.phone}
+                                    onChange={(e) => form.setData('phone', e.target.value)}
+                                    error={form.errors.phone}
+                                />
                                 <div>
                                     <label htmlFor="topic" className="mb-1.5 block text-sm font-medium">
                                         ခေါင်းစဉ် အမျိုးအစား
@@ -115,7 +140,14 @@ export default function Contact() {
                                         ))}
                                     </select>
                                 </div>
-                                <Input label="ခေါင်းစဉ်" name="subject" required value={form.data.subject} onChange={(e) => form.setData('subject', e.target.value)} error={form.errors.subject} />
+                                <Input
+                                    label="ခေါင်းစဉ်"
+                                    name="subject"
+                                    required
+                                    value={form.data.subject}
+                                    onChange={(e) => form.setData('subject', e.target.value)}
+                                    error={form.errors.subject}
+                                />
                                 <div>
                                     <label htmlFor="message" className="mb-1.5 block text-sm font-medium">
                                         Message
@@ -144,8 +176,8 @@ export default function Contact() {
                             <CardContent className="p-6">
                                 <h2 className="font-extrabold">မြန်ဆန်တဲ့ အကူအညီ</h2>
                                 <p className="mt-2 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">
-                                    အကောင့် ဝင်မရတာ၊ video ကြည့်မရတာ စတဲ့ အရေးပေါ် ကိစ္စတွေအတွက် Help page က Support Ticket က ပိုမြန်ပါတယ်။ ပို့လိုက်တဲ့ message တွေက Admin ဘက် Support Tickets ထဲ
-                                    ရောက်သွားပြီး အဖွဲ့က အဲဒီကနေ ပြန်ကြားပေးပါတယ်။
+                                    အကောင့် ဝင်မရတာ၊ video ကြည့်မရတာ စတဲ့ အရေးပေါ် ကိစ္စတွေအတွက် Help page က Support Ticket က ပိုမြန်ပါတယ်။ ပို့လိုက်တဲ့ message တွေက Admin ဘက် Support
+                                    Tickets ထဲ ရောက်သွားပြီး အဖွဲ့က အဲဒီကနေ ပြန်ကြားပေးပါတယ်။
                                 </p>
                                 <div className="mt-4 flex flex-wrap gap-3">
                                     <Link href="/faq" className="text-sm font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-300">

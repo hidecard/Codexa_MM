@@ -159,12 +159,18 @@ export function PageShell({
             <Head title={title} />
             <PageIntro eyebrow={eyebrow} title={title} description={description} actions={actions} />
             {flash?.success && (
-                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div
+                    role="status"
+                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
+                >
                     {flash.success}
                 </div>
             )}
             {flash?.error && (
-                <div role="alert" className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200">
+                <div
+                    role="alert"
+                    className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200"
+                >
                     {flash.error}
                 </div>
             )}
@@ -191,25 +197,11 @@ export function BackLink({ href, label }: { href: string; label: string }) {
 
 /* ------------------------------------------------------------------ forms */
 
-export function Field({
-    label,
-    error,
-    hint,
-    className,
-    children,
-}: {
-    label: string;
-    error?: string;
-    hint?: string;
-    className?: string;
-    children: ReactNode;
-}) {
+export function Field({ label, error, hint, className, children }: { label: string; error?: string; hint?: string; className?: string; children: ReactNode }) {
     const generatedId = useId();
     // Only labelable children get the generated id; static content
     // (e.g. a read-only total in a <p>) keeps a plain text label.
-    const labelable =
-        isValidElement(children) &&
-        (typeof children.type !== 'string' || ['input', 'select', 'textarea'].includes(children.type));
+    const labelable = isValidElement(children) && (typeof children.type !== 'string' || ['input', 'select', 'textarea'].includes(children.type));
     const childProps = labelable ? (children as ReactElement<Record<string, unknown>>).props : {};
     const controlId = labelable ? ((childProps.id as string | undefined) ?? generatedId) : undefined;
     const describedBy = error ? `${generatedId}-error` : hint ? `${generatedId}-hint` : undefined;
@@ -289,15 +281,7 @@ export function FormCard({ children }: { children: ReactNode }) {
     return <LmsCard className="mt-6 max-w-3xl p-5 sm:p-6">{children}</LmsCard>;
 }
 
-export function FormActions({
-    processing,
-    submitLabel,
-    cancelHref,
-}: {
-    processing: boolean;
-    submitLabel: string;
-    cancelHref: string;
-}) {
+export function FormActions({ processing, submitLabel, cancelHref }: { processing: boolean; submitLabel: string; cancelHref: string }) {
     return (
         <div className="mt-6 flex flex-wrap gap-2.5">
             <button type="submit" className={btnAccentCls} disabled={processing}>
@@ -350,7 +334,13 @@ export function TableCard({ headers, children }: { headers: string[]; children: 
 
 export function RowLink({ href, children }: { href: string; children: ReactNode }) {
     return (
-        <Link href={href} className={cn('rounded font-bold hover:text-teal-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:text-teal-300', inkCls)}>
+        <Link
+            href={href}
+            className={cn(
+                'rounded font-bold hover:text-teal-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:text-teal-300',
+                inkCls,
+            )}
+        >
             {children}
         </Link>
     );
@@ -470,10 +460,18 @@ export function LineItemsTable({ items }: { items: LineItem[] }) {
             <table className="w-full min-w-[520px] border-collapse">
                 <thead>
                     <tr className="border-b border-slate-200 dark:border-[#1e2c52]">
-                        <th scope="col" className={thCls}>Description</th>
-                        <th scope="col" className={cn(thCls, 'text-right')}>Qty</th>
-                        <th scope="col" className={cn(thCls, 'text-right')}>Unit price</th>
-                        <th scope="col" className={cn(thCls, 'text-right')}>Total</th>
+                        <th scope="col" className={thCls}>
+                            Description
+                        </th>
+                        <th scope="col" className={cn(thCls, 'text-right')}>
+                            Qty
+                        </th>
+                        <th scope="col" className={cn(thCls, 'text-right')}>
+                            Unit price
+                        </th>
+                        <th scope="col" className={cn(thCls, 'text-right')}>
+                            Total
+                        </th>
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-[#1e2c52]/60">
@@ -500,14 +498,16 @@ export function LineItemsEditor({
     onChange: (items: LineItem[]) => void;
     errors: Record<string, string | undefined>;
 }) {
-    const update = (index: number, patch: Partial<LineItem>) =>
-        onChange(items.map((item, i) => (i === index ? { ...item, ...patch } : item)));
+    const update = (index: number, patch: Partial<LineItem>) => onChange(items.map((item, i) => (i === index ? { ...item, ...patch } : item)));
 
     return (
         <div>
             <div className="space-y-3">
                 {items.map((item, i) => (
-                    <div key={item.id ?? i} className="grid gap-3 rounded-xl border border-slate-200 p-3 dark:border-[#1e2c52] sm:grid-cols-[1fr_90px_140px_120px_auto] sm:items-start">
+                    <div
+                        key={item.id ?? i}
+                        className="grid gap-3 rounded-xl border border-slate-200 p-3 dark:border-[#1e2c52] sm:grid-cols-[1fr_90px_140px_120px_auto] sm:items-start"
+                    >
                         <Field label={i === 0 ? 'Description' : ''} error={errors[`items.${i}.description`]}>
                             <input
                                 aria-label={`Description for item ${i + 1}`}
@@ -540,9 +540,7 @@ export function LineItemsEditor({
                             />
                         </Field>
                         <Field label={i === 0 ? 'Line total' : ''}>
-                            <p className={cn('flex h-10 items-center text-sm font-bold', inkCls)}>
-                                {money(num(item.quantity) * num(item.unit_price))}
-                            </p>
+                            <p className={cn('flex h-10 items-center text-sm font-bold', inkCls)}>{money(num(item.quantity) * num(item.unit_price))}</p>
                         </Field>
                         <div className={i === 0 ? 'pt-7' : ''}>
                             <button
@@ -558,7 +556,11 @@ export function LineItemsEditor({
                     </div>
                 ))}
             </div>
-            {errors.items && <p role="alert" className="mt-2 text-xs font-medium text-rose-700 dark:text-rose-400">{errors.items}</p>}
+            {errors.items && (
+                <p role="alert" className="mt-2 text-xs font-medium text-rose-700 dark:text-rose-400">
+                    {errors.items}
+                </p>
+            )}
             <button
                 type="button"
                 className={cn(btnGhostCls, 'mt-3')}

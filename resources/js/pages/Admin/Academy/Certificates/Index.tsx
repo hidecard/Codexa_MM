@@ -3,15 +3,75 @@ import { Head } from '@inertiajs/react';
 import { Award, Download, Search } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatDate, formatNumber } from '@/lib/format';
-import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, inputCls, mutedCls, Pager, applyFilters, useDebouncedSearch, type Paged } from '@/pages/Admin/Academy/_shared';
+import {
+    Avatar,
+    Chip,
+    EmptyBox,
+    LmsCard,
+    PageIntro,
+    Pill,
+    btnGhostCls,
+    inkCls,
+    inputCls,
+    mutedCls,
+    Pager,
+    applyFilters,
+    useDebouncedSearch,
+    type Paged,
+} from '@/pages/Admin/Academy/_shared';
 
 // SAMPLE DATA fallback (prototype style): used until Admin/Academy/CertificateController is wired.
 const SAMPLE_CERTS = [
-    { id: 1, number: 'CMM-2026-0182', student: 'Su Su Win', init: 'SW', col: '#22c55e', course: 'HTML & CSS Foundations', issued_at: '2026-11-19', verified: true },
-    { id: 2, number: 'CMM-2026-0179', student: 'Thiri Nanda', init: 'TN', col: '#6366f1', course: 'Python for Beginners', issued_at: '2026-11-15', verified: true },
-    { id: 3, number: 'CMM-2026-0174', student: 'Su Myat Noe', init: 'SM', col: '#22c55e', course: 'UI/UX Design with Figma', issued_at: '2026-11-10', verified: true },
-    { id: 4, number: 'CMM-2026-0168', student: 'Kaung Htet', init: 'KH', col: '#0ea892', course: 'Git, GitHub & Team Workflow', issued_at: '2026-11-08', verified: true },
-    { id: 5, number: 'CMM-2026-0155', student: 'May Thandar', init: 'MT', col: '#ec4899', course: 'React.js Complete Course', issued_at: '2026-11-02', verified: false },
+    {
+        id: 1,
+        number: 'CMM-2026-0182',
+        student: 'Su Su Win',
+        init: 'SW',
+        col: '#22c55e',
+        course: 'HTML & CSS Foundations',
+        issued_at: '2026-11-19',
+        verified: true,
+    },
+    {
+        id: 2,
+        number: 'CMM-2026-0179',
+        student: 'Thiri Nanda',
+        init: 'TN',
+        col: '#6366f1',
+        course: 'Python for Beginners',
+        issued_at: '2026-11-15',
+        verified: true,
+    },
+    {
+        id: 3,
+        number: 'CMM-2026-0174',
+        student: 'Su Myat Noe',
+        init: 'SM',
+        col: '#22c55e',
+        course: 'UI/UX Design with Figma',
+        issued_at: '2026-11-10',
+        verified: true,
+    },
+    {
+        id: 4,
+        number: 'CMM-2026-0168',
+        student: 'Kaung Htet',
+        init: 'KH',
+        col: '#0ea892',
+        course: 'Git, GitHub & Team Workflow',
+        issued_at: '2026-11-08',
+        verified: true,
+    },
+    {
+        id: 5,
+        number: 'CMM-2026-0155',
+        student: 'May Thandar',
+        init: 'MT',
+        col: '#ec4899',
+        course: 'React.js Complete Course',
+        issued_at: '2026-11-02',
+        verified: false,
+    },
 ];
 
 type CertRow = (typeof SAMPLE_CERTS)[number];
@@ -28,16 +88,19 @@ export default function Index({ certificates, filters }: { certificates?: Paged<
     return (
         <LmsShell title="လက်မှတ် စီမံခန့်ခွဲမှု" nav="admin">
             <Head title="လက်မှတ် စီမံခန့်ခွဲမှု" />
-            <PageIntro
-                eyebrow="ADMIN"
-                title="လက်မှတ် စီမံခန့်ခွဲမှု"
-                description="ထုတ်ပေးထားတဲ့ လက်မှတ်များ — အတည်ပြုကုဒ်နဲ့ စစ်ဆေးနိုင်ပါတယ်"
-            />
+            <PageIntro eyebrow="ADMIN" title="လက်မှတ် စီမံခန့်ခွဲမှု" description="ထုတ်ပေးထားတဲ့ လက်မှတ်များ — အတည်ပြုကုဒ်နဲ့ စစ်ဆေးနိုင်ပါတယ်" />
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
-                    <input aria-label="ကျောင်းသား / သင်တန်း / နံပါတ် ရှာရန်" type="search" className={`${inputCls} pl-9`} placeholder="ကျောင်းသား / သင်တန်း / နံပါတ် ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
+                    <input
+                        aria-label="ကျောင်းသား / သင်တန်း / နံပါတ် ရှာရန်"
+                        type="search"
+                        className={`${inputCls} pl-9`}
+                        placeholder="ကျောင်းသား / သင်တန်း / နံပါတ် ရှာရန်…"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                    />
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Chip active={tab === 'all'} onClick={() => setTab('all')}>

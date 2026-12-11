@@ -49,7 +49,10 @@ export default function Curriculum({ course: apiCourse }: Props) {
         <PublicLayout>
             <Head title={`${course.title} — သင်ရိုးညွှန်းတမ်း`} />
             <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-                <Link href={`/courses/${course.slug}`} className="inline-flex items-center gap-2 text-sm font-semibold text-[#5a6a8a] hover:text-teal-700 dark:text-[#97a6c6] dark:hover:text-teal-300">
+                <Link
+                    href={`/courses/${course.slug}`}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#5a6a8a] hover:text-teal-700 dark:text-[#97a6c6] dark:hover:text-teal-300"
+                >
                     <ArrowLeft className="size-4" /> {course.title} သို့ ပြန်သွားရန်
                 </Link>
 
@@ -93,13 +96,14 @@ export default function Curriculum({ course: apiCourse }: Props) {
                                 className="flex w-full items-center gap-3 px-5 py-4 text-left"
                                 aria-expanded={openId === module.id}
                             >
-                                <span className="grid size-9 flex-none place-items-center rounded-xl bg-teal-600 text-sm font-extrabold text-white">{mi + 1}</span>
+                                <span className="grid size-9 flex-none place-items-center rounded-xl bg-teal-600 text-sm font-extrabold text-white">
+                                    {mi + 1}
+                                </span>
                                 <span className="min-w-0 flex-1">
                                     <span className="block font-extrabold">{module.title}</span>
                                     <span className="block text-xs text-[#5a6a8a] dark:text-[#97a6c6]">
                                         သင်ခန်းစာ {module.lessons?.length ?? 0} ခု
-                                        {(module.lessons ?? []).length > 0 &&
-                                            ` · ${(module.lessons ?? []).reduce((s, l) => s + (l.duration ?? 0), 0)} မိနစ်`}
+                                        {(module.lessons ?? []).length > 0 && ` · ${(module.lessons ?? []).reduce((s, l) => s + (l.duration ?? 0), 0)} မိနစ်`}
                                     </span>
                                 </span>
                                 <span className="flex-none text-sm font-bold text-teal-700 dark:text-teal-300">{openId === module.id ? '−' : '+'}</span>
@@ -122,10 +126,20 @@ export default function Curriculum({ course: apiCourse }: Props) {
                                                     </span>
                                                 </span>
                                                 <span className="flex flex-none items-center gap-2 text-xs font-semibold text-[#5a6a8a] dark:text-[#8494b3]">
-                                                    {lesson.type === 'assignment' && <span className="rounded-full bg-indigo-500/10 px-2 py-0.5 font-bold text-indigo-600 dark:text-indigo-300">Assignment</span>}
-                                                    {lesson.type === 'quiz' && <span className="rounded-full bg-amber-500/10 px-2 py-0.5 font-bold text-amber-700 dark:text-amber-300">Quiz</span>}
+                                                    {lesson.type === 'assignment' && (
+                                                        <span className="rounded-full bg-indigo-500/10 px-2 py-0.5 font-bold text-indigo-600 dark:text-indigo-300">
+                                                            Assignment
+                                                        </span>
+                                                    )}
+                                                    {lesson.type === 'quiz' && (
+                                                        <span className="rounded-full bg-amber-500/10 px-2 py-0.5 font-bold text-amber-700 dark:text-amber-300">
+                                                            Quiz
+                                                        </span>
+                                                    )}
                                                     {lesson.is_free ? (
-                                                        <span className="rounded-full bg-teal-500/10 px-2 py-0.5 font-bold text-teal-700 dark:text-teal-300">အခမဲ့ ကြည့်ရန်</span>
+                                                        <span className="rounded-full bg-teal-500/10 px-2 py-0.5 font-bold text-teal-700 dark:text-teal-300">
+                                                            အခမဲ့ ကြည့်ရန်
+                                                        </span>
                                                     ) : (
                                                         `${lesson.duration} မိနစ်`
                                                     )}
@@ -148,7 +162,10 @@ export default function Curriculum({ course: apiCourse }: Props) {
                 </div>
 
                 <div className="mt-8 flex flex-wrap gap-3">
-                    <Link href={`/courses/${course.slug}`} className="rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-700">
+                    <Link
+                        href={`/courses/${course.slug}`}
+                        className="rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-700"
+                    >
                         သင်တန်း အသေးစိတ် ကြည့်ရန်
                     </Link>
                     <Link

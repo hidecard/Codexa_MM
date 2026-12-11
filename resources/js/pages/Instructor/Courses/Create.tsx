@@ -73,7 +73,9 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                         <span
                             className={cn(
                                 'grid size-5 place-items-center rounded-full text-[.7rem] font-extrabold',
-                                i < step ? 'bg-teal-700 text-white dark:bg-teal-400 dark:text-teal-950' : 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-200',
+                                i < step
+                                    ? 'bg-teal-700 text-white dark:bg-teal-400 dark:text-teal-950'
+                                    : 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-200',
                             )}
                         >
                             {i < step ? <Check className="size-3" /> : i + 1}
@@ -91,21 +93,39 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                             <div className="grid gap-5 sm:grid-cols-2">
                                 <Input label="Slug (optional)" value={data.slug} onChange={(e) => setData('slug', e.target.value)} error={errors.slug} />
                                 <div>
-                                    <label htmlFor="instructor-courses-create-1" className={labelCls}>Category</label>
-                                    <select id="instructor-courses-create-1" className={inputCls} value={data.category_id} onChange={(e) => setData('category_id', Number(e.target.value))}>
+                                    <label htmlFor="instructor-courses-create-1" className={labelCls}>
+                                        Category
+                                    </label>
+                                    <select
+                                        id="instructor-courses-create-1"
+                                        className={inputCls}
+                                        value={data.category_id}
+                                        onChange={(e) => setData('category_id', Number(e.target.value))}
+                                    >
                                         {categories.map((c) => (
                                             <option key={c.id} value={c.id}>
                                                 {c.name}
                                             </option>
                                         ))}
                                     </select>
-                                    {errors.category_id && <p role="alert" className="mt-1.5 text-sm text-rose-600">{errors.category_id}</p>}
+                                    {errors.category_id && (
+                                        <p role="alert" className="mt-1.5 text-sm text-rose-600">
+                                            {errors.category_id}
+                                        </p>
+                                    )}
                                 </div>
                             </div>
                             <div className="grid gap-5 sm:grid-cols-2">
                                 <div>
-                                    <label htmlFor="instructor-courses-create-2" className={labelCls}>အဆင့်</label>
-                                    <select id="instructor-courses-create-2" className={inputCls} value={data.level} onChange={(e) => setData('level', e.target.value)}>
+                                    <label htmlFor="instructor-courses-create-2" className={labelCls}>
+                                        အဆင့်
+                                    </label>
+                                    <select
+                                        id="instructor-courses-create-2"
+                                        className={inputCls}
+                                        value={data.level}
+                                        onChange={(e) => setData('level', e.target.value)}
+                                    >
                                         <option value="beginner">Beginner</option>
                                         <option value="intermediate">Intermediate</option>
                                         <option value="advanced">Advanced</option>
@@ -125,9 +145,20 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                                 error={errors.short_description}
                             />
                             <div>
-                                <label htmlFor="instructor-courses-create-3" className={labelCls}>အသေးစိတ် ဖော်ပြချက်</label>
-                                <Textarea id="instructor-courses-create-3" rows={6} value={data.description} onChange={(e) => setData('description', e.target.value)} />
-                                {errors.description && <p role="alert" className="mt-1.5 text-sm text-rose-600">{errors.description}</p>}
+                                <label htmlFor="instructor-courses-create-3" className={labelCls}>
+                                    အသေးစိတ် ဖော်ပြချက်
+                                </label>
+                                <Textarea
+                                    id="instructor-courses-create-3"
+                                    rows={6}
+                                    value={data.description}
+                                    onChange={(e) => setData('description', e.target.value)}
+                                />
+                                {errors.description && (
+                                    <p role="alert" className="mt-1.5 text-sm text-rose-600">
+                                        {errors.description}
+                                    </p>
+                                )}
                             </div>
                         </>
                     )}
@@ -136,14 +167,28 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                         <>
                             <div className="grid gap-5 sm:grid-cols-3">
                                 <div>
-                                    <label htmlFor="instructor-courses-create-4" className={labelCls}>ဈေးနှုန်း အမျိုးအစား</label>
-                                    <select id="instructor-courses-create-4" className={inputCls} value={data.pricing_type} onChange={(e) => setData('pricing_type', e.target.value)}>
+                                    <label htmlFor="instructor-courses-create-4" className={labelCls}>
+                                        ဈေးနှုန်း အမျိုးအစား
+                                    </label>
+                                    <select
+                                        id="instructor-courses-create-4"
+                                        className={inputCls}
+                                        value={data.pricing_type}
+                                        onChange={(e) => setData('pricing_type', e.target.value)}
+                                    >
                                         <option value="free">အခမဲ့ (Free)</option>
                                         <option value="paid">ပေးချေရမည် (Paid)</option>
                                         <option value="package">Package</option>
                                     </select>
                                 </div>
-                                <Input label="ဈေးနှုန်း (ကျပ်)" type="number" min={0} value={data.price} onChange={(e) => setData('price', Number(e.target.value))} error={errors.price} />
+                                <Input
+                                    label="ဈေးနှုန်း (ကျပ်)"
+                                    type="number"
+                                    min={0}
+                                    value={data.price}
+                                    onChange={(e) => setData('price', Number(e.target.value))}
+                                    error={errors.price}
+                                />
                                 <Input
                                     label="လျှော့ဈေး (ကျပ်) — optional"
                                     type="number"
@@ -155,18 +200,31 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                             </div>
                             <div className="grid gap-5 sm:grid-cols-3">
                                 <div>
-                                    <label htmlFor="instructor-courses-create-5" className={labelCls}>အခြေအနေ</label>
-                                    <select id="instructor-courses-create-5" className={inputCls} value={data.status} onChange={(e) => setData('status', e.target.value)}>
+                                    <label htmlFor="instructor-courses-create-5" className={labelCls}>
+                                        အခြေအနေ
+                                    </label>
+                                    <select
+                                        id="instructor-courses-create-5"
+                                        className={inputCls}
+                                        value={data.status}
+                                        onChange={(e) => setData('status', e.target.value)}
+                                    >
                                         <option value="draft">Draft</option>
                                         <option value="published">Published</option>
                                         <option value="archived">Archived</option>
                                     </select>
                                 </div>
-                                <Input label="ကြာချိန် (နာရီ)" type="number" min={0} value={data.duration} onChange={(e) => setData('duration', Number(e.target.value))} error={errors.duration} />
+                                <Input
+                                    label="ကြာချိန် (နာရီ)"
+                                    type="number"
+                                    min={0}
+                                    value={data.duration}
+                                    onChange={(e) => setData('duration', Number(e.target.value))}
+                                    error={errors.duration}
+                                />
                             </div>
                             <p className={`text-sm leading-relaxed ${mutedCls}`}>
-                                အရင် Draft အဖြစ် သိမ်းပြီး သင်ရိုးကို Curriculum Builder မှာ ပြင်နိုင်ပါတယ်။ အဆင်သင့် ဖြစ်မှ Publish လုပ်ပါ — Publish လုပ်တဲ့
-                                သင်တန်းပဲ ကျောင်းသားတွေ ဝယ်လို့ ရပါမယ်။
+                                အရင် Draft အဖြစ် သိမ်းပြီး သင်ရိုးကို Curriculum Builder မှာ ပြင်နိုင်ပါတယ်။ အဆင်သင့် ဖြစ်မှ Publish လုပ်ပါ — Publish လုပ်တဲ့ သင်တန်းပဲ ကျောင်းသားတွေ ဝယ်လို့ ရပါမယ်။
                             </p>
                         </>
                     )}
@@ -200,19 +258,12 @@ export default function Create({ categories = [] }: { categories: Category[] }) 
                                     <dd className={inkCls}>{data.duration} နာရီ</dd>
                                 </div>
                             </dl>
-                            {data.short_description && (
-                                <p className={`text-sm leading-relaxed ${mutedCls}`}>{data.short_description}</p>
-                            )}
+                            {data.short_description && <p className={`text-sm leading-relaxed ${mutedCls}`}>{data.short_description}</p>}
                         </div>
                     )}
 
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-[#18264a]">
-                        <button
-                            type="button"
-                            className={btnGhostCls}
-                            disabled={step === 0}
-                            onClick={() => setStep(Math.max(0, step - 1))}
-                        >
+                        <button type="button" className={btnGhostCls} disabled={step === 0} onClick={() => setStep(Math.max(0, step - 1))}>
                             <ArrowLeft className="size-4" /> ရှေ့သို့
                         </button>
                         <button type="submit" className={btnAccentCls} disabled={processing}>

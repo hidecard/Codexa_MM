@@ -12,17 +12,7 @@ export type Paginator<T> = {
     next_page_url: string | null;
 };
 
-export function OverviewPage({
-    title,
-    eyebrow,
-    description,
-    children,
-}: {
-    title: string;
-    eyebrow: string;
-    description: string;
-    children: ReactNode;
-}) {
+export function OverviewPage({ title, eyebrow, description, children }: { title: string; eyebrow: string; description: string; children: ReactNode }) {
     return (
         <LmsShell title={title} nav="admin">
             <Head title={title} />
@@ -83,12 +73,20 @@ export function OverviewTable<T extends { id: number }>({
                     </span>
                     <span className="flex gap-3">
                         {paginator.prev_page_url && (
-                            <Link href={paginator.prev_page_url} rel="prev" className="rounded font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                            <Link
+                                href={paginator.prev_page_url}
+                                rel="prev"
+                                className="rounded font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                            >
                                 ← Previous
                             </Link>
                         )}
                         {paginator.next_page_url && (
-                            <Link href={paginator.next_page_url} rel="next" className="rounded font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                            <Link
+                                href={paginator.next_page_url}
+                                rel="next"
+                                className="rounded font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                            >
                                 Next →
                             </Link>
                         )}

@@ -34,11 +34,26 @@ export default function Index({ system }: Props) {
 
     const services = [
         { name: 'Web Server', desc: `Laravel ${system.laravel_version} · PHP ${system.php_version} · ${system.app_env}`, ok: true, icon: Server },
-        { name: 'Database', desc: `${system.database.driver} · ${system.database.file} · ${system.database.size_human}`, ok: system.database.ok, icon: Database },
+        {
+            name: 'Database',
+            desc: `${system.database.driver} · ${system.database.file} · ${system.database.size_human}`,
+            ok: system.database.ok,
+            icon: Database,
+        },
         { name: 'Queue Worker', desc: `Connection — ${system.queue}`, ok: true, icon: Server },
-        { name: 'Storage', desc: `အလွတ် ${system.storage.free_human} / စုစုပေါင်း ${system.storage.total_human}${system.storage.used_percent !== null ? ` · ${system.storage.used_percent}% သုံးထား` : ''}`, ok: system.storage.writable, icon: HardDrive },
+        {
+            name: 'Storage',
+            desc: `အလွတ် ${system.storage.free_human} / စုစုပေါင်း ${system.storage.total_human}${system.storage.used_percent !== null ? ` · ${system.storage.used_percent}% သုံးထား` : ''}`,
+            ok: system.storage.writable,
+            icon: HardDrive,
+        },
         { name: 'Cache', desc: `Driver — ${system.cache}`, ok: true, icon: Server },
-        { name: 'Mail', desc: `Mailer — ${system.mail}${['log', 'array', 'fail'].includes(system.mail) ? ' · အစစ်အမှန် ပို့ခြင်း မဟုတ်ပါ' : ''}`, ok: !['log', 'array', 'fail'].includes(system.mail), icon: Mail },
+        {
+            name: 'Mail',
+            desc: `Mailer — ${system.mail}${['log', 'array', 'fail'].includes(system.mail) ? ' · အစစ်အမှန် ပို့ခြင်း မဟုတ်ပါ' : ''}`,
+            ok: !['log', 'array', 'fail'].includes(system.mail),
+            icon: Mail,
+        },
     ];
 
     return (
@@ -85,9 +100,7 @@ export default function Index({ system }: Props) {
                         <h2 className={`flex items-center gap-2 text-[1.05rem] font-extrabold ${inkCls}`}>
                             <Wrench className="size-5" /> ထိန်းသိမ်းမှု ပုံစံ
                         </h2>
-                        <p className={`mt-2 text-sm leading-relaxed ${mutedCls}`}>
-                            Maintenance mode ဖွင့်ထားရင် ကျောင်းသားတွေ ခဏ ရပ်နားထားကြောင်း မြင်ရပါမယ်
-                        </p>
+                        <p className={`mt-2 text-sm leading-relaxed ${mutedCls}`}>Maintenance mode ဖွင့်ထားရင် ကျောင်းသားတွေ ခဏ ရပ်နားထားကြောင်း မြင်ရပါမယ်</p>
                         <p className={`mt-2 text-sm font-bold ${inkCls}`}>
                             လက်ရှိ — {system.maintenance ? 'ဖွင့်ထားပါတယ် (ထိန်းသိမ်းနေပါတယ်)' : 'ပိတ်ထားပါတယ် (ပုံမှန် လည်ပတ်နေပါတယ်)'}
                         </p>

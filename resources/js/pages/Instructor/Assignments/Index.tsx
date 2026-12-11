@@ -9,12 +9,26 @@ import { EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, inkCls, inputCls, lab
 import { cn } from '@/lib/utils';
 import { Pager, type Paged } from '@/components/shared/pager';
 
-type Assignment = { id: number; title: string; due_at?: string | null; max_score: number; submissions_count: number; course?: { id: number; title: string } | null };
+type Assignment = {
+    id: number;
+    title: string;
+    due_at?: string | null;
+    max_score: number;
+    submissions_count: number;
+    course?: { id: number; title: string } | null;
+};
 type Course = { id: number; title: string };
 
 export default function Index({ assignments, courses = [] }: { assignments: Paged<Assignment>; courses: Course[] }) {
     const rows = assignments.data;
-    const { data, setData, post, processing, errors, reset } = useForm({ course_id: courses[0]?.id ?? '', title: '', instructions: '', max_score: 100, due_at: '', allow_late_submission: false });
+    const { data, setData, post, processing, errors, reset } = useForm({
+        course_id: courses[0]?.id ?? '',
+        title: '',
+        instructions: '',
+        max_score: 100,
+        due_at: '',
+        allow_late_submission: false,
+    });
     const submit = (e: FormEvent) => {
         e.preventDefault();
         post('/instructor/assignments', { onSuccess: () => reset('title', 'instructions') });
@@ -23,10 +37,7 @@ export default function Index({ assignments, courses = [] }: { assignments: Page
     return (
         <LmsShell title="Assignments" nav="instructor">
             <Head title="Assignments" />
-            <PageIntro
-                title="Assignments"
-                description="သင်တန်းတွေအတွက် assignment ဖန်တီးပြီး ကျောင်းသားတွေ တင်သွင်းတာကို အမှတ်ပေးရန်"
-            />
+            <PageIntro title="Assignments" description="သင်တန်းတွေအတွက် assignment ဖန်တီးပြီး ကျောင်းသားတွေ တင်သွင်းတာကို အမှတ်ပေးရန်" />
 
             <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_380px]">
                 <div className="space-y-3">
@@ -34,7 +45,11 @@ export default function Index({ assignments, courses = [] }: { assignments: Page
                         <EmptyBox title="Assignment မရှိသေးပါ" description="ညာဘက် form ကနေ ပထမဆုံး assignment ဖန်တီးနိုင်ပါတယ်" />
                     ) : (
                         rows.map((a) => (
-                            <Link key={a.id} href={`/instructor/assignments/${a.id}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                            <Link
+                                key={a.id}
+                                href={`/instructor/assignments/${a.id}`}
+                                className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            >
                                 <LmsCard className="p-5 transition hover:border-teal-300 dark:hover:border-teal-700">
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="min-w-0">
@@ -61,29 +76,65 @@ export default function Index({ assignments, courses = [] }: { assignments: Page
                     </h2>
                     <form onSubmit={submit} className="mt-4 space-y-3">
                         <div>
-                            <label htmlFor="instructor-assignments-1" className={labelCls}>သင်တန်း</label>
-                            <select id="instructor-assignments-1" className={inputCls} value={data.course_id} onChange={(e) => setData('course_id', Number(e.target.value))}>
+                            <label htmlFor="instructor-assignments-1" className={labelCls}>
+                                သင်တန်း
+                            </label>
+                            <select
+                                id="instructor-assignments-1"
+                                className={inputCls}
+                                value={data.course_id}
+                                onChange={(e) => setData('course_id', Number(e.target.value))}
+                            >
                                 {courses.map((c) => (
                                     <option key={c.id} value={c.id}>
                                         {c.title}
                                     </option>
                                 ))}
                             </select>
-                            {errors.course_id && <p role="alert" className="mt-1 text-sm text-rose-600">{errors.course_id}</p>}
+                            {errors.course_id && (
+                                <p role="alert" className="mt-1 text-sm text-rose-600">
+                                    {errors.course_id}
+                                </p>
+                            )}
                         </div>
                         <Input label="ခေါင်းစဉ်" value={data.title} onChange={(e) => setData('title', e.target.value)} error={errors.title} required />
                         <div>
-                            <label htmlFor="instructor-assignments-2" className={labelCls}>ညွှန်ကြားချက်</label>
-                            <Textarea id="instructor-assignments-2" rows={4} value={data.instructions} onChange={(e) => setData('instructions', e.target.value)} required />
-                            {errors.instructions && <p role="alert" className="mt-1 text-sm text-rose-600">{errors.instructions}</p>}
+                            <label htmlFor="instructor-assignments-2" className={labelCls}>
+                                ညွှန်ကြားချက်
+                            </label>
+                            <Textarea
+                                id="instructor-assignments-2"
+                                rows={4}
+                                value={data.instructions}
+                                onChange={(e) => setData('instructions', e.target.value)}
+                                required
+                            />
+                            {errors.instructions && (
+                                <p role="alert" className="mt-1 text-sm text-rose-600">
+                                    {errors.instructions}
+                                </p>
+                            )}
                         </div>
                         <div className="grid grid-cols-2 gap-3">
-                            <Input label="အမှတ်ပြည့်" type="number" min={1} value={data.max_score} onChange={(e) => setData('max_score', Number(e.target.value))} error={errors.max_score} />
-                            <Input label="နောက်ဆုံးရက်" type="datetime-local" value={data.due_at} onChange={(e) => setData('due_at', e.target.value)} error={errors.due_at} />
+                            <Input
+                                label="အမှတ်ပြည့်"
+                                type="number"
+                                min={1}
+                                value={data.max_score}
+                                onChange={(e) => setData('max_score', Number(e.target.value))}
+                                error={errors.max_score}
+                            />
+                            <Input
+                                label="နောက်ဆုံးရက်"
+                                type="datetime-local"
+                                value={data.due_at}
+                                onChange={(e) => setData('due_at', e.target.value)}
+                                error={errors.due_at}
+                            />
                         </div>
                         <label className={cn('flex items-center gap-2 text-sm font-medium', mutedCls)}>
-                            <input type="checkbox" checked={data.allow_late_submission} onChange={(e) => setData('allow_late_submission', e.target.checked)} /> နောက်ကျပြီး
-                            တင်သွင်းခွင့် ပြုရန်
+                            <input type="checkbox" checked={data.allow_late_submission} onChange={(e) => setData('allow_late_submission', e.target.checked)} />{' '}
+                            နောက်ကျပြီး တင်သွင်းခွင့် ပြုရန်
                         </label>
                         <button type="submit" className={`${btnAccentCls} w-full`} disabled={processing || courses.length === 0}>
                             ဖန်တီးရန်

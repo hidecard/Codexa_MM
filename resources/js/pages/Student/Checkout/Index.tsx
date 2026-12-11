@@ -117,10 +117,22 @@ export default function Index({ courses = [], gateways }: Props) {
                             ? 'ဘဏ် လွှဲပြေစာ တင်ပြချက် လက်ခံရရှိပါပြီ။ အတည်ပြုပြီးတာနဲ့ သင်တန်းများ ဖွင့်ပေးပါမည် (များသောအားဖြင့် 24 နာရီ အတွင်း)။'
                             : 'ပေးချေမှု အတည်ပြုပြီးတာနဲ့ သင်တန်းကို ချက်ချင်း စတင်သင်ယူနိုင်ပါမယ်။'}
                     </p>
-                    <p className="mt-4 text-sm font-bold text-slate-900 dark:text-white">ပေးချေငွေ: {formatKyat(paidTotal)} · {METHODS.find((m) => m.key === paidMethod)?.label}</p>
+                    <p className="mt-4 text-sm font-bold text-slate-900 dark:text-white">
+                        ပေးချေငွေ: {formatKyat(paidTotal)} · {METHODS.find((m) => m.key === paidMethod)?.label}
+                    </p>
                     <div className="mt-6 flex flex-col gap-2">
-                        <Link href="/student/my-courses" className="rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သင်တန်းများ သို့ သွားရန်</Link>
-                        <Link href="/student/orders" className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">ဝယ်ယူမှု မှတ်တမ်း ကြည့်ရန်</Link>
+                        <Link
+                            href="/student/my-courses"
+                            className="rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        >
+                            သင်တန်းများ သို့ သွားရန်
+                        </Link>
+                        <Link
+                            href="/student/orders"
+                            className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        >
+                            ဝယ်ယူမှု မှတ်တမ်း ကြည့်ရန်
+                        </Link>
                     </div>
                 </div>
             </LmsShell>
@@ -137,7 +149,14 @@ export default function Index({ courses = [], gateways }: Props) {
                     icon={<ShoppingCart className="size-10" />}
                     title="ခြင်းတောင်း ဗလာဖြစ်နေပါတယ်"
                     description="ငွေပေးချေရန် သင်တန်း အရင် ရွေးပါ။"
-                    action={<Link href="/courses" className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သင်တန်းများ ရှာဖွေရန်</Link>}
+                    action={
+                        <Link
+                            href="/courses"
+                            className="inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        >
+                            သင်တန်းများ ရှာဖွေရန်
+                        </Link>
+                    }
                 />
             </LmsShell>
         );
@@ -183,7 +202,8 @@ export default function Index({ courses = [], gateways }: Props) {
                         )}
                         <div className="mt-4 grid gap-3 sm:grid-cols-2">
                             {enabledMethods.map((m) => (
-                                <button aria-pressed={method === m.key}
+                                <button
+                                    aria-pressed={method === m.key}
                                     key={m.key}
                                     onClick={() => setMethod(m.key)}
                                     className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${method === m.key ? 'border-teal-500 bg-teal-50 ring-1 ring-teal-500 dark:bg-teal-900/20' : 'border-slate-200 hover:border-teal-300 dark:border-slate-700'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
@@ -200,16 +220,35 @@ export default function Index({ courses = [], gateways }: Props) {
 
                         {method === 'bank' ? (
                             <div className="mt-5 rounded-xl bg-slate-50 p-4 text-sm leading-6 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                                <p className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white"><Building2 className="size-4" /> ဘဏ် အကောင့် အချက်အလက်</p>
+                                <p className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white">
+                                    <Building2 className="size-4" /> ဘဏ် အကောင့် အချက်အလက်
+                                </p>
                                 <p className="mt-2">KBZ Bank — 0045 1234 5678 9012 (Codexa MM)</p>
                                 <p>CB Bank — 0012 3456 7890 1234 (Codexa MM)</p>
-                                <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">ငွေလွှဲပြီးနောက် အောက်တွင် ပြေစာ အမှတ် / မှတ်ချက် ထည့်ပါ။ အတည်ပြုရန် 24 နာရီ အထိ ကြာနိုင်ပါသည်။</p>
-                                <input aria-label="ပြေစာ အမှတ် / လွှဲခဲ့သော ဖုန်း / အမည်" value={receiptNote} onChange={(e) => setReceiptNote(e.target.value)} placeholder="ပြေစာ အမှတ် / လွှဲခဲ့သော ဖုန်း / အမည်" className="mt-3 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-white" />
+                                <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                                    ငွေလွှဲပြီးနောက် အောက်တွင် ပြေစာ အမှတ် / မှတ်ချက် ထည့်ပါ။ အတည်ပြုရန် 24 နာရီ အထိ ကြာနိုင်ပါသည်။
+                                </p>
+                                <input
+                                    aria-label="ပြေစာ အမှတ် / လွှဲခဲ့သော ဖုန်း / အမည်"
+                                    value={receiptNote}
+                                    onChange={(e) => setReceiptNote(e.target.value)}
+                                    placeholder="ပြေစာ အမှတ် / လွှဲခဲ့သော ဖုန်း / အမည်"
+                                    className="mt-3 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                                />
                             </div>
                         ) : (
                             <div className="mt-5">
-                                <label htmlFor="student-checkout-1" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">{METHODS.find((m) => m.key === method)?.label} ဖုန်းနံပါတ်</label>
-                                <input id="student-checkout-1" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="09-xxxxxxxxx" inputMode="tel" className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                                <label htmlFor="student-checkout-1" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">
+                                    {METHODS.find((m) => m.key === method)?.label} ဖုန်းနံပါတ်
+                                </label>
+                                <input
+                                    id="student-checkout-1"
+                                    value={phone}
+                                    onChange={(e) => setPhone(e.target.value)}
+                                    placeholder="09-xxxxxxxxx"
+                                    inputMode="tel"
+                                    className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                />
                                 <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">ငွေပေးချေရန် အတည်ပြု link ကို ဤဖုန်းနံပါတ်သို့ ပို့ပေးပါမည်။</p>
                             </div>
                         )}
@@ -219,25 +258,70 @@ export default function Index({ courses = [], gateways }: Props) {
                 <div className="h-fit rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-24 lg:col-span-2">
                     <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">အနှစ်ချုပ်</h2>
                     <div className="mt-4 space-y-2 text-sm">
-                        <div className="flex justify-between"><span className="text-slate-500 dark:text-slate-400">သင်တန်း {courses.length} ခု</span><span className="font-bold text-slate-900 dark:text-white">{formatKyat(subtotal)}</span></div>
-                        {applied?.valid && <div className="flex justify-between"><span className="text-slate-500 dark:text-slate-400">ကူပွန် {applied.code} {applied.discount_type === 'percent' ? `(${applied.discount_value}%)` : ''}</span><span className="font-bold text-emerald-600">−{formatKyat(discount)}</span></div>}
-                        <div className="flex justify-between border-t border-slate-200 pt-3 text-base dark:border-slate-700"><span className="font-extrabold text-slate-900 dark:text-white">ပေးရမည့် စုစုပေါင်း</span><span className="font-extrabold text-teal-700 dark:text-teal-300">{formatKyat(total)}</span></div>
+                        <div className="flex justify-between">
+                            <span className="text-slate-500 dark:text-slate-400">သင်တန်း {courses.length} ခု</span>
+                            <span className="font-bold text-slate-900 dark:text-white">{formatKyat(subtotal)}</span>
+                        </div>
+                        {applied?.valid && (
+                            <div className="flex justify-between">
+                                <span className="text-slate-500 dark:text-slate-400">
+                                    ကူပွန် {applied.code} {applied.discount_type === 'percent' ? `(${applied.discount_value}%)` : ''}
+                                </span>
+                                <span className="font-bold text-emerald-600">−{formatKyat(discount)}</span>
+                            </div>
+                        )}
+                        <div className="flex justify-between border-t border-slate-200 pt-3 text-base dark:border-slate-700">
+                            <span className="font-extrabold text-slate-900 dark:text-white">ပေးရမည့် စုစုပေါင်း</span>
+                            <span className="font-extrabold text-teal-700 dark:text-teal-300">{formatKyat(total)}</span>
+                        </div>
                     </div>
 
                     <div className="mt-5">
-                        <label htmlFor="student-checkout-2" className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-200"><Tag className="size-4" /> ကူပွန် ကုဒ်</label>
+                        <label htmlFor="student-checkout-2" className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-200">
+                            <Tag className="size-4" /> ကူပွန် ကုဒ်
+                        </label>
                         <div className="flex gap-2">
-                            <input id="student-checkout-2" value={coupon} onChange={(e) => { setCoupon(e.target.value); setCouponError(''); }} placeholder="CODEXA10" className="min-w-0 flex-1 rounded-xl border border-slate-300 px-3 py-2.5 text-sm uppercase outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
-                            <button onClick={applyCoupon} disabled={checkingCoupon} className="shrink-0 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">အသုံးပြုရန်</button>
+                            <input
+                                id="student-checkout-2"
+                                value={coupon}
+                                onChange={(e) => {
+                                    setCoupon(e.target.value);
+                                    setCouponError('');
+                                }}
+                                placeholder="CODEXA10"
+                                className="min-w-0 flex-1 rounded-xl border border-slate-300 px-3 py-2.5 text-sm uppercase outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                            />
+                            <button
+                                onClick={applyCoupon}
+                                disabled={checkingCoupon}
+                                className="shrink-0 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            >
+                                အသုံးပြုရန်
+                            </button>
                         </div>
-                        {couponError && <p role="alert" className="mt-1.5 text-xs text-rose-600">{couponError}</p>}
-                        {applied?.valid && <p className="mt-1.5 text-xs font-bold text-emerald-600">ကူပွန် အသုံးပြုပြီးပါပြီ — {applied.discount_type === 'percent' ? `${applied.discount_value}%` : formatKyat(applied.discount_value ?? 0)} လျှော့ပေးထားသည်။</p>}
+                        {couponError && (
+                            <p role="alert" className="mt-1.5 text-xs text-rose-600">
+                                {couponError}
+                            </p>
+                        )}
+                        {applied?.valid && (
+                            <p className="mt-1.5 text-xs font-bold text-emerald-600">
+                                ကူပွန် အသုံးပြုပြီးပါပြီ —{' '}
+                                {applied.discount_type === 'percent' ? `${applied.discount_value}%` : formatKyat(applied.discount_value ?? 0)} လျှော့ပေးထားသည်။
+                            </p>
+                        )}
                     </div>
 
-                    <button onClick={pay} disabled={enabledMethods.length === 0 || (method !== 'bank' && phone.trim().length < 7) || processing} className="mt-6 w-full rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                    <button
+                        onClick={pay}
+                        disabled={enabledMethods.length === 0 || (method !== 'bank' && phone.trim().length < 7) || processing}
+                        className="mt-6 w-full rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                    >
                         {formatKyat(total)} ပေးချေရန်
                     </button>
-                    <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-slate-500 dark:text-slate-400"><ShieldCheck className="size-3.5" /> ငွေပေးချေမှု လုံခြုံစွာ ကာကွယ်ထားပါသည် · 7 ရက် ငွေပြန်အမ်းမည်</p>
+                    <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-slate-500 dark:text-slate-400">
+                        <ShieldCheck className="size-3.5" /> ငွေပေးချေမှု လုံခြုံစွာ ကာကွယ်ထားပါသည် · 7 ရက် ငွေပြန်အမ်းမည်
+                    </p>
                 </div>
             </div>
         </LmsShell>

@@ -17,7 +17,15 @@ type Quiz = {
 
 type Course = { id: number; title: string };
 
-export default function Index({ quizzes, courses = [], filters }: { quizzes: Paged<Quiz>; courses: Course[]; filters?: { course_id?: number | null; q?: string } }) {
+export default function Index({
+    quizzes,
+    courses = [],
+    filters,
+}: {
+    quizzes: Paged<Quiz>;
+    courses: Course[];
+    filters?: { course_id?: number | null; q?: string };
+}) {
     const [query, setQuery] = useState(filters?.q ?? '');
     const courseId = filters?.course_id ? String(filters.course_id) : '';
     const setCourseId = (v: string) => applyFilters('/instructor/quizzes', { course_id: v || undefined, q: query });
@@ -41,14 +49,24 @@ export default function Index({ quizzes, courses = [], filters }: { quizzes: Pag
             <LmsCard className="mt-6 p-5">
                 <div className="flex flex-wrap items-end gap-4">
                     <div className="min-w-[200px] flex-1">
-                        <label htmlFor="instructor-quizzes-1" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-[#97a6c6]">ရှာဖွေရန်</label>
+                        <label htmlFor="instructor-quizzes-1" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-[#97a6c6]">
+                            ရှာဖွေရန်
+                        </label>
                         <div className="relative">
                             <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
-                            <input id="instructor-quizzes-1" className={`${inputCls} pl-9`} placeholder="Quiz ခေါင်းစဉ် ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
+                            <input
+                                id="instructor-quizzes-1"
+                                className={`${inputCls} pl-9`}
+                                placeholder="Quiz ခေါင်းစဉ် ရှာရန်…"
+                                value={query}
+                                onChange={(e) => setQuery(e.target.value)}
+                            />
                         </div>
                     </div>
                     <div className="min-w-[200px]">
-                        <label htmlFor="instructor-quizzes-2" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-[#97a6c6]">သင်တန်း</label>
+                        <label htmlFor="instructor-quizzes-2" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-[#97a6c6]">
+                            သင်တန်း
+                        </label>
                         <select id="instructor-quizzes-2" className={inputCls} value={courseId} onChange={(e) => setCourseId(e.target.value)}>
                             <option value="">သင်တန်း အားလုံး</option>
                             {courses.map((c) => (

@@ -13,7 +13,15 @@ type Post = {
     category?: { name: string } | null;
     author?: { name: string } | null;
 };
-type Related = { id: number; title: string; slug: string; excerpt?: string | null; published_at?: string | null; category?: { name: string } | null; author?: { name: string } | null };
+type Related = {
+    id: number;
+    title: string;
+    slug: string;
+    excerpt?: string | null;
+    published_at?: string | null;
+    category?: { name: string } | null;
+    author?: { name: string } | null;
+};
 type Props = { post?: Post | null; related?: Related[] };
 
 function formatDate(iso: string | null | undefined): string {
@@ -52,13 +60,23 @@ export default function Show({ post: apiPost, related = [] }: Props) {
                       glyph: m.glyph,
                   };
               })
-            : sampleRelated.map((p) => ({ key: String(p.id), title: p.title, slug: p.slug, meta: `${p.author} · ${p.date} · ဖတ်ချိန် ${p.read}`, grad: p.grad, glyph: p.glyph }));
+            : sampleRelated.map((p) => ({
+                  key: String(p.id),
+                  title: p.title,
+                  slug: p.slug,
+                  meta: `${p.author} · ${p.date} · ဖတ်ချိန် ${p.read}`,
+                  grad: p.grad,
+                  glyph: p.glyph,
+              }));
 
     return (
         <PublicLayout>
             <Head title={post.title} />
             <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-                <Link href="/blog" className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]">
+                <Link
+                    href="/blog"
+                    className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
+                >
                     <ArrowLeft className="size-4" aria-hidden="true" /> နောက်သို့
                 </Link>
 
@@ -70,7 +88,9 @@ export default function Show({ post: apiPost, related = [] }: Props) {
                             {meta.glyph}
                         </span>
                         {post.category && (
-                            <span className="absolute left-3 top-3 rounded-full bg-black/40 px-2.5 py-1 text-xs font-bold text-white backdrop-blur">{post.category.name}</span>
+                            <span className="absolute left-3 top-3 rounded-full bg-black/40 px-2.5 py-1 text-xs font-bold text-white backdrop-blur">
+                                {post.category.name}
+                            </span>
                         )}
                     </div>
                 )}
@@ -78,7 +98,10 @@ export default function Show({ post: apiPost, related = [] }: Props) {
                 <div className="mt-5 rounded-2xl bg-white p-6 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:p-8">
                     <h1 className="text-2xl font-extrabold leading-snug tracking-tight sm:text-3xl">{post.title}</h1>
                     <div className="mt-4 flex items-center gap-2.5">
-                        <span className="grid size-10 flex-none place-items-center rounded-full text-xs font-extrabold text-white" style={{ background: info.grad }}>
+                        <span
+                            className="grid size-10 flex-none place-items-center rounded-full text-xs font-extrabold text-white"
+                            style={{ background: info.grad }}
+                        >
                             {initials(authorName)}
                         </span>
                         <div>
@@ -111,12 +134,18 @@ export default function Show({ post: apiPost, related = [] }: Props) {
                         <h2 className="mb-3.5 mt-8 text-lg font-extrabold tracking-tight">ဆက်စပ် ဆောင်းပါးများ</h2>
                         <div className="space-y-3">
                             {relatedPosts.map((r) => (
-                                <div key={r.key} className="flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
+                                <div
+                                    key={r.key}
+                                    className="flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]"
+                                >
                                     <div className="grid w-[92px] flex-none place-items-center rounded-xl py-4" style={{ background: r.grad }}>
                                         <span className="font-mono text-base font-bold text-white">{r.glyph}</span>
                                     </div>
                                     <div className="min-w-0 flex-1">
-                                        <Link href={`/blog/${r.slug}`} className="block truncate text-sm font-extrabold leading-snug hover:text-teal-700 dark:hover:text-teal-300">
+                                        <Link
+                                            href={`/blog/${r.slug}`}
+                                            className="block truncate text-sm font-extrabold leading-snug hover:text-teal-700 dark:hover:text-teal-300"
+                                        >
                                             {r.title}
                                         </Link>
                                         <p className="mt-1 text-xs text-[#5a6a8a] dark:text-[#97a6c6]">{r.meta}</p>

@@ -12,19 +12,9 @@ type Notification = {
     created_at: string | null;
 };
 
-export default function Index({
-    notifications,
-    unread_count,
-}: {
-    notifications: Paginator<Notification>;
-    unread_count: number;
-}) {
+export default function Index({ notifications, unread_count }: { notifications: Paginator<Notification>; unread_count: number }) {
     return (
-        <OverviewPage
-            title="Notifications"
-            eyebrow="Admin"
-            description={`In-app notifications sent to users. ${unread_count} unread.`}
-        >
+        <OverviewPage title="Notifications" eyebrow="Admin" description={`In-app notifications sent to users. ${unread_count} unread.`}>
             <OverviewTable
                 items={notifications.data}
                 paginator={notifications}

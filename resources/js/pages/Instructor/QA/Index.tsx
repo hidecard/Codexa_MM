@@ -69,7 +69,10 @@ export default function Index({ questions: questionsPage, tab = 'all', counts }:
             />
 
             {flash?.success && (
-                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div
+                    role="status"
+                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
+                >
                     {flash.success}
                 </div>
             )}
@@ -117,7 +120,8 @@ export default function Index({ questions: questionsPage, tab = 'all', counts }:
                                         </div>
                                     ) : (
                                         <div className="mt-3 flex flex-wrap gap-2">
-                                            <input aria-label="အဖြေ ရေးရန်"
+                                            <input
+                                                aria-label="အဖြေ ရေးရန်"
                                                 className="h-10 min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                                 placeholder="အဖြေ ရေးရန်…"
                                                 value={draft[q.id] ?? ''}

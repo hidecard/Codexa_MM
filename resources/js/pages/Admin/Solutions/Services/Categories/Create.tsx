@@ -43,16 +43,33 @@ export default function Create() {
                         />
                     </Field>
                     <Field label="Position" error={form.errors.position} hint="Lower numbers are listed first.">
-                        <input type="number" min={0} step={1} value={form.data.position} onChange={(e) => form.setData('position', Number(e.target.value))} className={inputCls} />
+                        <input
+                            type="number"
+                            min={0}
+                            step={1}
+                            value={form.data.position}
+                            onChange={(e) => form.setData('position', Number(e.target.value))}
+                            className={inputCls}
+                        />
                     </Field>
                     <Field label="Active" error={form.errors.is_active}>
                         <label className="flex h-10 cursor-pointer items-center gap-2 text-sm font-semibold">
-                            <input type="checkbox" checked={form.data.is_active} onChange={(e) => form.setData('is_active', e.target.checked)} className="size-4 accent-teal-600" />
+                            <input
+                                type="checkbox"
+                                checked={form.data.is_active}
+                                onChange={(e) => form.setData('is_active', e.target.checked)}
+                                className="size-4 accent-teal-600"
+                            />
                             Visible on the public site
                         </label>
                     </Field>
                     <Field label="Description" error={form.errors.description} className="sm:col-span-2">
-                        <textarea rows={3} value={form.data.description} onChange={(e) => form.setData('description', e.target.value)} className={`${inputCls} h-auto py-2.5`} />
+                        <textarea
+                            rows={3}
+                            value={form.data.description}
+                            onChange={(e) => form.setData('description', e.target.value)}
+                            className={`${inputCls} h-auto py-2.5`}
+                        />
                     </Field>
                     <div className="sm:col-span-2">
                         <FormActions processing={form.processing} submitLabel="Create category" cancelHref="/admin/solutions/services/categories" />

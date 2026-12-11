@@ -2,12 +2,46 @@ import { useState } from 'react';
 import { Head, router } from '@inertiajs/react';
 import { Check, Eye, EyeOff, Flag, Trash2 } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
-import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, mutedCls, Pager, applyFilters, type Paged } from '@/pages/Admin/Academy/_shared';
+import {
+    Avatar,
+    Chip,
+    EmptyBox,
+    LmsCard,
+    PageIntro,
+    Pill,
+    btnGhostCls,
+    inkCls,
+    mutedCls,
+    Pager,
+    applyFilters,
+    type Paged,
+} from '@/pages/Admin/Academy/_shared';
 
 // Moderation covers course reviews (hidden or awaiting approval) and
 // community posts (hide/unhide/delete).
-type ReportRow = { id: number; author: string; init: string; col: string; post: string; course: string; reason: string; reporter: string; date: string; status: 'pending' | 'hidden' | 'kept' | 'removed' };
-type PostRow = { id: number; author: string; init: string; col: string; title: string; body: string; cat: string; date: string; status: 'published' | 'hidden' };
+type ReportRow = {
+    id: number;
+    author: string;
+    init: string;
+    col: string;
+    post: string;
+    course: string;
+    reason: string;
+    reporter: string;
+    date: string;
+    status: 'pending' | 'hidden' | 'kept' | 'removed';
+};
+type PostRow = {
+    id: number;
+    author: string;
+    init: string;
+    col: string;
+    title: string;
+    body: string;
+    cat: string;
+    date: string;
+    status: 'published' | 'hidden';
+};
 
 function statusPill(status: string) {
     if (status === 'pending') return <Pill tone="amber">စစ်ဆေးရန်</Pill>;
@@ -16,7 +50,17 @@ function statusPill(status: string) {
     return <Pill tone="rose">ဖျက်ပြီး</Pill>;
 }
 
-export default function Index({ reports, posts, filters, stats }: { reports?: Paged<ReportRow>; posts?: Paged<PostRow>; filters?: { tab?: string }; stats?: { pending: number; reportsTotal: number; hiddenPosts: number; postsTotal: number } }) {
+export default function Index({
+    reports,
+    posts,
+    filters,
+    stats,
+}: {
+    reports?: Paged<ReportRow>;
+    posts?: Paged<PostRow>;
+    filters?: { tab?: string };
+    stats?: { pending: number; reportsTotal: number; hiddenPosts: number; postsTotal: number };
+}) {
     const [section, setSection] = useState<'reviews' | 'posts'>('reviews');
     const tab = (filters?.tab ?? 'all') as 'all' | 'pending' | 'hidden' | 'kept';
     const setTab = (t: typeof tab) => applyFilters('/admin/academy/moderation', { tab: t });
@@ -60,7 +104,10 @@ export default function Index({ reports, posts, filters, stats }: { reports?: Pa
             />
 
             {notice && (
-                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div
+                    role="status"
+                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
+                >
                     {notice}
                 </div>
             )}
@@ -89,7 +136,9 @@ export default function Index({ reports, posts, filters, stats }: { reports?: Pa
                                         <div className="flex flex-wrap items-center gap-2">
                                             <p className={`text-[.93rem] font-extrabold ${inkCls}`}>{p.author}</p>
                                             {p.status === 'hidden' ? <Pill tone="slate">ဖျောက်ထား</Pill> : <Pill tone="teal">ပြသနေသည်</Pill>}
-                                            <span className={`text-[.74rem] font-semibold ${mutedCls}`}>{p.cat} · {p.date}</span>
+                                            <span className={`text-[.74rem] font-semibold ${mutedCls}`}>
+                                                {p.cat} · {p.date}
+                                            </span>
                                         </div>
                                         <p className={`mt-1.5 text-[.9rem] font-extrabold ${inkCls}`}>{p.title}</p>
                                         {p.body && <p className={`mt-1 text-[.88rem] leading-relaxed ${mutedCls}`}>{p.body}</p>}
@@ -115,69 +164,71 @@ export default function Index({ reports, posts, filters, stats }: { reports?: Pa
                 )
             ) : (
                 <>
-            <div className="mt-6 flex flex-wrap gap-2">
-                <Chip active={tab === 'all'} onClick={() => setTab('all')}>
-                    အားလုံး
-                </Chip>
-                <Chip active={tab === 'pending'} onClick={() => setTab('pending')}>
-                    စစ်ဆေးရန်
-                </Chip>
-                <Chip active={tab === 'hidden'} onClick={() => setTab('hidden')}>
-                    ဖျောက်ထား
-                </Chip>
-                <Chip active={tab === 'kept'} onClick={() => setTab('kept')}>
-                    ထားရှိပြီး
-                </Chip>
-            </div>
+                    <div className="mt-6 flex flex-wrap gap-2">
+                        <Chip active={tab === 'all'} onClick={() => setTab('all')}>
+                            အားလုံး
+                        </Chip>
+                        <Chip active={tab === 'pending'} onClick={() => setTab('pending')}>
+                            စစ်ဆေးရန်
+                        </Chip>
+                        <Chip active={tab === 'hidden'} onClick={() => setTab('hidden')}>
+                            ဖျောက်ထား
+                        </Chip>
+                        <Chip active={tab === 'kept'} onClick={() => setTab('kept')}>
+                            ထားရှိပြီး
+                        </Chip>
+                    </div>
 
-            {list.length === 0 ? (
-                <div className="mt-6">
-                    <EmptyBox title="ဒီ အခြေအနေမှာ report မရှိပါ" description="Report အသစ် ဝင်ရင် ဒီမှာ ပေါ်လာပါမယ်" />
-                </div>
-            ) : (
-                <div className="mt-4 space-y-3.5">
-                    {list.map((r) => (
-                        <LmsCard key={r.id} className={`p-5 ${r.status === 'hidden' || r.status === 'removed' ? 'opacity-60' : ''}`}>
-                            <div className="flex flex-wrap items-start gap-3.5">
-                                <Avatar init={r.init} color={r.col} />
-                                <div className="min-w-0 flex-1">
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <p className={`text-[.93rem] font-extrabold ${inkCls}`}>{r.author}</p>
-                                        {statusPill(r.status)}
-                                        <span className={`flex items-center gap-1 text-[.74rem] font-semibold ${mutedCls}`}>
-                                            <Flag className="size-3" /> {r.course} · {r.date}
-                                        </span>
+                    {list.length === 0 ? (
+                        <div className="mt-6">
+                            <EmptyBox title="ဒီ အခြေအနေမှာ report မရှိပါ" description="Report အသစ် ဝင်ရင် ဒီမှာ ပေါ်လာပါမယ်" />
+                        </div>
+                    ) : (
+                        <div className="mt-4 space-y-3.5">
+                            {list.map((r) => (
+                                <LmsCard key={r.id} className={`p-5 ${r.status === 'hidden' || r.status === 'removed' ? 'opacity-60' : ''}`}>
+                                    <div className="flex flex-wrap items-start gap-3.5">
+                                        <Avatar init={r.init} color={r.col} />
+                                        <div className="min-w-0 flex-1">
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <p className={`text-[.93rem] font-extrabold ${inkCls}`}>{r.author}</p>
+                                                {statusPill(r.status)}
+                                                <span className={`flex items-center gap-1 text-[.74rem] font-semibold ${mutedCls}`}>
+                                                    <Flag className="size-3" /> {r.course} · {r.date}
+                                                </span>
+                                            </div>
+                                            <p className={`mt-1.5 text-[.88rem] leading-relaxed ${mutedCls}`}>{r.post}</p>
+                                            <p role="alert" className="mt-1.5 text-[.8rem] font-bold text-rose-600">
+                                                Report အကြောင်းရင်း — {r.reason}
+                                            </p>
+                                        </div>
+                                        <div className="flex flex-none flex-wrap gap-2">
+                                            {r.status === 'pending' && (
+                                                <>
+                                                    <button type="button" className={btnGhostCls} onClick={() => approve(r.id)}>
+                                                        <Check className="size-4" /> ပြဿနာ မရှိ
+                                                    </button>
+                                                    <button type="button" className={btnGhostCls} onClick={() => hide(r.id)}>
+                                                        <EyeOff className="size-4" /> ဖျောက်ရန်
+                                                    </button>
+                                                </>
+                                            )}
+                                            {r.status === 'hidden' && (
+                                                <button type="button" className={btnGhostCls} onClick={() => approve(r.id)}>
+                                                    <Eye className="size-4" /> ပြန်ပြရန်
+                                                </button>
+                                            )}
+                                            {r.status !== 'removed' && (
+                                                <button type="button" className={btnGhostCls} onClick={() => remove(r.id)}>
+                                                    <Trash2 className="size-4" /> ဖျက်ရန်
+                                                </button>
+                                            )}
+                                        </div>
                                     </div>
-                                    <p className={`mt-1.5 text-[.88rem] leading-relaxed ${mutedCls}`}>{r.post}</p>
-                                    <p role="alert" className="mt-1.5 text-[.8rem] font-bold text-rose-600">Report အကြောင်းရင်း — {r.reason}</p>
-                                </div>
-                                <div className="flex flex-none flex-wrap gap-2">
-                                    {r.status === 'pending' && (
-                                        <>
-                                            <button type="button" className={btnGhostCls} onClick={() => approve(r.id)}>
-                                                <Check className="size-4" /> ပြဿနာ မရှိ
-                                            </button>
-                                            <button type="button" className={btnGhostCls} onClick={() => hide(r.id)}>
-                                                <EyeOff className="size-4" /> ဖျောက်ရန်
-                                            </button>
-                                        </>
-                                    )}
-                                    {r.status === 'hidden' && (
-                                        <button type="button" className={btnGhostCls} onClick={() => approve(r.id)}>
-                                            <Eye className="size-4" /> ပြန်ပြရန်
-                                        </button>
-                                    )}
-                                    {r.status !== 'removed' && (
-                                        <button type="button" className={btnGhostCls} onClick={() => remove(r.id)}>
-                                            <Trash2 className="size-4" /> ဖျက်ရန်
-                                        </button>
-                                    )}
-                                </div>
-                            </div>
-                        </LmsCard>
-                    ))}
-                </div>
-            )}
+                                </LmsCard>
+                            ))}
+                        </div>
+                    )}
                 </>
             )}
             {section === 'posts' ? posts && <Pager page={posts} label="Posts" /> : reports && <Pager page={reports} label="Reviews" />}

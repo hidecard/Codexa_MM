@@ -73,13 +73,17 @@ export default function Index(): JSX.Element {
         <LmsShell title="ရှာဖွေရန်" nav="student">
             <Head title="Search" />
             <div>
-                <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl"><SearchIcon className="size-7 text-teal-600" /> ရှာဖွေရန်</h1>
+                <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+                    <SearchIcon className="size-7 text-teal-600" /> ရှာဖွေရန်
+                </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">သင်တန်း၊ ဆရာ၊ ဆောင်းပါးနှင့် လမ်းကြောင်းများကို ရှာဖွေပါ</p>
             </div>
 
             <div className="relative mt-6">
                 <SearchIcon className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
-                <input type="search" aria-label="သင်တန်း၊ ဆရာ၊ ဆောင်းပါး ရှာဖွေရန်"
+                <input
+                    type="search"
+                    aria-label="သင်တန်း၊ ဆရာ၊ ဆောင်းပါး ရှာဖွေရန်"
                     value={localQuery}
                     onChange={(e) => setLocalQuery(e.target.value)}
                     placeholder="ဥပမာ: React, Python, Thura Aung…"
@@ -89,7 +93,8 @@ export default function Index(): JSX.Element {
 
             <div className="mt-5 flex flex-wrap gap-2">
                 {TABS.map((t) => (
-                    <button aria-pressed={localTab === t.key}
+                    <button
+                        aria-pressed={localTab === t.key}
                         key={t.key}
                         onClick={() => setLocalTab(t.key)}
                         className={`rounded-full px-4 py-2 text-sm font-bold ${localTab === t.key ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
@@ -134,12 +139,20 @@ export default function Index(): JSX.Element {
                     <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">ဆရာ/ဆရာမများ ({instructors.length})</h2>
                     <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {instructors.map((i) => (
-                            <Link key={i.name} href="/instructors" className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 hover:border-teal-300 dark:border-slate-800 dark:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
-                                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-teal-600 text-sm font-extrabold text-white"><User className="size-6" /></span>
+                            <Link
+                                key={i.name}
+                                href="/instructors"
+                                className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 hover:border-teal-300 dark:border-slate-800 dark:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            >
+                                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-teal-600 text-sm font-extrabold text-white">
+                                    <User className="size-6" />
+                                </span>
                                 <span>
                                     <span className="block font-extrabold text-slate-900 dark:text-white">{i.name}</span>
                                     <span className="mt-0.5 block text-xs text-teal-600">{i.role}</span>
-                                    <span className="mt-0.5 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400"><Star className="size-3.5 fill-amber-400 text-amber-400" /> {i.rating} · ကျောင်းသား {i.students.toLocaleString()} ယောက်</span>
+                                    <span className="mt-0.5 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+                                        <Star className="size-3.5 fill-amber-400 text-amber-400" /> {i.rating} · ကျောင်းသား {i.students.toLocaleString()} ယောက်
+                                    </span>
                                 </span>
                             </Link>
                         ))}
@@ -152,7 +165,11 @@ export default function Index(): JSX.Element {
                     <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">လမ်းကြောင်းများ ({paths.length})</h2>
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
                         {paths.map((p) => (
-                            <Link key={p.id} href={`/student/paths/${p.id}`} className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-teal-300 dark:border-slate-800 dark:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                            <Link
+                                key={p.id}
+                                href={`/student/paths/${p.id}`}
+                                className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-teal-300 dark:border-slate-800 dark:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            >
                                 <span className="block font-extrabold text-slate-900 dark:text-white">{p.title}</span>
                                 <span className="mt-1 block text-sm text-slate-500 dark:text-slate-400">{p.desc}</span>
                             </Link>
@@ -166,8 +183,14 @@ export default function Index(): JSX.Element {
                     <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Community ဆောင်းပါးများ ({articles.length})</h2>
                     <div className="mt-4 flex flex-col gap-3">
                         {articles.map((a) => (
-                            <Link key={a.title} href={a.href} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 hover:border-teal-300 dark:border-slate-800 dark:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
-                                <span className="shrink-0 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-700 dark:bg-teal-900/30 dark:text-teal-300">{a.cat}</span>
+                            <Link
+                                key={a.title}
+                                href={a.href}
+                                className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 hover:border-teal-300 dark:border-slate-800 dark:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                            >
+                                <span className="shrink-0 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-700 dark:bg-teal-900/30 dark:text-teal-300">
+                                    {a.cat}
+                                </span>
                                 <span className="font-bold text-slate-900 dark:text-white">{a.title}</span>
                             </Link>
                         ))}
@@ -180,7 +203,12 @@ export default function Index(): JSX.Element {
                     <SearchIcon className="mx-auto size-10 text-slate-300" />
                     <p className="mt-3 font-semibold text-slate-700 dark:text-slate-200">ရှာဖွေမှု မတွေ့ပါ</p>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">အခြား စကားလုံးပြီး ထပ်ရှာကြည့်ပါ၊ သို့မဟုတ် သင်တန်း စာရင်းကို ကြည့်ပါ။</p>
-                    <Link href="/courses" className="mt-5 inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">သင်တန်းများ ကြည့်ရန်</Link>
+                    <Link
+                        href="/courses"
+                        className="mt-5 inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                    >
+                        သင်တန်းများ ကြည့်ရန်
+                    </Link>
                 </div>
             )}
         </LmsShell>

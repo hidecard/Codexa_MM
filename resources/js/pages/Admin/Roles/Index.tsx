@@ -68,13 +68,19 @@ export default function Index({ roles }: Props) {
                                 <p className={`text-[.82rem] ${mutedCls}`}>Permission မသတ်မှတ်ထားပါ။</p>
                             ) : (
                                 role.permissions.map((permission) => (
-                                    <span key={permission} className="rounded-full bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-bold text-slate-600 dark:bg-[#12234a] dark:text-slate-300">
+                                    <span
+                                        key={permission}
+                                        className="rounded-full bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-bold text-slate-600 dark:bg-[#12234a] dark:text-slate-300"
+                                    >
                                         {permission}
                                     </span>
                                 ))
                             )}
                         </div>
-                        <Link href={`/admin/users?role=${role.name}`} className={`mt-4 inline-block text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}>
+                        <Link
+                            href={`/admin/users?role=${role.name}`}
+                            className={`mt-4 inline-block text-sm font-bold text-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500`}
+                        >
                             ဒီ role ရှိသူ ကြည့်ရန် →
                         </Link>
                     </LmsCard>

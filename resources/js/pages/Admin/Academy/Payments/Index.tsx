@@ -12,7 +12,17 @@ type PaymentRow = Omit<SampleTxn, 'status'> & { pid: number; status: 'success' |
 type PaymentStats = { todayRevenue: number; todayCount: number; weekRevenue: number; monthRevenue: number; monthCount: number; pendingCount: number };
 type PayMixRow = { name: string; pct: number; amount: string; col: string };
 
-export default function Index({ payments, stats, payMix, filters }: { payments: Paged<PaymentRow>; stats: PaymentStats; payMix: PayMixRow[]; filters?: { tab?: string } }) {
+export default function Index({
+    payments,
+    stats,
+    payMix,
+    filters,
+}: {
+    payments: Paged<PaymentRow>;
+    stats: PaymentStats;
+    payMix: PayMixRow[];
+    filters?: { tab?: string };
+}) {
     const tab = (filters?.tab ?? 'all') as 'all' | 'success' | 'pending' | 'refunded';
     const setTab = (t: typeof tab) => applyFilters('/admin/academy/payments', { tab: t });
     const [notice, setNotice] = useState('');
@@ -20,25 +30,13 @@ export default function Index({ payments, stats, payMix, filters }: { payments: 
     const list = payments.data; // tab filters server-side
 
     const approve = (t: PaymentRow) => {
-        router.post(
-            `/admin/academy/payments/${t.pid}/approve`,
-            {},
-            { preserveScroll: true, onSuccess: () => setNotice(`${t.id} ကို အတည်ပြုပြီးပါပြီ`) },
-        );
+        router.post(`/admin/academy/payments/${t.pid}/approve`, {}, { preserveScroll: true, onSuccess: () => setNotice(`${t.id} ကို အတည်ပြုပြီးပါပြီ`) });
     };
     const reject = (t: PaymentRow) => {
-        router.post(
-            `/admin/academy/payments/${t.pid}/reject`,
-            {},
-            { preserveScroll: true, onSuccess: () => setNotice(`${t.id} ကို ပယ်ချပြီးပါပြီ`) },
-        );
+        router.post(`/admin/academy/payments/${t.pid}/reject`, {}, { preserveScroll: true, onSuccess: () => setNotice(`${t.id} ကို ပယ်ချပြီးပါပြီ`) });
     };
     const refund = (t: PaymentRow) => {
-        router.post(
-            `/admin/academy/payments/${t.pid}/refund`,
-            {},
-            { preserveScroll: true, onSuccess: () => setNotice(`${t.id} ကို ငွေပြန်အမ်းအဖြစ် မှတ်သားပြီးပါပြီ`) },
-        );
+        router.post(`/admin/academy/payments/${t.pid}/refund`, {}, { preserveScroll: true, onSuccess: () => setNotice(`${t.id} ကို ငွေပြန်အမ်းအဖြစ် မှတ်သားပြီးပါပြီ`) });
     };
 
     return (
@@ -56,7 +54,10 @@ export default function Index({ payments, stats, payMix, filters }: { payments: 
             />
 
             {notice && (
-                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div
+                    role="status"
+                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
+                >
                     {notice}
                 </div>
             )}
@@ -94,7 +95,15 @@ export default function Index({ payments, stats, payMix, filters }: { payments: 
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold ${inkCls}`}>{t.n}</p>
-                                    {t.status === 'success' ? <Pill tone="teal">ပေးချေပြီး</Pill> : t.status === 'pending' ? <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill> : t.status === 'refunded' ? <Pill tone="rose">ငွေပြန်အမ်းပြီး</Pill> : <Pill tone="rose">ပယ်ချပြီး</Pill>}
+                                    {t.status === 'success' ? (
+                                        <Pill tone="teal">ပေးချေပြီး</Pill>
+                                    ) : t.status === 'pending' ? (
+                                        <Pill tone="amber">စောင့်ဆိုင်းဆဲ</Pill>
+                                    ) : t.status === 'refunded' ? (
+                                        <Pill tone="rose">ငွေပြန်အမ်းပြီး</Pill>
+                                    ) : (
+                                        <Pill tone="rose">ပယ်ချပြီး</Pill>
+                                    )}
                                 </div>
                                 <p className={`mt-1 text-[.8rem] ${mutedCls}`}>
                                     {t.id} · {t.item} · {t.method} · {t.date}

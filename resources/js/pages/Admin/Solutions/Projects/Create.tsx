@@ -40,7 +40,11 @@ export default function Create({ clients, users, statuses }: Props) {
                         />
                     </Field>
                     <Field label="Status" error={form.errors.status}>
-                        <Select value={form.data.status} onChange={(v) => form.setData('status', v)} options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))} />
+                        <Select
+                            value={form.data.status}
+                            onChange={(v) => form.setData('status', v)}
+                            options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))}
+                        />
                     </Field>
                     <Field label="Start date" error={form.errors.start_date}>
                         <input type="date" value={form.data.start_date} onChange={(e) => form.setData('start_date', e.target.value)} className={inputCls} />
@@ -49,10 +53,22 @@ export default function Create({ clients, users, statuses }: Props) {
                         <input type="date" value={form.data.due_date} onChange={(e) => form.setData('due_date', e.target.value)} className={inputCls} />
                     </Field>
                     <Field label="Budget (ကျပ်)" error={form.errors.budget}>
-                        <input type="number" min={0} step="0.01" value={form.data.budget} onChange={(e) => form.setData('budget', e.target.value)} className={inputCls} />
+                        <input
+                            type="number"
+                            min={0}
+                            step="0.01"
+                            value={form.data.budget}
+                            onChange={(e) => form.setData('budget', e.target.value)}
+                            className={inputCls}
+                        />
                     </Field>
                     <Field label="Description" error={form.errors.description} className="sm:col-span-2">
-                        <textarea rows={4} value={form.data.description} onChange={(e) => form.setData('description', e.target.value)} className={`${inputCls} h-auto py-2.5`} />
+                        <textarea
+                            rows={4}
+                            value={form.data.description}
+                            onChange={(e) => form.setData('description', e.target.value)}
+                            className={`${inputCls} h-auto py-2.5`}
+                        />
                     </Field>
                     <Field label="Team members" error={(form.errors as Record<string, string | undefined>).member_ids} className="sm:col-span-2">
                         {users.length === 0 ? (

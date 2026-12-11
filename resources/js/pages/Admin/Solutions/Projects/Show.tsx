@@ -60,7 +60,14 @@ type Project = {
         attachments?: { id: number; original_name: string | null; file_size: number | null }[];
         tasks?: { id: number; title: string; status: string; due_date: string | null; assignee?: UserRef | null }[];
     }[];
-    documents?: { id: number; original_name: string | null; file_path: string; file_type: string; created_at: string | null; uploaded_by?: { id: number; name: string } | null }[];
+    documents?: {
+        id: number;
+        original_name: string | null;
+        file_path: string;
+        file_type: string;
+        created_at: string | null;
+        uploaded_by?: { id: number; name: string } | null;
+    }[];
     updates?: { id: number; content: string; is_internal?: boolean; created_at: string | null; user?: { id: number; name: string } | null }[];
     quotations?: { id: number; quotation_number: string; status: string; total: string | number }[];
     invoices?: { id: number; invoice_number: string; status: string; total: string | number; due_date: string | null }[];
@@ -212,7 +219,11 @@ export default function Show({ project, users, statuses }: Props) {
                                         {milestone.completion_percentage}% · due {formatDate(milestone.due_date)} · {milestone.assignee?.name ?? 'Unassigned'}
                                     </span>
                                     {(milestone.attachments ?? []).map((attachment) => (
-                                        <a key={attachment.id} href={`/admin/solutions/milestones/${milestone.id}/attachments/${attachment.id}/download`} className="text-xs font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                                        <a
+                                            key={attachment.id}
+                                            href={`/admin/solutions/milestones/${milestone.id}/attachments/${attachment.id}/download`}
+                                            className="text-xs font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                                        >
                                             {attachment.original_name || 'Attachment'}
                                         </a>
                                     ))}
@@ -306,7 +317,11 @@ export default function Show({ project, users, statuses }: Props) {
                         {(project.updates ?? []).map((update) => (
                             <li key={update.id} className="border-l-2 border-teal-600/40 pl-4">
                                 <p className={`text-sm ${inkCls}`}>
-                                    {update.is_internal && <span className="mr-2 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">INTERNAL</span>}
+                                    {update.is_internal && (
+                                        <span className="mr-2 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
+                                            INTERNAL
+                                        </span>
+                                    )}
                                     {update.content}
                                 </p>
                                 <p className={`mt-0.5 text-xs font-semibold ${mutedCls}`}>
@@ -373,10 +388,21 @@ export default function Show({ project, users, statuses }: Props) {
                         <input value={edit.data.title} onChange={(e) => edit.setData('title', e.target.value)} className={inputCls} />
                     </Field>
                     <Field label="Status" error={edit.errors.status} hint="Use “Move status to” above for workflow transitions.">
-                        <Select value={edit.data.status} onChange={(v) => edit.setData('status', v)} options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))} />
+                        <Select
+                            value={edit.data.status}
+                            onChange={(v) => edit.setData('status', v)}
+                            options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))}
+                        />
                     </Field>
                     <Field label="Budget (ကျပ်)" error={edit.errors.budget}>
-                        <input type="number" min={0} step="0.01" value={edit.data.budget} onChange={(e) => edit.setData('budget', e.target.value)} className={inputCls} />
+                        <input
+                            type="number"
+                            min={0}
+                            step="0.01"
+                            value={edit.data.budget}
+                            onChange={(e) => edit.setData('budget', e.target.value)}
+                            className={inputCls}
+                        />
                     </Field>
                     <Field label="Start date" error={edit.errors.start_date}>
                         <input type="date" value={edit.data.start_date} onChange={(e) => edit.setData('start_date', e.target.value)} className={inputCls} />
@@ -385,7 +411,12 @@ export default function Show({ project, users, statuses }: Props) {
                         <input type="date" value={edit.data.due_date} onChange={(e) => edit.setData('due_date', e.target.value)} className={inputCls} />
                     </Field>
                     <Field label="Description" error={edit.errors.description} className="sm:col-span-2">
-                        <textarea rows={4} value={edit.data.description} onChange={(e) => edit.setData('description', e.target.value)} className={`${inputCls} h-auto py-2.5`} />
+                        <textarea
+                            rows={4}
+                            value={edit.data.description}
+                            onChange={(e) => edit.setData('description', e.target.value)}
+                            className={`${inputCls} h-auto py-2.5`}
+                        />
                     </Field>
                     <div className="sm:col-span-2">
                         <FormActions processing={edit.processing} submitLabel="Save changes" cancelHref="/admin/solutions/projects" />

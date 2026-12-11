@@ -15,7 +15,11 @@ export default function Create({ users }: Props) {
     });
 
     return (
-        <PageShell title="New client" description="Link an existing user account to a client company." actions={<BackLink href="/admin/solutions/clients" label="Clients" />}>
+        <PageShell
+            title="New client"
+            description="Link an existing user account to a client company."
+            actions={<BackLink href="/admin/solutions/clients" label="Clients" />}
+        >
             <FormCard>
                 <form
                     onSubmit={(e) => {
@@ -36,7 +40,12 @@ export default function Create({ users }: Props) {
                         <input value={form.data.company_name} onChange={(e) => form.setData('company_name', e.target.value)} className={inputCls} />
                     </Field>
                     <Field label="Company email" error={form.errors.company_email}>
-                        <input type="email" value={form.data.company_email} onChange={(e) => form.setData('company_email', e.target.value)} className={inputCls} />
+                        <input
+                            type="email"
+                            value={form.data.company_email}
+                            onChange={(e) => form.setData('company_email', e.target.value)}
+                            className={inputCls}
+                        />
                     </Field>
                     <Field label="Company phone" error={form.errors.company_phone}>
                         <input value={form.data.company_phone} onChange={(e) => form.setData('company_phone', e.target.value)} className={inputCls} />
@@ -55,7 +64,12 @@ export default function Create({ users }: Props) {
                         />
                     </Field>
                     <Field label="Company address" error={form.errors.company_address} className="sm:col-span-2">
-                        <textarea rows={3} value={form.data.company_address} onChange={(e) => form.setData('company_address', e.target.value)} className={`${inputCls} h-auto py-2.5`} />
+                        <textarea
+                            rows={3}
+                            value={form.data.company_address}
+                            onChange={(e) => form.setData('company_address', e.target.value)}
+                            className={`${inputCls} h-auto py-2.5`}
+                        />
                     </Field>
                     <div className="sm:col-span-2">
                         <FormActions processing={form.processing} submitLabel="Create client" cancelHref="/admin/solutions/clients" />

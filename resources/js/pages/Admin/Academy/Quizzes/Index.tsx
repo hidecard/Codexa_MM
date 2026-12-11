@@ -2,18 +2,58 @@ import { useState, type FormEvent } from 'react';
 import { Head } from '@inertiajs/react';
 import { HelpCircle, Plus } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
-import { Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, applyFilters, btnAccentCls, inkCls, inputCls, labelCls, mutedCls, type Paged } from '@/pages/Admin/Academy/_shared';
+import {
+    Chip,
+    EmptyBox,
+    LmsCard,
+    PageIntro,
+    Pager,
+    Pill,
+    applyFilters,
+    btnAccentCls,
+    inkCls,
+    inputCls,
+    labelCls,
+    mutedCls,
+    type Paged,
+} from '@/pages/Admin/Academy/_shared';
 
 // SAMPLE DATA fallback (prototype): used until Admin/Academy/QuizController is wired.
 const SAMPLE_QUESTIONS = [
-    { id: 1, course: 'HTML & CSS Foundations', q: 'CSS Grid မှာ grid-template-columns: repeat(3, 1fr) ဆိုတာ ဘာကို ဆိုလိုသလဲ?', options: ['ကော်လံ ၃ ခု အညီအမျှ', 'အတန်း ၃ ခု', 'စာမျက်နှာ ၃ ခု', 'ဖောင့် အရွယ် ၃ မျိုး'], correct: 0 },
-    { id: 2, course: 'React.js Complete Course', q: 'useEffect dependency array ချန်ထားမိရင် ဘာဖြစ်မလဲ?', options: ['တစ်ကြိမ်သာ run မည်', 'render တိုင်း run မည်', 'error တက်မည်', 'ဘာမှ မဖြစ်ပါ'], correct: 1 },
-    { id: 3, course: 'Python for Beginners', q: 'Python မှာ list comprehension ရဲ့ ရည်ရွယ်ချက်က ဘာလဲ?', options: ['List အသစ် မြန်မြန် တည်ဆောက်ရန်', 'File ဖတ်ရန်', 'Loop ရပ်ရန်', 'Error ကိုင်တွယ်ရန်'], correct: 0 },
+    {
+        id: 1,
+        course: 'HTML & CSS Foundations',
+        q: 'CSS Grid မှာ grid-template-columns: repeat(3, 1fr) ဆိုတာ ဘာကို ဆိုလိုသလဲ?',
+        options: ['ကော်လံ ၃ ခု အညီအမျှ', 'အတန်း ၃ ခု', 'စာမျက်နှာ ၃ ခု', 'ဖောင့် အရွယ် ၃ မျိုး'],
+        correct: 0,
+    },
+    {
+        id: 2,
+        course: 'React.js Complete Course',
+        q: 'useEffect dependency array ချန်ထားမိရင် ဘာဖြစ်မလဲ?',
+        options: ['တစ်ကြိမ်သာ run မည်', 'render တိုင်း run မည်', 'error တက်မည်', 'ဘာမှ မဖြစ်ပါ'],
+        correct: 1,
+    },
+    {
+        id: 3,
+        course: 'Python for Beginners',
+        q: 'Python မှာ list comprehension ရဲ့ ရည်ရွယ်ချက်က ဘာလဲ?',
+        options: ['List အသစ် မြန်မြန် တည်ဆောက်ရန်', 'File ဖတ်ရန်', 'Loop ရပ်ရန်', 'Error ကိုင်တွယ်ရန်'],
+        correct: 0,
+    },
 ];
 
 type QuestionRow = (typeof SAMPLE_QUESTIONS)[number];
 
-export default function Index({ questions, courses = [], filters }: { questions?: Paged<QuestionRow>; courses?: { id: number; title: string }[]; filters?: { course_id?: number | null } }) {
+export default function Index({
+    questions,
+    courses = [],
+    filters,
+}: {
+    questions?: Paged<QuestionRow>;
+    courses?: { id: number; title: string }[];
+    filters?: { course_id?: number | null };
+}) {
     const [tab, setTab] = useState<'quiz' | 'assignments'>('quiz');
     // Locally added questions (no backend endpoint yet) stay on top of the
     // server page; the course filter itself is server-side.
@@ -40,14 +80,13 @@ export default function Index({ questions, courses = [], filters }: { questions?
     return (
         <LmsShell title="Quiz & Assignment စီမံခန့်ခွဲမှု" nav="admin">
             <Head title="Quiz & Assignment စီမံခန့်ခွဲမှု" />
-            <PageIntro
-                eyebrow="ADMIN"
-                title="Quiz & Assignment စီမံခန့်ခွဲမှု"
-                description="Quiz မေးခွန်းများ ဖန်တီးရန်နဲ့ ကျောင်းသားတွေ တင်ထားတဲ့ assignment များကို အမှတ်ပေးရန်"
-            />
+            <PageIntro eyebrow="ADMIN" title="Quiz & Assignment စီမံခန့်ခွဲမှု" description="Quiz မေးခွန်းများ ဖန်တီးရန်နဲ့ ကျောင်းသားတွေ တင်ထားတဲ့ assignment များကို အမှတ်ပေးရန်" />
 
             {notice && (
-                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div
+                    role="status"
+                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
+                >
                     {notice}
                 </div>
             )}
@@ -63,10 +102,7 @@ export default function Index({ questions, courses = [], filters }: { questions?
 
             {tab === 'assignments' ? (
                 <div className="mt-6">
-                    <EmptyBox
-                        title="Assignment အမှတ်ပေးရန် — သီးသန့် page ရှိပါတယ်"
-                        description="Assignment စီမံခန့်ခွဲမှု page မှာ တင်သွင်းမှုတွေကို ကြည့်ပြီး အမှတ်ပေးနိုင်ပါတယ်"
-                    />
+                    <EmptyBox title="Assignment အမှတ်ပေးရန် — သီးသန့် page ရှိပါတယ်" description="Assignment စီမံခန့်ခွဲမှု page မှာ တင်သွင်းမှုတွေကို ကြည့်ပြီး အမှတ်ပေးနိုင်ပါတယ်" />
                     <div className="mt-4 text-center">
                         <a href="/admin/academy/assignments" className={btnAccentCls}>
                             Assignment စီမံရန် သွားရန်
@@ -81,7 +117,9 @@ export default function Index({ questions, courses = [], filters }: { questions?
                         </h2>
                         <form onSubmit={submit} className="mt-4 grid gap-3">
                             <div>
-                                <label htmlFor="admin-academy-quizzes-1" className={labelCls}>သင်တန်း</label>
+                                <label htmlFor="admin-academy-quizzes-1" className={labelCls}>
+                                    သင်တန်း
+                                </label>
                                 <select id="admin-academy-quizzes-1" className={inputCls} value={courseId} onChange={(e) => setCourse(e.target.value)}>
                                     <option value="all">သင်တန်း အားလုံး</option>
                                     {courses.map((c) => (
@@ -92,15 +130,38 @@ export default function Index({ questions, courses = [], filters }: { questions?
                                 </select>
                             </div>
                             <div>
-                                <label htmlFor="admin-academy-quizzes-2" className={labelCls}>မေးခွန်း</label>
-                                <input id="admin-academy-quizzes-2" className={inputCls} value={q} onChange={(e) => setQ(e.target.value)} placeholder="မေးခွန်း ရေးပါ" required />
+                                <label htmlFor="admin-academy-quizzes-2" className={labelCls}>
+                                    မေးခွန်း
+                                </label>
+                                <input
+                                    id="admin-academy-quizzes-2"
+                                    className={inputCls}
+                                    value={q}
+                                    onChange={(e) => setQ(e.target.value)}
+                                    placeholder="မေးခွန်း ရေးပါ"
+                                    required
+                                />
                             </div>
                             <div className="grid gap-3 sm:grid-cols-2">
                                 {options.map((o, i) => (
                                     <div key={i} className="flex items-center gap-2">
-                                        <input aria-label={`ရွေးချယ်မှု ${i + 1}`} className={`${inputCls} flex-1`} value={o} onChange={(e) => setOptions(options.map((x, j) => (j === i ? e.target.value : x)))} placeholder={`ရွေးချယ်မှု ${i + 1}`} required />
+                                        <input
+                                            aria-label={`ရွေးချယ်မှု ${i + 1}`}
+                                            className={`${inputCls} flex-1`}
+                                            value={o}
+                                            onChange={(e) => setOptions(options.map((x, j) => (j === i ? e.target.value : x)))}
+                                            placeholder={`ရွေးချယ်မှု ${i + 1}`}
+                                            required
+                                        />
                                         <label className={`flex flex-none cursor-pointer items-center gap-1.5 text-sm font-medium ${mutedCls}`}>
-                                            <input aria-label={`ရွေးချယ်မှု ${i + 1} ကို အဖြေမှန်အဖြစ် သတ်မှတ်ရန်`} type="radio" name="correct" checked={correct === i} onChange={() => setCorrect(i)} className="size-4 accent-teal-700" />
+                                            <input
+                                                aria-label={`ရွေးချယ်မှု ${i + 1} ကို အဖြေမှန်အဖြစ် သတ်မှတ်ရန်`}
+                                                type="radio"
+                                                name="correct"
+                                                checked={correct === i}
+                                                onChange={() => setCorrect(i)}
+                                                className="size-4 accent-teal-700"
+                                            />
                                             အဖြေမှန်
                                         </label>
                                     </div>
@@ -130,7 +191,9 @@ export default function Index({ questions, courses = [], filters }: { questions?
                                     <ul className="mt-3 space-y-1.5">
                                         {x.options.map((o, i) => (
                                             <li key={i} className="flex items-center gap-2 text-sm">
-                                                <span className={`grid size-5 flex-none place-items-center rounded-full text-[.7rem] font-extrabold ${i === x.correct ? 'bg-teal-700 text-white dark:bg-teal-400 dark:text-teal-950' : 'bg-slate-100 text-slate-600 dark:bg-[#12234a] dark:text-[#97a6c6]'}`}>
+                                                <span
+                                                    className={`grid size-5 flex-none place-items-center rounded-full text-[.7rem] font-extrabold ${i === x.correct ? 'bg-teal-700 text-white dark:bg-teal-400 dark:text-teal-950' : 'bg-slate-100 text-slate-600 dark:bg-[#12234a] dark:text-[#97a6c6]'}`}
+                                                >
                                                     {String.fromCharCode(65 + i)}
                                                 </span>
                                                 <span className={inkCls}>{o}</span>

@@ -53,11 +53,9 @@ jobs:
       - name: Install npm dependencies
         run: npm ci
 
-      # Same as Pint above: Prettier is configured (.prettierrc.json)
-      # but 201 of 225 files under resources/ predate it. Remove
-      # continue-on-error after a dedicated `npm run format` baseline.
-      - name: Prettier format check (non-blocking until baseline)
-        continue-on-error: true
+      # Prettier baseline applied (style: prettier format baseline);
+      # this check is gating. Run `npm run format` to fix failures.
+      - name: Prettier format check
         run: npm run format:check
 
       - name: TypeScript check

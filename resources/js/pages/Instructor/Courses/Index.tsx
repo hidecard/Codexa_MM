@@ -55,7 +55,9 @@ export default function Index({ courses = [] }: { courses: Course[] }) {
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
-                    <input aria-label="သင်တန်း ရှာရန်" type="search"
+                    <input
+                        aria-label="သင်တန်း ရှာရန်"
+                        type="search"
                         className={`${inputCls} pl-9`}
                         placeholder="သင်တန်း ရှာရန်…"
                         value={query}
@@ -81,10 +83,7 @@ export default function Index({ courses = [] }: { courses: Course[] }) {
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox
-                        title="သင်တန်း မရှိသေးပါ"
-                        description="သင်တန်း အသစ် ဖန်တီးပြီး သင်ရိုးကို Curriculum Builder မှာ ပြင်နိုင်ပါတယ်။"
-                    />
+                    <EmptyBox title="သင်တန်း မရှိသေးပါ" description="သင်တန်း အသစ် ဖန်တီးပြီး သင်ရိုးကို Curriculum Builder မှာ ပြင်နိုင်ပါတယ်။" />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
@@ -110,7 +109,8 @@ export default function Index({ courses = [] }: { courses: Course[] }) {
                                         {course.pricing_type === 'free' ? 'အခမဲ့ သင်တန်း' : `ဈေးနှုန်း ${formatKyat(price)}`}
                                         {revenue > 0 && (
                                             <>
-                                                {' '}· ဝင်ငွေ {formatKyat(revenue)} · ခွဲဝေငွေ{' '}
+                                                {' '}
+                                                · ဝင်ငွေ {formatKyat(revenue)} · ခွဲဝေငွေ{' '}
                                                 <span className="text-teal-700 dark:text-teal-300">{formatKyat(Math.round(revenue * 0.5))}</span>
                                             </>
                                         )}

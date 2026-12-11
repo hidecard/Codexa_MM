@@ -30,7 +30,9 @@ export default function Index({ payments, total_paid }: { payments: Paginator<Pa
                         <td className={`${cellCls} font-bold`}>{payment.invoice_number ?? <span className={mutedCls}>—</span>}</td>
                         <td className={cellCls}>{formatKyat(payment.amount)}</td>
                         <td className={cellCls}>{payment.method ?? '—'}</td>
-                        <td className={cellCls}><StatusPill value={payment.status} /></td>
+                        <td className={cellCls}>
+                            <StatusPill value={payment.status} />
+                        </td>
                         <td className={cellCls}>{payment.paid_at ? formatDate(payment.paid_at) : '—'}</td>
                     </tr>
                 )}

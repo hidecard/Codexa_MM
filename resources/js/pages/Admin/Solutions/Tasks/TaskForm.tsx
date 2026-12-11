@@ -15,17 +15,7 @@ export type TaskRow = {
     assignee?: UserRef | null;
 };
 
-export default function TaskForm({
-    task,
-    milestones,
-    users,
-    statuses,
-}: {
-    task?: TaskRow;
-    milestones: MilestoneRef[];
-    users: UserRef[];
-    statuses: string[];
-}) {
+export default function TaskForm({ task, milestones, users, statuses }: { task?: TaskRow; milestones: MilestoneRef[]; users: UserRef[]; statuses: string[] }) {
     const form = useForm({
         milestone_id: task ? String(task.milestone_id) : '',
         assigned_to: task?.assigned_to ? String(task.assigned_to) : '',
@@ -79,16 +69,32 @@ export default function TaskForm({
                 />
             </Field>
             <Field label="Status" error={form.errors.status}>
-                <Select value={form.data.status} onChange={(v) => form.setData('status', v)} options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))} />
+                <Select
+                    value={form.data.status}
+                    onChange={(v) => form.setData('status', v)}
+                    options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))}
+                />
             </Field>
             <Field label="Priority (0–5)" error={form.errors.priority}>
-                <input type="number" min={0} max={5} value={form.data.priority} onChange={(e) => form.setData('priority', Number(e.target.value))} className={inputCls} />
+                <input
+                    type="number"
+                    min={0}
+                    max={5}
+                    value={form.data.priority}
+                    onChange={(e) => form.setData('priority', Number(e.target.value))}
+                    className={inputCls}
+                />
             </Field>
             <Field label="Due date" error={form.errors.due_date}>
                 <input type="date" value={form.data.due_date} onChange={(e) => form.setData('due_date', e.target.value)} className={inputCls} />
             </Field>
             <Field label="Description" error={form.errors.description} className="sm:col-span-2">
-                <textarea rows={4} value={form.data.description} onChange={(e) => form.setData('description', e.target.value)} className={`${inputCls} h-auto py-2.5`} />
+                <textarea
+                    rows={4}
+                    value={form.data.description}
+                    onChange={(e) => form.setData('description', e.target.value)}
+                    className={`${inputCls} h-auto py-2.5`}
+                />
             </Field>
             <div className="sm:col-span-2">
                 <FormActions processing={form.processing} submitLabel={task ? 'Save task' : 'Create task'} cancelHref="/admin/solutions/tasks" />

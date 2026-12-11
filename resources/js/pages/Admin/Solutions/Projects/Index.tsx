@@ -45,11 +45,7 @@ export default function Index({ projects, clients, filters, statuses }: Props) {
     const [clientId, setClientId] = useState(String(filters.client_id ?? 'all'));
 
     const apply = () =>
-        router.get(
-            '/admin/solutions/projects',
-            { search: search || undefined, status, client_id: clientId },
-            { preserveState: true, replace: true },
-        );
+        router.get('/admin/solutions/projects', { search: search || undefined, status, client_id: clientId }, { preserveState: true, replace: true });
 
     return (
         <PageShell
@@ -58,13 +54,15 @@ export default function Index({ projects, clients, filters, statuses }: Props) {
             actions={<CreateLink href="/admin/solutions/projects/create" label="New project" />}
         >
             <FilterBar search={search} onSearchChange={setSearch} onSubmit={apply}>
-                <Select aria-label="Filter by status"
+                <Select
+                    aria-label="Filter by status"
                     value={status}
                     onChange={setStatus}
                     className="w-48"
                     options={[{ value: 'all', label: 'All statuses' }, ...statuses.map((s) => ({ value: s, label: statusLabel(s) }))]}
                 />
-                <Select aria-label="Filter by client"
+                <Select
+                    aria-label="Filter by client"
                     value={clientId}
                     onChange={setClientId}
                     className="w-52"
@@ -90,7 +88,10 @@ export default function Index({ projects, clients, filters, statuses }: Props) {
                             <td className={`${tdCls} ${mutedCls}`}>
                                 {(project.members ?? []).length === 0
                                     ? '—'
-                                    : (project.members ?? []).map((m) => m.user?.name).filter(Boolean).join(', ')}
+                                    : (project.members ?? [])
+                                          .map((m) => m.user?.name)
+                                          .filter(Boolean)
+                                          .join(', ')}
                             </td>
                             <td className={`${tdCls} ${mutedCls}`}>{formatDate(project.due_date)}</td>
                             <td className={`${tdCls} text-right font-bold`}>{money(project.budget)}</td>

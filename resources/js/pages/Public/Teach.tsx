@@ -27,17 +27,24 @@ export default function Teach({ application }: { application?: Application | nul
     const submit = (e: FormEvent) => {
         e.preventDefault();
         setProcessing(true);
-        router.post('/teach/apply', {
-            bio: about,
-            expertise: field,
-            experience,
-            portfolio_links: portfolio.trim() ? [portfolio.trim()] : [],
-        }, {
-            preserveScroll: true,
-            onSuccess: () => { setErrors({}); setSubmitted(true); },
-            onError: (errs) => setErrors(errs as Record<string, string>),
-            onFinish: () => setProcessing(false),
-        });
+        router.post(
+            '/teach/apply',
+            {
+                bio: about,
+                expertise: field,
+                experience,
+                portfolio_links: portfolio.trim() ? [portfolio.trim()] : [],
+            },
+            {
+                preserveScroll: true,
+                onSuccess: () => {
+                    setErrors({});
+                    setSubmitted(true);
+                },
+                onError: (errs) => setErrors(errs as Record<string, string>),
+                onFinish: () => setProcessing(false),
+            },
+        );
     };
 
     return (
@@ -113,11 +120,11 @@ export default function Teach({ application }: { application?: Application | nul
                 <h2 className={`flex items-center gap-2 text-lg font-extrabold ${inkCls}`}>
                     <GraduationCap className="size-5" /> ဝင်ငွေ ခန့်မှန်းရန်
                 </h2>
-                <p className={`mt-1 text-sm ${mutedCls}`}>
-                    လစဉ် ကျောင်းသား အရေအတွက်ကို ရွှေ့ကြည့်ပါ — ပျမ်းမျှ သင်တန်းဈေး 65,000 ကျပ်၊ ခွဲဝေနှုန်း 50% နဲ့ တွက်ထားပါတယ်
-                </p>
+                <p className={`mt-1 text-sm ${mutedCls}`}>လစဉ် ကျောင်းသား အရေအတွက်ကို ရွှေ့ကြည့်ပါ — ပျမ်းမျှ သင်တန်းဈေး 65,000 ကျပ်၊ ခွဲဝေနှုန်း 50% နဲ့ တွက်ထားပါတယ်</p>
                 <div className="mt-5 flex flex-wrap items-center gap-4">
-                    <label htmlFor="teach-students" className="sr-only">လစဉ် ကျောင်းသား အရေအတွက်</label>
+                    <label htmlFor="teach-students" className="sr-only">
+                        လစဉ် ကျောင်းသား အရေအတွက်
+                    </label>
                     <input
                         id="teach-students"
                         type="range"
@@ -136,82 +143,109 @@ export default function Teach({ application }: { application?: Application | nul
             </LmsCard>
 
             <div id="apply-form" className="mt-6 scroll-mt-6">
-            <LmsCard className="p-5 sm:p-6">
-                <h2 className={`text-lg font-extrabold ${inkCls}`}>လျှောက်လွှာ Form</h2>
-                {!user ? (
-                    <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900 dark:bg-amber-950/30">
-                        <p className="font-extrabold text-amber-800 dark:text-amber-200">လျှောက်လွှာ တင်ရန် အကောင့် ဝင်ထားဖို့ လိုပါတယ်</p>
-                        <p className={`mt-1 text-sm ${mutedCls}`}>အကောင့် ဝင်ပြီးမှ လျှောက်လွှာ တင်နိုင်ပါမယ်။ အကောင့် မရှိသေးရင် အခမဲ့ ဖွင့်နိုင်ပါတယ်။</p>
-                        <div className="mt-3 flex flex-wrap gap-2">
-                            <Link href="/login" className={btnAccentCls}>အကောင့် ဝင်ရန်</Link>
-                            <Link href="/register" className={btnGhostCls}>အကောင့် အသစ် ဖွင့်ရန်</Link>
-                        </div>
-                    </div>
-                ) : submitted || application?.status === 'pending' ? (
-                    <div className="mt-4 rounded-xl border border-teal-200 bg-teal-50 p-4 dark:border-teal-900 dark:bg-teal-950/30">
-                        <p className="font-extrabold text-teal-800 dark:text-teal-200">လျှောက်လွှာ တင်ပြီးပါပြီ — ကျေးဇူးတင်ပါတယ်!</p>
-                        <p className={`mt-1 text-sm ${mutedCls}`}>
-                            Admin အဖွဲ့က ၂ ရက်အတွင်း စစ်ဆေး အကြောင်းပြန်ပါမယ်။
-                            {application?.expertise ? ` လျှောက်ထားသော နယ်ပယ် — ${application.expertise}` : ''}
-                            {application?.created_at ? ` · တင်ထားသော ရက် — ${application.created_at}` : ''}
-                        </p>
-                    </div>
-                ) : application?.status === 'approved' ? (
-                    <div className="mt-4 rounded-xl border border-teal-200 bg-teal-50 p-4 dark:border-teal-900 dark:bg-teal-950/30">
-                        <p className="font-extrabold text-teal-800 dark:text-teal-200">သင့်လျှောက်လွှာ အတည်ပြုပြီးပါပြီ — Instructor ဖြစ်ပါပြီ!</p>
-                        <p className={`mt-1 text-sm ${mutedCls}`}>Instructor Dashboard ကနေ သင်တန်း တည်ဆောက်နိုင်ပါပြီ။</p>
-                        <Link href="/instructor/dashboard" className={`${btnAccentCls} mt-3 inline-flex`}>Instructor Dashboard သို့</Link>
-                    </div>
-                ) : (
-                    <form onSubmit={submit} className="mt-4 grid gap-5">
-                        {application?.status === 'rejected' && (
-                            <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 dark:border-rose-900 dark:bg-rose-950/30">
-                                <p className="font-extrabold text-rose-800 dark:text-rose-200">ယခင် လျှောက်လွှာ ပယ်ချခံခဲ့ရပါတယ် — အသစ် ပြန်တင်နိုင်ပါတယ်</p>
-                                {application.admin_note && <p className={`mt-1 text-sm ${mutedCls}`}>Admin မှတ်ချက် — {application.admin_note}</p>}
-                            </div>
-                        )}
-                        {errors.application && (
-                            <p className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300">{errors.application}</p>
-                        )}
-                        <div className="grid gap-5 sm:grid-cols-2">
-                            <Input label="အမည် အပြည့်အစုံ" value={user.name} readOnly />
-                            <Input label="Email" type="email" value={user.email} readOnly />
-                        </div>
-                        <div className="grid gap-5 sm:grid-cols-2">
-                            <div>
-                                <Input label="သင်ကြားချင်တဲ့ နယ်ပယ်" value={field} onChange={(e) => setField(e.target.value)} placeholder="ဥပမာ — Python, React, UI/UX" required />
-                                {errors.expertise && <p className="mt-1 text-xs font-semibold text-rose-600">{errors.expertise}</p>}
-                            </div>
-                            <div>
-                                <label htmlFor="teach-experience" className={labelCls}>အတွေ့အကြုံ</label>
-                                <select id="teach-experience" className={inputCls} value={experience} onChange={(e) => setExperience(e.target.value)}>
-                                    <option>အတွေ့အကြုံ 1–2 နှစ်</option>
-                                    <option>အတွေ့အကြုံ 3–4 နှစ်</option>
-                                    <option>အတွေ့အကြုံ 5 နှစ်</option>
-                                    <option>အတွေ့အကြုံ 6–8 နှစ်</option>
-                                    <option>အတွေ့အကြုံ 9 နှစ်အထက်</option>
-                                </select>
+                <LmsCard className="p-5 sm:p-6">
+                    <h2 className={`text-lg font-extrabold ${inkCls}`}>လျှောက်လွှာ Form</h2>
+                    {!user ? (
+                        <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900 dark:bg-amber-950/30">
+                            <p className="font-extrabold text-amber-800 dark:text-amber-200">လျှောက်လွှာ တင်ရန် အကောင့် ဝင်ထားဖို့ လိုပါတယ်</p>
+                            <p className={`mt-1 text-sm ${mutedCls}`}>အကောင့် ဝင်ပြီးမှ လျှောက်လွှာ တင်နိုင်ပါမယ်။ အကောင့် မရှိသေးရင် အခမဲ့ ဖွင့်နိုင်ပါတယ်။</p>
+                            <div className="mt-3 flex flex-wrap gap-2">
+                                <Link href="/login" className={btnAccentCls}>
+                                    အကောင့် ဝင်ရန်
+                                </Link>
+                                <Link href="/register" className={btnGhostCls}>
+                                    အကောင့် အသစ် ဖွင့်ရန်
+                                </Link>
                             </div>
                         </div>
-                        <div>
-                            <label htmlFor="teach-about" className={labelCls}>သင်ကြားချင်တဲ့ သင်တန်း အကြောင်း</label>
-                            <Textarea id="teach-about" rows={4} value={about} onChange={(e) => setAbout(e.target.value)} placeholder="သင်ကြားချင်တဲ့ သင်တန်း အကြောင်း အကျဉ်းချုပ် ရေးပါ" />
-                        </div>
-                        <div>
-                            <Input label="Portfolio / Website လင့် (မဖြစ်မနေ မဟုတ်)" value={portfolio} onChange={(e) => setPortfolio(e.target.value)} placeholder="https://…" />
-                            {errors.portfolio_links && <p className="mt-1 text-xs font-semibold text-rose-600">{errors.portfolio_links}</p>}
-                        </div>
-                        <div>
-                            <button type="submit" className={btnAccentCls} disabled={processing}>
-                                {processing ? 'တင်နေပါသည်…' : 'လျှောက်လွှာ တင်ရန်'}
-                            </button>
-                            <p className={`mt-2 text-[.8rem] ${mutedCls}`}>
-                                တင်လိုက်တဲ့ လျှောက်လွှာက Admin ဘက် "ဆရာ စီမံရန်" page ရဲ့ လျှောက်လွှာ စာရင်းထဲ ချက်ချင်း ရောက်သွားပါမယ်။
+                    ) : submitted || application?.status === 'pending' ? (
+                        <div className="mt-4 rounded-xl border border-teal-200 bg-teal-50 p-4 dark:border-teal-900 dark:bg-teal-950/30">
+                            <p className="font-extrabold text-teal-800 dark:text-teal-200">လျှောက်လွှာ တင်ပြီးပါပြီ — ကျေးဇူးတင်ပါတယ်!</p>
+                            <p className={`mt-1 text-sm ${mutedCls}`}>
+                                Admin အဖွဲ့က ၂ ရက်အတွင်း စစ်ဆေး အကြောင်းပြန်ပါမယ်။
+                                {application?.expertise ? ` လျှောက်ထားသော နယ်ပယ် — ${application.expertise}` : ''}
+                                {application?.created_at ? ` · တင်ထားသော ရက် — ${application.created_at}` : ''}
                             </p>
                         </div>
-                    </form>
-                )}
-            </LmsCard>
+                    ) : application?.status === 'approved' ? (
+                        <div className="mt-4 rounded-xl border border-teal-200 bg-teal-50 p-4 dark:border-teal-900 dark:bg-teal-950/30">
+                            <p className="font-extrabold text-teal-800 dark:text-teal-200">သင့်လျှောက်လွှာ အတည်ပြုပြီးပါပြီ — Instructor ဖြစ်ပါပြီ!</p>
+                            <p className={`mt-1 text-sm ${mutedCls}`}>Instructor Dashboard ကနေ သင်တန်း တည်ဆောက်နိုင်ပါပြီ။</p>
+                            <Link href="/instructor/dashboard" className={`${btnAccentCls} mt-3 inline-flex`}>
+                                Instructor Dashboard သို့
+                            </Link>
+                        </div>
+                    ) : (
+                        <form onSubmit={submit} className="mt-4 grid gap-5">
+                            {application?.status === 'rejected' && (
+                                <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 dark:border-rose-900 dark:bg-rose-950/30">
+                                    <p className="font-extrabold text-rose-800 dark:text-rose-200">ယခင် လျှောက်လွှာ ပယ်ချခံခဲ့ရပါတယ် — အသစ် ပြန်တင်နိုင်ပါတယ်</p>
+                                    {application.admin_note && <p className={`mt-1 text-sm ${mutedCls}`}>Admin မှတ်ချက် — {application.admin_note}</p>}
+                                </div>
+                            )}
+                            {errors.application && (
+                                <p className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300">
+                                    {errors.application}
+                                </p>
+                            )}
+                            <div className="grid gap-5 sm:grid-cols-2">
+                                <Input label="အမည် အပြည့်အစုံ" value={user.name} readOnly />
+                                <Input label="Email" type="email" value={user.email} readOnly />
+                            </div>
+                            <div className="grid gap-5 sm:grid-cols-2">
+                                <div>
+                                    <Input
+                                        label="သင်ကြားချင်တဲ့ နယ်ပယ်"
+                                        value={field}
+                                        onChange={(e) => setField(e.target.value)}
+                                        placeholder="ဥပမာ — Python, React, UI/UX"
+                                        required
+                                    />
+                                    {errors.expertise && <p className="mt-1 text-xs font-semibold text-rose-600">{errors.expertise}</p>}
+                                </div>
+                                <div>
+                                    <label htmlFor="teach-experience" className={labelCls}>
+                                        အတွေ့အကြုံ
+                                    </label>
+                                    <select id="teach-experience" className={inputCls} value={experience} onChange={(e) => setExperience(e.target.value)}>
+                                        <option>အတွေ့အကြုံ 1–2 နှစ်</option>
+                                        <option>အတွေ့အကြုံ 3–4 နှစ်</option>
+                                        <option>အတွေ့အကြုံ 5 နှစ်</option>
+                                        <option>အတွေ့အကြုံ 6–8 နှစ်</option>
+                                        <option>အတွေ့အကြုံ 9 နှစ်အထက်</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label htmlFor="teach-about" className={labelCls}>
+                                    သင်ကြားချင်တဲ့ သင်တန်း အကြောင်း
+                                </label>
+                                <Textarea
+                                    id="teach-about"
+                                    rows={4}
+                                    value={about}
+                                    onChange={(e) => setAbout(e.target.value)}
+                                    placeholder="သင်ကြားချင်တဲ့ သင်တန်း အကြောင်း အကျဉ်းချုပ် ရေးပါ"
+                                />
+                            </div>
+                            <div>
+                                <Input
+                                    label="Portfolio / Website လင့် (မဖြစ်မနေ မဟုတ်)"
+                                    value={portfolio}
+                                    onChange={(e) => setPortfolio(e.target.value)}
+                                    placeholder="https://…"
+                                />
+                                {errors.portfolio_links && <p className="mt-1 text-xs font-semibold text-rose-600">{errors.portfolio_links}</p>}
+                            </div>
+                            <div>
+                                <button type="submit" className={btnAccentCls} disabled={processing}>
+                                    {processing ? 'တင်နေပါသည်…' : 'လျှောက်လွှာ တင်ရန်'}
+                                </button>
+                                <p className={`mt-2 text-[.8rem] ${mutedCls}`}>တင်လိုက်တဲ့ လျှောက်လွှာက Admin ဘက် "ဆရာ စီမံရန်" page ရဲ့ လျှောက်လွှာ စာရင်းထဲ ချက်ချင်း ရောက်သွားပါမယ်။</p>
+                            </div>
+                        </form>
+                    )}
+                </LmsCard>
             </div>
         </PublicLayout>
     );

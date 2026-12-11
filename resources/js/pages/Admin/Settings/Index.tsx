@@ -152,7 +152,13 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
                 title="Platform Settings"
                 description="Platform ရဲ့ အထွေထွေ ချိန်ညှိမှု၊ ငွေပေးချေမှု gateway နဲ့ email template များ စီမံရန်"
                 actions={
-                    <button type="button" className={btnGhostCls} onClick={() => { window.location.href = '/admin/settings/export'; }}>
+                    <button
+                        type="button"
+                        className={btnGhostCls}
+                        onClick={() => {
+                            window.location.href = '/admin/settings/export';
+                        }}
+                    >
                         <Download className="size-4" /> Settings Backup ဒေါင်းလုဒ်ရန်
                     </button>
                 }
@@ -178,8 +184,21 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
                             <Input label="Platform အမည်" value={platformName} onChange={(e) => setPlatformName(e.target.value)} />
                             <Input label="Support အီးမေးလ်" type="email" value={supportEmail} onChange={(e) => setSupportEmail(e.target.value)} />
                             <div className="grid grid-cols-2 gap-4">
-                                <Input label="ဆရာ ဝင်ငွေ ခွဲဝေနှုန်း (%)" type="number" min={0} max={100} value={sharePct} onChange={(e) => setSharePct(Number(e.target.value))} />
-                                <Input label="Refund သတ်မှတ်ရက် (ရက်)" type="number" min={0} value={refundDays} onChange={(e) => setRefundDays(Number(e.target.value))} />
+                                <Input
+                                    label="ဆရာ ဝင်ငွေ ခွဲဝေနှုန်း (%)"
+                                    type="number"
+                                    min={0}
+                                    max={100}
+                                    value={sharePct}
+                                    onChange={(e) => setSharePct(Number(e.target.value))}
+                                />
+                                <Input
+                                    label="Refund သတ်မှတ်ရက် (ရက်)"
+                                    type="number"
+                                    min={0}
+                                    value={refundDays}
+                                    onChange={(e) => setRefundDays(Number(e.target.value))}
+                                />
                             </div>
                             <div>
                                 <button type="submit" className={btnAccentCls}>
@@ -221,8 +240,15 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
                         <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>Email Template များ</h2>
                         <div className="mt-4 grid gap-4">
                             <div>
-                                <label htmlFor="admin-settings-1" className={labelCls}>Template ရွေးရန်</label>
-                                <select id="admin-settings-1" className={inputCls} value={template} onChange={(e) => pickTemplate(e.target.value as TemplateKey)}>
+                                <label htmlFor="admin-settings-1" className={labelCls}>
+                                    Template ရွေးရန်
+                                </label>
+                                <select
+                                    id="admin-settings-1"
+                                    className={inputCls}
+                                    value={template}
+                                    onChange={(e) => pickTemplate(e.target.value as TemplateKey)}
+                                >
                                     <option value="welcome">ကြိုဆို အီးမေးလ် (Welcome)</option>
                                     <option value="payment">ပေးချေမှု အောင်မြင် (Payment Success)</option>
                                     <option value="certificate">လက်မှတ် ရရှိ (Certificate Issued)</option>
@@ -231,7 +257,9 @@ export default function Index({ settings, emailTemplates }: SettingsProps) {
                             </div>
                             <Input label="ခေါင်းစဉ် (Subject)" value={subject} onChange={(e) => setSubject(e.target.value)} />
                             <div>
-                                <label htmlFor="admin-settings-2" className={labelCls}>အကြောင်းအရာ</label>
+                                <label htmlFor="admin-settings-2" className={labelCls}>
+                                    အကြောင်းအရာ
+                                </label>
                                 <Textarea id="admin-settings-2" rows={6} value={body} onChange={(e) => setBody(e.target.value)} />
                                 <p className={`mt-1.5 text-[.78rem] ${mutedCls}`}>{'{{name}}, {{course}}, {{amount}}'} စတဲ့ placeholder တွေ သုံးနိုင်ပါတယ်</p>
                             </div>

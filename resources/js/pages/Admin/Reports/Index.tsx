@@ -49,9 +49,27 @@ export default function Index({ stats, monthlyRevenue, monthlyEnrollments, categ
             />
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
-                <StatCard label="စုစုပေါင်း ဝင်ငွေ (6 လ)" value={formatKyat(stats.totalRevenue)} sub={changeLabel(stats.revenueChange)} icon={TrendingUp} tone="teal" />
-                <StatCard label="စာရင်းသွင်းမှု အသစ် (6 လ)" value={formatNumber(stats.totalEnrollments)} sub={changeLabel(stats.enrollChange)} icon={Users} tone="blue" />
-                <StatCard label="တက်ကြွသော ကျောင်းသား" value={`${formatNumber(stats.activeStudents)} / ${formatNumber(stats.totalStudents)}`} sub={stats.totalStudents > 0 ? `${Math.round((stats.activeStudents / stats.totalStudents) * 100)}% active` : 'ကျောင်းသား မရှိသေးပါ'} icon={Users} tone="purple" />
+                <StatCard
+                    label="စုစုပေါင်း ဝင်ငွေ (6 လ)"
+                    value={formatKyat(stats.totalRevenue)}
+                    sub={changeLabel(stats.revenueChange)}
+                    icon={TrendingUp}
+                    tone="teal"
+                />
+                <StatCard
+                    label="စာရင်းသွင်းမှု အသစ် (6 လ)"
+                    value={formatNumber(stats.totalEnrollments)}
+                    sub={changeLabel(stats.enrollChange)}
+                    icon={Users}
+                    tone="blue"
+                />
+                <StatCard
+                    label="တက်ကြွသော ကျောင်းသား"
+                    value={`${formatNumber(stats.activeStudents)} / ${formatNumber(stats.totalStudents)}`}
+                    sub={stats.totalStudents > 0 ? `${Math.round((stats.activeStudents / stats.totalStudents) * 100)}% active` : 'ကျောင်းသား မရှိသေးပါ'}
+                    icon={Users}
+                    tone="purple"
+                />
                 <StatCard label="ပျမ်းမျှ ပြီးစီးနှုန်း" value={`${stats.avgCompletion}%`} sub="သင်ခန်းစာ ပြီးစီးမှုအပေါ် တွက်ချက်ထားသည်" icon={BookOpen} tone="amber" />
             </div>
 
@@ -116,11 +134,16 @@ export default function Index({ stats, monthlyRevenue, monthlyEnrollments, categ
                     ) : (
                         <div>
                             {topCourses.map((c, i) => (
-                                <div key={c.id} className="flex flex-wrap items-center gap-3 border-b border-slate-100 py-3 last:border-0 dark:border-[#18264a]">
+                                <div
+                                    key={c.id}
+                                    className="flex flex-wrap items-center gap-3 border-b border-slate-100 py-3 last:border-0 dark:border-[#18264a]"
+                                >
                                     <span className={`w-6 flex-none text-center text-sm font-extrabold ${mutedCls}`}>{i + 1}</span>
                                     <div className="min-w-0 flex-1">
                                         <p className={`truncate text-[.9rem] font-bold ${inkCls}`}>{c.title}</p>
-                                        <p className={`mt-0.5 text-[.76rem] ${mutedCls}`}>ကျောင်းသား {formatNumber(c.students)} ဦး · Rating {c.rating}</p>
+                                        <p className={`mt-0.5 text-[.76rem] ${mutedCls}`}>
+                                            ကျောင်းသား {formatNumber(c.students)} ဦး · Rating {c.rating}
+                                        </p>
                                     </div>
                                     <span className={`text-[.9rem] font-extrabold ${inkCls}`}>{formatKyat(c.revenue)}</span>
                                 </div>
@@ -137,14 +160,15 @@ export default function Index({ stats, monthlyRevenue, monthlyEnrollments, categ
                                     <span className={mutedCls}>{formatNumber(f.value)}</span>
                                 </div>
                                 <div aria-hidden="true" className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-[#12234a]">
-                                    <div className="h-full rounded-full bg-teal-600 dark:bg-teal-400" style={{ width: `${Math.round((f.value / maxFunnel) * 100)}%` }} />
+                                    <div
+                                        className="h-full rounded-full bg-teal-600 dark:bg-teal-400"
+                                        style={{ width: `${Math.round((f.value / maxFunnel) * 100)}%` }}
+                                    />
                                 </div>
                             </div>
                         ))}
                     </div>
-                    <p className={`mt-4 text-[.8rem] ${mutedCls}`}>
-                        သင်တန်း ပြီးစီးမှုနှုန်း — စာရင်းသွင်းသူမှ ပြီးဆုံးသူအထိ {completionRate.toFixed(1)}%
-                    </p>
+                    <p className={`mt-4 text-[.8rem] ${mutedCls}`}>သင်တန်း ပြီးစီးမှုနှုန်း — စာရင်းသွင်းသူမှ ပြီးဆုံးသူအထိ {completionRate.toFixed(1)}%</p>
                 </SectionCard>
             </div>
         </LmsShell>

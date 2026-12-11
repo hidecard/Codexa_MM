@@ -3,7 +3,10 @@ import AuthLayout from '../../layouts/AuthLayout';
 
 export default function Maintenance() {
     return (
-        <AuthLayout title="We'll be right back" description="Codexa MM is under maintenance right now. We're working to get things back up as soon as possible.">
+        <AuthLayout
+            title="We'll be right back"
+            description="Codexa MM is under maintenance right now. We're working to get things back up as soon as possible."
+        >
             <Head title="Under Maintenance" />
             <p className="text-sm leading-6 text-slate-400">
                 Please try again in a little while. If you were in the middle of a lesson, your progress is saved.

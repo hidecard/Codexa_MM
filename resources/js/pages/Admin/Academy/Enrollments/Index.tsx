@@ -3,18 +3,112 @@ import { Head } from '@inertiajs/react';
 import { Search, UserCheck } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatDate, formatKyat, formatNumber } from '@/lib/format';
-import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, inkCls, inputCls, mutedCls, type Paged, applyFilters, useDebouncedSearch } from '@/pages/Admin/Academy/_shared';
+import {
+    Avatar,
+    Chip,
+    EmptyBox,
+    LmsCard,
+    PageIntro,
+    Pager,
+    Pill,
+    inkCls,
+    inputCls,
+    mutedCls,
+    type Paged,
+    applyFilters,
+    useDebouncedSearch,
+} from '@/pages/Admin/Academy/_shared';
 
 // SAMPLE DATA fallback (prototype style): used until Admin/Academy/EnrollmentController is wired.
 const SAMPLE_ENROLLMENTS = [
-    { id: 1, student: 'May Thandar', init: 'MT', col: '#ec4899', course: 'React.js Complete Course', status: 'active', price: 95000, enrolled_at: '2026-11-20', completed_at: null },
-    { id: 2, student: 'Kaung Htet', init: 'KH', col: '#0ea892', course: 'HTML & CSS Foundations', status: 'active', price: 45000, enrolled_at: '2026-11-18', completed_at: null },
-    { id: 3, student: 'Thiri Nanda', init: 'TN', col: '#6366f1', course: 'Python for Beginners', status: 'completed', price: 50000, enrolled_at: '2026-10-05', completed_at: '2026-11-15' },
-    { id: 4, student: 'Zaw Lin Htet', init: 'ZL', col: '#f59e0b', course: 'JavaScript Deep Dive', status: 'active', price: 75000, enrolled_at: '2026-11-12', completed_at: null },
-    { id: 5, student: 'Su Myat Noe', init: 'SM', col: '#22c55e', course: 'UI/UX Design with Figma', status: 'completed', price: 40000, enrolled_at: '2026-09-20', completed_at: '2026-11-10' },
-    { id: 6, student: 'Aung Khant Min', init: 'AK', col: '#38bdf8', course: 'PHP & Laravel Framework', status: 'active', price: 85000, enrolled_at: '2026-11-21', completed_at: null },
-    { id: 7, student: 'Ei Mon Kyaw', init: 'EM', col: '#f43f5e', course: 'Flutter Mobile Development', status: 'cancelled', price: 90000, enrolled_at: '2026-10-28', completed_at: null },
-    { id: 8, student: 'Phyo Min Khant', init: 'PM', col: '#eab308', course: 'Git, GitHub & Team Workflow', status: 'active', price: 25000, enrolled_at: '2026-11-19', completed_at: null },
+    {
+        id: 1,
+        student: 'May Thandar',
+        init: 'MT',
+        col: '#ec4899',
+        course: 'React.js Complete Course',
+        status: 'active',
+        price: 95000,
+        enrolled_at: '2026-11-20',
+        completed_at: null,
+    },
+    {
+        id: 2,
+        student: 'Kaung Htet',
+        init: 'KH',
+        col: '#0ea892',
+        course: 'HTML & CSS Foundations',
+        status: 'active',
+        price: 45000,
+        enrolled_at: '2026-11-18',
+        completed_at: null,
+    },
+    {
+        id: 3,
+        student: 'Thiri Nanda',
+        init: 'TN',
+        col: '#6366f1',
+        course: 'Python for Beginners',
+        status: 'completed',
+        price: 50000,
+        enrolled_at: '2026-10-05',
+        completed_at: '2026-11-15',
+    },
+    {
+        id: 4,
+        student: 'Zaw Lin Htet',
+        init: 'ZL',
+        col: '#f59e0b',
+        course: 'JavaScript Deep Dive',
+        status: 'active',
+        price: 75000,
+        enrolled_at: '2026-11-12',
+        completed_at: null,
+    },
+    {
+        id: 5,
+        student: 'Su Myat Noe',
+        init: 'SM',
+        col: '#22c55e',
+        course: 'UI/UX Design with Figma',
+        status: 'completed',
+        price: 40000,
+        enrolled_at: '2026-09-20',
+        completed_at: '2026-11-10',
+    },
+    {
+        id: 6,
+        student: 'Aung Khant Min',
+        init: 'AK',
+        col: '#38bdf8',
+        course: 'PHP & Laravel Framework',
+        status: 'active',
+        price: 85000,
+        enrolled_at: '2026-11-21',
+        completed_at: null,
+    },
+    {
+        id: 7,
+        student: 'Ei Mon Kyaw',
+        init: 'EM',
+        col: '#f43f5e',
+        course: 'Flutter Mobile Development',
+        status: 'cancelled',
+        price: 90000,
+        enrolled_at: '2026-10-28',
+        completed_at: null,
+    },
+    {
+        id: 8,
+        student: 'Phyo Min Khant',
+        init: 'PM',
+        col: '#eab308',
+        course: 'Git, GitHub & Team Workflow',
+        status: 'active',
+        price: 25000,
+        enrolled_at: '2026-11-19',
+        completed_at: null,
+    },
 ];
 
 type EnrollmentRow = (typeof SAMPLE_ENROLLMENTS)[number];
@@ -37,16 +131,19 @@ export default function Index({ enrollments, filters }: { enrollments?: Paged<En
     return (
         <LmsShell title="စာရင်းသွင်းမှုများ" nav="admin">
             <Head title="စာရင်းသွင်းမှုများ" />
-            <PageIntro
-                eyebrow="ADMIN"
-                title="စာရင်းသွင်းမှုများ"
-                description="ကျောင်းသားတွေရဲ့ သင်တန်း စာရင်းသွင်းမှု အားလုံး — အခြေအနေ၊ ပေးချေငွေနဲ့ ပြီးဆုံးရက် ကြည့်ရှုရန်"
-            />
+            <PageIntro eyebrow="ADMIN" title="စာရင်းသွင်းမှုများ" description="ကျောင်းသားတွေရဲ့ သင်တန်း စာရင်းသွင်းမှု အားလုံး — အခြေအနေ၊ ပေးချေငွေနဲ့ ပြီးဆုံးရက် ကြည့်ရှုရန်" />
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
-                    <input aria-label="ကျောင်းသား / သင်တန်း ရှာရန်" type="search" className={`${inputCls} pl-9`} placeholder="ကျောင်းသား / သင်တန်း ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
+                    <input
+                        aria-label="ကျောင်းသား / သင်တန်း ရှာရန်"
+                        type="search"
+                        className={`${inputCls} pl-9`}
+                        placeholder="ကျောင်းသား / သင်တန်း ရှာရန်…"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                    />
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Chip active={tab === 'all'} onClick={() => setTab('all')}>

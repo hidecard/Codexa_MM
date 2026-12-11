@@ -20,7 +20,17 @@ type StudentRow = {
 
 type CourseOption = { id: number; title: string };
 
-export default function Index({ students, courses, filters, avgProgress = 0 }: { students: Paged<StudentRow>; courses: CourseOption[]; filters?: { course_id?: number | null }; avgProgress?: number }) {
+export default function Index({
+    students,
+    courses,
+    filters,
+    avgProgress = 0,
+}: {
+    students: Paged<StudentRow>;
+    courses: CourseOption[];
+    filters?: { course_id?: number | null };
+    avgProgress?: number;
+}) {
     const filter: number | 'all' = filters?.course_id ?? 'all';
     const setFilter = (f: number | 'all') => applyFilters('/instructor/students', { course_id: f === 'all' ? undefined : f });
     const courseOptions: CourseOption[] = courses;

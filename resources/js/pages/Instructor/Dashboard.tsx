@@ -69,13 +69,7 @@ export default function Dashboard({ stats, monthlyShare, recentReviews, unanswer
                     icon={Users}
                     tone="blue"
                 />
-                <StatCard
-                    label="ခွဲဝေငွေ စုစုပေါင်း (50%)"
-                    value={formatKyat(stats.shareTotal)}
-                    sub="အတည်ပြုပြီး ရောင်းရငွေအပေါ် တွက်ချက်ထားသည်"
-                    icon={Wallet}
-                    tone="teal"
-                />
+                <StatCard label="ခွဲဝေငွေ စုစုပေါင်း (50%)" value={formatKyat(stats.shareTotal)} sub="အတည်ပြုပြီး ရောင်းရငွေအပေါ် တွက်ချက်ထားသည်" icon={Wallet} tone="teal" />
                 <StatCard
                     label={`ပျမ်းမျှ Rating · Review ${formatNumber(stats.reviewsTotal)} ခု`}
                     value={stats.avgRating.toFixed(1)}

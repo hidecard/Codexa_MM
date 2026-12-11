@@ -29,8 +29,7 @@ export default function Index({ tasks, filters, statuses }: Props) {
     const [search, setSearch] = useState(filters.search ?? '');
     const [status, setStatus] = useState(filters.status ?? 'all');
 
-    const apply = () =>
-        router.get('/admin/solutions/tasks', { search: search || undefined, status }, { preserveState: true, replace: true });
+    const apply = () => router.get('/admin/solutions/tasks', { search: search || undefined, status }, { preserveState: true, replace: true });
 
     return (
         <PageShell
@@ -40,7 +39,8 @@ export default function Index({ tasks, filters, statuses }: Props) {
             actions={<CreateLink href="/admin/solutions/tasks/create" label="New task" />}
         >
             <FilterBar search={search} onSearchChange={setSearch} onSubmit={apply}>
-                <Select aria-label="Filter by status"
+                <Select
+                    aria-label="Filter by status"
                     value={status}
                     onChange={setStatus}
                     className="w-44"

@@ -1,5 +1,19 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { ArrowLeft, Award, BookOpen, CheckCircle2, ChevronDown, Clock3, Flag, GraduationCap, Infinity as InfinityIcon, Play, ShoppingCart, Star, Users } from 'lucide-react';
+import {
+    ArrowLeft,
+    Award,
+    BookOpen,
+    CheckCircle2,
+    ChevronDown,
+    Clock3,
+    Flag,
+    GraduationCap,
+    Infinity as InfinityIcon,
+    Play,
+    ShoppingCart,
+    Star,
+    Users,
+} from 'lucide-react';
 import { useState } from 'react';
 import { PublicLayout } from '@/components/shared/public-layout';
 import { formatKyat } from '@/lib/format';
@@ -59,16 +73,23 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
 
     const submitReport = (reviewId: number) => {
         if (!reportReason.trim()) return;
-        router.post(`/student/reviews/${reviewId}/report`, { reason: reportReason.trim() }, {
-            preserveScroll: true,
-            onSuccess: () => { setReportingId(null); setReportReason(''); setReportNotice('Report တင်ပြီးပါပြီ — Admin အဖွဲ့က စစ်ဆေးပါမယ်'); },
-        });
+        router.post(
+            `/student/reviews/${reviewId}/report`,
+            { reason: reportReason.trim() },
+            {
+                preserveScroll: true,
+                onSuccess: () => {
+                    setReportingId(null);
+                    setReportReason('');
+                    setReportNotice('Report တင်ပြီးပါပြီ — Admin အဖွဲ့က စစ်ဆေးပါမယ်');
+                },
+            },
+        );
     };
 
     const price = course.sale_price ?? course.price;
     const hasDiscount = course.sale_price != null && Number(course.sale_price) < Number(course.price);
-    const pricingLabel =
-        course.pricing_type === 'free' ? 'အခမဲ့ သင်တန်း' : course.pricing_type === 'package' ? 'Package မှာ ပါဝင်ပါတယ်' : 'တစ်ခါဝယ် · အမြဲတမ်း ကြည့်နိုင်ပါတယ်';
+    const pricingLabel = course.pricing_type === 'free' ? 'အခမဲ့ သင်တန်း' : course.pricing_type === 'package' ? 'Package မှာ ပါဝင်ပါတယ်' : 'တစ်ခါဝယ် · အမြဲတမ်း ကြည့်နိုင်ပါတယ်';
     const instructorNames = Array.from(
         new Set([course.instructor?.name, ...(course.instructors ?? []).map((i) => i.name)].filter((n): n is string => Boolean(n))),
     );
@@ -78,8 +99,7 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
 
     const totalLessons = course.modules.reduce((s, m) => s + (m.lessons?.length ?? 0), 0);
     const totalMinutes = course.modules.reduce((s, m) => s + (m.lessons ?? []).reduce((ls, l) => ls + (l.duration ?? 0), 0), 0);
-    const avgRating =
-        course.reviews && course.reviews.length > 0 ? course.reviews.reduce((s, r) => s + r.rating, 0) / course.reviews.length : null;
+    const avgRating = course.reviews && course.reviews.length > 0 ? course.reviews.reduce((s, r) => s + r.rating, 0) / course.reviews.length : null;
 
     const enroll = () => router.post(`/student/courses/${course.slug}/enroll`);
 
@@ -115,7 +135,8 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                 <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur">{course.level}</span>
                                 {avgRating != null && (
                                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur">
-                                        <Star className="size-3.5 fill-amber-400 text-amber-400" /> {avgRating.toFixed(1)} · သုံးသပ်ချက် {course.reviews?.length ?? 0} ခု
+                                        <Star className="size-3.5 fill-amber-400 text-amber-400" /> {avgRating.toFixed(1)} · သုံးသပ်ချက်{' '}
+                                        {course.reviews?.length ?? 0} ခု
                                     </span>
                                 )}
                             </div>
@@ -186,7 +207,8 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                     <div key={module.id} className="overflow-hidden rounded-xl ring-1 ring-[#e7ecf5] dark:ring-[#18264a]">
                                         <button
                                             type="button"
-                                            aria-expanded={openModule === module.id} onClick={() => setOpenModule(openModule === module.id ? null : module.id)}
+                                            aria-expanded={openModule === module.id}
+                                            onClick={() => setOpenModule(openModule === module.id ? null : module.id)}
                                             className="flex w-full items-center gap-3 bg-[#eef3fb] px-4 py-3.5 text-left dark:bg-[#12234a]"
                                         >
                                             <span className="grid size-8 flex-none place-items-center rounded-lg bg-teal-600 text-sm font-extrabold text-white">
@@ -194,9 +216,13 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                             </span>
                                             <span className="min-w-0 flex-1">
                                                 <span className="block truncate font-bold">{module.title}</span>
-                                                <span className="block text-xs text-[#5a6a8a] dark:text-[#97a6c6]">သင်ခန်းစာ {module.lessons?.length ?? 0} ခု</span>
+                                                <span className="block text-xs text-[#5a6a8a] dark:text-[#97a6c6]">
+                                                    သင်ခန်းစာ {module.lessons?.length ?? 0} ခု
+                                                </span>
                                             </span>
-                                            <ChevronDown className={`size-4 flex-none text-[#5a6a8a] transition-transform dark:text-[#8494b3] ${openModule === module.id ? 'rotate-180' : ''}`} />
+                                            <ChevronDown
+                                                className={`size-4 flex-none text-[#5a6a8a] transition-transform dark:text-[#8494b3] ${openModule === module.id ? 'rotate-180' : ''}`}
+                                            />
                                         </button>
                                         {openModule === module.id && (
                                             <div className="divide-y divide-[#e7ecf5] dark:divide-[#18264a]">
@@ -211,7 +237,9 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                                         </span>
                                                         <span className="flex-none text-xs font-semibold text-[#5a6a8a] dark:text-[#8494b3]">
                                                             {lesson.is_free ? (
-                                                                <span className="rounded-full bg-teal-500/10 px-2 py-0.5 font-bold text-teal-700 dark:text-teal-300">အခမဲ့ ကြည့်ရန်</span>
+                                                                <span className="rounded-full bg-teal-500/10 px-2 py-0.5 font-bold text-teal-700 dark:text-teal-300">
+                                                                    အခမဲ့ ကြည့်ရန်
+                                                                </span>
                                                             ) : (
                                                                 `${lesson.duration} မိနစ်`
                                                             )}
@@ -237,7 +265,10 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                         <section className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52] sm:p-7">
                             <h2 className="text-xl font-extrabold">သင်ကြားပေးမည့် ဆရာ</h2>
                             <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start">
-                                <span className="grid size-16 flex-none place-items-center rounded-2xl text-base font-extrabold text-white" style={{ background: info.grad }}>
+                                <span
+                                    className="grid size-16 flex-none place-items-center rounded-2xl text-base font-extrabold text-white"
+                                    style={{ background: info.grad }}
+                                >
                                     {initials(mainInstructor)}
                                 </span>
                                 <div className="min-w-0 flex-1">
@@ -284,7 +315,10 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                     <blockquote key={review.id} className="rounded-2xl bg-[#eef3fb] p-4 dark:bg-[#12234a]">
                                         <p className="flex items-center gap-1 font-bold text-amber-500" aria-label={`${review.rating} out of 5 stars`}>
                                             {Array.from({ length: 5 }).map((_, i) => (
-                                                <Star key={i} className={`size-4 ${i < review.rating ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-600'}`} />
+                                                <Star
+                                                    key={i}
+                                                    className={`size-4 ${i < review.rating ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-600'}`}
+                                                />
                                             ))}
                                         </p>
                                         {review.comment && <p className="mt-2 leading-7 text-[#5a6a8a] dark:text-[#97a6c6]">“{review.comment}”</p>}
@@ -293,14 +327,23 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                                 {review.student?.name ?? 'Codexa ကျောင်းသား'}
                                             </cite>
                                             {!isGuest && (
-                                                <button type="button" onClick={() => { setReportingId(reportingId === review.id ? null : review.id); setReportReason(''); }} className="inline-flex items-center gap-1 text-xs font-bold text-[#5a6a8a] hover:text-rose-600 dark:text-[#8494b3]">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setReportingId(reportingId === review.id ? null : review.id);
+                                                        setReportReason('');
+                                                    }}
+                                                    className="inline-flex items-center gap-1 text-xs font-bold text-[#5a6a8a] hover:text-rose-600 dark:text-[#8494b3]"
+                                                >
                                                     <Flag className="size-3.5" aria-hidden="true" /> Report
                                                 </button>
                                             )}
                                         </div>
                                         {reportingId === review.id && (
                                             <div className="mt-3 flex gap-2">
-                                                <label htmlFor={`report-reason-${review.id}`} className="sr-only">Report အကြောင်းရင်း</label>
+                                                <label htmlFor={`report-reason-${review.id}`} className="sr-only">
+                                                    Report အကြောင်းရင်း
+                                                </label>
                                                 <input
                                                     id={`report-reason-${review.id}`}
                                                     value={reportReason}
@@ -308,7 +351,12 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                                     placeholder="Report အကြောင်းရင်း ရေးပါ…"
                                                     className="h-10 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-teal-500 dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb]"
                                                 />
-                                                <button type="button" onClick={() => submitReport(review.id)} disabled={!reportReason.trim()} className="shrink-0 rounded-xl bg-rose-600 px-4 py-2 text-sm font-bold text-white hover:bg-rose-700 disabled:opacity-50">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => submitReport(review.id)}
+                                                    disabled={!reportReason.trim()}
+                                                    className="shrink-0 rounded-xl bg-rose-600 px-4 py-2 text-sm font-bold text-white hover:bg-rose-700 disabled:opacity-50"
+                                                >
                                                     တင်ရန်
                                                 </button>
                                             </div>
@@ -348,7 +396,9 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                 ))}
                                 <span className="ml-2 text-sm font-bold text-[#5a6a8a] dark:text-[#97a6c6]">{rating} / 5</span>
                             </div>
-                            <label htmlFor="course-review-comment" className="sr-only">သုံးသပ်ချက်</label>
+                            <label htmlFor="course-review-comment" className="sr-only">
+                                သုံးသပ်ချက်
+                            </label>
                             <textarea
                                 id="course-review-comment"
                                 value={comment}
@@ -377,7 +427,9 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                         <span className="text-3xl font-extrabold">
                             {course.pricing_type === 'free' ? 'အခမဲ့' : course.pricing_type === 'package' ? 'Package' : formatKyat(Number(price))}
                         </span>
-                        {hasDiscount && <span className="text-sm font-semibold text-[#5a6a8a] line-through dark:text-[#8494b3]">{formatKyat(Number(course.price))}</span>}
+                        {hasDiscount && (
+                            <span className="text-sm font-semibold text-[#5a6a8a] line-through dark:text-[#8494b3]">{formatKyat(Number(course.price))}</span>
+                        )}
                     </p>
                     <p className="mt-1 text-sm font-semibold text-teal-700 dark:text-teal-300">{pricingLabel}</p>
                     {course.pricing_type === 'package' &&
@@ -425,7 +477,10 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                     ) : isGuest ? (
                         <>
                             <p className="mt-5 text-sm leading-6 text-[#5a6a8a] dark:text-[#97a6c6]">အကောင့် ဖွင့်ပြီး စာရင်းသွင်းကာ တိုးတက်မှုကို မှတ်တမ်းတင်ပါ။</p>
-                            <Link href="/register" className="mt-5 block rounded-xl bg-teal-600 px-5 py-3.5 text-center font-bold text-white transition hover:bg-teal-700">
+                            <Link
+                                href="/register"
+                                className="mt-5 block rounded-xl bg-teal-600 px-5 py-3.5 text-center font-bold text-white transition hover:bg-teal-700"
+                            >
                                 အကောင့် ဖွင့်ရန်
                             </Link>
                             <Link
@@ -447,10 +502,13 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                             >
                                 {course.pricing_type === 'free' ? 'အခမဲ့ စာရင်းသွင်းရန်' : 'စာရင်းသွင်းရန်'}
                             </button>
-                            {course.pricing_type !== 'free' && (
-                                cartAdded ? (
+                            {course.pricing_type !== 'free' &&
+                                (cartAdded ? (
                                     <p className="mt-3 rounded-xl bg-teal-50 px-4 py-3 text-center text-sm font-bold text-teal-800 dark:bg-teal-900/30 dark:text-teal-200">
-                                        ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ · <Link href="/student/cart" className="underline">ခြင်းတောင်း ကြည့်ရန်</Link>
+                                        ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ ·{' '}
+                                        <Link href="/student/cart" className="underline">
+                                            ခြင်းတောင်း ကြည့်ရန်
+                                        </Link>
                                     </p>
                                 ) : (
                                     <button
@@ -460,8 +518,7 @@ export default function Show({ course, enrollment = null, canEnroll = false, can
                                     >
                                         <ShoppingCart className="size-4" /> ခြင်းတောင်းထဲ ထည့်ရန်
                                     </button>
-                                )
-                            )}
+                                ))}
                         </>
                     ) : (
                         <p className="mt-5 text-sm leading-6 text-[#5a6a8a] dark:text-[#97a6c6]">စာရင်းသွင်းရန် student အကောင့်ဖြင့် Login ဝင်ပါ။</p>

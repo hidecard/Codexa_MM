@@ -3,7 +3,20 @@ import { Head } from '@inertiajs/react';
 import { FileText, Play, Search } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatNumber } from '@/lib/format';
-import { Chip, EmptyBox, LmsCard, PageIntro, Pill, inkCls, inputCls, mutedCls, Pager, applyFilters, useDebouncedSearch, type Paged } from '@/pages/Admin/Academy/_shared';
+import {
+    Chip,
+    EmptyBox,
+    LmsCard,
+    PageIntro,
+    Pill,
+    inkCls,
+    inputCls,
+    mutedCls,
+    Pager,
+    applyFilters,
+    useDebouncedSearch,
+    type Paged,
+} from '@/pages/Admin/Academy/_shared';
 
 type LessonRow = { id: number; title: string; course: string; module: string; type: string; duration: number; is_free: boolean };
 
@@ -12,7 +25,15 @@ function typeIcon(type: string) {
     return <FileText className="size-5" />;
 }
 
-export default function Index({ lessons, filters, totalMinutes = 0 }: { lessons?: Paged<LessonRow>; filters?: { type?: string; q?: string }; totalMinutes?: number }) {
+export default function Index({
+    lessons,
+    filters,
+    totalMinutes = 0,
+}: {
+    lessons?: Paged<LessonRow>;
+    filters?: { type?: string; q?: string };
+    totalMinutes?: number;
+}) {
     const list = lessons?.data ?? [];
     const [query, setQuery] = useState(filters?.q ?? '');
     const type = (filters?.type ?? 'all') as 'all' | 'video' | 'text' | 'quiz' | 'assignment';
@@ -24,16 +45,19 @@ export default function Index({ lessons, filters, totalMinutes = 0 }: { lessons?
     return (
         <LmsShell title="သင်ခန်းစာ စီမံရန်" nav="admin">
             <Head title="သင်ခန်းစာ စီမံရန်" />
-            <PageIntro
-                eyebrow="ADMIN"
-                title="သင်ခန်းစာ စီမံရန်"
-                description={`သင်တန်း အားလုံးရဲ့ သင်ခန်းစာများ — စုစုပေါင်း ကြာချိန် ${formatNumber(totalMinutes)} မိနစ်`}
-            />
+            <PageIntro eyebrow="ADMIN" title="သင်ခန်းစာ စီမံရန်" description={`သင်တန်း အားလုံးရဲ့ သင်ခန်းစာများ — စုစုပေါင်း ကြာချိန် ${formatNumber(totalMinutes)} မိနစ်`} />
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
-                    <input aria-label="သင်ခန်းစာ ရှာရန်" type="search" className={`${inputCls} pl-9`} placeholder="သင်ခန်းစာ ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
+                    <input
+                        aria-label="သင်ခန်းစာ ရှာရန်"
+                        type="search"
+                        className={`${inputCls} pl-9`}
+                        placeholder="သင်ခန်းစာ ရှာရန်…"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                    />
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Chip active={type === 'all'} onClick={() => setType('all')}>
@@ -63,7 +87,9 @@ export default function Index({ lessons, filters, totalMinutes = 0 }: { lessons?
                 <div className="mt-6 space-y-3.5">
                     {filtered.map((l) => (
                         <LmsCard key={l.id} className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
-                            <span className="grid size-11 flex-none place-items-center rounded-xl bg-teal-600/10 text-teal-700 dark:text-teal-300">{typeIcon(l.type)}</span>
+                            <span className="grid size-11 flex-none place-items-center rounded-xl bg-teal-600/10 text-teal-700 dark:text-teal-300">
+                                {typeIcon(l.type)}
+                            </span>
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold ${inkCls}`}>{l.title}</p>

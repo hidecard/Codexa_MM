@@ -2,7 +2,21 @@ import { Head } from '@inertiajs/react';
 import { Download } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatDate } from '@/lib/format';
-import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, applyFilters, btnGhostCls, faintCls, inkCls, mutedCls, type Paged } from '@/pages/Admin/Academy/_shared';
+import {
+    Avatar,
+    Chip,
+    EmptyBox,
+    LmsCard,
+    PageIntro,
+    Pager,
+    Pill,
+    applyFilters,
+    btnGhostCls,
+    faintCls,
+    inkCls,
+    mutedCls,
+    type Paged,
+} from '@/pages/Admin/Academy/_shared';
 
 type AuditEntry = {
     who: string;
@@ -98,9 +112,7 @@ export default function ActivityLogsIndex({ logs, filterType }: Props) {
                                 <p className={`mt-0.5 text-[.78rem] ${mutedCls}`}>{a.target}</p>
                             </div>
                             <div className="flex flex-none flex-col items-end gap-1.5">
-                                <Pill tone={TYPE_TONE[a.type]}>
-                                    {AUDIT_TYPES.find((t) => t.key === a.type)?.label ?? a.type}
-                                </Pill>
+                                <Pill tone={TYPE_TONE[a.type]}>{AUDIT_TYPES.find((t) => t.key === a.type)?.label ?? a.type}</Pill>
                                 <span className={`text-[.74rem] font-semibold ${faintCls}`}>{formatLogTime(a.time)}</span>
                             </div>
                         </div>

@@ -11,7 +11,13 @@ export default function Categories({ categories: apiCategories }: Props) {
     const categories: { key: string; name: string; slug: string; description?: string | null; count: number; students: number }[] = usingSample
         ? SAMPLE_CATEGORIES.map((c) => {
               const mine = SAMPLE_COURSES.filter((course) => course.category === c.name);
-              return { key: c.name, name: c.name, slug: c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), count: mine.length, students: mine.reduce((s, course) => s + (course.students ?? 0), 0) };
+              return {
+                  key: c.name,
+                  name: c.name,
+                  slug: c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+                  count: mine.length,
+                  students: mine.reduce((s, course) => s + (course.students ?? 0), 0),
+              };
           })
         : apiCategories!.map((c) => ({ key: String(c.id), name: c.name, slug: c.slug, description: c.description, count: c.courses_count ?? 0, students: 0 }));
 
@@ -59,7 +65,10 @@ export default function Categories({ categories: apiCategories }: Props) {
                 <div className="mt-10 rounded-2xl bg-white p-6 text-center ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
                     <p className="font-extrabold">ဘယ် နယ်ပယ်က စရမလဲ မသိသေးဘူးလား?</p>
                     <p className="mt-1 text-sm text-[#5a6a8a] dark:text-[#97a6c6]">အလုပ်အကိုင် လမ်းကြောင်းတွေက သင်တန်းတွေကို အဆင့်ဆင့် စီထားပေးပါတယ်။</p>
-                    <Link href="/student/paths" className="mt-4 inline-block rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700">
+                    <Link
+                        href="/student/paths"
+                        className="mt-4 inline-block rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700"
+                    >
                         လမ်းကြောင်းများ ကြည့်ရန်
                     </Link>
                 </div>

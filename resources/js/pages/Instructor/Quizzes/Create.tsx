@@ -44,8 +44,15 @@ export default function Create({ courses = [] }: { courses: Course[] }) {
                     <p className={`mt-0.5 text-sm ${mutedCls}`}>Quiz အသေးစိတ်နဲ့ သင်တန်း ရွေးချယ်ပါ။</p>
                     <div className="mt-4 space-y-4">
                         <div>
-                            <label htmlFor="instructor-quizzes-create-1" className={labelCls}>သင်တန်း *</label>
-                            <select id="instructor-quizzes-create-1" className={inputCls} value={data.course_id} onChange={(e) => setData('course_id', e.target.value)}>
+                            <label htmlFor="instructor-quizzes-create-1" className={labelCls}>
+                                သင်တန်း *
+                            </label>
+                            <select
+                                id="instructor-quizzes-create-1"
+                                className={inputCls}
+                                value={data.course_id}
+                                onChange={(e) => setData('course_id', e.target.value)}
+                            >
                                 <option value="">သင်တန်း ရွေးပါ</option>
                                 {courses.map((c) => (
                                     <option key={c.id} value={c.id}>
@@ -53,15 +60,43 @@ export default function Create({ courses = [] }: { courses: Course[] }) {
                                     </option>
                                 ))}
                             </select>
-                            {errors.course_id && <p role="alert" className="mt-1 text-sm text-rose-600">{errors.course_id}</p>}
+                            {errors.course_id && (
+                                <p role="alert" className="mt-1 text-sm text-rose-600">
+                                    {errors.course_id}
+                                </p>
+                            )}
                         </div>
-                        <Input label="Quiz ခေါင်းစဉ် *" value={data.title} onChange={(e) => setData('title', e.target.value)} error={errors.title} placeholder="ဥပမာ — HTML အခြေခံ Quiz" required />
+                        <Input
+                            label="Quiz ခေါင်းစဉ် *"
+                            value={data.title}
+                            onChange={(e) => setData('title', e.target.value)}
+                            error={errors.title}
+                            placeholder="ဥပမာ — HTML အခြေခံ Quiz"
+                            required
+                        />
                         <div>
-                            <label htmlFor="instructor-quizzes-create-2" className={labelCls}>ဖော်ပြချက်</label>
-                            <Textarea id="instructor-quizzes-create-2" value={data.description} onChange={(e) => setData('description', e.target.value)} placeholder="ကျောင်းသားတွေအတွက် ရှင်းလင်းချက် (optional)" rows={3} />
+                            <label htmlFor="instructor-quizzes-create-2" className={labelCls}>
+                                ဖော်ပြချက်
+                            </label>
+                            <Textarea
+                                id="instructor-quizzes-create-2"
+                                value={data.description}
+                                onChange={(e) => setData('description', e.target.value)}
+                                placeholder="ကျောင်းသားတွေအတွက် ရှင်းလင်းချက် (optional)"
+                                rows={3}
+                            />
                         </div>
                         <div className="grid gap-4 sm:grid-cols-2">
-                            <Input label="အောင်မှတ် (%) *" type="number" min={0} max={100} value={data.pass_mark} onChange={(e) => setData('pass_mark', parseInt(e.target.value) || 0)} error={errors.pass_mark} required />
+                            <Input
+                                label="အောင်မှတ် (%) *"
+                                type="number"
+                                min={0}
+                                max={100}
+                                value={data.pass_mark}
+                                onChange={(e) => setData('pass_mark', parseInt(e.target.value) || 0)}
+                                error={errors.pass_mark}
+                                required
+                            />
                             <Input
                                 label="အချိန်ကန့်သတ်ချက် (မိနစ်, optional)"
                                 type="number"
@@ -83,14 +118,24 @@ export default function Create({ courses = [] }: { courses: Course[] }) {
                                 <span className={cn('block font-medium', inkCls)}>မေးခွန်း အစီအစဉ် ကျပန်းလုပ်ရန်</span>
                                 <span className={cn('text-sm', mutedCls)}>ဖြေဆိုမှု တစ်ကြိမ်ချင်းမှာ မေးခွန်း အစီအစဉ် ပြောင်းလဲပေးပါမယ်။</span>
                             </span>
-                            <input type="checkbox" checked={data.shuffle_questions} onChange={(e) => setData('shuffle_questions', e.target.checked)} className="size-5 accent-teal-700" />
+                            <input
+                                type="checkbox"
+                                checked={data.shuffle_questions}
+                                onChange={(e) => setData('shuffle_questions', e.target.checked)}
+                                className="size-5 accent-teal-700"
+                            />
                         </label>
                         <label className="flex cursor-pointer items-center justify-between gap-4">
                             <span>
                                 <span className={cn('block font-medium', inkCls)}>အဖြေမှန် ပြရန်</span>
                                 <span className={cn('text-sm', mutedCls)}>တင်သွင်းပြီးနောက် ကျောင်းသားတွေ အဖြေမှန်ကို ကြည့်နိုင်ပါမယ်။</span>
                             </span>
-                            <input type="checkbox" checked={data.show_correct_answers} onChange={(e) => setData('show_correct_answers', e.target.checked)} className="size-5 accent-teal-700" />
+                            <input
+                                type="checkbox"
+                                checked={data.show_correct_answers}
+                                onChange={(e) => setData('show_correct_answers', e.target.checked)}
+                                className="size-5 accent-teal-700"
+                            />
                         </label>
                     </div>
                 </LmsCard>

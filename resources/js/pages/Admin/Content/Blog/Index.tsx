@@ -30,7 +30,9 @@ export default function Index({ posts }: { posts: Paginator<Post> }) {
                         </td>
                         <td className={cellCls}>{post.category ?? '—'}</td>
                         <td className={cellCls}>{post.author ?? '—'}</td>
-                        <td className={cellCls}><StatusPill value={post.status} /></td>
+                        <td className={cellCls}>
+                            <StatusPill value={post.status} />
+                        </td>
                         <td className={cellCls}>{post.published_at ? formatDate(post.published_at) : 'Not published'}</td>
                     </tr>
                 )}

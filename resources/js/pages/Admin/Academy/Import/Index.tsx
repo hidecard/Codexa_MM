@@ -39,7 +39,8 @@ const HISTORY_STATUS: Record<HistoryRow['status'], { tone: 'teal' | 'amber' | 'r
     failed: { tone: 'rose', label: 'မအောင်မြင်' },
 };
 
-const SAMPLE_CSV = 'title,category,price,level\nReact Hooks Masterclass,Web Development,95000,intermediate\nPython Data Analysis,Programming,110000,beginner\nFigma for Beginners,Design,40000,beginner\n';
+const SAMPLE_CSV =
+    'title,category,price,level\nReact Hooks Masterclass,Web Development,95000,intermediate\nPython Data Analysis,Programming,110000,beginner\nFigma for Beginners,Design,40000,beginner\n';
 
 export default function Index({ preview = null, result = null, history = [] }: Props) {
     const [notice, setNotice] = useState('');
@@ -90,14 +91,13 @@ export default function Index({ preview = null, result = null, history = [] }: P
     return (
         <LmsShell title="Bulk Import" nav="admin">
             <Head title="Bulk Import" />
-            <PageIntro
-                eyebrow="ADMIN"
-                title="Bulk Import"
-                description="CSV ဖိုင် တင်ပြီး သင်တန်းများ အစုလိုက် သွင်းပါ — အစမ်းကြည့်ပြီးမှ အတည်ပြုရပါတယ်"
-            />
+            <PageIntro eyebrow="ADMIN" title="Bulk Import" description="CSV ဖိုင် တင်ပြီး သင်တန်းများ အစုလိုက် သွင်းပါ — အစမ်းကြည့်ပြီးမှ အတည်ပြုရပါတယ်" />
 
             {notice && (
-                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div
+                    role="status"
+                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
+                >
                     {notice}
                 </div>
             )}
@@ -114,15 +114,22 @@ export default function Index({ preview = null, result = null, history = [] }: P
                     </h2>
                     <form onSubmit={submit} className="mt-4 grid gap-4">
                         <div>
-                            <label htmlFor="admin-academy-import-1" className={labelCls}>CSV ဖိုင် (အများဆုံး 2MB)</label>
-                            <input id="admin-academy-import-1"
+                            <label htmlFor="admin-academy-import-1" className={labelCls}>
+                                CSV ဖိုင် (အများဆုံး 2MB)
+                            </label>
+                            <input
+                                id="admin-academy-import-1"
                                 type="file"
                                 accept=".csv,.txt"
                                 className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 file:mr-3 file:rounded-lg file:border-0 file:bg-teal-600 file:px-3 file:py-1.5 file:text-sm file:font-bold file:text-white dark:border-[#1e2c52] dark:bg-[#070d1f] dark:text-[#e9eefb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 onChange={(e) => form.setData('file', e.target.files?.[0] ?? null)}
                                 required
                             />
-                            {form.errors.file && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{form.errors.file}</p>}
+                            {form.errors.file && (
+                                <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">
+                                    {form.errors.file}
+                                </p>
+                            )}
                         </div>
                         <div className="flex flex-wrap gap-2.5">
                             <button type="submit" className={btnAccentCls} disabled={form.processing || !form.data.file}>
@@ -133,8 +140,8 @@ export default function Index({ preview = null, result = null, history = [] }: P
                             </button>
                         </div>
                         <p className={`text-[.8rem] leading-relaxed ${mutedCls}`}>
-                            ကော်လံ — title, category, price, level (header ပါလည်း ရသည်၊ မပါလည်း ရသည်)။ Category အသစ်ဆိုရင် အလိုအလျောက် ဖန်တီးပေးပါတယ်။ ခေါင်းစဉ် မပါတဲ့ ကြောင်းတွေကို ကျော်ပါတယ်။ သွင်းထားသော
-                            သင်တန်းများသည် မူကြမ်း (draft) အဖြစ် သိမ်းပါမယ်။
+                            ကော်လံ — title, category, price, level (header ပါလည်း ရသည်၊ မပါလည်း ရသည်)။ Category အသစ်ဆိုရင် အလိုအလျောက် ဖန်တီးပေးပါတယ်။ ခေါင်းစဉ် မပါတဲ့ ကြောင်းတွေကို
+                            ကျော်ပါတယ်။ သွင်းထားသော သင်တန်းများသည် မူကြမ်း (draft) အဖြစ် သိမ်းပါမယ်။
                         </p>
                     </form>
 
@@ -151,10 +158,18 @@ export default function Index({ preview = null, result = null, history = [] }: P
                                     <table className="w-full text-left text-[.8rem]">
                                         <thead>
                                             <tr className={mutedCls}>
-                                                <th scope="col" className="py-1 pr-3 font-bold">ခေါင်းစဉ်</th>
-                                                <th scope="col" className="py-1 pr-3 font-bold">Category</th>
-                                                <th scope="col" className="py-1 pr-3 font-bold">ဈေး</th>
-                                                <th scope="col" className="py-1 font-bold">Level</th>
+                                                <th scope="col" className="py-1 pr-3 font-bold">
+                                                    ခေါင်းစဉ်
+                                                </th>
+                                                <th scope="col" className="py-1 pr-3 font-bold">
+                                                    Category
+                                                </th>
+                                                <th scope="col" className="py-1 pr-3 font-bold">
+                                                    ဈေး
+                                                </th>
+                                                <th scope="col" className="py-1 font-bold">
+                                                    Level
+                                                </th>
                                             </tr>
                                         </thead>
                                         <tbody>

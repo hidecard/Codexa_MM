@@ -4,7 +4,19 @@ import { Award, BookOpen, Flame, HelpCircle, MessageCircle, Moon, Pencil, Plus, 
 import { LmsShell } from '@/components/shared/lms-shell';
 import { SectionCard } from '@/components/lms/section-card';
 import { Input } from '@/components/ui/input';
-import { LmsCard, PageIntro, Pill, btnAccentCls, btnDangerCls, btnGhostCls, inkCls, inputCls, labelCls, mutedCls, selectCls } from '@/pages/Admin/Academy/_shared';
+import {
+    LmsCard,
+    PageIntro,
+    Pill,
+    btnAccentCls,
+    btnDangerCls,
+    btnGhostCls,
+    inkCls,
+    inputCls,
+    labelCls,
+    mutedCls,
+    selectCls,
+} from '@/pages/Admin/Academy/_shared';
 import { cn } from '@/lib/utils';
 
 type Badge = { id: number; name: string; description: string; icon: string; rule_type: string; threshold: number; is_active: boolean };
@@ -166,7 +178,10 @@ export default function Index({
                         {badges.map((b) => {
                             const Icon = ICONS[b.icon] ?? Award;
                             return (
-                                <div key={b.id} className={`flex items-center gap-3.5 rounded-xl border border-slate-100 p-3.5 dark:border-[#18264a] ${b.is_active ? '' : 'opacity-55'}`}>
+                                <div
+                                    key={b.id}
+                                    className={`flex items-center gap-3.5 rounded-xl border border-slate-100 p-3.5 dark:border-[#18264a] ${b.is_active ? '' : 'opacity-55'}`}
+                                >
                                     <span className="grid size-11 flex-none place-items-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
                                         <Icon className="size-5" />
                                     </span>
@@ -198,33 +213,73 @@ export default function Index({
                     <form onSubmit={submitBadge} className="mt-4 space-y-3 border-t border-slate-100 pt-4 dark:border-[#18264a]">
                         <p className={`text-sm font-bold ${inkCls}`}>{editingId !== null ? 'Badge ပြင်ဆင်ရန်' : 'Badge အသစ် ထည့်ရန်'}</p>
                         <div>
-                            <label className={labelCls} htmlFor="badge-name">အမည်</label>
-                            <input id="badge-name" className={inputCls} placeholder="Badge အမည်" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+                            <label className={labelCls} htmlFor="badge-name">
+                                အမည်
+                            </label>
+                            <input
+                                id="badge-name"
+                                className={inputCls}
+                                placeholder="Badge အမည်"
+                                value={form.name}
+                                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                                required
+                            />
                         </div>
                         <div>
-                            <label className={labelCls} htmlFor="badge-desc">ဖော်ပြချက်</label>
-                            <input id="badge-desc" className={inputCls} placeholder="ဥပမာ — Quiz 10 ခု အောင်မြင်ခြင်း" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+                            <label className={labelCls} htmlFor="badge-desc">
+                                ဖော်ပြချက်
+                            </label>
+                            <input
+                                id="badge-desc"
+                                className={inputCls}
+                                placeholder="ဥပမာ — Quiz 10 ခု အောင်မြင်ခြင်း"
+                                value={form.description}
+                                onChange={(e) => setForm({ ...form, description: e.target.value })}
+                            />
                         </div>
                         <div className="grid grid-cols-3 gap-2">
                             <div>
-                                <label className={labelCls} htmlFor="badge-icon">အိုင်ကွန်</label>
+                                <label className={labelCls} htmlFor="badge-icon">
+                                    အိုင်ကွန်
+                                </label>
                                 <select id="badge-icon" className={selectCls} value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })}>
                                     {icons.map((icon) => (
-                                        <option key={icon} value={icon}>{ICON_LABELS[icon] ?? icon}</option>
+                                        <option key={icon} value={icon}>
+                                            {ICON_LABELS[icon] ?? icon}
+                                        </option>
                                     ))}
                                 </select>
                             </div>
                             <div>
-                                <label className={labelCls} htmlFor="badge-rule">စည်းမျဉ်း</label>
-                                <select id="badge-rule" className={selectCls} value={form.rule_type} onChange={(e) => setForm({ ...form, rule_type: e.target.value })}>
+                                <label className={labelCls} htmlFor="badge-rule">
+                                    စည်းမျဉ်း
+                                </label>
+                                <select
+                                    id="badge-rule"
+                                    className={selectCls}
+                                    value={form.rule_type}
+                                    onChange={(e) => setForm({ ...form, rule_type: e.target.value })}
+                                >
                                     {ruleTypes.map((r) => (
-                                        <option key={r.value} value={r.value}>{r.label}</option>
+                                        <option key={r.value} value={r.value}>
+                                            {r.label}
+                                        </option>
                                     ))}
                                 </select>
                             </div>
                             <div>
-                                <label className={labelCls} htmlFor="badge-threshold">သတ်မှတ်ချက်</label>
-                                <input id="badge-threshold" className={inputCls} type="number" min={1} value={form.threshold} onChange={(e) => setForm({ ...form, threshold: Number(e.target.value) })} required />
+                                <label className={labelCls} htmlFor="badge-threshold">
+                                    သတ်မှတ်ချက်
+                                </label>
+                                <input
+                                    id="badge-threshold"
+                                    className={inputCls}
+                                    type="number"
+                                    min={1}
+                                    value={form.threshold}
+                                    onChange={(e) => setForm({ ...form, threshold: Number(e.target.value) })}
+                                    required
+                                />
                             </div>
                         </div>
                         <div className="flex gap-2">
@@ -246,7 +301,8 @@ export default function Index({
                             {rules.map((r, i) => (
                                 <div key={r.key} className="flex items-center gap-3">
                                     <span className={`min-w-0 flex-1 text-sm font-medium ${inkCls}`}>{r.label}</span>
-                                    <Input aria-label={`${r.label} — XP`}
+                                    <Input
+                                        aria-label={`${r.label} — XP`}
                                         type="number"
                                         min={0}
                                         value={r.xp}

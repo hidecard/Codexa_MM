@@ -4,16 +4,7 @@ import { Bell, ChevronDown, Ellipsis, LogOut, Menu, Search, Settings, User, X } 
 import { BrandLogo } from '@/components/BrandLogo';
 import { LocaleSwitcher } from '@/components/shared/locale-switcher';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
-import {
-    adminBottomNav,
-    adminNav,
-    instructorBottomNav,
-    instructorNav,
-    studentBottomNav,
-    studentNav,
-    type LmsNavItem,
-    type LmsNavSection,
-} from '@/lib/lms-nav';
+import { adminBottomNav, adminNav, instructorBottomNav, instructorNav, studentBottomNav, studentNav, type LmsNavItem, type LmsNavSection } from '@/lib/lms-nav';
 import { useTranslation, type TranslationKey } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
@@ -113,7 +104,9 @@ function NavSections({ sections, currentUrl, onNavigate }: { sections: LmsNavSec
                                     <Icon aria-hidden="true" className="size-5 flex-none" />
                                     <span className="min-w-0 flex-1 truncate">{t(item.labelKey)}</span>
                                     {item.badge ? (
-                                        <span className="ml-auto flex-none rounded-full bg-lms-chip px-2 py-0.5 text-[0.68rem] font-extrabold tracking-wide text-lms-accent">{t('common.new_badge')}</span>
+                                        <span className="ml-auto flex-none rounded-full bg-lms-chip px-2 py-0.5 text-[0.68rem] font-extrabold tracking-wide text-lms-accent">
+                                            {t('common.new_badge')}
+                                        </span>
                                     ) : null}
                                 </Link>
                             );
@@ -128,7 +121,11 @@ function NavSections({ sections, currentUrl, onNavigate }: { sections: LmsNavSec
 function BrandMark({ homeHref }: { homeHref: string }) {
     const { t } = useTranslation();
     return (
-        <Link href={homeHref} className="flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500" aria-label={t('nav.home')}>
+        <Link
+            href={homeHref}
+            className="flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+            aria-label={t('nav.home')}
+        >
             <span className="grid size-11 flex-none place-items-center rounded-2xl bg-white p-1.5 shadow-[0_8px_20px_rgba(14,168,146,0.3)]">
                 <BrandLogo variant="mark" href="" className="w-8" />
             </span>
@@ -201,7 +198,10 @@ export function LmsShell({ title, nav, actions, hideBottomNav = false, children 
                                 href={config.profileHref}
                                 className="flex min-w-0 flex-1 items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                <span aria-hidden="true" className="grid size-10 flex-none place-items-center rounded-full bg-gradient-to-br from-lms-teal to-lms-blue text-sm font-extrabold text-white">
+                                <span
+                                    aria-hidden="true"
+                                    className="grid size-10 flex-none place-items-center rounded-full bg-gradient-to-br from-lms-teal to-lms-blue text-sm font-extrabold text-white"
+                                >
                                     {initials(user.name)}
                                 </span>
                                 <span className="min-w-0 flex-1">
@@ -239,7 +239,11 @@ export function LmsShell({ title, nav, actions, hideBottomNav = false, children 
                         <span className="grid size-10 flex-none place-items-center rounded-xl bg-white p-1 shadow-sm lg:hidden">
                             <BrandLogo variant="mark" href="" className="w-7" />
                         </span>
-                        {title ? <p className="min-w-0 flex-1 truncate text-base font-extrabold tracking-tight text-lms-ink sm:text-lg">{title}</p> : <span className="flex-1" />}
+                        {title ? (
+                            <p className="min-w-0 flex-1 truncate text-base font-extrabold tracking-tight text-lms-ink sm:text-lg">{title}</p>
+                        ) : (
+                            <span className="flex-1" />
+                        )}
                         {actions ? <div className="hidden shrink-0 items-center gap-2 sm:flex">{actions}</div> : null}
                         <Link
                             href={config.searchHref}
@@ -268,10 +272,17 @@ export function LmsShell({ title, nav, actions, hideBottomNav = false, children 
                             </button>
                             {notifOpen ? (
                                 <>
-                                    <button type="button" aria-label={t('common.close_notifications')} className="fixed inset-0 z-40 cursor-default" onClick={() => setNotifOpen(false)} />
+                                    <button
+                                        type="button"
+                                        aria-label={t('common.close_notifications')}
+                                        className="fixed inset-0 z-40 cursor-default"
+                                        onClick={() => setNotifOpen(false)}
+                                    />
                                     <div className="lms-animate-fade-in absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-lms-line bg-lms-surface p-2 shadow-xl">
                                         <p className="px-3 pb-2 pt-2 text-sm font-extrabold text-lms-ink">{t('common.notifications')}</p>
-                                        <p className="rounded-xl bg-lms-surface-2 px-3 py-4 text-center text-sm font-medium text-lms-muted">{t('common.no_new_notifications')}</p>
+                                        <p className="rounded-xl bg-lms-surface-2 px-3 py-4 text-center text-sm font-medium text-lms-muted">
+                                            {t('common.no_new_notifications')}
+                                        </p>
                                         <Link
                                             href={config.notificationsHref}
                                             onClick={() => setNotifOpen(false)}
@@ -298,14 +309,25 @@ export function LmsShell({ title, nav, actions, hideBottomNav = false, children 
                                     aria-expanded={avatarOpen}
                                     className="flex items-center gap-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
-                                    <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-lms-teal to-lms-blue text-sm font-extrabold text-white">
+                                    <span
+                                        aria-hidden="true"
+                                        className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-lms-teal to-lms-blue text-sm font-extrabold text-white"
+                                    >
                                         {initials(user.name)}
                                     </span>
-                                    <ChevronDown aria-hidden="true" className={cn('hidden size-4 text-lms-muted transition-transform sm:block', avatarOpen && 'rotate-180')} />
+                                    <ChevronDown
+                                        aria-hidden="true"
+                                        className={cn('hidden size-4 text-lms-muted transition-transform sm:block', avatarOpen && 'rotate-180')}
+                                    />
                                 </button>
                                 {avatarOpen ? (
                                     <>
-                                        <button type="button" aria-label={t('common.close_account_menu')} className="fixed inset-0 z-40 cursor-default" onClick={() => setAvatarOpen(false)} />
+                                        <button
+                                            type="button"
+                                            aria-label={t('common.close_account_menu')}
+                                            className="fixed inset-0 z-40 cursor-default"
+                                            onClick={() => setAvatarOpen(false)}
+                                        />
                                         <div className="lms-animate-fade-in absolute right-0 z-50 mt-2 w-56 rounded-2xl border border-lms-line bg-lms-surface p-2 shadow-xl">
                                             <div className="border-b border-lms-line-soft px-3 pb-3 pt-2">
                                                 <p className="truncate text-sm font-extrabold text-lms-ink">{user.name}</p>
@@ -353,7 +375,12 @@ export function LmsShell({ title, nav, actions, hideBottomNav = false, children 
             {/* ===== Mobile drawer ===== */}
             {drawerOpen ? (
                 <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t('common.navigation')}>
-                    <button type="button" aria-label={t('common.close_navigation')} className="absolute inset-0 bg-black/45" onClick={() => setDrawerOpen(false)} />
+                    <button
+                        type="button"
+                        aria-label={t('common.close_navigation')}
+                        className="absolute inset-0 bg-black/45"
+                        onClick={() => setDrawerOpen(false)}
+                    />
                     <div className="lms-animate-slide-in-left absolute inset-y-0 left-0 flex w-[280px] max-w-[85vw] flex-col border-r border-lms-line bg-lms-surface">
                         <div className="flex items-center justify-between gap-2 px-5 pb-5 pt-6">
                             <BrandMark homeHref={config.homeHref} />

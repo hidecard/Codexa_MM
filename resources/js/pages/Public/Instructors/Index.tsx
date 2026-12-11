@@ -51,7 +51,10 @@ export default function Index({ instructors, filters = {} }: Props) {
                             return (
                                 <article key={ins.id} className="rounded-2xl bg-white p-5 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
                                     <div className="flex items-center gap-4">
-                                        <span className="grid size-16 flex-none place-items-center rounded-2xl text-base font-extrabold text-white" style={{ background: ins.grad }}>
+                                        <span
+                                            className="grid size-16 flex-none place-items-center rounded-2xl text-base font-extrabold text-white"
+                                            style={{ background: ins.grad }}
+                                        >
                                             {initials(ins.name)}
                                         </span>
                                         <div className="min-w-0">
@@ -59,7 +62,8 @@ export default function Index({ instructors, filters = {} }: Props) {
                                             <p className="text-xs font-bold text-teal-700 dark:text-teal-300">{ins.role}</p>
                                             <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#5a6a8a] dark:text-[#97a6c6]">
                                                 <Star className="size-3 fill-amber-400 text-amber-400" />
-                                                <b className="text-[#0d1730] dark:text-white">{ins.rating.toFixed(1)}</b> · ကျောင်းသား {formatCount(ins.students)} ယောက်
+                                                <b className="text-[#0d1730] dark:text-white">{ins.rating.toFixed(1)}</b> · ကျောင်းသား{' '}
+                                                {formatCount(ins.students)} ယောက်
                                             </p>
                                         </div>
                                     </div>
@@ -77,7 +81,10 @@ export default function Index({ instructors, filters = {} }: Props) {
                                     </div>
                                     <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5">
                                         <span className="text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">သင်တန်း {mine.length} ခု</span>
-                                        <Link href={`/courses?q=${encodeURIComponent(ins.name)}`} className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]">
+                                        <Link
+                                            href={`/courses?q=${encodeURIComponent(ins.name)}`}
+                                            className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-bold ring-1 ring-[#dce3f0] transition hover:bg-[#eef3fb] dark:bg-[#0d1730] dark:ring-[#1e2c52] dark:hover:bg-[#12234a]"
+                                        >
                                             သင်တန်းများ
                                         </Link>
                                     </div>
@@ -98,7 +105,10 @@ export default function Index({ instructors, filters = {} }: Props) {
                                 return (
                                     <article key={ins.id} className="rounded-2xl bg-white p-5 ring-1 ring-[#dce3f0] dark:bg-[#0d1730] dark:ring-[#1e2c52]">
                                         <div className="flex items-center gap-4">
-                                            <span className="grid size-16 flex-none place-items-center rounded-2xl text-base font-extrabold text-white" style={{ background: info.grad }}>
+                                            <span
+                                                className="grid size-16 flex-none place-items-center rounded-2xl text-base font-extrabold text-white"
+                                                style={{ background: info.grad }}
+                                            >
                                                 {initials(ins.name)}
                                             </span>
                                             <div className="min-w-0">
@@ -106,7 +116,9 @@ export default function Index({ instructors, filters = {} }: Props) {
                                                 <p className="text-xs font-bold text-teal-700 dark:text-teal-300">{info.role}</p>
                                             </div>
                                         </div>
-                                        <p className="mt-3.5 line-clamp-3 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">{ins.profile?.bio ?? info.bio}</p>
+                                        <p className="mt-3.5 line-clamp-3 text-sm leading-relaxed text-[#5a6a8a] dark:text-[#97a6c6]">
+                                            {ins.profile?.bio ?? info.bio}
+                                        </p>
                                         <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5">
                                             <span className="text-xs font-semibold text-[#5a6a8a] dark:text-[#97a6c6]">သင်တန်း {ins.courses_count} ခု</span>
                                             <span className="flex gap-2">
@@ -116,7 +128,10 @@ export default function Index({ instructors, filters = {} }: Props) {
                                                 >
                                                     သင်တန်းများ
                                                 </Link>
-                                                <Link href={`/instructors/${ins.id}`} className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700">
+                                                <Link
+                                                    href={`/instructors/${ins.id}`}
+                                                    className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700"
+                                                >
                                                     အသေးစိတ် ကြည့်ရန်
                                                 </Link>
                                             </span>
@@ -141,7 +156,11 @@ export default function Index({ instructors, filters = {} }: Props) {
                                             dangerouslySetInnerHTML={{ __html: link.label }}
                                         />
                                     ) : (
-                                        <span key={i} className="rounded-lg px-3 py-2 text-sm text-[#5a6a8a]" dangerouslySetInnerHTML={{ __html: link.label }} />
+                                        <span
+                                            key={i}
+                                            className="rounded-lg px-3 py-2 text-sm text-[#5a6a8a]"
+                                            dangerouslySetInnerHTML={{ __html: link.label }}
+                                        />
                                     ),
                                 )}
                             </nav>

@@ -180,7 +180,13 @@ export default function Index({ courses, categories = [], filters = {} }: Props)
                             ))}
                         </div>
                     ) : (
-                        <EmptyCatalog onReset={() => { setQ(''); setCategory(''); setLevel('All'); }} />
+                        <EmptyCatalog
+                            onReset={() => {
+                                setQ('');
+                                setCategory('');
+                                setLevel('All');
+                            }}
+                        />
                     )
                 ) : courses && courses.data.length > 0 ? (
                     <>
@@ -205,7 +211,11 @@ export default function Index({ courses, categories = [], filters = {} }: Props)
                                             dangerouslySetInnerHTML={{ __html: link.label }}
                                         />
                                     ) : (
-                                        <span key={i} className="rounded-lg px-3 py-2 text-sm text-[#5a6a8a]" dangerouslySetInnerHTML={{ __html: link.label }} />
+                                        <span
+                                            key={i}
+                                            className="rounded-lg px-3 py-2 text-sm text-[#5a6a8a]"
+                                            dangerouslySetInnerHTML={{ __html: link.label }}
+                                        />
                                     ),
                                 )}
                             </nav>

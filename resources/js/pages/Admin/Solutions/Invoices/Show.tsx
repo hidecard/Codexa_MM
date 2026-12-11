@@ -90,7 +90,14 @@ export default function Show({ invoice, statuses }: Props) {
             actions={
                 <>
                     <BackLink href="/admin/finance/invoices" label="Invoices" />
-                    <a href={`/admin/finance/invoices/${invoice.id}/print`} target="_blank" rel="noreferrer" className="text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Print / PDF</a>
+                    <a
+                        href={`/admin/finance/invoices/${invoice.id}/print`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                    >
+                        Print / PDF
+                    </a>
                     <DeleteButton href={`/admin/finance/invoices/${invoice.id}`} confirmText={`Delete invoice ${invoice.invoice_number}?`} />
                 </>
             }
@@ -155,9 +162,7 @@ export default function Show({ invoice, statuses }: Props) {
                             onChange={(items) => itemsForm.setData('items', items)}
                             errors={itemsForm.errors as Record<string, string | undefined>}
                         />
-                        <p className={`mt-3 text-xs ${mutedCls}`}>
-                            Saving items recalculates the subtotal and applies 18% tax on the server.
-                        </p>
+                        <p className={`mt-3 text-xs ${mutedCls}`}>Saving items recalculates the subtotal and applies 18% tax on the server.</p>
                         <div className="mt-4">
                             <TotalsSummary
                                 subtotal={itemsSubtotal(itemsForm.data.items)}
@@ -259,22 +264,52 @@ export default function Show({ invoice, statuses }: Props) {
                         <input value={edit.data.invoice_number} onChange={(e) => edit.setData('invoice_number', e.target.value)} className={inputCls} />
                     </Field>
                     <Field label="Status" error={edit.errors.status}>
-                        <Select value={edit.data.status} onChange={(v) => edit.setData('status', v)} options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))} />
+                        <Select
+                            value={edit.data.status}
+                            onChange={(v) => edit.setData('status', v)}
+                            options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))}
+                        />
                     </Field>
                     <Field label="Due date" error={edit.errors.due_date}>
                         <input type="date" value={edit.data.due_date} onChange={(e) => edit.setData('due_date', e.target.value)} className={inputCls} />
                     </Field>
                     <Field label="Subtotal (ကျပ်)" error={edit.errors.subtotal}>
-                        <input type="number" min={0} step="0.01" value={edit.data.subtotal} onChange={(e) => edit.setData('subtotal', Number(e.target.value))} className={inputCls} />
+                        <input
+                            type="number"
+                            min={0}
+                            step="0.01"
+                            value={edit.data.subtotal}
+                            onChange={(e) => edit.setData('subtotal', Number(e.target.value))}
+                            className={inputCls}
+                        />
                     </Field>
                     <Field label="Tax amount (ကျပ်)" error={edit.errors.tax_amount}>
-                        <input type="number" min={0} step="0.01" value={edit.data.tax_amount} onChange={(e) => edit.setData('tax_amount', Number(e.target.value))} className={inputCls} />
+                        <input
+                            type="number"
+                            min={0}
+                            step="0.01"
+                            value={edit.data.tax_amount}
+                            onChange={(e) => edit.setData('tax_amount', Number(e.target.value))}
+                            className={inputCls}
+                        />
                     </Field>
                     <Field label="Total (ကျပ်)" error={edit.errors.total}>
-                        <input type="number" min={0} step="0.01" value={edit.data.total} onChange={(e) => edit.setData('total', Number(e.target.value))} className={inputCls} />
+                        <input
+                            type="number"
+                            min={0}
+                            step="0.01"
+                            value={edit.data.total}
+                            onChange={(e) => edit.setData('total', Number(e.target.value))}
+                            className={inputCls}
+                        />
                     </Field>
                     <Field label="Notes" error={edit.errors.notes} className="sm:col-span-2">
-                        <textarea rows={3} value={edit.data.notes} onChange={(e) => edit.setData('notes', e.target.value)} className={`${inputCls} h-auto py-2.5`} />
+                        <textarea
+                            rows={3}
+                            value={edit.data.notes}
+                            onChange={(e) => edit.setData('notes', e.target.value)}
+                            className={`${inputCls} h-auto py-2.5`}
+                        />
                     </Field>
                     <div className="sm:col-span-2">
                         <FormActions processing={edit.processing} submitLabel="Save changes" cancelHref="/admin/finance/invoices" />

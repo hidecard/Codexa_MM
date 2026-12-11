@@ -40,9 +40,7 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
 
         if (type === 'multiple_choice') {
             const selected = (currentAnswers[existingIndex]?.answer as number[]) || [];
-            const newSelected = selected.includes(optionId as number)
-                ? selected.filter((id) => id !== optionId)
-                : [...selected, optionId as number];
+            const newSelected = selected.includes(optionId as number) ? selected.filter((id) => id !== optionId) : [...selected, optionId as number];
 
             if (existingIndex >= 0) {
                 currentAnswers[existingIndex] = { question_id: questionId, answer: newSelected };
@@ -96,7 +94,12 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
     return (
         <LmsShell title="Quiz" nav="student">
             <Head title={quiz.title} />
-            <Link href="/student/quizzes" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"><ChevronLeft className="size-4" /> Quiz အားလုံး</Link>
+            <Link
+                href="/student/quizzes"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-teal-700 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+            >
+                <ChevronLeft className="size-4" /> Quiz အားလုံး
+            </Link>
             <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
                 <div>
                     {quiz.course && <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-600">{quiz.course.title}</p>}
@@ -106,12 +109,18 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-2">
                 {quiz.time_limit ? (
-                    <Badge variant="secondary" className="gap-1"><Clock className="size-3" /> {quiz.time_limit} မိနစ်</Badge>
+                    <Badge variant="secondary" className="gap-1">
+                        <Clock className="size-3" /> {quiz.time_limit} မိနစ်
+                    </Badge>
                 ) : (
                     <Badge variant="secondary">အချိန် ကန့်သတ်မရှိ</Badge>
                 )}
-                <Badge variant="outline" className="gap-1"><Trophy className="size-3" /> အောင်မှတ် {quiz.pass_mark}%</Badge>
-                <Badge variant="outline" className="gap-1"><ListChecks className="size-3" /> မေးခွန်း {quiz.questions.length} ခု · စုစုပေါင်း {totalPoints} မှတ်</Badge>
+                <Badge variant="outline" className="gap-1">
+                    <Trophy className="size-3" /> အောင်မှတ် {quiz.pass_mark}%
+                </Badge>
+                <Badge variant="outline" className="gap-1">
+                    <ListChecks className="size-3" /> မေးခွန်း {quiz.questions.length} ခု · စုစုပေါင်း {totalPoints} မှတ်
+                </Badge>
             </div>
 
             {!activeAttempt ? (
@@ -119,8 +128,7 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                     <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">စတင် ဖြေဆိုရန် အဆင်သင့်ဖြစ်ပြီလား?</h2>
                     <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                         ဤ Quiz တွင် မေးခွန်း {quiz.questions.length} ခု ပါဝင်သည်။
-                        {quiz.time_limit ? ` အချိန်ကန့်သတ်ချက် ${quiz.time_limit} မိနစ် ဖြစ်သည်။` : ' အချိန် ကန့်သတ်ချက် မရှိပါ။'}
-                        {' '}အောင်မြင်ရန် အနည်းဆုံး {quiz.pass_mark}% ရရှိရမည်။
+                        {quiz.time_limit ? ` အချိန်ကန့်သတ်ချက် ${quiz.time_limit} မိနစ် ဖြစ်သည်။` : ' အချိန် ကန့်သတ်ချက် မရှိပါ။'} အောင်မြင်ရန် အနည်းဆုံး {quiz.pass_mark}% ရရှိရမည်။
                     </p>
                     <Button onClick={handleStart} size="lg" className="mt-5 bg-teal-600 hover:bg-teal-700" disabled={processing}>
                         <PlayCircle className="mr-2 size-4" />
@@ -131,11 +139,16 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                 <form onSubmit={handleSubmit} className="mt-8 space-y-6">
                     <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                         <div className="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
-                            <span>ဖြေပြီးသား {answeredCount}/{quiz.questions.length} ခု</span>
+                            <span>
+                                ဖြေပြီးသား {answeredCount}/{quiz.questions.length} ခု
+                            </span>
                             <Badge variant="secondary">ဖြေဆိုနေဆဲ</Badge>
                         </div>
                         <div aria-hidden="true" className="h-2 w-40 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-                            <div className="h-full rounded-full bg-teal-600" style={{ width: `${quiz.questions.length > 0 ? (answeredCount / quiz.questions.length) * 100 : 0}%` }} />
+                            <div
+                                className="h-full rounded-full bg-teal-600"
+                                style={{ width: `${quiz.questions.length > 0 ? (answeredCount / quiz.questions.length) * 100 : 0}%` }}
+                            />
                         </div>
                     </div>
 
@@ -146,7 +159,8 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                                     <div className="flex items-start justify-between gap-4">
                                         <div className="flex-1">
                                             <h3 className="font-bold text-slate-900 dark:text-white">
-                                                မေးခွန်း {index + 1} <span className="font-normal text-slate-500 dark:text-slate-400">({question.points} မှတ်)</span>
+                                                မေးခွန်း {index + 1}{' '}
+                                                <span className="font-normal text-slate-500 dark:text-slate-400">({question.points} မှတ်)</span>
                                             </h3>
                                             <p className="mt-1 text-slate-700 dark:text-slate-200">{question.question}</p>
                                         </div>
@@ -164,7 +178,9 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                                                     <label
                                                         key={option.id}
                                                         className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition ${
-                                                            isSelected ? 'border-teal-500 bg-teal-50 dark:bg-teal-900/20' : 'border-slate-200 hover:border-teal-300 dark:border-slate-700'
+                                                            isSelected
+                                                                ? 'border-teal-500 bg-teal-50 dark:bg-teal-900/20'
+                                                                : 'border-slate-200 hover:border-teal-300 dark:border-slate-700'
                                                         }`}
                                                     >
                                                         <input
@@ -188,7 +204,9 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                                                     <label
                                                         key={option.id}
                                                         className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition ${
-                                                            isSelected ? 'border-teal-500 bg-teal-50 dark:bg-teal-900/20' : 'border-slate-200 hover:border-teal-300 dark:border-slate-700'
+                                                            isSelected
+                                                                ? 'border-teal-500 bg-teal-50 dark:bg-teal-900/20'
+                                                                : 'border-slate-200 hover:border-teal-300 dark:border-slate-700'
                                                         }`}
                                                     >
                                                         <input
@@ -203,7 +221,8 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                                                 );
                                             })
                                         ) : question.type === 'short_answer' ? (
-                                            <input aria-label="သင်၏ အဖြေကို ရေးပါ"
+                                            <input
+                                                aria-label="သင်၏ အဖြေကို ရေးပါ"
                                                 type="text"
                                                 value={(data.answers.find((a) => a.question_id === question.id)?.answer as string) || ''}
                                                 onChange={(e) => handleShortAnswerChange(question.id, e.target.value)}
@@ -220,7 +239,10 @@ export default function Show({ quiz, activeAttempt = null }: Props) {
                     </div>
 
                     <div className="flex items-center justify-end gap-3">
-                        <Link href="/student/quizzes" className="text-sm font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                        <Link
+                            href="/student/quizzes"
+                            className="text-sm font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                        >
                             နောက်မှ ဖြေရန်
                         </Link>
                         <Button type="submit" disabled={processing || answeredCount === 0} className="bg-teal-600 hover:bg-teal-700">

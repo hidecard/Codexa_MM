@@ -12,7 +12,8 @@ type CmsContent = { promo: string; heroTitle: string; heroIntro: string };
 const DEFAULTS: CmsContent = {
     promo: '🎉 50% OFF — သင်တန်း အားလုံး · CODEXA10 code သုံးပါ',
     heroTitle: 'မြန်မာဘာသာနဲ့ Programming ကို သုညကနေ သင်ယူပါ',
-    heroIntro: 'Codexa MM မှာ Web Development, Python, React, Mobile App တွေကို မြန်မာဘာသာနဲ့ လွယ်ကူရှင်းလင်းစွာ သင်ယူနိုင်ပါတယ်။ Live class, Assignment နဲ့ Certificate တွေ အပြည့်အစုံ ပါဝင်ပါတယ်။',
+    heroIntro:
+        'Codexa MM မှာ Web Development, Python, React, Mobile App တွေကို မြန်မာဘာသာနဲ့ လွယ်ကူရှင်းလင်းစွာ သင်ယူနိုင်ပါတယ်။ Live class, Assignment နဲ့ Certificate တွေ အပြည့်အစုံ ပါဝင်ပါတယ်။',
 };
 
 export default function Index({ content }: { content?: CmsContent }) {
@@ -84,7 +85,9 @@ export default function Index({ content }: { content?: CmsContent }) {
                         <Input label="Promo strip စာသား" value={promo} onChange={(e) => setPromo(e.target.value)} />
                         <Input label="Hero ခေါင်းစဉ်" value={heroTitle} onChange={(e) => setHeroTitle(e.target.value)} />
                         <div>
-                            <label htmlFor="admin-academy-cms-1" className={labelCls}>Hero မိတ်ဆက်စာ</label>
+                            <label htmlFor="admin-academy-cms-1" className={labelCls}>
+                                Hero မိတ်ဆက်စာ
+                            </label>
                             <Textarea id="admin-academy-cms-1" rows={4} value={heroIntro} onChange={(e) => setHeroIntro(e.target.value)} />
                         </div>
                         <div className="flex flex-wrap gap-2.5">

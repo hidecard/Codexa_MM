@@ -95,7 +95,11 @@ export default function Show({ lead, users, statuses }: Props) {
                         <input value={form.data.source} onChange={(e) => form.setData('source', e.target.value)} className={inputCls} />
                     </Field>
                     <Field label="Status" error={form.errors.status}>
-                        <Select value={form.data.status} onChange={(v) => form.setData('status', v)} options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))} />
+                        <Select
+                            value={form.data.status}
+                            onChange={(v) => form.setData('status', v)}
+                            options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))}
+                        />
                     </Field>
                     <Field label="Assigned to" error={form.errors.assigned_to}>
                         <Select
@@ -106,7 +110,12 @@ export default function Show({ lead, users, statuses }: Props) {
                         />
                     </Field>
                     <Field label="Notes" error={form.errors.notes} className="sm:col-span-2">
-                        <textarea rows={4} value={form.data.notes} onChange={(e) => form.setData('notes', e.target.value)} className={`${inputCls} h-auto py-2.5`} />
+                        <textarea
+                            rows={4}
+                            value={form.data.notes}
+                            onChange={(e) => form.setData('notes', e.target.value)}
+                            className={`${inputCls} h-auto py-2.5`}
+                        />
                     </Field>
                     <div className="sm:col-span-2">
                         <FormActions processing={form.processing} submitLabel="Save changes" cancelHref="/admin/solutions/leads" />
@@ -133,7 +142,12 @@ export default function Show({ lead, users, statuses }: Props) {
                         />
                     </Field>
                     <Field label="Notes" error={activityForm.errors.notes}>
-                        <input value={activityForm.data.notes} onChange={(e) => activityForm.setData('notes', e.target.value)} className={inputCls} placeholder="What happened?" />
+                        <input
+                            value={activityForm.data.notes}
+                            onChange={(e) => activityForm.setData('notes', e.target.value)}
+                            className={inputCls}
+                            placeholder="What happened?"
+                        />
                     </Field>
                     <div className="sm:col-span-2">
                         <FormActions processing={activityForm.processing} submitLabel="Add activity" cancelHref={`/admin/solutions/leads/${lead.id}`} />

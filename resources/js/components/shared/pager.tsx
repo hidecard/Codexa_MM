@@ -23,7 +23,8 @@ export function Pager<T>({ page, label }: { page?: Paged<T> | null; label?: stri
     return (
         <div className="mt-5 flex items-center justify-between">
             <p className="text-sm font-semibold text-slate-500 dark:text-[#97a6c6]">
-                {label ? `${label} · ` : ''}{t('common.page_of', { current: page.current_page, last: page.last_page })} · {t('common.total_count', { total: page.total })}
+                {label ? `${label} · ` : ''}
+                {t('common.page_of', { current: page.current_page, last: page.last_page })} · {t('common.total_count', { total: page.total })}
             </p>
             <div className="flex gap-2">
                 {page.prev_page_url && (

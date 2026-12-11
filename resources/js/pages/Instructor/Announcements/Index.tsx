@@ -81,7 +81,10 @@ export default function Index({ announcements, courses = [] }: Props) {
             />
 
             {flash?.success && (
-                <div role="status" className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
+                <div
+                    role="status"
+                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
+                >
                     {flash.success}
                 </div>
             )}
@@ -108,7 +111,11 @@ export default function Index({ announcements, courses = [] }: Props) {
                                         <Pencil className="size-4" /> ပြင်ရန်
                                     </button>
                                     {a.is_published ? (
-                                        <button type="button" className={btnGhostCls} onClick={() => router.post(`/instructor/announcements/${a.id}/unpublish`)}>
+                                        <button
+                                            type="button"
+                                            className={btnGhostCls}
+                                            onClick={() => router.post(`/instructor/announcements/${a.id}/unpublish`)}
+                                        >
                                             Draft ပြန်လုပ်ရန်
                                         </button>
                                     ) : (
@@ -135,8 +142,16 @@ export default function Index({ announcements, courses = [] }: Props) {
                     </h2>
                     <form onSubmit={submit(true)} className="mt-4 space-y-3">
                         <div>
-                            <label htmlFor="instructor-announcements-1" className={labelCls}>သင်တန်း</label>
-                            <select id="instructor-announcements-1" className={inputCls} value={courseId} onChange={(e) => setCourseId(e.target.value ? Number(e.target.value) : '')} required>
+                            <label htmlFor="instructor-announcements-1" className={labelCls}>
+                                သင်တန်း
+                            </label>
+                            <select
+                                id="instructor-announcements-1"
+                                className={inputCls}
+                                value={courseId}
+                                onChange={(e) => setCourseId(e.target.value ? Number(e.target.value) : '')}
+                                required
+                            >
                                 <option value="">သင်တန်း ရွေးပါ</option>
                                 {courses.map((c) => (
                                     <option key={c.id} value={c.id}>
@@ -147,7 +162,9 @@ export default function Index({ announcements, courses = [] }: Props) {
                         </div>
                         <Input label="ခေါင်းစဉ်" value={title} onChange={(e) => setTitle(e.target.value)} required />
                         <div>
-                            <label htmlFor="instructor-announcements-2" className={labelCls}>အကြောင်းအရာ</label>
+                            <label htmlFor="instructor-announcements-2" className={labelCls}>
+                                အကြောင်းအရာ
+                            </label>
                             <Textarea id="instructor-announcements-2" rows={4} value={content} onChange={(e) => setContent(e.target.value)} required />
                         </div>
                         <button type="submit" className={`${btnAccentCls} w-full`} disabled={processing}>
