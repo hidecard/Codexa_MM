@@ -118,7 +118,7 @@ Every feature must pass all of these gates before its phase is marked complete:
 - [ ] Service categories, services, lead capture, lead activities, clients, and inquiry workflow.
 - [x] Client portal with strict ownership filtering: clients can see only their own projects, files, milestones, tasks, quotations, invoices, and support tickets.
 - [x] Project lifecycle: `inquiry → reviewing → quoted → approved → planning → in_progress → testing → client_review → completed`; include `cancelled` and `on_hold` paths.
-- [ ] Milestones with dates, status, completion percentage, assigned team members, and attachments.
+- [x] Milestones with dates, status, completion percentage, assigned team members, and attachments.
 - [ ] Tasks with assignee, priority, status, due date, comments, and activity history.
 - [ ] Project updates, documents, support tickets, internal notes, and client feedback.
 - [x] Add ownership policy tests using two different client accounts.
@@ -126,25 +126,25 @@ Every feature must pass all of these gates before its phase is marked complete:
 ### Phase 6 — Quotations, invoices, and financial records
 
 - [ ] Quotation CRUD, line items, totals, tax, validity, approval/rejection, and immutable numbering.
-- [ ] Invoice CRUD, line items, due date, partial payment fields, status transitions, and PDF-ready presentation.
+- [x] Invoice CRUD, line items, due date, partial payment fields, status transitions, and PDF-ready presentation.
 - [x] Keep invoice, payment, transaction, and refund records separate.
 - [ ] Use decimal monetary fields and database transactions for financial operations.
-- [ ] Add payment provider abstraction only; keep actual Myanmar provider integration behind a later feature flag.
+- [x] Add payment provider abstraction only; keep actual Myanmar provider integration behind a later feature flag.
 - [ ] Add audit events for invoice creation, approval, payment confirmation, adjustment, and refund.
 
 ### Phase 7 — Shared operations
 
 - [ ] In-app notifications with read/unread state and preferences.
-- [ ] Queued email notifications for enrollment, assignment, grading, project, milestone, invoice, and payment events.
+- [x] Queued email notifications for enrollment, assignment, grading, project, milestone, invoice, and payment events.
 - [x] Settings, media/file metadata, activity logs, system logs, and admin reports.
 - [ ] Secure uploads with MIME, size, ownership, and storage-disk validation.
 - [ ] Redis cache, queue worker, scheduler, and failed-job monitoring configuration.
 
 ### Phase 8 — API and mobile-readiness
 
-- [ ] Versioned `/api/v1` routes for auth, academy, solutions, billing, notifications, and profile.
-- [ ] Sanctum token authentication for future Flutter clients.
-- [ ] Consistent JSON envelope, pagination, validation errors, authorization policies, throttling, and OpenAPI documentation.
+- [x] Versioned `/api/v1` routes for auth, academy, solutions, billing, notifications, and profile.
+- [x] Sanctum token authentication for future Flutter clients.
+- [x] Consistent JSON envelope, pagination, validation errors, authorization policies, throttling, and OpenAPI documentation.
 - [x] Keep Inertia web flows as the primary product; do not add Next.js unless SSR becomes necessary.
 
 ### Phase 9 — Quality, security, performance, and launch
@@ -1224,3 +1224,5 @@ Learn Programming. Build Real Solutions.
 Join Codexa MM — Your partner in tech education and software development.
 
 Buttons: Explore Courses · Our Services
+
+- Completed in this change (staging): queued email notifications for enrollment, assignment published, grading, project status, milestone assignment, invoice issued, and payment recorded; project task comments (client UI + admin endpoint, ownership policy); milestone assignee + attachments (admin upload, client download); printable/PDF-ready invoice view (client + admin); payment-provider abstraction (`app/Payments`, log/fake drivers, `PAYMENTS_PROVIDER_ENABLED` flag off by default, no real provider); `/api/v1` Sanctum API with JSON envelope, pagination, error envelope, throttling, and `docs/openapi.yaml`. Task activity-history UI, invoice adjustment/refund audit events, and notification preferences remain open. Quotation/invoice 18% tax hardcode unchanged (owner decision). Re-run `RolesAndPermissionsSeeder` on existing databases so admins receive the granular policy permissions.

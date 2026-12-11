@@ -22,6 +22,8 @@ use App\Http\Controllers\Admin\Academy\TicketController as AcademyTicketControll
 use App\Http\Controllers\Admin\Solutions\ClientController;
 use App\Http\Controllers\Admin\Solutions\InvoiceController;
 use App\Http\Controllers\Admin\Solutions\LeadController;
+use App\Http\Controllers\Admin\Solutions\MilestoneController;
+use App\Http\Controllers\Client\TaskCommentController;
 use App\Http\Controllers\Admin\Solutions\ProjectController;
 use App\Http\Controllers\Admin\Solutions\QuotationController;
 use App\Http\Controllers\Admin\Solutions\ServiceCategoryController;
@@ -93,6 +95,14 @@ Route::middleware(['auth', 'verified', 'admin.access'])->prefix('admin')->name('
         Route::post('/projects/{project}/transition', [ProjectController::class, 'transition'])->name('projects.transition');
         Route::post('/projects/{project}/members', [ProjectController::class, 'addMember'])->name('projects.members.store');
         Route::delete('/projects/{project}/members/{member}', [ProjectController::class, 'removeMember'])->name('projects.members.destroy');
+
+        Route::put('/milestones/{milestone}', [MilestoneController::class, 'update'])->name('milestones.update');
+        Route::post('/milestones/{milestone}/attachments', [MilestoneController::class, 'storeAttachment'])->name('milestones.attachments.store');
+        Route::get('/milestones/{milestone}/attachments/{attachment}/download', [MilestoneController::class, 'downloadAttachment'])->name('milestones.attachments.download');
+        Route::delete('/milestones/{milestone}/attachments/{attachment}', [MilestoneController::class, 'destroyAttachment'])->name('milestones.attachments.destroy');
+
+        Route::post('/tasks/{task}/comments', [TaskCommentController::class, 'store'])->name('tasks.comments.store');
+        Route::delete('/tasks/{task}/comments/{comment}', [TaskCommentController::class, 'destroy'])->name('tasks.comments.destroy');
     });
 
     Route::prefix('finance')->name('finance.')->group(function () {
@@ -102,6 +112,7 @@ Route::middleware(['auth', 'verified', 'admin.access'])->prefix('admin')->name('
         Route::resource('invoices', InvoiceController::class)->except(['edit'])->names('invoices');
         Route::post('/invoices/{invoice}/items', [InvoiceController::class, 'updateItems'])->name('invoices.items.update');
         Route::post('/invoices/{invoice}/payments', [InvoiceController::class, 'recordPayment'])->name('invoices.payments.store');
+        Route::get('/invoices/{invoice}/print', [InvoiceController::class, 'print'])->name('invoices.print');
 
         Route::get('/payments', [AdminOverviewController::class, 'payments'])->name('payments.index');
 

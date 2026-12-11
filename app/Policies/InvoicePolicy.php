@@ -18,11 +18,9 @@ class InvoicePolicy
             return $invoice->client->user_id === $user->id;
         }
 
-        if ($user->can('invoices.view')) {
-            return true;
-        }
-
-        return true; // Admin and staff can view
+        // Staff with invoice access only (students also hold
+        // invoices.view for their own course payments, so role-gate it).
+        return $user->can('invoices.view') && $user->hasAnyRole(['admin', 'finance']);
     }
 
     public function create(User $user): bool

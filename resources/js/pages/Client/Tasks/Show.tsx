@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
 import { ClientPage, Meta, PortalCard, StatusBadge } from '@/components/client-portal';
 import { CardContent } from '@/components/ui/card';
 
@@ -11,11 +11,14 @@ type Task = {
     due_date?: string | null;
     assignee?: { name: string; email?: string } | null;
     milestone?: { id: number; title: string; project?: { id: number; title: string } | null } | null;
+    comments?: { id: number; body: string; created_at?: string; user?: { id: number; name: string } | null }[];
 };
 
 const priorityLabel: Record<number, string> = { 1: 'Low', 2: 'Medium', 3: 'High', 4: 'Urgent' };
 
 export default function Show({ task }: { task: Task }) {
+    const form = useForm({ body: '' });
+
     return (
         <ClientPage title={task.title} description={task.description || 'Task details.'}>
             <Head title={`Task — ${task.title}`} />
@@ -50,6 +53,43 @@ export default function Show({ task }: { task: Task }) {
                     )}
                 </CardContent>
             </PortalCard>
+            <h2 className="mt-8 text-lg font-black text-slate-950">Comments</h2>
+            <div className="mt-4 space-y-3">
+                {(task.comments ?? []).length === 0 && (
+                    <p className="text-sm text-slate-500">No comments yet. Ask a question or leave an update below.</p>
+                )}
+                {(task.comments ?? []).map((comment) => (
+                    <PortalCard key={comment.id}>
+                        <CardContent className="p-4">
+                            <p className="text-sm font-black text-slate-950">{comment.user?.name || 'Team'}</p>
+                            <p className="mt-1 whitespace-pre-line text-sm text-slate-700">{comment.body}</p>
+                            {comment.created_at && <Meta>{new Date(comment.created_at).toLocaleString()}</Meta>}
+                        </CardContent>
+                    </PortalCard>
+                ))}
+            </div>
+            <form
+                className="mt-4"
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    form.post(`/client/tasks/${task.id}/comments`, { preserveScroll: true, onSuccess: () => form.reset() });
+                }}
+            >
+                <label htmlFor="task-comment" className="text-sm font-bold text-slate-700">Add a comment</label>
+                <textarea
+                    id="task-comment"
+                    value={form.data.body}
+                    onChange={(e) => form.setData('body', e.target.value)}
+                    rows={3}
+                    required
+                    className="mt-2 w-full rounded-xl border border-slate-200 p-3 text-sm focus:border-blue-500 focus:outline-none"
+                    placeholder="Write a comment…"
+                />
+                {form.errors.body && <p className="mt-1 text-sm text-red-600">{form.errors.body}</p>}
+                <button type="submit" disabled={form.processing} className="mt-3 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-60">
+                    Post comment
+                </button>
+            </form>
         </ClientPage>
     );
 }

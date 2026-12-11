@@ -40,7 +40,7 @@ class TaskController extends Controller
     public function show(Request $request, ProjectTask $task): Response
     {
         $this->authorize('view', $task->milestone->project);
-        $task->load(['milestone.project:id,title,client_id', 'assignee:id,name,email']);
+        $task->load(['milestone.project:id,title,client_id', 'assignee:id,name,email', 'comments.user:id,name']);
 
         return Inertia::render('Client/Tasks/Show', [
             'task' => $task,

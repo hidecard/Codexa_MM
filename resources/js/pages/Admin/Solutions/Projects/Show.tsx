@@ -56,6 +56,8 @@ type Project = {
         status: string;
         due_date: string | null;
         completion_percentage: number;
+        assignee?: UserRef | null;
+        attachments?: { id: number; original_name: string | null; file_size: number | null }[];
         tasks?: { id: number; title: string; status: string; due_date: string | null; assignee?: UserRef | null }[];
     }[];
     documents?: { id: number; original_name: string | null; file_path: string; file_type: string; created_at: string | null; uploaded_by?: { id: number; name: string } | null }[];
@@ -206,8 +208,13 @@ export default function Show({ project, users, statuses }: Props) {
                                     <p className={`text-sm font-extrabold ${inkCls}`}>{milestone.title}</p>
                                     <StatusPill status={milestone.status} />
                                     <span className={`text-xs font-semibold ${mutedCls}`}>
-                                        {milestone.completion_percentage}% · due {formatDate(milestone.due_date)}
+                                        {milestone.completion_percentage}% · due {formatDate(milestone.due_date)} · {milestone.assignee?.name ?? 'Unassigned'}
                                     </span>
+                                    {(milestone.attachments ?? []).map((attachment) => (
+                                        <a key={attachment.id} href={`/admin/solutions/milestones/${milestone.id}/attachments/${attachment.id}/download`} className="text-xs font-bold text-blue-700 hover:text-blue-900">
+                                            {attachment.original_name || 'Attachment'}
+                                        </a>
+                                    ))}
                                 </div>
                                 {(milestone.tasks ?? []).length > 0 && (
                                     <ul className="mt-2 space-y-1.5 pl-4">

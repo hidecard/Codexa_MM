@@ -7,6 +7,8 @@ use App\Http\Controllers\Client\MilestoneController;
 use App\Http\Controllers\Client\ProjectController;
 use App\Http\Controllers\Client\QuotationController;
 use App\Http\Controllers\Client\SupportController;
+use App\Http\Controllers\Admin\Solutions\MilestoneController as AdminMilestoneController;
+use App\Http\Controllers\Client\TaskCommentController;
 use App\Http\Controllers\Client\TaskController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -22,9 +24,12 @@ Route::middleware(['auth', 'verified', 'role:client'])->prefix('client')->name('
 
     Route::get('/milestones', [MilestoneController::class, 'index'])->name('milestones.index');
     Route::get('/milestones/{milestone}', [MilestoneController::class, 'show'])->name('milestones.show');
+    Route::get('/milestones/{milestone}/attachments/{attachment}/download', [AdminMilestoneController::class, 'downloadAttachment'])->name('milestones.attachments.download');
 
     Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
     Route::get('/tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
+    Route::post('/tasks/{task}/comments', [TaskCommentController::class, 'store'])->name('tasks.comments.store');
+    Route::delete('/tasks/{task}/comments/{comment}', [TaskCommentController::class, 'destroy'])->name('tasks.comments.destroy');
 
     Route::get('/quotations', [QuotationController::class, 'index'])->name('quotations.index');
     Route::get('/quotations/{quotation}', [QuotationController::class, 'show'])->name('quotations.show');
@@ -33,6 +38,8 @@ Route::middleware(['auth', 'verified', 'role:client'])->prefix('client')->name('
 
     Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.index');
     Route::get('/invoices/{invoice}', [InvoiceController::class, 'show'])->name('invoices.show');
+    Route::get('/invoices/{invoice}/print', [InvoiceController::class, 'print'])->name('invoices.print');
+    Route::post('/invoices/{invoice}/pay', [InvoiceController::class, 'pay'])->name('invoices.pay');
 
     Route::get('/payments', function () {
         return Inertia::render('Client/Payments/Index');

@@ -22,6 +22,15 @@ class RolesAndPermissionsSeeder extends Seeder
             'quotations.view', 'quotations.manage', 'invoices.view', 'invoices.manage',
             'tickets.view', 'tickets.create', 'tickets.update', 'tickets.delete',
             'content.manage', 'reports.view', 'settings.manage',
+            // Granular names the policies check (admin receives all of
+            // $permissions below; other roles keep their explicit lists).
+            'projects.view', 'projects.create', 'projects.update', 'projects.delete',
+            'invoices.create', 'invoices.update', 'invoices.delete', 'invoices.pay',
+            'quotations.create', 'quotations.update', 'quotations.delete',
+            'quotations.approve', 'quotations.reject',
+            'clients.view', 'clients.create', 'clients.update', 'clients.delete',
+            'leads.view', 'leads.create', 'leads.update', 'leads.delete', 'leads.assign',
+            'services.view', 'services.create', 'services.update', 'services.delete',
         ];
 
         foreach ($permissions as $permission) {

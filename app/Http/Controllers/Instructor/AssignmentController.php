@@ -8,9 +8,13 @@ use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Grade;
 use App\Models\Submission;
+use App\Models\User;
+use App\Notifications\AssignmentPublished;
+use App\Notifications\SubmissionGraded;
 use App\Services\CertificateService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -59,7 +63,7 @@ class AssignmentController extends Controller
         $course = Course::findOrFail($validated['course_id']);
         $this->authorize('update', $course);
 
-        Assignment::create([
+        $assignment = Assignment::create([
             'course_id' => $course->id,
             'title' => $validated['title'],
             'instructions' => $validated['instructions'],
@@ -67,6 +71,13 @@ class AssignmentController extends Controller
             'due_at' => $validated['due_at'] ?? null,
             'allow_late_submission' => (bool) ($validated['allow_late_submission'] ?? false),
         ]);
+
+        $students = User::query()
+            ->whereHas('enrollments', fn ($q) => $q->where('course_id', $course->id)->where('status', 'active'))
+            ->get();
+        if ($students->isNotEmpty()) {
+            Notification::send($students, new AssignmentPublished($assignment));
+        }
 
         return back()->with('success', 'Assignment created.');
     }
@@ -111,7 +122,7 @@ class AssignmentController extends Controller
             'status' => ['nullable', 'in:graded,returned'],
         ]);
 
-        Grade::query()->updateOrCreate(
+        $grade = Grade::query()->updateOrCreate(
             ['submission_id' => $submission->id],
             [
                 'instructor_id' => $request->user()->id,
@@ -130,7 +141,7 @@ class AssignmentController extends Controller
             app(CertificateService::class)->recalculateEnrollmentCompletion($enrollment);
         }
 
-        return back()->with('success', 'Submission graded.');
+        $submission->student?->notify(new SubmissionGraded($submission->fresh()));
 
         return back()->with('success', 'Submission graded.');
     }

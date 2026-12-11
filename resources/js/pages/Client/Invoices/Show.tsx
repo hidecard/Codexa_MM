@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import { ClientPage, Meta, PortalCard, StatusBadge } from '@/components/client-portal';
 import { CardContent } from '@/components/ui/card';
@@ -38,18 +38,55 @@ type Invoice = {
     quotation?: { id: number; quotation_number: string } | null;
 };
 
-type Props = { invoice: Invoice };
+type Props = { invoice: Invoice; paymentsEnabled?: boolean };
 
-export default function Show({ invoice }: Props) {
+export default function Show({ invoice, paymentsEnabled = false }: Props) {
     const balance = Number(invoice.total) - Number(invoice.paid_amount);
+    const payForm = useForm({ amount: '' });
 
     return (
         <ClientPage title={invoice.invoice_number} description="Invoice details, line items, and payments recorded against it.">
             <Head title={invoice.invoice_number} />
             <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
                 <Link href="/client/invoices" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-blue-700"><ArrowLeft className="size-4" /> All invoices</Link>
-                <StatusBadge value={invoice.status} />
+                <div className="flex items-center gap-3">
+                    <a href={`/client/invoices/${invoice.id}/print`} target="_blank" rel="noreferrer" className="text-sm font-bold text-blue-700 hover:text-blue-900">Print / PDF</a>
+                    <StatusBadge value={invoice.status} />
+                </div>
             </div>
+            {paymentsEnabled && balance > 0 && (
+                <PortalCard className="mt-6">
+                    <CardContent className="p-6">
+                        <h2 className="text-lg font-black">Pay online</h2>
+                        <form
+                            className="mt-3 flex flex-wrap items-end gap-3"
+                            onSubmit={(e) => {
+                                e.preventDefault();
+                                payForm.post(`/client/invoices/${invoice.id}/pay`, { preserveScroll: true });
+                            }}
+                        >
+                            <div>
+                                <label htmlFor="pay-amount" className="text-sm font-bold text-slate-700">Amount (Ks, blank = full balance)</label>
+                                <input
+                                    id="pay-amount"
+                                    type="number"
+                                    min="0.01"
+                                    step="0.01"
+                                    max={balance}
+                                    value={payForm.data.amount}
+                                    onChange={(e) => payForm.setData('amount', e.target.value)}
+                                    className="mt-1 block rounded-xl border border-slate-200 p-2.5 text-sm focus:border-blue-500 focus:outline-none"
+                                    placeholder={String(balance)}
+                                />
+                            </div>
+                            <button type="submit" disabled={payForm.processing} className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-60">
+                                Pay now
+                            </button>
+                        </form>
+                        {payForm.errors.amount && <p className="mt-2 text-sm text-red-600">{payForm.errors.amount}</p>}
+                    </CardContent>
+                </PortalCard>
+            )}
             <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
                 <div className="space-y-6">
                     <PortalCard>

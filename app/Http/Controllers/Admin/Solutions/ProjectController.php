@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\Project;
 use App\Models\User;
+use App\Notifications\ProjectStatusChanged;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -78,6 +79,8 @@ class ProjectController extends Controller
             'client.user:id,name,email',
             'members.user:id,name,email',
             'milestones.tasks.assignee:id,name,email',
+            'milestones.assignee:id,name,email',
+            'milestones.attachments:id,project_milestone_id,original_name,file_size',
             'documents.uploadedBy:id,name',
             'updates.user:id,name',
             'quotations',
@@ -104,7 +107,12 @@ class ProjectController extends Controller
             'budget' => ['nullable', 'numeric', 'min:0'],
         ]);
 
+        $fromStatus = $project->status;
         $project->update($validated);
+
+        if ($fromStatus !== $project->status) {
+            $project->client?->user?->notify(new ProjectStatusChanged($project, $fromStatus, $project->status));
+        }
 
         return back()->with('success', 'Project updated.');
     }
@@ -120,7 +128,9 @@ class ProjectController extends Controller
             return back()->withErrors(['status' => "A project cannot transition from {$project->status} to {$validated['status']}."]);
         }
 
+        $fromStatus = $project->status;
         $project->update(['status' => $validated['status']]);
+        $project->client?->user?->notify(new ProjectStatusChanged($project, $fromStatus, $project->status));
 
         return back()->with('success', 'Project status updated.');
     }

@@ -1,0 +1,195 @@
+openapi: 3.0.3
+info:
+  title: Codexa MM API
+  version: 1.0.0
+  description: >
+    Versioned JSON API for future mobile clients. All responses use the
+    envelope { success, data, meta? } on success and
+    { success: false, error: { code, message, details? } } on error.
+    Authenticated endpoints take a Sanctum bearer token from
+    POST /auth/login. General rate limit 60/min, login 5/min.
+servers:
+  - url: /api/v1
+security:
+  - bearerAuth: []
+paths:
+  /auth/login:
+    post:
+      summary: Log in and receive a Sanctum token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+                device_name: { type: string }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /auth/logout:
+    post:
+      summary: Revoke the current token
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+  /me:
+    get:
+      summary: Current user profile
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+    patch:
+      summary: Update name/locale/theme
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                locale: { type: string, nullable: true }
+                theme: { type: string, enum: [light, dark, system], nullable: true }
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+  /courses:
+    get:
+      summary: Published courses (paginated, ?search=&category_id=&per_page=)
+      security: []
+      parameters: [{ $ref: '#/components/parameters/Page' }, { $ref: '#/components/parameters/PerPage' }]
+      responses:
+        '200': { $ref: '#/components/responses/Paginated' }
+  /courses/{course}:
+    get:
+      summary: Published course detail with modules/lessons (no private video URLs)
+      security: []
+      parameters: [{ name: course, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /courses/{course}/enroll:
+    post:
+      summary: Enroll the authenticated student (free = active, paid = pending)
+      parameters: [{ name: course, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '201': { $ref: '#/components/responses/Envelope' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+  /enrollments:
+    get:
+      summary: My enrollments (paginated)
+      parameters: [{ $ref: '#/components/parameters/Page' }, { $ref: '#/components/parameters/PerPage' }]
+      responses:
+        '200': { $ref: '#/components/responses/Paginated' }
+  /projects:
+    get:
+      summary: Projects visible to me (client = own, member = theirs, projects.view = all)
+      parameters: [{ $ref: '#/components/parameters/Page' }, { $ref: '#/components/parameters/PerPage' }]
+      responses:
+        '200': { $ref: '#/components/responses/Paginated' }
+  /projects/{project}:
+    get:
+      summary: Project detail with milestones and tasks
+      parameters: [{ name: project, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /invoices:
+    get:
+      summary: Invoices visible to me (client = own, invoices.view = all, otherwise empty)
+      parameters: [{ $ref: '#/components/parameters/Page' }, { $ref: '#/components/parameters/PerPage' }]
+      responses:
+        '200': { $ref: '#/components/responses/Paginated' }
+  /invoices/{invoice}:
+    get:
+      summary: Invoice detail with items and payments
+      parameters: [{ name: invoice, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /notifications:
+    get:
+      summary: My in-app notifications (?unread=1, paginated)
+      parameters: [{ $ref: '#/components/parameters/Page' }, { $ref: '#/components/parameters/PerPage' }]
+      responses:
+        '200': { $ref: '#/components/responses/Paginated' }
+  /notifications/{notification}/read:
+    post:
+      summary: Mark one notification read
+      parameters: [{ name: notification, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /notifications/read-all:
+    post:
+      summary: Mark all my notifications read
+      responses:
+        '200': { $ref: '#/components/responses/Envelope' }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }
+  parameters:
+    Page: { name: page, in: query, schema: { type: integer, default: 1 } }
+    PerPage: { name: per_page, in: query, schema: { type: integer, default: 20, maximum: 100 } }
+  schemas:
+    Envelope:
+      type: object
+      properties:
+        success: { type: boolean, example: true }
+        data: { type: object }
+    Paginated:
+      type: object
+      properties:
+        success: { type: boolean, example: true }
+        data: { type: array, items: { type: object } }
+        meta:
+          type: object
+          properties:
+            pagination:
+              type: object
+              properties:
+                current_page: { type: integer }
+                per_page: { type: integer }
+                total: { type: integer }
+                last_page: { type: integer }
+    Error:
+      type: object
+      properties:
+        success: { type: boolean, example: false }
+        error:
+          type: object
+          properties:
+            code: { type: string, example: validation_failed }
+            message: { type: string }
+            details: { type: object, additionalProperties: { type: array, items: { type: string } } }
+  responses:
+    Envelope:
+      description: Success envelope
+      content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } }
+    Paginated:
+      description: Paginated success envelope
+      content: { application/json: { schema: { $ref: '#/components/schemas/Paginated' } } }
+    ValidationError:
+      description: Validation failed
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Unauthenticated:
+      description: Missing or invalid token
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Forbidden:
+      description: Not allowed for this account
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    NotFound:
+      description: Not found
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    TooManyRequests:
+      description: Rate limited
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }

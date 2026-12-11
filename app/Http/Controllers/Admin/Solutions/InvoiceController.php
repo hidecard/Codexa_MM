@@ -7,11 +7,14 @@ use App\Models\Client;
 use App\Models\Invoice;
 use App\Models\Project;
 use App\Models\Quotation;
+use App\Notifications\InvoiceIssued;
+use App\Notifications\PaymentRecorded;
 use App\Support\ActivityLog;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Illuminate\Contracts\View\View;
 use Inertia\Response;
 
 class InvoiceController extends Controller
@@ -76,6 +79,10 @@ class InvoiceController extends Controller
             $invoice->items()->create($item);
         }
 
+        if (! in_array($invoice->status, ['draft', 'cancelled'], true)) {
+            $invoice->client?->user?->notify(new InvoiceIssued($invoice));
+        }
+
         ActivityLog::record('invoice.created', 'Created invoice '.$invoice->invoice_number.' ('.number_format((float) $invoice->total).' Ks)', $invoice);
 
         return redirect()->route('admin.finance.invoices.index')->with('success', 'Invoice created.');
@@ -108,7 +115,12 @@ class InvoiceController extends Controller
             'notes' => ['nullable', 'string'],
         ]);
 
+        $wasDraft = $invoice->status === 'draft';
         $invoice->update($validated);
+
+        if ($wasDraft && ! in_array($invoice->status, ['draft', 'cancelled'], true)) {
+            $invoice->client?->user?->notify(new InvoiceIssued($invoice));
+        }
 
         return back()->with('success', 'Invoice updated.');
     }
@@ -169,8 +181,8 @@ class InvoiceController extends Controller
             'paid_at' => ['nullable', 'date'],
         ]);
 
-        DB::transaction(function () use ($invoice, $validated) {
-            $invoice->payments()->create([
+        $payment = DB::transaction(function () use ($invoice, $validated) {
+            $payment = $invoice->payments()->create([
                 'amount' => $validated['amount'],
                 'method' => $validated['method'],
                 'status' => 'completed',
@@ -185,11 +197,23 @@ class InvoiceController extends Controller
                 $invoice->status = 'partial';
             }
             $invoice->save();
+
+            return $payment;
         });
+
+        $invoice->client?->user?->notify(new PaymentRecorded($payment));
 
         ActivityLog::record('payment.recorded', 'Recorded payment of '.number_format((float) $validated['amount']).' Ks on invoice '.$invoice->invoice_number, $invoice);
 
         return back()->with('success', 'Payment recorded.');
+    }
+
+    public function print(Request $request, Invoice $invoice): View
+    {
+        $this->authorize('view', $invoice);
+        $invoice->load(['client', 'project:id,title', 'items', 'payments']);
+
+        return view('invoices.print', ['invoice' => $invoice]);
     }
 
     public function destroy(Request $request, Invoice $invoice): RedirectResponse

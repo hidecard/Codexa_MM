@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['project_id', 'title', 'description', 'start_date', 'due_date', 'status', 'completion_percentage'])]
+#[Fillable(['project_id', 'assigned_to', 'title', 'description', 'start_date', 'due_date', 'status', 'completion_percentage'])]
 class ProjectMilestone extends Model
 {
     protected function casts(): array
@@ -28,5 +28,15 @@ class ProjectMilestone extends Model
     public function tasks(): HasMany
     {
         return $this->hasMany(ProjectTask::class, 'milestone_id')->orderBy('id');
+    }
+
+    public function assignee(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assigned_to');
+    }
+
+    public function attachments(): HasMany
+    {
+        return $this->hasMany(MilestoneAttachment::class, 'project_milestone_id')->latest();
     }
 }

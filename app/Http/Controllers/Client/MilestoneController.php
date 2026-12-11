@@ -23,7 +23,7 @@ class MilestoneController extends Controller
 
         $milestones = ProjectMilestone::query()
             ->whereHas('project', fn ($q) => $q->where('client_id', $client->id))
-            ->with(['project:id,title,client_id', 'tasks.assignee:id,name,email'])
+            ->with(['project:id,title,client_id', 'tasks.assignee:id,name,email', 'assignee:id,name,email'])
             ->orderBy('start_date')
             ->paginate(20);
 
@@ -35,7 +35,7 @@ class MilestoneController extends Controller
     public function show(Request $request, ProjectMilestone $milestone): Response
     {
         $this->authorize('view', $milestone->project);
-        $milestone->load(['project:id,title,client_id', 'tasks.assignee:id,name,email']);
+        $milestone->load(['project:id,title,client_id', 'tasks.assignee:id,name,email', 'assignee:id,name,email', 'attachments.uploadedBy:id,name']);
 
         return Inertia::render('Client/Milestones/Show', [
             'milestone' => $milestone,

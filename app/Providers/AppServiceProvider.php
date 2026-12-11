@@ -10,6 +10,7 @@ use App\Models\Enrollment;
 use App\Models\Invoice;
 use App\Models\Lead;
 use App\Models\Project;
+use App\Models\ProjectTask;
 use App\Models\Quiz;
 use App\Models\QuizAttempt;
 use App\Models\Quotation;
@@ -23,6 +24,7 @@ use App\Policies\CoursePolicy;
 use App\Policies\InvoicePolicy;
 use App\Policies\LeadPolicy;
 use App\Policies\ProjectPolicy;
+use App\Policies\ProjectTaskPolicy;
 use App\Policies\QuizAttemptPolicy;
 use App\Policies\QuizPolicy;
 use App\Policies\QuotationPolicy;
@@ -37,6 +39,8 @@ use Illuminate\Auth\Events\Logout;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use App\Payments\PaymentProvider;
+use App\Payments\PaymentProviderManager;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -45,7 +49,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(PaymentProvider::class, fn ($app) => $app->make(PaymentProviderManager::class)->driver());
     }
 
     /**
@@ -64,6 +68,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Lead::class, LeadPolicy::class);
         Gate::policy(Client::class, ClientPolicy::class);
         Gate::policy(Project::class, ProjectPolicy::class);
+        Gate::policy(ProjectTask::class, ProjectTaskPolicy::class);
         Gate::policy(Quotation::class, QuotationPolicy::class);
         Gate::policy(Invoice::class, InvoicePolicy::class);
         Gate::policy(SupportTicket::class, SupportTicketPolicy::class);
