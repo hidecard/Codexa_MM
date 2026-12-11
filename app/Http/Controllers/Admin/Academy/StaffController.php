@@ -67,11 +67,11 @@ class StaffController extends Controller
     private const NON_DELIVERY_MAILERS = ['log', 'array', 'fail', 'fake'];
 
     /** How long an invitation setup link stays valid. */
-    private const INVITE_LINK_TTL_DAYS = 7;
+    private const INVITE_LINK_TTL_DAYS = 2;
 
     /**
      * Invite a staff member. The account is created active with a random
-     * password, and an invitation email with a signed 7-day setup link is
+     * password, and an invitation email with a signed 2-day single-use setup link is
      * queued for the new member. With no real mailer configured the mail
      * cannot be delivered, so the setup link is shown to the admin instead
      * so they can share it manually.
@@ -100,10 +100,19 @@ class StaffController extends Controller
 
         ActivityLog::record('staff.invited', 'Invited staff member '.$user->name.' ('.$user->email.') as '.$validated['role'], $user);
 
+        // Single-use token (M4): only its SHA-256 hash is stored; the
+        // accept endpoint clears it, so the link cannot be replayed
+        // after the password is set.
+        $inviteToken = Str::random(64);
+        $user->forceFill([
+            'invite_token_hash' => hash('sha256', $inviteToken),
+            'invite_accepted_at' => null,
+        ])->save();
+
         $setupUrl = URL::temporarySignedRoute(
             'staff.invite.accept',
             now()->addDays(self::INVITE_LINK_TTL_DAYS),
-            ['user' => $user->id],
+            ['user' => $user->id, 'token' => $inviteToken],
         );
 
         Mail::to($user)->queue(new StaffInviteMail($user, $setupUrl));

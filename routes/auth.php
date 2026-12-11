@@ -48,7 +48,7 @@ Route::middleware('guest')->group(function () {
         ->name('password.store');
 
     // Staff invitation acceptance. The link is a temporary signed URL
-    // (7 days) emailed by StaffController::invite; 'signed' verifies the
+    // (2 days, single-use token) emailed by StaffController::invite; 'signed' verifies the
     // signature and expiry on both the page and the password submission.
     Route::get('/staff-invite/{user}', [InviteAcceptController::class, 'create'])
         ->middleware('signed')

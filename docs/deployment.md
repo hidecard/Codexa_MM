@@ -92,6 +92,27 @@ The scheduler dispatches scheduled email campaigns every minute
 Run `php artisan queue:work redis --tries=3 --timeout=90` under a
 supervisor (systemd unit or Supervisor) with auto-restart. Monitor
 `failed_jobs` (`php artisan queue:failed`) and alert on growth.
+Failed jobs older than 7 days are pruned weekly by the scheduler
+(`queue:prune-failed` / `queue:prune-batches` in `routes/console.php`),
+so alerting must happen inside that window.
+
+Example Supervisor program:
+
+```ini
+[program:codexa-queue]
+command=php /var/www/Codexa_MM/artisan queue:work redis --tries=3 --timeout=90 --sleep=3
+directory=/var/www/Codexa_MM
+user=www-data
+numprocs=2
+autostart=true
+autorestart=true
+stopwaitsecs=3600
+redirect_stderr=true
+stdout_logfile=/var/log/codexa-queue.log
+```
+
+After each deploy run `php artisan queue:restart` so workers pick up
+new code (already in the deploy steps below).
 
 ## Subsequent deploys
 

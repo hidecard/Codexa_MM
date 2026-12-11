@@ -23,4 +23,27 @@ class ProjectTaskPolicy
     {
         return $this->view($user, $task);
     }
+
+    public function viewAny(User $user): bool
+    {
+        return $user->can('projects.view');
+    }
+
+    public function create(User $user): bool
+    {
+        return $user->can('projects.view');
+    }
+
+    /** Admin task writes follow parent-project update rights. */
+    public function update(User $user, ProjectTask $task): bool
+    {
+        $project = $task->milestone?->project;
+
+        return $project !== null && $user->can('update', $project);
+    }
+
+    public function delete(User $user, ProjectTask $task): bool
+    {
+        return $user->hasRole('admin') && $this->update($user, $task);
+    }
 }

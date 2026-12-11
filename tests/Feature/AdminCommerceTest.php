@@ -81,11 +81,11 @@ test('an admin can view the payments index with mapped course payments and stats
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Admin/Academy/Payments/Index')
-            ->has('payments', 2)
-            ->where('payments.1.id', 'TXN-'.str_pad((string) $payment->id, 4, '0', STR_PAD_LEFT))
-            ->where('payments.1.status', 'success')
-            ->where('payments.1.item', $payment->course->title)
-            ->where('payments.0.item', 'Pro Plan — လစဉ်')
+            ->has('payments.data', 2)
+            ->where('payments.data.1.id', 'TXN-'.str_pad((string) $payment->id, 4, '0', STR_PAD_LEFT))
+            ->where('payments.data.1.status', 'success')
+            ->where('payments.data.1.item', $payment->course->title)
+            ->where('payments.data.0.item', 'Pro Plan — လစဉ်')
             ->where('stats.todayRevenue', 95000)
             ->where('stats.pendingCount', 1)
             ->has('payMix', 1));

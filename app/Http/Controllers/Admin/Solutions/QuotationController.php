@@ -9,6 +9,9 @@ use App\Models\Quotation;
 use App\Support\ActivityLog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -47,7 +50,7 @@ class QuotationController extends Controller
         $validated = $request->validate([
             'client_id' => ['required', 'integer', 'exists:clients,id'],
             'project_id' => ['nullable', 'integer', 'exists:projects,id'],
-            'quotation_number' => ['required', 'string', 'max:255', 'unique:quotations,quotation_number'],
+            'quotation_number' => ['nullable', 'string', 'max:255', 'unique:quotations,quotation_number'],
             'subtotal' => ['required', 'numeric', 'min:0'],
             'tax_amount' => ['nullable', 'numeric', 'min:0'],
             'total' => ['required', 'numeric', 'min:0'],
@@ -65,12 +68,30 @@ class QuotationController extends Controller
         $items = $validated['items'];
         unset($validated['items']);
 
-        $quotation = Quotation::create($validated);
+        // Transactional create: quotation + items land together, and an
+        // auto-generated number (QUO-YYYY-0001 style, derived from the
+        // row id inside the same transaction) is unique by construction.
+        $quotation = DB::transaction(function () use ($validated, $items) {
+            $autoNumber = empty($validated['quotation_number']);
+            if ($autoNumber) {
+                $validated['quotation_number'] = 'QUO-TMP-'.Str::uuid();
+            }
 
-        foreach ($items as $index => $item) {
-            $item['position'] = $item['position'] ?? $index;
-            $quotation->items()->create($item);
-        }
+            $quotation = Quotation::create($validated);
+
+            if ($autoNumber) {
+                $quotation->forceFill([
+                    'quotation_number' => sprintf('QUO-%s-%04d', now()->format('Y'), $quotation->id),
+                ])->save();
+            }
+
+            foreach ($items as $index => $item) {
+                $item['position'] = $item['position'] ?? $index;
+                $quotation->items()->create($item);
+            }
+
+            return $quotation;
+        });
 
         ActivityLog::record('quotation.created', 'Created quotation '.$quotation->quotation_number.' ('.number_format((float) $quotation->total).' Ks)', $quotation);
 
@@ -103,6 +124,12 @@ class QuotationController extends Controller
             'notes' => ['nullable', 'string'],
         ]);
 
+        if ($quotation->isIssued() && $validated['quotation_number'] !== $quotation->quotation_number) {
+            throw ValidationException::withMessages([
+                'quotation_number' => 'Quotation number cannot be changed after the quotation has been issued.',
+            ]);
+        }
+
         $oldTotal = (float) $quotation->total;
         $quotation->update($validated);
         ActivityLog::record(
@@ -127,36 +154,38 @@ class QuotationController extends Controller
             'items.*.position' => ['nullable', 'integer', 'min:0'],
         ]);
 
-        // Delete removed items
-        $existingIds = $quotation->items()->pluck('id')->toArray();
-        $submittedIds = collect($validated['items'])->pluck('id')->filter()->toArray();
-        $quotation->items()->whereNotIn('id', $submittedIds)->delete();
+        DB::transaction(function () use ($quotation, $validated) {
+            // Delete removed items
+            $existingIds = $quotation->items()->pluck('id')->toArray();
+            $submittedIds = collect($validated['items'])->pluck('id')->filter()->toArray();
+            $quotation->items()->whereNotIn('id', $submittedIds)->delete();
 
-        foreach ($validated['items'] as $index => $item) {
-            if (isset($item['id'])) {
-                $quotation->items()->where('id', $item['id'])->update([
-                    'description' => $item['description'],
-                    'quantity' => $item['quantity'],
-                    'unit_price' => $item['unit_price'],
-                    'total' => $item['total'],
-                    'position' => $item['position'] ?? $index,
-                ]);
-            } else {
-                $quotation->items()->create([
-                    'description' => $item['description'],
-                    'quantity' => $item['quantity'],
-                    'unit_price' => $item['unit_price'],
-                    'total' => $item['total'],
-                    'position' => $item['position'] ?? $index,
-                ]);
+            foreach ($validated['items'] as $index => $item) {
+                if (isset($item['id'])) {
+                    $quotation->items()->where('id', $item['id'])->update([
+                        'description' => $item['description'],
+                        'quantity' => $item['quantity'],
+                        'unit_price' => $item['unit_price'],
+                        'total' => $item['total'],
+                        'position' => $item['position'] ?? $index,
+                    ]);
+                } else {
+                    $quotation->items()->create([
+                        'description' => $item['description'],
+                        'quantity' => $item['quantity'],
+                        'unit_price' => $item['unit_price'],
+                        'total' => $item['total'],
+                        'position' => $item['position'] ?? $index,
+                    ]);
+                }
             }
-        }
 
-        // Recalculate totals
-        $quotation->subtotal = $quotation->items()->sum('total');
-        $quotation->tax_amount = $quotation->subtotal * 0.18; // Assuming 18% tax
-        $quotation->total = $quotation->subtotal + $quotation->tax_amount;
-        $quotation->save();
+            // Recalculate totals
+            $quotation->subtotal = $quotation->items()->sum('total');
+            $quotation->tax_amount = $quotation->subtotal * 0.18; // Assuming 18% tax
+            $quotation->total = $quotation->subtotal + $quotation->tax_amount;
+            $quotation->save();
+        });
 
         return back()->with('success', 'Quotation items updated.');
     }

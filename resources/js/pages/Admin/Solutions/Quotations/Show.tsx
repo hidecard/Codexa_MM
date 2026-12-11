@@ -178,8 +178,8 @@ export default function Show({ quotation, statuses }: Props) {
                     }}
                     className="grid gap-4 sm:grid-cols-2"
                 >
-                    <Field label="Quotation number" error={edit.errors.quotation_number}>
-                        <input value={edit.data.quotation_number} onChange={(e) => edit.setData('quotation_number', e.target.value)} className={inputCls} />
+                    <Field label="Quotation number" error={edit.errors.quotation_number} hint={quotation.status !== 'draft' ? 'Issued — number is locked' : undefined}>
+                        <input value={edit.data.quotation_number} onChange={(e) => edit.setData('quotation_number', e.target.value)} disabled={quotation.status !== 'draft'} className={inputCls} />
                     </Field>
                     <Field label="Status" error={edit.errors.status}>
                         <Select value={edit.data.status} onChange={(v) => edit.setData('status', v)} options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))} />

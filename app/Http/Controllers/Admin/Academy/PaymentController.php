@@ -40,8 +40,8 @@ class PaymentController extends Controller
         $payments = CoursePayment::query()
             ->with(['student:id,name', 'course:id,title'])
             ->latest()
-            ->get()
-            ->map(fn (CoursePayment $p) => [
+            ->paginate(50)
+            ->through(fn (CoursePayment $p) => [
                 'pid' => $p->id,
                 'id' => $p->displayCode(),
                 'n' => $p->student?->name ?? 'Unknown',
@@ -55,7 +55,7 @@ class PaymentController extends Controller
                     'refunded' => 'refunded',
                     default => 'rejected',
                 },
-            ])->values();
+            ]);
 
         $approved = CoursePayment::query()->where('status', 'approved');
         $today = (clone $approved)->whereDate('created_at', today());

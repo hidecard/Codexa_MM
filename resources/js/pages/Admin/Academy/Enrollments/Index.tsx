@@ -3,7 +3,7 @@ import { Head } from '@inertiajs/react';
 import { Search, UserCheck } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatDate, formatKyat, formatNumber } from '@/lib/format';
-import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pill, inkCls, inputCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, inkCls, inputCls, mutedCls, type Paged } from '@/pages/Admin/Academy/_shared';
 
 // SAMPLE DATA fallback (prototype style): used until Admin/Academy/EnrollmentController is wired.
 const SAMPLE_ENROLLMENTS = [
@@ -25,8 +25,8 @@ function statusPill(status: string) {
     return <Pill tone="blue">တက်ရောက်နေဆဲ</Pill>;
 }
 
-export default function Index({ enrollments }: { enrollments?: EnrollmentRow[] }) {
-    const list = enrollments ?? SAMPLE_ENROLLMENTS;
+export default function Index({ enrollments }: { enrollments?: Paged<EnrollmentRow> }) {
+    const list = enrollments?.data ?? SAMPLE_ENROLLMENTS;
     const [query, setQuery] = useState('');
     const [tab, setTab] = useState<'all' | 'active' | 'completed' | 'cancelled'>('all');
 
@@ -93,6 +93,7 @@ export default function Index({ enrollments }: { enrollments?: EnrollmentRow[] }
                     ))}
                 </div>
             )}
+            {enrollments && <Pager page={enrollments} />}
         </LmsShell>
     );
 }

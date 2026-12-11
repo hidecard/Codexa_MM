@@ -83,7 +83,7 @@ export default function Create({ clients, projects }: Props) {
                         />
                     </Field>
                     <Field label="Quotation number" error={form.errors.quotation_number}>
-                        <input value={form.data.quotation_number} onChange={(e) => form.setData('quotation_number', e.target.value)} placeholder="e.g. QUO-2026-001" className={inputCls} />
+                        <input value={form.data.quotation_number} onChange={(e) => form.setData('quotation_number', e.target.value)} placeholder="Leave blank to auto-generate (QUO-YYYY-0001)" className={inputCls} />
                     </Field>
                     <Field label="Status" error={form.errors.status}>
                         <Select value={form.data.status} onChange={(v) => form.setData('status', v)} options={STATUSES.map((s) => ({ value: s, label: statusLabel(s) }))} />

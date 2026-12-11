@@ -10,3 +10,8 @@ Artisan::command('inspire', function () {
 
 // Dispatch email campaigns whose scheduled time has arrived.
 Schedule::command('campaigns:send-scheduled')->everyMinute();
+
+// Failed-job hygiene: keep one week of failures for inspection, then
+// prune so the table cannot grow unbounded (monitor via queue:failed).
+Schedule::command('queue:prune-failed --hours=168')->weekly();
+Schedule::command('queue:prune-batches --hours=168')->weekly();

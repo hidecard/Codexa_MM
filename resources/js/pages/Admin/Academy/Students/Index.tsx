@@ -5,7 +5,7 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { ProgressBar } from '@/components/lms/progress-bar';
 import { formatNumber } from '@/lib/format';
-import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, inputCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Avatar, Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, btnGhostCls, inkCls, inputCls, mutedCls, type Paged } from '@/pages/Admin/Academy/_shared';
 import { SAMPLE_STUDENTS } from '@/pages/Admin/Academy/_sample';
 
 type AdminStudent = {
@@ -25,10 +25,10 @@ type AdminStudent = {
 
 const COLS = ['#ec4899', '#0ea892', '#6366f1', '#f59e0b', '#38bdf8', '#22c55e', '#8b5cf6', '#f43f5e', '#eab308', '#14b8a6'];
 
-export default function Index({ students, total }: { students?: AdminStudent[]; total?: number }) {
+export default function Index({ students, total }: { students?: Paged<AdminStudent>; total?: number }) {
     // SAMPLE DATA fallback (prototype): used until Admin/Academy/StudentController is wired.
     const list: AdminStudent[] =
-        students ??
+        students?.data ??
         SAMPLE_STUDENTS.map((s, i) => ({ id: i + 1, ...s }));
     const [query, setQuery] = useState('');
     const [tab, setTab] = useState<'all' | 'pro' | 'free' | 'inactive'>('all');
@@ -118,6 +118,7 @@ export default function Index({ students, total }: { students?: AdminStudent[]; 
                     ))}
                 </div>
             )}
+            {students && <Pager page={students} />}
         </LmsShell>
     );
 }

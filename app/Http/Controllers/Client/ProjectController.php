@@ -45,7 +45,7 @@ class ProjectController extends Controller
             'members.user:id,name,email',
             'milestones.tasks.assignee:id,name,email',
             'documents.uploadedBy:id,name',
-            'updates.user:id,name',
+            'updates' => fn ($q) => $q->where('is_internal', false)->with('user:id,name'),
             'quotations',
             'invoices',
             'supportTickets',

@@ -5,18 +5,18 @@ import { LmsShell } from '@/components/shared/lms-shell';
 import { StatCard } from '@/components/lms/stat-card';
 import { SectionCard } from '@/components/lms/section-card';
 import { formatKyat } from '@/lib/format';
-import { Chip, EmptyBox, LmsCard, PageIntro, Pill, btnGhostCls, inkCls, mutedCls } from '@/pages/Admin/Academy/_shared';
+import { Chip, EmptyBox, LmsCard, PageIntro, Pager, Pill, btnGhostCls, inkCls, mutedCls, type Paged } from '@/pages/Admin/Academy/_shared';
 import { type SampleTxn } from '@/pages/Admin/Academy/_sample';
 
 type PaymentRow = Omit<SampleTxn, 'status'> & { pid: number; status: 'success' | 'pending' | 'refunded' | 'rejected' };
 type PaymentStats = { todayRevenue: number; todayCount: number; weekRevenue: number; monthRevenue: number; monthCount: number; pendingCount: number };
 type PayMixRow = { name: string; pct: number; amount: string; col: string };
 
-export default function Index({ payments, stats, payMix }: { payments: PaymentRow[]; stats: PaymentStats; payMix: PayMixRow[] }) {
+export default function Index({ payments, stats, payMix }: { payments: Paged<PaymentRow>; stats: PaymentStats; payMix: PayMixRow[] }) {
     const [tab, setTab] = useState<'all' | 'success' | 'pending' | 'refunded'>('all');
     const [notice, setNotice] = useState('');
 
-    const list = payments.filter((t) => tab === 'all' || t.status === tab);
+    const list = payments.data.filter((t) => tab === 'all' || t.status === tab);
 
     const approve = (t: PaymentRow) => {
         router.post(
@@ -121,6 +121,8 @@ export default function Index({ payments, stats, payMix }: { payments: PaymentRo
                     ))}
                 </div>
             )}
+
+            <Pager page={payments} />
 
             <SectionCard title="နည်းလမ်းအလိုက် အနှစ်ချုပ် · ဒီလ">
                 {payMix.length === 0 ? (

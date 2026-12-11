@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Star } from 'lucide-react';
+import { Link } from '@inertiajs/react';
 import { cn } from '@/lib/utils';
 
 /**
@@ -180,5 +181,38 @@ export function Pill({
         <span className={cn('inline-flex flex-none items-center rounded-full px-2.5 py-1 text-[.7rem] font-extrabold', tones[tone])}>
             {children}
         </span>
+    );
+}
+
+export type Paged<T> = {
+    data: T[];
+    total: number;
+    current_page: number;
+    last_page: number;
+    prev_page_url: string | null;
+    next_page_url: string | null;
+};
+
+/** Prev/next pager for server-paginated admin academy indexes (M8). */
+export function Pager<T>({ page }: { page: Paged<T> }) {
+    if (page.last_page <= 1) return null;
+    return (
+        <div className="mt-5 flex items-center justify-between">
+            <p className={`text-sm font-semibold ${mutedCls}`}>
+                Page {page.current_page} / {page.last_page} · {page.total} total
+            </p>
+            <div className="flex gap-2">
+                {page.prev_page_url && (
+                    <Link href={page.prev_page_url} className={btnGhostCls}>
+                        ← Previous
+                    </Link>
+                )}
+                {page.next_page_url && (
+                    <Link href={page.next_page_url} className={btnGhostCls}>
+                        Next →
+                    </Link>
+                )}
+            </div>
+        </div>
     );
 }

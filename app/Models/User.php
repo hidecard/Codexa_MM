@@ -13,7 +13,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Permission\Traits\HasRoles;
 
 #[Fillable(['name', 'email', 'password', 'status', 'locale', 'theme', 'email_verified_at'])]
-#[Hidden(['password', 'remember_token'])]
+#[Hidden(['password', 'remember_token', 'invite_token_hash'])]
 class User extends Authenticatable implements HasMedia
 {
     use HasApiTokens, HasFactory, HasRoles, InteractsWithMedia, Notifiable;
@@ -23,6 +23,7 @@ class User extends Authenticatable implements HasMedia
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'invite_accepted_at' => 'datetime',
         ];
     }
 

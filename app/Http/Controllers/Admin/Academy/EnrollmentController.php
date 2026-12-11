@@ -17,8 +17,8 @@ class EnrollmentController extends Controller
         $enrollments = Enrollment::query()
             ->with(['student:id,name', 'course:id,title'])
             ->latest('enrolled_at')
-            ->get()
-            ->map(function (Enrollment $e) {
+            ->paginate(50)
+            ->through(function (Enrollment $e) {
                 $name = $e->student?->name ?? 'Unknown';
                 $initials = collect(explode(' ', trim($name)))->map(fn ($w) => Str::upper(Str::substr($w, 0, 1)))->take(2)->implode('');
 
@@ -33,7 +33,7 @@ class EnrollmentController extends Controller
                     'enrolled_at' => optional($e->enrolled_at)?->toDateString(),
                     'completed_at' => optional($e->completed_at)?->toDateString(),
                 ];
-            })->values();
+            });
 
         return Inertia::render('Admin/Academy/Enrollments/Index', [
             'enrollments' => $enrollments,

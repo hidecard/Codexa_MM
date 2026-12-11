@@ -61,7 +61,7 @@ type Project = {
         tasks?: { id: number; title: string; status: string; due_date: string | null; assignee?: UserRef | null }[];
     }[];
     documents?: { id: number; original_name: string | null; file_path: string; file_type: string; created_at: string | null; uploaded_by?: { id: number; name: string } | null }[];
-    updates?: { id: number; content: string; created_at: string | null; user?: { id: number; name: string } | null }[];
+    updates?: { id: number; content: string; is_internal?: boolean; created_at: string | null; user?: { id: number; name: string } | null }[];
     quotations?: { id: number; quotation_number: string; status: string; total: string | number }[];
     invoices?: { id: number; invoice_number: string; status: string; total: string | number; due_date: string | null }[];
     support_tickets?: { id: number; subject: string; status: string; priority: number }[];
@@ -73,6 +73,7 @@ export default function Show({ project, users, statuses }: Props) {
     const allowed = TRANSITIONS[project.status] ?? [];
     const transition = useForm({ status: allowed[0] ?? '' });
     const member = useForm({ user_id: '', role: 'member' });
+    const note = useForm({ content: '' });
     const edit = useForm({
         title: project.title,
         description: project.description ?? '',
@@ -304,7 +305,10 @@ export default function Show({ project, users, statuses }: Props) {
                     <ul className="space-y-4">
                         {(project.updates ?? []).map((update) => (
                             <li key={update.id} className="border-l-2 border-teal-600/40 pl-4">
-                                <p className={`text-sm ${inkCls}`}>{update.content}</p>
+                                <p className={`text-sm ${inkCls}`}>
+                                    {update.is_internal && <span className="mr-2 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">INTERNAL</span>}
+                                    {update.content}
+                                </p>
                                 <p className={`mt-0.5 text-xs font-semibold ${mutedCls}`}>
                                     {update.user?.name ?? 'Unknown'} · {formatDate(update.created_at)}
                                 </p>
@@ -312,6 +316,31 @@ export default function Show({ project, users, statuses }: Props) {
                         ))}
                     </ul>
                 )}
+                <form
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        note.post(`/admin/solutions/projects/${project.id}/internal-notes`, {
+                            preserveScroll: true,
+                            onSuccess: () => note.reset(),
+                        });
+                    }}
+                    className="mt-5 border-t border-slate-100 pt-4 dark:border-[#1e2c52]/60"
+                >
+                    <Field label="Add internal note (staff only — client cannot see this)" error={note.errors.content}>
+                        <textarea
+                            value={note.data.content}
+                            onChange={(e) => note.setData('content', e.target.value)}
+                            rows={3}
+                            className={inputCls}
+                            placeholder="Internal note…"
+                        />
+                    </Field>
+                    <div className="mt-3 flex justify-end">
+                        <button type="submit" disabled={note.processing || !note.data.content.trim()} className={btnAccentCls}>
+                            Add internal note
+                        </button>
+                    </div>
+                </form>
             </SectionCard>
 
             {(project.support_tickets ?? []).length > 0 && (

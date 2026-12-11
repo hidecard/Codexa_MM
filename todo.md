@@ -115,20 +115,20 @@ Every feature must pass all of these gates before its phase is marked complete:
 
 ### Phase 5 — Codexa Solutions / CRM / project portal
 
-- [ ] Service categories, services, lead capture, lead activities, clients, and inquiry workflow.
+- [x] Service categories, services, lead capture, lead activities, clients, and inquiry workflow.
 - [x] Client portal with strict ownership filtering: clients can see only their own projects, files, milestones, tasks, quotations, invoices, and support tickets.
 - [x] Project lifecycle: `inquiry → reviewing → quoted → approved → planning → in_progress → testing → client_review → completed`; include `cancelled` and `on_hold` paths.
 - [x] Milestones with dates, status, completion percentage, assigned team members, and attachments.
 - [x] Tasks with assignee, priority, status, due date, comments, and activity history.
-- [ ] Project updates, documents, support tickets, internal notes, and client feedback.
+- [x] Project updates, documents, support tickets, internal notes, and client feedback.
 - [x] Add ownership policy tests using two different client accounts.
 
 ### Phase 6 — Quotations, invoices, and financial records
 
-- [ ] Quotation CRUD, line items, totals, tax, validity, approval/rejection, and immutable numbering.
+- [x] Quotation CRUD, line items, totals, tax, validity, approval/rejection, and immutable numbering.
 - [x] Invoice CRUD, line items, due date, partial payment fields, status transitions, and PDF-ready presentation.
 - [x] Keep invoice, payment, transaction, and refund records separate.
-- [ ] Use decimal monetary fields and database transactions for financial operations.
+- [x] Use decimal monetary fields and database transactions for financial operations.
 - [x] Add payment provider abstraction only; keep actual Myanmar provider integration behind a later feature flag.
 - [x] Add audit events for invoice creation, approval, payment confirmation, adjustment, and refund.
 
@@ -137,8 +137,8 @@ Every feature must pass all of these gates before its phase is marked complete:
 - [x] In-app notifications with read/unread state and preferences.
 - [x] Queued email notifications for enrollment, assignment, grading, project, milestone, invoice, and payment events.
 - [x] Settings, media/file metadata, activity logs, system logs, and admin reports.
-- [ ] Secure uploads with MIME, size, ownership, and storage-disk validation.
-- [ ] Redis cache, queue worker, scheduler, and failed-job monitoring configuration.
+- [x] Secure uploads with MIME, size, ownership, and storage-disk validation.
+- [x] Redis cache, queue worker, scheduler, and failed-job monitoring configuration.
 
 ### Phase 8 — API and mobile-readiness
 
@@ -192,6 +192,7 @@ Every feature must pass all of these gates before its phase is marked complete:
 
 ## Implementation notes
 
+- Completed in this change (2026-12-11): staff invite links are single-use (hashed token, 48h TTL, cleared on accept — security M4); admin academy payments/enrollments/students indexes paginated (50/page) and student mailbox bounded to newest 500 (M8, remaining indexes still unbounded); admin task CRUD (Admin/Solutions/Tasks); quotation numbers auto-generate transactionally (QUO-YYYY-####) and lock once issued; project internal notes (staff-only, hidden from client portal); Redis cache/queue/session config documented with Supervisor example and weekly failed-job pruning scheduled. PHP runtime-unverified in the dev VM — CI must confirm.
 - Completed: public landing page, responsive navigation, brand colors, `/health`, public smoke tests, dependency compatibility, and build pipeline.
 - Completed in this change: full master plan rewrite, preserved logo specification, Codexa MM environment name, RBAC roles/permissions seeder, default student registration role, and RBAC tests.
 - Completed in this change: reusable logo SVG variants, `BrandLogo` component, auth layout, login/register/forgot-password pages, Fortify provider registration, account status middleware, and role-aware `/dashboard` redirects.

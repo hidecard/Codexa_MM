@@ -16,10 +16,11 @@ class StudentController extends Controller
     {
         $students = User::query()
             ->role('student')
+            ->with('profile:id,user_id,address')
             ->withCount(['enrollments', 'enrollments as completed_count' => fn ($q) => $q->where('status', 'completed')])
             ->latest()
-            ->get()
-            ->map(function (User $u) {
+            ->paginate(50)
+            ->through(function (User $u) {
                 $total = max(1, $u->enrollments_count);
                 $initials = collect(explode(' ', trim($u->name)))->map(fn ($w) => Str::upper(Str::substr($w, 0, 1)))->take(2)->implode('');
 
@@ -37,11 +38,11 @@ class StudentController extends Controller
                     'active' => optional($u->updated_at)?->toDateString() ?? '—',
                     'status' => 'active',
                 ];
-            })->values();
+            });
 
         return Inertia::render('Admin/Academy/Students/Index', [
             'students' => $students,
-            'total' => $students->count(),
+            'total' => $students->total(),
         ]);
     }
 }

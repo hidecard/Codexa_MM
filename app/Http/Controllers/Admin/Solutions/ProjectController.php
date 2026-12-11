@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin\Solutions;
 use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\Project;
+use App\Models\ProjectUpdate;
 use App\Models\User;
 use App\Notifications\ProjectStatusChanged;
 use Illuminate\Http\RedirectResponse;
@@ -133,6 +134,24 @@ class ProjectController extends Controller
         $project->client?->user?->notify(new ProjectStatusChanged($project, $fromStatus, $project->status));
 
         return back()->with('success', 'Project status updated.');
+    }
+
+    /** Staff-only note; never exposed to the client portal. */
+    public function addInternalNote(Request $request, Project $project): RedirectResponse
+    {
+        $this->authorize('update', $project);
+        $validated = $request->validate([
+            'content' => ['required', 'string', 'max:10000'],
+        ]);
+
+        ProjectUpdate::create([
+            'project_id' => $project->id,
+            'user_id' => $request->user()->id,
+            'content' => $validated['content'],
+            'is_internal' => true,
+        ]);
+
+        return back()->with('success', 'Internal note added.');
     }
 
     public function addMember(Request $request, Project $project): RedirectResponse

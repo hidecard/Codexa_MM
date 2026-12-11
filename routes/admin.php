@@ -28,6 +28,7 @@ use App\Http\Controllers\Admin\Solutions\ProjectController;
 use App\Http\Controllers\Admin\Solutions\QuotationController;
 use App\Http\Controllers\Admin\Solutions\ServiceCategoryController;
 use App\Http\Controllers\Admin\Solutions\ServiceController;
+use App\Http\Controllers\Admin\Solutions\TaskController as AdminTaskController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified', 'admin.access'])->prefix('admin')->name('admin.')->group(function () {
@@ -92,6 +93,7 @@ Route::middleware(['auth', 'verified', 'admin.access'])->prefix('admin')->name('
         Route::resource('clients', ClientController::class)->names('clients');
 
         Route::resource('projects', ProjectController::class)->except(['edit'])->names('projects');
+        Route::post('/projects/{project}/internal-notes', [ProjectController::class, 'addInternalNote'])->name('projects.internal-notes.store');
         Route::post('/projects/{project}/transition', [ProjectController::class, 'transition'])->name('projects.transition');
         Route::post('/projects/{project}/members', [ProjectController::class, 'addMember'])->name('projects.members.store');
         Route::delete('/projects/{project}/members/{member}', [ProjectController::class, 'removeMember'])->name('projects.members.destroy');
@@ -101,6 +103,7 @@ Route::middleware(['auth', 'verified', 'admin.access'])->prefix('admin')->name('
         Route::get('/milestones/{milestone}/attachments/{attachment}/download', [MilestoneController::class, 'downloadAttachment'])->name('milestones.attachments.download');
         Route::delete('/milestones/{milestone}/attachments/{attachment}', [MilestoneController::class, 'destroyAttachment'])->name('milestones.attachments.destroy');
 
+        Route::resource('tasks', AdminTaskController::class)->except(['show'])->names('tasks');
         Route::post('/tasks/{task}/comments', [TaskCommentController::class, 'store'])->name('tasks.comments.store');
         Route::delete('/tasks/{task}/comments/{comment}', [TaskCommentController::class, 'destroy'])->name('tasks.comments.destroy');
     });

@@ -22,8 +22,13 @@ class MessageController extends Controller
         $messages = Message::query()
             ->where(fn ($q) => $q->where('sender_id', $user->id)->orWhere('recipient_id', $user->id))
             ->with(['sender:id,name', 'recipient:id,name'])
-            ->orderBy('created_at')
-            ->get();
+            // Bound the mailbox payload (M8): newest 500 messages,
+            // re-sorted oldest-first for thread rendering.
+            ->latest('created_at')
+            ->take(500)
+            ->get()
+            ->sortBy('created_at')
+            ->values();
 
         $otherIds = $messages
             ->map(fn (Message $m) => $m->sender_id === $user->id ? $m->recipient_id : $m->sender_id)
