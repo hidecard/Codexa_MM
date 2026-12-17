@@ -1,6 +1,5 @@
 import { createInertiaApp } from '@inertiajs/react';
-import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
 
 // Sonner is only needed once a toast is shown (no page calls toast() yet),
@@ -9,7 +8,11 @@ const AppToaster = lazy(() => import('./components/ui/toast').then((module) => (
 
 createInertiaApp({
     title: (title) => (title ? `${title} · Codexa MM` : 'Codexa MM'),
-    resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, import.meta.glob('./pages/**/*.tsx')),
+    resolve: async (name) => {
+        const pages = import.meta.glob<{ default: ComponentType }>('./pages/**/*.tsx');
+        const page = await pages[`./pages/${name}.tsx`]();
+        return page.default;
+    },
     setup({ el, App, props }) {
         createRoot(el).render(
             <>
