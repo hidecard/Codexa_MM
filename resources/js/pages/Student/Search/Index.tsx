@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type JSX } from 'react';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { CourseCard } from '@/components/lms/course-card';
