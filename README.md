@@ -15,7 +15,7 @@ The presence of a screen or route does not by itself mean the workflow has passe
 
 ## Technology
 
-- PHP 8.4 or newer and Laravel 13
+- PHP 8.3 or newer and Laravel 13
 - Inertia.js with React 18 and TypeScript
 - Vite 8 and Tailwind CSS 4
 - SQLite by default for local development; Laravel database configuration also defines other drivers
@@ -23,7 +23,7 @@ The presence of a screen or route does not by itself mean the workflow has passe
 
 ## Requirements
 
-Install PHP 8.4+, Composer, Node.js compatible with Vite 8 (Node.js 20.19+ or 22.12+), and npm. Enable the PHP extensions required by Laravel and the Composer packages, including PDO/SQLite when using the default local database.
+Install PHP 8.3+, Composer, Node.js compatible with Vite 8 (Node.js 20.19+ or 22.12+), and npm. Enable the PHP extensions required by Laravel and the Composer packages, including PDO/SQLite when using the default local database.
 
 ## Local development
 
@@ -102,3 +102,13 @@ Do not report security vulnerabilities in public issues. Contact the repository 
 ## License
 
 The repository does not currently contain a standalone `LICENSE` file. No license is stated here; contact the maintainers before redistributing or reusing the code.
+
+## Audit decisions implemented 2026-12-26
+
+- **Solutions tax:** invoice/quotation item recalculation uses `config/solutions.php` (`SOLUTIONS_TAX_RATE`, default `0.18` = previous behaviour, pending accounting confirmation of the real rate). A manually entered `tax_amount` still overrides the rate.
+- **Quiz attempts:** instructors may set `max_attempts` per quiz; empty/null means unlimited (existing quizzes unchanged). Only completed attempts count and the best score still counts.
+- **Course publishing:** instructors submit courses for review (`draft -> review`); only admin/super-admin approve and publish. Instructors can no longer self-publish.
+- **Locale:** Myanmar (`my`) is the default for public/student pages; a saved per-user locale or the guest `locale` cookie wins, and admin/super-admin accounts default to English. Fallback remains `en`.
+- **Services:** the public Services catalogue stays linked from the footer (agency + LMS hybrid) — reversible by removing that footer column; routes and data are untouched.
+- **Solutions freeze:** the Solutions admin (services, leads, clients, projects, milestones, quotations, invoices) is frozen — no new features — and gated to the `super-admin` role. Academy admin is unaffected. Assign `super-admin` to the owner account (Staff > Super Admin) before deploying this gate.
+- **Live classes:** live sessions must belong to a course; standalone/course-less live events are not supported.
