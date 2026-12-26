@@ -10,6 +10,7 @@ use App\Payments\LogPaymentProvider;
 use App\Payments\PaymentProviderManager;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Role;
 
 uses(RefreshDatabase::class);
 
@@ -41,6 +42,7 @@ test('client and admin can open the printable invoice; other clients cannot', fu
     [$clientUser, $invoice] = ipInvoice();
     $admin = User::factory()->create(['status' => 'active', 'email_verified_at' => now()]);
     $admin->assignRole('admin');
+    $admin->assignRole(Role::findOrCreate('super-admin', 'web')); // Solutions gate (2026-12-26)
     $other = User::factory()->create(['status' => 'active', 'email_verified_at' => now()]);
     $other->assignRole('client');
 

@@ -14,6 +14,7 @@ use App\Models\SupportTicketMessage;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -187,16 +188,10 @@ test('client milestone and task details are restricted to owned projects', funct
     $foreignTask = ProjectTask::query()->create(['milestone_id' => $foreignMilestone->id, 'title' => 'Foreign task']);
 
     $this->actingAs($user)->get(route('client.milestones.show', $milestone))
-        ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page
-            ->component('Client/Milestones/Show')
-            ->where('milestone.id', $milestone->id));
+        ->assertOk()->assertJsonPath('milestone.id', $milestone->id);
     $this->actingAs($user)->get(route('client.milestones.show', $foreignMilestone))->assertForbidden();
     $this->actingAs($user)->get(route('client.tasks.show', $task))
-        ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page
-            ->component('Client/Tasks/Show')
-            ->where('task.id', $task->id));
+        ->assertOk()->assertJsonPath('task.id', $task->id);
     $this->actingAs($user)->get(route('client.tasks.show', $foreignTask))->assertForbidden();
 });
 
@@ -235,6 +230,7 @@ test('admins can perform only valid project status transitions', function () {
     $this->seed(RolesAndPermissionsSeeder::class);
     $admin = User::factory()->create(['status' => 'active', 'email_verified_at' => now()]);
     $admin->assignRole('admin');
+    $admin->assignRole(Role::findOrCreate('super-admin', 'web')); // Solutions gate (2026-12-26)
     [, $client] = makeClientAccount('Project Client');
     $project = makeClientProject($client, 'Lifecycle Project', 'inquiry');
 

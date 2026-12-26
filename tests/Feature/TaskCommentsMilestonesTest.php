@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Notifications\MilestoneAssigned;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Role;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
@@ -81,6 +82,7 @@ test('admin can assign a milestone (assignee emailed) and upload an attachment t
     Notification::fake();
     Storage::fake('local');
     $admin = tcUser('admin');
+    $admin->assignRole(Role::findOrCreate('super-admin', 'web')); // Solutions gate (2026-12-26)
     [$clientUser, , , $milestone] = tcProject();
     $assignee = tcUser('instructor');
 
@@ -116,6 +118,7 @@ test('admin can assign a milestone (assignee emailed) and upload an attachment t
 test('milestone attachment rejects disallowed file types', function () {
     Storage::fake('local');
     $admin = tcUser('admin');
+    $admin->assignRole(Role::findOrCreate('super-admin', 'web')); // Solutions gate (2026-12-26)
     [, , , $milestone] = tcProject();
 
     $this->actingAs($admin)

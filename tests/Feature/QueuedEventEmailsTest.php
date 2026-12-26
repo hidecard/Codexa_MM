@@ -17,6 +17,7 @@ use App\Notifications\ProjectStatusChanged;
 use App\Notifications\SubmissionGraded;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Notification;
 
 uses(RefreshDatabase::class);
@@ -116,6 +117,7 @@ test('grading a submission emails the student', function () {
 
 test('project transition emails the client', function () {
     $admin = qeUser('admin');
+    $admin->assignRole(Role::findOrCreate('super-admin', 'web')); // Solutions gate (2026-12-26)
     [$clientUser, $client] = qeClient();
     $project = Project::query()->create(['client_id' => $client->id, 'title' => 'Site', 'status' => 'inquiry']);
 
@@ -130,6 +132,7 @@ test('project transition emails the client', function () {
 
 test('issuing an invoice and recording a payment email the client; drafts do not', function () {
     $admin = qeUser('admin');
+    $admin->assignRole(Role::findOrCreate('super-admin', 'web')); // Solutions gate (2026-12-26)
     [$clientUser, $client] = qeClient();
 
     $payload = [
