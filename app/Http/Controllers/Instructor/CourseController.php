@@ -8,6 +8,9 @@ use App\Models\CourseCategory;
 use App\Models\CourseModule;
 use App\Models\Lesson;
 use App\Models\LessonResource;
+use App\Models\User;
+use App\Notifications\CourseSubmittedForReview;
+use Illuminate\Support\Facades\Notification;
 use App\Services\LessonResourceService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -51,6 +54,7 @@ class CourseController extends Controller
         }
 
         $course = Course::create($validated);
+        $this->notifyAdminsIfSubmittedForReview($course, null);
 
         return redirect()->route('instructor.courses.edit', $course->id)->with('success', 'Course created.');
     }
@@ -69,13 +73,15 @@ class CourseController extends Controller
     public function update(Request $request, Course $course): RedirectResponse
     {
         $this->authorize('update', $course);
-        $validated = $this->validateCourse($request, $course->id);
+        $validated = $this->validateCourse($request, $course->id, $course);
         $slug = $validated['slug'] ?: Str::slug($validated['title']);
         $validated['slug'] = $this->uniqueSlug($slug, $course->id);
         if (($validated['status'] ?? $course->status) === 'published' && empty($validated['published_at']) && ! $course->published_at) {
             $validated['published_at'] = now();
         }
+        $previousStatus = $course->status;
         $course->update($validated);
+        $this->notifyAdminsIfSubmittedForReview($course, $previousStatus);
 
         return back()->with('success', 'Course updated.');
     }
@@ -195,8 +201,18 @@ class CourseController extends Controller
         return back()->with('success', 'Resource removed.');
     }
 
-    private function validateCourse(Request $request, ?int $ignoreId = null): array
+    private function validateCourse(Request $request, ?int $ignoreId = null, ?Course $course = null): array
     {
+        // Review flow: instructors submit draft -> review -> admin publishes.
+        // Only admin / super-admin may set 'published' directly. An instructor
+        // editing an already-published course may keep it published (no
+        // transition), but cannot move draft/review/archived to published.
+        $canPublish = $request->user()->hasAnyRole(['admin', 'super-admin'])
+            || $course?->status === 'published';
+        $allowedStatuses = $canPublish
+            ? ['draft', 'review', 'published', 'archived']
+            : ['draft', 'review', 'archived'];
+
         return $request->validate([
             'category_id' => ['required', 'integer', 'exists:course_categories,id'],
             'title' => ['required', 'string', 'max:255'],
@@ -206,11 +222,27 @@ class CourseController extends Controller
             'price' => ['nullable', 'numeric', 'min:0'],
             'sale_price' => ['nullable', 'numeric', 'min:0'],
             'pricing_type' => ['required', Rule::in(['free', 'paid', 'package'])],
-            'status' => ['required', Rule::in(['draft', 'published', 'archived'])],
+            'status' => ['required', Rule::in($allowedStatuses)],
             'level' => ['required', Rule::in(['beginner', 'intermediate', 'advanced'])],
             'language' => ['nullable', 'string', 'max:10'],
             'duration' => ['nullable', 'integer', 'min:0'],
         ]);
+    }
+
+    private function notifyAdminsIfSubmittedForReview(Course $course, ?string $previousStatus): void
+    {
+        if ($course->status !== 'review' || $previousStatus === 'review') {
+            return;
+        }
+
+        // whereHas (not role()) so a not-yet-created 'super-admin' role
+        // cannot throw RoleDoesNotExist on submission.
+        $admins = User::query()
+            ->whereHas('roles', fn ($q) => $q->whereIn('name', ['admin', 'super-admin']))
+            ->get();
+        if ($admins->isNotEmpty()) {
+            Notification::send($admins, new CourseSubmittedForReview($course));
+        }
     }
 
     private function uniqueSlug(string $slug, ?int $ignoreId = null): string

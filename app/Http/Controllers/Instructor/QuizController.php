@@ -22,34 +22,28 @@ class QuizController extends Controller
             ->where(fn ($q) => $q->where('instructor_id', $user->id)->orWhereHas('instructors', fn ($qq) => $qq->whereKey($user->id)))
             ->pluck('id');
 
-        $courseFilter = (int) $request->query('course_id', 0);
-        $q = trim((string) $request->query('q', ''));
-
         $quizzes = Quiz::query()
             ->with(['course:id,title'])
             ->withCount(['questions', 'attempts'])
             ->whereIn('course_id', $courses)
-            ->when($courseFilter > 0, fn ($query) => $query->where('course_id', $courseFilter))
-            ->when($q !== '', fn ($query) => $query->where('title', 'like', '%'.addcslashes($q, '%_\\').'%'))
             ->latest()
-            ->paginate(50)
-            ->withQueryString()
-            ->through(fn (Quiz $q) => [
+            ->get()
+            ->map(fn (Quiz $q) => [
                 'id' => $q->id,
                 'title' => $q->title,
                 'pass_mark' => $q->pass_mark,
                 'time_limit' => $q->time_limit,
+                'max_attempts' => $q->max_attempts,
                 'questions_count' => $q->questions_count,
                 'attempts_count' => $q->attempts_count,
                 'course' => $q->course ? ['id' => $q->course->id, 'title' => $q->course->title] : null,
-            ]);
+            ])->values();
 
         $courseOptions = Course::query()->whereIn('id', $courses)->get(['id', 'title']);
 
         return Inertia::render('Instructor/Quizzes/Index', [
             'quizzes' => $quizzes,
             'courses' => $courseOptions,
-            'filters' => ['course_id' => $courseFilter ?: null, 'q' => $q],
         ]);
     }
 
@@ -73,6 +67,7 @@ class QuizController extends Controller
             'description' => ['nullable', 'string'],
             'pass_mark' => ['required', 'integer', 'min:0', 'max:100'],
             'time_limit' => ['nullable', 'integer', 'min:1', 'max:600'],
+            'max_attempts' => ['nullable', 'integer', 'min:1', 'max:100'],
             'shuffle_questions' => ['boolean'],
             'show_correct_answers' => ['boolean'],
         ]);
@@ -86,6 +81,7 @@ class QuizController extends Controller
             'description' => $validated['description'] ?? null,
             'pass_mark' => $validated['pass_mark'],
             'time_limit' => $validated['time_limit'] ?? null,
+            'max_attempts' => $validated['max_attempts'] ?? null,
             'shuffle_questions' => (bool) ($validated['shuffle_questions'] ?? false),
             'show_correct_answers' => (bool) ($validated['show_correct_answers'] ?? false),
         ]);
@@ -110,6 +106,7 @@ class QuizController extends Controller
                 'description' => $quiz->description,
                 'pass_mark' => $quiz->pass_mark,
                 'time_limit' => $quiz->time_limit,
+                'max_attempts' => $quiz->max_attempts,
                 'shuffle_questions' => (bool) $quiz->shuffle_questions,
                 'show_correct_answers' => (bool) $quiz->show_correct_answers,
                 'course' => $quiz->course ? ['id' => $quiz->course->id, 'title' => $quiz->course->title] : null,
@@ -140,6 +137,7 @@ class QuizController extends Controller
             'description' => ['nullable', 'string'],
             'pass_mark' => ['required', 'integer', 'min:0', 'max:100'],
             'time_limit' => ['nullable', 'integer', 'min:1', 'max:600'],
+            'max_attempts' => ['nullable', 'integer', 'min:1', 'max:100'],
             'shuffle_questions' => ['boolean'],
             'show_correct_answers' => ['boolean'],
         ]);
@@ -149,6 +147,7 @@ class QuizController extends Controller
             'description' => $validated['description'] ?? null,
             'pass_mark' => $validated['pass_mark'],
             'time_limit' => $validated['time_limit'] ?? null,
+            'max_attempts' => $validated['max_attempts'] ?? null,
             'shuffle_questions' => (bool) ($validated['shuffle_questions'] ?? false),
             'show_correct_answers' => (bool) ($validated['show_correct_answers'] ?? false),
         ]);
@@ -170,8 +169,7 @@ class QuizController extends Controller
         $this->authorize('viewResults', $quiz);
 
         $attempts = QuizAttempt::query()
-            ->with(['student:id,name,email'])
-            ->withCount('answers')
+            ->with(['student:id,name,email', 'answers'])
             ->where('quiz_id', $quiz->id)
             ->latest('completed_at')
             ->paginate(20)
