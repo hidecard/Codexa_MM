@@ -4,29 +4,23 @@ namespace App\Http\Controllers\Admin\Academy;
 
 use App\Http\Controllers\Controller;
 use App\Models\Course;
+use App\Support\ActivityLog;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class CourseController extends Controller
 {
-    public function index(Request $request): Response
+    public function index(): Response
     {
-        // 'review' is a UI tab with no DB status yet, so it matches nothing
-        // server-side instead of only filtering the current page.
-        $tab = in_array($request->query('tab'), ['published', 'draft', 'review'], true) ? $request->query('tab') : 'all';
-        $q = trim((string) $request->query('q', ''));
-
         $courses = Course::query()
             ->with(['category:id,name', 'instructor:id,name'])
             ->withCount(['modules', 'lessons', 'enrollments'])
             ->withAvg('reviews', 'rating')
-            ->when($tab !== 'all', fn ($query) => $query->where('status', $tab))
-            ->when($q !== '', fn ($query) => $query->where('title', 'like', '%'.addcslashes($q, '%_\\').'%'))
             ->latest()
-            ->paginate(50)
-            ->withQueryString()
-            ->through(fn (Course $c) => [
+            ->get()
+            ->map(fn (Course $c) => [
                 'id' => $c->id,
                 'title' => $c->title,
                 'slug' => $c->slug,
@@ -40,11 +34,39 @@ class CourseController extends Controller
                 'lessons_count' => $c->lessons_count,
                 'enrollments_count' => $c->enrollments_count,
                 'rating' => $c->reviews_avg_rating ? round((float) $c->reviews_avg_rating, 1) : null,
-            ]);
+            ])->values();
 
         return Inertia::render('Admin/Academy/Courses/Index', [
             'courses' => $courses,
-            'filters' => ['tab' => $tab, 'q' => $q],
         ]);
+    }
+
+    /** Approve a course submitted for review and publish it. Admin-only route. */
+    public function approve(Request $request, Course $course): RedirectResponse
+    {
+        abort_unless($request->user()->hasAnyRole(['admin', 'super-admin']), 403);
+        abort_unless($course->status === 'review', 422, 'Only courses in review can be approved.');
+
+        $course->update([
+            'status' => 'published',
+            'published_at' => $course->published_at ?? now(),
+        ]);
+
+        ActivityLog::record('course.approved', 'Approved and published course '.$course->title, $course);
+
+        return back()->with('success', 'Course approved and published.');
+    }
+
+    /** Send a course in review back to draft. Admin-only route. */
+    public function reject(Request $request, Course $course): RedirectResponse
+    {
+        abort_unless($request->user()->hasAnyRole(['admin', 'super-admin']), 403);
+        abort_unless($course->status === 'review', 422, 'Only courses in review can be sent back.');
+
+        $course->update(['status' => 'draft']);
+
+        ActivityLog::record('course.review_rejected', 'Sent course '.$course->title.' back to draft', $course, level: 'warning');
+
+        return back()->with('success', 'Course sent back to draft.');
     }
 }
