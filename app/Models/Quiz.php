@@ -14,6 +14,7 @@ class Quiz extends Model
         'description',
         'pass_mark',
         'time_limit',
+        'max_attempts',
         'shuffle_questions',
         'show_correct_answers',
     ];
@@ -23,6 +24,7 @@ class Quiz extends Model
         return [
             'pass_mark' => 'integer',
             'time_limit' => 'integer',
+            'max_attempts' => 'integer',
             'shuffle_questions' => 'boolean',
             'show_correct_answers' => 'boolean',
         ];
