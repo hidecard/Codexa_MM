@@ -10,11 +10,11 @@ use App\Models\Quotation;
 use App\Notifications\InvoiceIssued;
 use App\Notifications\PaymentRecorded;
 use App\Support\ActivityLog;
-use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
+use Illuminate\Contracts\View\View;
 use Inertia\Response;
 
 class InvoiceController extends Controller
@@ -95,6 +95,7 @@ class InvoiceController extends Controller
 
         return Inertia::render('Admin/Solutions/Invoices/Show', [
             'invoice' => $invoice,
+            'taxRate' => (float) config('solutions.tax_rate', 0),
             'statuses' => ['draft', 'sent', 'partial', 'paid', 'overdue', 'cancelled'],
         ]);
     }
@@ -116,13 +117,7 @@ class InvoiceController extends Controller
         ]);
 
         $wasDraft = $invoice->status === 'draft';
-        $oldTotal = (float) $invoice->total;
         $invoice->update($validated);
-        ActivityLog::record(
-            'invoice.updated',
-            'Updated invoice '.$invoice->invoice_number.' (total '.number_format($oldTotal).' → '.number_format((float) $invoice->total).' Ks, status '.$invoice->status.')',
-            $invoice,
-        );
 
         if ($wasDraft && ! in_array($invoice->status, ['draft', 'cancelled'], true)) {
             $invoice->client?->user?->notify(new InvoiceIssued($invoice));
@@ -142,6 +137,9 @@ class InvoiceController extends Controller
             'items.*.unit_price' => ['required', 'numeric', 'min:0'],
             'items.*.total' => ['required', 'numeric', 'min:0'],
             'items.*.position' => ['nullable', 'integer', 'min:0'],
+            // Optional manual override; when omitted the configured
+            // solutions.tax_rate is applied to the recalculated subtotal.
+            'tax_amount' => ['nullable', 'numeric', 'min:0'],
         ]);
 
         // Delete removed items
@@ -171,7 +169,9 @@ class InvoiceController extends Controller
 
         // Recalculate totals
         $invoice->subtotal = $invoice->items()->sum('total');
-        $invoice->tax_amount = $invoice->subtotal * 0.18; // Assuming 18% tax
+        $invoice->tax_amount = isset($validated['tax_amount'])
+            ? round((float) $validated['tax_amount'], 2)
+            : round((float) $invoice->subtotal * (float) config('solutions.tax_rate', 0), 2);
         $invoice->total = $invoice->subtotal + $invoice->tax_amount;
         $invoice->save();
 
