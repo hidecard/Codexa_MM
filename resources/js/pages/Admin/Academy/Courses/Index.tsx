@@ -1,26 +1,10 @@
 import { useState } from 'react';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import { Eye, Pencil, Plus, Search } from 'lucide-react';
 import { LmsShell } from '@/components/shared/lms-shell';
 import { formatKyat, formatNumber } from '@/lib/format';
-import {
-    Chip,
-    EmptyBox,
-    LmsCard,
-    PageIntro,
-    Pill,
-    btnAccentCls,
-    btnGhostCls,
-    inkCls,
-    inputCls,
-    mutedCls,
-    Pager,
-    applyFilters,
-    useDebouncedSearch,
-    type Paged,
-} from '@/pages/Admin/Academy/_shared';
+import { Chip, EmptyBox, LmsCard, PageIntro, Pill, btnAccentCls, btnGhostCls, inkCls, inputCls, mutedCls } from '@/pages/Admin/Academy/_shared';
 import { SAMPLE_COURSES } from '@/pages/Admin/Academy/_sample';
-import { useTranslation, type TranslationKey } from '@/lib/i18n';
 
 type AdminCourse = {
     id: number;
@@ -38,18 +22,17 @@ type AdminCourse = {
     rating?: number;
 };
 
-function statusPill(status: string, tp: (key: TranslationKey) => string) {
+function statusPill(status: string) {
     if (status === 'published') return <Pill tone="teal">PUBLISHED</Pill>;
-    if (status === 'review') return <Pill tone="violet">{tp('page.review_needed')}</Pill>;
+    if (status === 'review') return <Pill tone="violet">REVIEW လိုအပ်</Pill>;
     if (status === 'archived') return <Pill tone="slate">ARCHIVED</Pill>;
     return <Pill tone="amber">DRAFT</Pill>;
 }
 
-export default function Index({ courses, filters }: { courses?: Paged<AdminCourse>; filters?: { tab?: string; q?: string } }) {
-    const { t: tp } = useTranslation();
+export default function Index({ courses }: { courses?: AdminCourse[] }) {
     // SAMPLE DATA fallback (prototype): used until Admin/Academy/CourseController is wired.
     const list: AdminCourse[] =
-        courses?.data ??
+        courses ??
         SAMPLE_COURSES.map((c) => ({
             id: c.id,
             title: c.title,
@@ -65,45 +48,44 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
             enrollments_count: c.students,
             rating: c.rating,
         }));
-    const [query, setQuery] = useState(filters?.q ?? '');
-    const tab = (filters?.tab ?? 'all') as 'all' | 'published' | 'draft' | 'review';
-    const setTab = (t: typeof tab) => applyFilters('/admin/academy/courses', { tab: t, q: query });
-    useDebouncedSearch(query, filters?.q ?? '', (q) => applyFilters('/admin/academy/courses', { tab, q }));
+    const [query, setQuery] = useState('');
+    const [tab, setTab] = useState<'all' | 'published' | 'draft' | 'review'>('all');
     const [showForm, setShowForm] = useState(false);
     const [notice, setNotice] = useState('');
 
-    const filtered = list; // tab + search filter server-side
+    const filtered = list.filter((c) => {
+        if (tab !== 'all' && c.status !== tab) return false;
+        if (query && !c.title.toLowerCase().includes(query.toLowerCase())) return false;
+        return true;
+    });
 
     return (
-        <LmsShell title={tp('page.manage_courses_heading')} nav="admin">
-            <Head title={tp('page.manage_courses_heading')} />
+        <LmsShell title="သင်တန်း စီမံခန့်ခွဲမှု" nav="admin">
+            <Head title="သင်တန်း စီမံခန့်ခွဲမှု" />
             <PageIntro
                 eyebrow="ADMIN"
-                title={tp('page.manage_courses_heading')}
-                description={tp('page.admin_courses_intro')}
+                title="သင်တန်း စီမံခန့်ခွဲမှု"
+                description="သင်တန်းအားလုံးကို publish / draft စီမံရန်၊ အသစ် ထည့်ရန်နဲ့ ဝင်ငွေ ကြည့်ရန်"
                 actions={
-                    <button aria-expanded={showForm} type="button" className={btnAccentCls} onClick={() => setShowForm(!showForm)}>
-                        <Plus className="size-4" /> {tp('page.add_new_course')}
+                    <button type="button" className={btnAccentCls} onClick={() => setShowForm(!showForm)}>
+                        <Plus className="size-4" /> သင်တန်း အသစ် ထည့်ရန်
                     </button>
                 }
             />
 
             {notice && (
-                <div
-                    role="status"
-                    className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200"
-                >
+                <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
                     {notice}
                 </div>
             )}
 
             {showForm && (
                 <LmsCard className="mt-6 p-5">
-                    <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>{tp('page.add_new_course')}</h2>
-                    <p className={`mt-1 text-sm ${mutedCls}`}>{tp('page.add_course_hint')}</p>
+                    <h2 className={`text-[1.05rem] font-extrabold ${inkCls}`}>သင်တန်း အသစ် ထည့်ရန်</h2>
+                    <p className={`mt-1 text-sm ${mutedCls}`}>အခြေခံ အချက်အလက်တွေ ဖြည့်ပြီး စာရင်းထဲ ထည့်နိုင်ပါတယ် — အသေးစိတ် သင်ရိုးကို နောက်မှ ဆက်ဖြည့်နိုင်ပါတယ်</p>
                     <div className="mt-4 grid gap-3 sm:grid-cols-4">
-                        <input aria-label={tp('page.teacher')} className={inputCls} placeholder={tp('page.course_name')} />
-                        <select aria-label={tp('page.teacher')} className={inputCls}>
+                        <input className={inputCls} placeholder="သင်တန်း အမည်" />
+                        <select className={inputCls}>
                             <option>Thura Aung</option>
                             <option>May Thazin</option>
                             <option>Kaung Htet Oo</option>
@@ -111,7 +93,7 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                             <option>Su Myat Noe</option>
                             <option>Nilar Win</option>
                         </select>
-                        <select aria-label={tp('page.category')} className={inputCls}>
+                        <select className={inputCls}>
                             <option>Web Development</option>
                             <option>Programming</option>
                             <option>Backend</option>
@@ -119,10 +101,10 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                             <option>Design</option>
                             <option>Tools</option>
                         </select>
-                        <input aria-label={tp('page.price_kyat')} className={inputCls} type="number" placeholder={tp('page.price_kyat')} />
+                        <input className={inputCls} type="number" placeholder="ဈေးနှုန်း (ကျပ်)" />
                     </div>
-                    <button type="button" className={`${btnAccentCls} mt-4`} onClick={() => setNotice(tp('page.add_course_no_endpoint_notice'))}>
-                        {tp('page.add_as_draft')}
+                    <button type="button" className={`${btnAccentCls} mt-4`} onClick={() => setNotice('သင်တန်း ထည့်ခြင်း — admin course store endpoint မရှိသေးပါ။ Instructor ဘက်က ဖန်တီးတဲ့ သင်တန်းတွေကို ဒီမှာ စီမံနိုင်ပါတယ်။')}>
+                        Draft အဖြစ် ထည့်ရန်
                     </button>
                 </LmsCard>
             )}
@@ -130,18 +112,11 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
             <div className="mt-6 flex flex-wrap items-center gap-3">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                     <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedCls}`} />
-                    <input
-                        aria-label={tp('page.search_course_short')}
-                        type="search"
-                        className={`${inputCls} pl-9`}
-                        placeholder={tp('page.search_course_placeholder')}
-                        value={query}
-                        onChange={(e) => setQuery(e.target.value)}
-                    />
+                    <input className={`${inputCls} pl-9`} placeholder="သင်တန်း ရှာရန်…" value={query} onChange={(e) => setQuery(e.target.value)} />
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Chip active={tab === 'all'} onClick={() => setTab('all')}>
-                        {tp('page.all')}
+                        အားလုံး
                     </Chip>
                     <Chip active={tab === 'published'} onClick={() => setTab('published')}>
                         Published
@@ -150,15 +125,15 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                         Draft
                     </Chip>
                     <Chip active={tab === 'review'} onClick={() => setTab('review')}>
-                        {tp('page.review_needed_chip')}
+                        Review လိုအပ်
                     </Chip>
                 </div>
-                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>{tp('page.courses_count_label', { count: formatNumber(filtered.length) })}</p>
+                <p className={`ml-auto text-sm font-semibold ${mutedCls}`}>သင်တန်း {formatNumber(filtered.length)} ခု</p>
             </div>
 
             {filtered.length === 0 ? (
                 <div className="mt-6">
-                    <EmptyBox title={tp('page.no_matching_course')} description={tp('page.filter_hint')} />
+                    <EmptyBox title="ကိုက်ညီတဲ့ သင်တန်း မတွေ့ပါ" description="Filter သို့မဟုတ် ရှာဖွေမှု ပြောင်းပြီး ပြန်ကြည့်ပါ" />
                 </div>
             ) : (
                 <div className="mt-6 space-y-3.5">
@@ -170,31 +145,46 @@ export default function Index({ courses, filters }: { courses?: Paged<AdminCours
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <p className={`text-[.95rem] font-extrabold leading-snug ${inkCls}`}>{c.title}</p>
-                                    {statusPill(c.status, tp)}
+                                    {statusPill(c.status)}
                                 </div>
                                 <p className={`mt-1 text-[.8rem] ${mutedCls}`}>
-                                    {c.category ?? ''} · {c.level} · {c.instructor ?? ''} ·{' '}
-                                    {tp('page.lessons_students_count', { lessons: c.lessons_count ?? 0, students: formatNumber(c.enrollments_count ?? 0) })}
+                                    {c.category ?? ''} · {c.level} · {c.instructor ?? ''} · သင်ခန်းစာ {c.lessons_count ?? 0} ခု · ကျောင်းသား {formatNumber(c.enrollments_count ?? 0)} ဦး
                                     {c.rating ? ` · Rating ${c.rating}` : ''}
                                 </p>
                                 <p className={`mt-1 text-[.84rem] font-bold ${inkCls}`}>
-                                    {c.pricing_type === 'free' ? tp('common.free') : formatKyat(c.price)} ·{' '}
-                                    {tp('page.revenue_label', { value: formatKyat(c.price * (c.enrollments_count ?? 0)) })}
+                                    {c.pricing_type === 'free' ? 'အခမဲ့' : formatKyat(c.price)} · ဝင်ငွေ {formatKyat(c.price * (c.enrollments_count ?? 0))}
                                 </p>
                             </div>
                             <div className="flex flex-none flex-wrap gap-2">
                                 <Link href={`/courses/${c.slug}`} className={btnGhostCls}>
-                                    <Eye className="size-4" /> {tp('page.view')}
+                                    <Eye className="size-4" /> ကြည့်ရန်
                                 </Link>
                                 <Link href="/admin/academy/curriculum" className={btnGhostCls}>
-                                    <Pencil className="size-4" /> {tp('page.curriculum_label')}
+                                    <Pencil className="size-4" /> သင်ရိုး
                                 </Link>
+                                {c.status === 'review' && (
+                                    <>
+                                        <button
+                                            type="button"
+                                            className={btnAccentCls}
+                                            onClick={() => router.post(`/admin/academy/courses/${c.id}/approve`, {}, { preserveScroll: true })}
+                                        >
+                                            Approve &amp; Publish
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className={btnGhostCls}
+                                            onClick={() => router.post(`/admin/academy/courses/${c.id}/reject`, {}, { preserveScroll: true })}
+                                        >
+                                            Send back to draft
+                                        </button>
+                                    </>
+                                )}
                             </div>
                         </LmsCard>
                     ))}
                 </div>
             )}
-            {courses && <Pager page={courses} />}
         </LmsShell>
     );
 }
