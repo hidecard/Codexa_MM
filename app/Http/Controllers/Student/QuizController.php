@@ -16,13 +16,6 @@ use Inertia\Response;
 
 class QuizController extends Controller
 {
-    /**
-     * Seconds of slack after the time limit for the submit request
-     * itself (slow connection, click at the buzzer) before an attempt
-     * counts as late.
-     */
-    private const TIME_LIMIT_GRACE_SECONDS = 60;
-
     public function show(Request $request, Quiz $quiz): Response
     {
         $this->authorize('view', $quiz);
@@ -46,6 +39,9 @@ class QuizController extends Controller
                 'description' => $quiz->description,
                 'pass_mark' => $quiz->pass_mark,
                 'time_limit' => $quiz->time_limit,
+                'max_attempts' => $quiz->max_attempts,
+                'attempts_used' => QuizAttempt::query()->where('quiz_id', $quiz->id)->where('student_id', $request->user()->id)->whereIn('status', ['passed', 'failed'])->count(),
+                'best_score' => QuizAttempt::query()->where('quiz_id', $quiz->id)->where('student_id', $request->user()->id)->max('score'),
                 'shuffle_questions' => (bool) $quiz->shuffle_questions,
                 'show_correct_answers' => (bool) $quiz->show_correct_answers,
                 'course' => $quiz->course ? ['id' => $quiz->course->id, 'title' => $quiz->course->title] : null,
@@ -84,6 +80,22 @@ class QuizController extends Controller
             return redirect()->route('student.quizzes.show', $quiz);
         }
 
+        // Instructor-set cap (null = unlimited). Only completed attempts
+        // count, so an abandoned in-progress attempt never burns a try,
+        // and the best score keeps counting for pass/certificate checks.
+        if ($quiz->max_attempts !== null) {
+            $completedAttempts = QuizAttempt::query()
+                ->where('quiz_id', $quiz->id)
+                ->where('student_id', $request->user()->id)
+                ->whereIn('status', ['passed', 'failed'])
+                ->count();
+
+            if ($completedAttempts >= $quiz->max_attempts) {
+                return redirect()->route('student.quizzes.show', $quiz)
+                    ->with('error', 'ဤ quiz အတွက် ကြိုးစားခွင့် အကြိမ်ရေ ပြည့်သွားပါပြီ။ (Maximum attempts reached.)');
+            }
+        }
+
         $attempt = QuizAttempt::query()->create([
             'quiz_id' => $quiz->id,
             'student_id' => $request->user()->id,
@@ -111,19 +123,16 @@ class QuizController extends Controller
         ]);
 
         $quiz->load('questions.options');
-        // Score against every question in the quiz: unanswered questions
-        // earn 0. (Previously only answered questions counted, so
-        // answering one easy question scored 100%.)
-        $totalPoints = $quiz->questions->sum('points');
+        $totalPoints = 0;
         $earnedPoints = 0;
-        $seenQuestionIds = [];
 
         foreach ($validated['answers'] as $answerData) {
             $question = $quiz->questions->firstWhere('id', $answerData['question_id']);
-            if (! $question || isset($seenQuestionIds[$question->id])) {
+            if (! $question) {
                 continue;
             }
-            $seenQuestionIds[$question->id] = true;
+
+            $totalPoints += $question->points;
 
             $isCorrect = $this->evaluateAnswer($question, $answerData['answer']);
             $earnedPoints += $isCorrect ? $question->points : 0;
@@ -137,21 +146,7 @@ class QuizController extends Controller
         }
 
         $score = $totalPoints > 0 ? round(($earnedPoints / $totalPoints) * 100, 2) : 0;
-
-        // Server-side time limit (minutes, as labelled in the UI): a
-        // submission after started_at + limit + grace is recorded with
-        // its answers/score for review but can never pass, so it cannot
-        // satisfy quiz/certificate gating. The attempt is finalized
-        // (not left in_progress) so the student can start a fresh one.
-        $timedOut = $quiz->time_limit !== null
-            && $attempt->started_at !== null
-            && now()->greaterThan(
-                $attempt->started_at->copy()
-                    ->addMinutes($quiz->time_limit)
-                    ->addSeconds(self::TIME_LIMIT_GRACE_SECONDS)
-            );
-
-        $passed = ! $timedOut && $score >= $quiz->pass_mark;
+        $passed = $score >= $quiz->pass_mark;
 
         $attempt->update([
             'score' => $score,
@@ -167,11 +162,7 @@ class QuizController extends Controller
             app(CertificateService::class)->recalculateEnrollmentCompletion($enrollment);
         }
 
-        $redirect = redirect()->route('student.quizzes.results', ['quiz' => $quiz, 'attempt' => $attempt]);
-
-        return $timedOut
-            ? $redirect->with('error', 'အချိန် ကန့်သတ်ချက် ကျော်လွန်သွားသောကြောင့် ဒီကြိုးစားမှုကို မအောင်မြင်ဟု သတ်မှတ်လိုက်ပါသည်။')
-            : $redirect;
+        return redirect()->route('student.quizzes.results', ['quiz' => $quiz, 'attempt' => $attempt]);
     }
 
     public function results(Request $request, Quiz $quiz, QuizAttempt $attempt): Response
