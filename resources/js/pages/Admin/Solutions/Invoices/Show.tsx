@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useForm } from '@inertiajs/react';
-import { useTranslation } from '@/lib/i18n';
 import {
     BackLink,
     DeleteButton,
@@ -52,10 +51,9 @@ type Invoice = {
     payments?: { id: number; amount: string | number; method: string; status: string; paid_at: string | null }[];
 };
 
-type Props = { invoice: Invoice; statuses: string[] };
+type Props = { invoice: Invoice; statuses: string[]; taxRate?: number };
 
-export default function Show({ invoice, statuses }: Props) {
-    const { t: tp } = useTranslation();
+export default function Show({ invoice, statuses, taxRate = 0 }: Props) {
     const [editingItems, setEditingItems] = useState(false);
     const balance = num(invoice.total) - num(invoice.paid_amount);
 
@@ -92,14 +90,7 @@ export default function Show({ invoice, statuses }: Props) {
             actions={
                 <>
                     <BackLink href="/admin/finance/invoices" label="Invoices" />
-                    <a
-                        href={`/admin/finance/invoices/${invoice.id}/print`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-sm font-bold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-                    >
-                        Print / PDF <span className="sr-only"> {tp('common.opens_in_new_tab')}</span>
-                    </a>
+                    <a href={`/admin/finance/invoices/${invoice.id}/print`} target="_blank" rel="noreferrer" className="text-sm font-bold text-blue-700 hover:text-blue-900">Print / PDF</a>
                     <DeleteButton href={`/admin/finance/invoices/${invoice.id}`} confirmText={`Delete invoice ${invoice.invoice_number}?`} />
                 </>
             }
@@ -164,12 +155,14 @@ export default function Show({ invoice, statuses }: Props) {
                             onChange={(items) => itemsForm.setData('items', items)}
                             errors={itemsForm.errors as Record<string, string | undefined>}
                         />
-                        <p className={`mt-3 text-xs ${mutedCls}`}>Saving items recalculates the subtotal and applies 18% tax on the server.</p>
+                        <p className={`mt-3 text-xs ${mutedCls}`}>
+                            Saving items recalculates the subtotal and applies the configured tax rate ({Math.round(taxRate * 10000) / 100}%) on the server, unless a manual tax amount is set.
+                        </p>
                         <div className="mt-4">
                             <TotalsSummary
                                 subtotal={itemsSubtotal(itemsForm.data.items)}
-                                tax={itemsSubtotal(itemsForm.data.items) * 0.18}
-                                total={itemsSubtotal(itemsForm.data.items) * 1.18}
+                                tax={itemsSubtotal(itemsForm.data.items) * taxRate}
+                                total={itemsSubtotal(itemsForm.data.items) * (1 + taxRate)}
                             />
                         </div>
                         <div className="mt-4 flex gap-2.5">
@@ -196,7 +189,6 @@ export default function Show({ invoice, statuses }: Props) {
                     <p className={`text-sm ${mutedCls}`}>No payments recorded yet.</p>
                 ) : (
                     <table className="w-full border-collapse">
-                        <caption className="sr-only">Payments</caption>
                         <tbody className="divide-y divide-slate-100 dark:divide-[#1e2c52]/60">
                             {(invoice.payments ?? []).map((p) => (
                                 <tr key={p.id}>
@@ -223,7 +215,7 @@ export default function Show({ invoice, statuses }: Props) {
                         });
                     }}
                 >
-                    <Field label={tp('page.amount_kyat')} error={payment.errors.amount}>
+                    <Field label="Amount (ကျပ်)" error={payment.errors.amount}>
                         <input
                             type="number"
                             min={0}
@@ -267,52 +259,22 @@ export default function Show({ invoice, statuses }: Props) {
                         <input value={edit.data.invoice_number} onChange={(e) => edit.setData('invoice_number', e.target.value)} className={inputCls} />
                     </Field>
                     <Field label="Status" error={edit.errors.status}>
-                        <Select
-                            value={edit.data.status}
-                            onChange={(v) => edit.setData('status', v)}
-                            options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))}
-                        />
+                        <Select value={edit.data.status} onChange={(v) => edit.setData('status', v)} options={statuses.map((s) => ({ value: s, label: statusLabel(s) }))} />
                     </Field>
                     <Field label="Due date" error={edit.errors.due_date}>
                         <input type="date" value={edit.data.due_date} onChange={(e) => edit.setData('due_date', e.target.value)} className={inputCls} />
                     </Field>
-                    <Field label={tp('page.subtotal_kyat')} error={edit.errors.subtotal}>
-                        <input
-                            type="number"
-                            min={0}
-                            step="0.01"
-                            value={edit.data.subtotal}
-                            onChange={(e) => edit.setData('subtotal', Number(e.target.value))}
-                            className={inputCls}
-                        />
+                    <Field label="Subtotal (ကျပ်)" error={edit.errors.subtotal}>
+                        <input type="number" min={0} step="0.01" value={edit.data.subtotal} onChange={(e) => edit.setData('subtotal', Number(e.target.value))} className={inputCls} />
                     </Field>
-                    <Field label={tp('page.tax_amount_kyat')} error={edit.errors.tax_amount}>
-                        <input
-                            type="number"
-                            min={0}
-                            step="0.01"
-                            value={edit.data.tax_amount}
-                            onChange={(e) => edit.setData('tax_amount', Number(e.target.value))}
-                            className={inputCls}
-                        />
+                    <Field label="Tax amount (ကျပ်)" error={edit.errors.tax_amount}>
+                        <input type="number" min={0} step="0.01" value={edit.data.tax_amount} onChange={(e) => edit.setData('tax_amount', Number(e.target.value))} className={inputCls} />
                     </Field>
-                    <Field label={tp('page.total_kyat')} error={edit.errors.total}>
-                        <input
-                            type="number"
-                            min={0}
-                            step="0.01"
-                            value={edit.data.total}
-                            onChange={(e) => edit.setData('total', Number(e.target.value))}
-                            className={inputCls}
-                        />
+                    <Field label="Total (ကျပ်)" error={edit.errors.total}>
+                        <input type="number" min={0} step="0.01" value={edit.data.total} onChange={(e) => edit.setData('total', Number(e.target.value))} className={inputCls} />
                     </Field>
                     <Field label="Notes" error={edit.errors.notes} className="sm:col-span-2">
-                        <textarea
-                            rows={3}
-                            value={edit.data.notes}
-                            onChange={(e) => edit.setData('notes', e.target.value)}
-                            className={`${inputCls} h-auto py-2.5`}
-                        />
+                        <textarea rows={3} value={edit.data.notes} onChange={(e) => edit.setData('notes', e.target.value)} className={`${inputCls} h-auto py-2.5`} />
                     </Field>
                     <div className="sm:col-span-2">
                         <FormActions processing={edit.processing} submitLabel="Save changes" cancelHref="/admin/finance/invoices" />
