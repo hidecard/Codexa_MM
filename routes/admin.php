@@ -1,6 +1,11 @@
 <?php
 
 use App\Http\Controllers\Admin\Academy\AnnouncementController as AcademyAnnouncementController;
+use App\Http\Controllers\Admin\ActivityLogController as AdminActivityLogController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\OverviewController as AdminOverviewController;
+use App\Http\Controllers\Admin\ReportController as AdminReportController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\Academy\AssignmentController as AcademyAssignmentController;
 use App\Http\Controllers\Admin\Academy\CategoryController as AcademyCategoryController;
 use App\Http\Controllers\Admin\Academy\CertificateController as AcademyCertificateController;
@@ -14,21 +19,15 @@ use App\Http\Controllers\Admin\Academy\RefundController as AcademyRefundControll
 use App\Http\Controllers\Admin\Academy\ReviewController as AcademyReviewController;
 use App\Http\Controllers\Admin\Academy\StudentController as AcademyStudentController;
 use App\Http\Controllers\Admin\Academy\TicketController as AcademyTicketController;
-use App\Http\Controllers\Admin\ActivityLogController as AdminActivityLogController;
-use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Admin\OverviewController as AdminOverviewController;
-use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\Admin\Solutions\ClientController;
 use App\Http\Controllers\Admin\Solutions\InvoiceController;
 use App\Http\Controllers\Admin\Solutions\LeadController;
 use App\Http\Controllers\Admin\Solutions\MilestoneController;
+use App\Http\Controllers\Client\TaskCommentController;
 use App\Http\Controllers\Admin\Solutions\ProjectController;
 use App\Http\Controllers\Admin\Solutions\QuotationController;
 use App\Http\Controllers\Admin\Solutions\ServiceCategoryController;
 use App\Http\Controllers\Admin\Solutions\ServiceController;
-use App\Http\Controllers\Admin\Solutions\TaskController as AdminTaskController;
-use App\Http\Controllers\Admin\UserController as AdminUserController;
-use App\Http\Controllers\Client\TaskCommentController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified', 'admin.access'])->prefix('admin')->name('admin.')->group(function () {
@@ -47,6 +46,12 @@ Route::middleware(['auth', 'verified', 'admin.access'])->prefix('admin')->name('
 
     Route::prefix('academy')->name('academy.')->group(function () {
         Route::get('/courses', [AcademyCourseController::class, 'index'])->name('courses.index');
+        // Course review flow: only admin / super-admin publish a course
+        // an instructor submitted for review.
+        Route::middleware('role:admin|super-admin')->group(function () {
+            Route::post('/courses/{course}/approve', [AcademyCourseController::class, 'approve'])->name('courses.approve');
+            Route::post('/courses/{course}/reject', [AcademyCourseController::class, 'reject'])->name('courses.reject');
+        });
         Route::get('/categories', [AcademyCategoryController::class, 'index'])->name('categories.index');
         Route::get('/modules', [AcademyModuleController::class, 'index'])->name('modules.index');
         Route::get('/lessons', [AcademyLessonController::class, 'index'])->name('lessons.index');
@@ -68,7 +73,11 @@ Route::middleware(['auth', 'verified', 'admin.access'])->prefix('admin')->name('
         // admin_platform.php and admin_ops.php (loaded before this file).
     });
 
-    Route::prefix('solutions')->name('solutions.')->group(function () {
+    // Solutions (agency) admin is frozen and super-admin only (audit
+    // 2026-12-26, H2 A+C). Academy admin below/above is unaffected.
+    // NOTE: assign the 'super-admin' role (Staff > Super Admin) to the
+    // owner account before/with this deploy, or Solutions will 403.
+    Route::middleware('role:super-admin')->prefix('solutions')->name('solutions.')->group(function () {
         Route::prefix('services')->name('services.')->group(function () {
             Route::get('/', [ServiceController::class, 'index'])->name('index');
             Route::get('/create', [ServiceController::class, 'create'])->name('create');
@@ -93,7 +102,6 @@ Route::middleware(['auth', 'verified', 'admin.access'])->prefix('admin')->name('
         Route::resource('clients', ClientController::class)->names('clients');
 
         Route::resource('projects', ProjectController::class)->except(['edit'])->names('projects');
-        Route::post('/projects/{project}/internal-notes', [ProjectController::class, 'addInternalNote'])->name('projects.internal-notes.store');
         Route::post('/projects/{project}/transition', [ProjectController::class, 'transition'])->name('projects.transition');
         Route::post('/projects/{project}/members', [ProjectController::class, 'addMember'])->name('projects.members.store');
         Route::delete('/projects/{project}/members/{member}', [ProjectController::class, 'removeMember'])->name('projects.members.destroy');
@@ -103,19 +111,22 @@ Route::middleware(['auth', 'verified', 'admin.access'])->prefix('admin')->name('
         Route::get('/milestones/{milestone}/attachments/{attachment}/download', [MilestoneController::class, 'downloadAttachment'])->name('milestones.attachments.download');
         Route::delete('/milestones/{milestone}/attachments/{attachment}', [MilestoneController::class, 'destroyAttachment'])->name('milestones.attachments.destroy');
 
-        Route::resource('tasks', AdminTaskController::class)->except(['show'])->names('tasks');
         Route::post('/tasks/{task}/comments', [TaskCommentController::class, 'store'])->name('tasks.comments.store');
         Route::delete('/tasks/{task}/comments/{comment}', [TaskCommentController::class, 'destroy'])->name('tasks.comments.destroy');
     });
 
     Route::prefix('finance')->name('finance.')->group(function () {
-        Route::resource('quotations', QuotationController::class)->except(['edit'])->names('quotations');
-        Route::post('/quotations/{quotation}/items', [QuotationController::class, 'updateItems'])->name('quotations.items.update');
+        // Quotations/invoices belong to the frozen Solutions module:
+        // super-admin only, same gate as admin/solutions above.
+        Route::middleware('role:super-admin')->group(function () {
+            Route::resource('quotations', QuotationController::class)->except(['edit'])->names('quotations');
+            Route::post('/quotations/{quotation}/items', [QuotationController::class, 'updateItems'])->name('quotations.items.update');
 
-        Route::resource('invoices', InvoiceController::class)->except(['edit'])->names('invoices');
-        Route::post('/invoices/{invoice}/items', [InvoiceController::class, 'updateItems'])->name('invoices.items.update');
-        Route::post('/invoices/{invoice}/payments', [InvoiceController::class, 'recordPayment'])->name('invoices.payments.store');
-        Route::get('/invoices/{invoice}/print', [InvoiceController::class, 'print'])->name('invoices.print');
+            Route::resource('invoices', InvoiceController::class)->except(['edit'])->names('invoices');
+            Route::post('/invoices/{invoice}/items', [InvoiceController::class, 'updateItems'])->name('invoices.items.update');
+            Route::post('/invoices/{invoice}/payments', [InvoiceController::class, 'recordPayment'])->name('invoices.payments.store');
+            Route::get('/invoices/{invoice}/print', [InvoiceController::class, 'print'])->name('invoices.print');
+        });
 
         Route::get('/payments', [AdminOverviewController::class, 'payments'])->name('payments.index');
 
