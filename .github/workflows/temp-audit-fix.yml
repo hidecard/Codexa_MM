@@ -1,0 +1,30 @@
+name: Temp audit fix
+on:
+  push:
+    branches: [fix-pki-framework]
+    paths: [.github/workflows/temp-audit-fix.yml]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix-pki-framework
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+      - name: Update audited packages
+        run: composer update egulias/email-validator laravel/fortify league/commonmark nesbot/carbon nette/utils --with-all-dependencies --no-interaction --prefer-dist
+      - name: Audit
+        continue-on-error: true
+        run: composer audit --locked
+      - name: Commit
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add composer.json composer.lock
+          git diff --cached --quiet || git commit -m 'fix(security): update audited Composer packages'
+          git push origin HEAD:fix-pki-framework
