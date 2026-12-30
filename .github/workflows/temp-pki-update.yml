@@ -1,0 +1,29 @@
+name: Temp pki-framework update
+on:
+  push:
+    branches: [fix-pki-framework]
+    paths: [.github/workflows/temp-pki-update.yml]
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix-pki-framework
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+      - name: Update pki-framework only
+        run: composer update spomky-labs/pki-framework --no-interaction --prefer-dist
+      - name: Show version
+        run: composer show spomky-labs/pki-framework
+      - name: Commit lockfile
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add composer.json composer.lock
+          git diff --cached --quiet || git commit -m 'fix(deps): update spomky-labs/pki-framework'
+          git push origin HEAD:fix-pki-framework
