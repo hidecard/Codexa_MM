@@ -17,8 +17,8 @@ use App\Notifications\ProjectStatusChanged;
 use App\Notifications\SubmissionGraded;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Notification;
+use Spatie\Permission\Models\Role;
 
 uses(RefreshDatabase::class);
 
