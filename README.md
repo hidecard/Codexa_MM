@@ -2,7 +2,7 @@
 
 **Learn. Build. Innovate.** Codexa MM is a Myanmar-focused learning and digital-solutions platform. The repository contains a Laravel application with an Inertia.js, React, and TypeScript frontend.
 
-> **Project status:** Core public-site, learning-management, administration, client-portal, and finance code is present. CI is defined in `.github/workflows/ci.yml` (Laravel tests + TypeScript/build) and production deployment is documented in [`docs/deployment.md`](docs/deployment.md), but no production deployment has been verified yet. Treat seeded credentials and sample content as development-only. Review the [implementation roadmap](todo.md) and verify the current code and tests before deploying.
+> **Project status (2026-12-30):** Core public-site, learning-management, administration, client-portal, and finance code is present. CI is defined in `.github/workflows/ci.yml` (Laravel tests + TypeScript/build); the frontend build/typecheck is green, but the Laravel test suite currently has **26 failing tests** with `pki-framework` at **1.7.0** — CI is not green and no production deployment has been verified yet (deployment is documented in [`docs/deployment.md`](docs/deployment.md)). Treat seeded credentials and sample content as development-only. Fix the failing tests and verify the current code before deploying.
 
 ## Product areas
 
